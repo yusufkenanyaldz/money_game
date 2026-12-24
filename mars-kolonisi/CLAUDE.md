@@ -23,6 +23,10 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 - Font ayıklanmış (`src/font`). Yeni bir özel harf ya da simge kullanınca `arac/font.py` çalıştır; derleme eksik harfte durur.
 
+## Kalıcı maden denemesi (`src/maden/` → `dist/maden.html`)
+- Asıl oyundan ayrı sayfa, kayıt anahtarı `mars-maden-deneme-1`. Kullanıcı beğenirse kazının yerini alır, beğenmezse silinir; o zamana kadar `kazi.js`e taşıma.
+- `dunya.js` kurallar (çizimsiz, node'da bot oynar) · `sahne.js` oyulan duvar ve hücre başına aydınlık dokusu · `oyun.js` girdi ve arayüz. Test: `test/maden.test.mjs`, `test/maden.cjs`.
+
 ## Çalışma
 - Fiyat gezegen başına ×2,5 (`ZOR`), maden geliri ×1,5. Bot ölçümü: gezegen başına yaklaşık 16-28 dk. Kazıdaki çarpanlar (zincir, altın, prizma, derinlik) birbiriyle çarpılır; birini büyütünce geliri yeniden ölç.
 - Denge sayısı değişince en az iki beceride bot çalıştır, sonucu yaz. Kabul ölçütü sağlanmadan aşama bitmiş sayılmaz.
