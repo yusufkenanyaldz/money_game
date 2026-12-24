@@ -2,7 +2,7 @@
 
 Tasarım: `docs/tasarim-rehberi.md` (görünüşe dokunmadan önce oku). T1, T2, T6 tamam; T3 (kalan renk rolleri), T4 (gezegen siluetleri), T5 (ödül anları) sırada. Tehlike = koyu gövde + `kenar()` ışıltısı. Araçlar `ARYOL` üstünde; yapı ekleyince `test/tasarim.cjs` yolu denetler.
 
-Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla ayarlanır). **Durum:** Aşama 0 tamam. Kullanıcının onayladığı sıra: rafineri + zırh ve gezegen kuralları (tamam) → deneme olarak iki durak oyunu (Phobos, Jüpiter; tamam, ses çıkmadı) → **kullanıcı en çok kazıyı seviyor, ağırlık orada**: özel madenler, zincir, katman kartı ve kristalle matkap parçaları, dev kaya tamam. Sırada önerilenler: yaşayan yeraltı, matkap türleri.
+Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla ayarlanır). **Durum:** Aşama 0 tamam. Kullanıcının onayladığı sıra: rafineri + zırh ve gezegen kuralları (tamam) → deneme olarak iki durak oyunu (Phobos, Jüpiter; tamam, ses çıkmadı) → **kullanıcı en çok kazıyı seviyor, ağırlık orada**: özel madenler, zincir, katman kartı ve kristalle matkap parçaları, dev kaya tamam. Yeraltı canlıları (hırsız, ışıldak, solucan) tamam. Sırada önerilen: matkap türleri.
 
 ## Kimlik
 - Döngü: Üs → Kazı → Yükseltme → Uçuş → Durak → Kapı → yeni gezegen.
@@ -15,11 +15,13 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - İki sürümü kıyaslamak için iki tarafta da `KIYAS=1`, aynı beceri ve tohum.
 
 ## Kaynak
-- `src/oyun.js` ana akış, ekonomi, arayüz · `us.js` üs · `kazi.js` kazı (`devBas/devAdim/devBitir` katman sonundaki dev kaya; ikinci fışkırma oyuncudan en az 3,8 birim uzakta kalmalı ki kaçış hep olsun · `OZ` özel madenler, `PARCA` katman kartı, `MAT` kalıcı parçalar) · `ucus.js` uçuş · `gezegen.js` gezegen kuralları, renkleri, hikâyesi · `duraklar.js` uçuş içi duraklar (`basla/adim/ciz/bas/birak/iptal/hud/puan` arayüzü; atlanabilir, atlayana yarım ödül) · `kayit.js` kayıt · `modeller.js` araç, matkap, roket ekleri · `ortak.js` geometri, malzeme, parçacık · `ses.js` sentez
+- `src/oyun.js` ana akış, ekonomi, arayüz · `us.js` üs · `kazi.js` kazı (`devBas/devAdim/devBitir` katman sonundaki dev kaya; ikinci fışkırma oyuncudan en az 3,8 birim uzakta kalmalı ki kaçış hep olsun · `YAR` ve `yarAdim` canlılar, aynı anda en çok bir tane · `OZ` özel madenler, `PARCA` katman kartı, `MAT` kalıcı parçalar) · `ucus.js` uçuş · `gezegen.js` gezegen kuralları, renkleri, hikâyesi · `duraklar.js` uçuş içi duraklar (`basla/adim/ciz/bas/birak/iptal/hud/puan` arayüzü; atlanabilir, atlayana yarım ödül) · `kayit.js` kayıt · `modeller.js` araç, matkap, roket ekleri · `ortak.js` geometri, malzeme, parçacık · `ses.js` sentez
 - Kayıt anahtarı `mars-kolonisi-1`. Şema değişirse `kayit.js` içinde `SURUM` artar, `GOC` adımı ve `test/kayit.test.mjs` örneği eklenir; yeni alan `ac()` içinde de temizlenir.
 - Oynanışı etkileyen rastgelelik tohumlu `rng` ile üretilir. `Math.random` yalnızca görüntü içindir.
 - Yönlendirme yalnızca ilk parmağın `pointerId` değerine bağlıdır.
 - three.js WebGLRenderer; WebGPU'ya geçme. Tekrar eden nesne `InstancedMesh`.
+
+- Font ayıklanmış (`src/font`). Yeni bir özel harf ya da simge kullanınca `arac/font.py` çalıştır; derleme eksik harfte durur.
 
 ## Çalışma
 - Fiyat gezegen başına ×2,5 (`ZOR`), maden geliri ×1,5. Bot ölçümü: gezegen başına yaklaşık 16-28 dk. Kazıdaki çarpanlar (zincir, altın, prizma, derinlik) birbiriyle çarpılır; birini büyütünce geliri yeniden ölç.
