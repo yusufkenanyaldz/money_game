@@ -2,7 +2,7 @@
 
 Tasarım: `docs/tasarim-rehberi.md` (görünüşe dokunmadan önce oku). T1, T2, T6 tamam; T3 (kalan renk rolleri), T4 (gezegen siluetleri), T5 (ödül anları) sırada. Tehlike = koyu gövde + `kenar()` ışıltısı. Araçlar `ARYOL` üstünde; yapı ekleyince `test/tasarim.cjs` yolu denetler.
 
-Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla ayarlanır). **Durum:** Aşama 0 tamam. Kullanıcının onayladığı sıra: rafineri + zırh ve gezegen kuralları (tamam) → deneme olarak iki durak oyunu (Phobos, Jüpiter; tamam, ses çıkmadı) → **kullanıcı en çok kazıyı seviyor, ağırlık orada**: özel madenler, zincir, katman kartı ve kristalle matkap parçaları, dev kaya tamam. Yeraltı canlıları (hırsız, ışıldak, solucan) tamam. Sırada önerilen: matkap türleri.
+Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla ayarlanır). **Durum:** Aşama 0 tamam. Kullanıcının onayladığı sıra: rafineri + zırh ve gezegen kuralları (tamam) → deneme olarak iki durak oyunu (Phobos, Jüpiter; tamam, ses çıkmadı) → **kullanıcı en çok kazıyı seviyor, ağırlık orada**: kullanıcı kalıcı madeni beğendi ve eski otomatik inen kazının yerine koydurdu (zincir, katman kartı, dev kaya dövüşü kalktı). Eski kazı `8cc06de` commit'inde durur; eski kayıt tarayıcıda `mars-kolonisi-1-eski-kazi` anahtarında.
 
 ## Kimlik
 - Döngü: Üs → Kazı → Yükseltme → Uçuş → Durak → Kapı → yeni gezegen.
@@ -15,7 +15,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - İki sürümü kıyaslamak için iki tarafta da `KIYAS=1`, aynı beceri ve tohum.
 
 ## Kaynak
-- `src/oyun.js` ana akış, ekonomi, arayüz · `us.js` üs · `kazi.js` kazı (`devBas/devAdim/devBitir` katman sonundaki dev kaya; ikinci fışkırma oyuncudan en az 3,8 birim uzakta kalmalı ki kaçış hep olsun · `YAR` ve `yarAdim` canlılar, aynı anda en çok bir tane · `OZ` özel madenler, `PARCA` katman kartı, `MAT` kalıcı parçalar) · `ucus.js` uçuş · `gezegen.js` gezegen kuralları, renkleri, hikâyesi · `duraklar.js` uçuş içi duraklar (`basla/adim/ciz/bas/birak/iptal/hud/puan` arayüzü; atlanabilir, atlayana yarım ödül) · `kayit.js` kayıt · `modeller.js` araç, matkap, roket ekleri · `ortak.js` geometri, malzeme, parçacık · `ses.js` sentez
+- `src/oyun.js` ana akış, ekonomi, arayüz · `us.js` üs · `maden.js` madenin kuralları (çizimsiz; node'da da çalışır) · `madensahne.js` madenin görüntüsü (`kur/yenile/ciz`) · `ucus.js` uçuş · `gezegen.js` gezegen kuralları, renkleri, hikâyesi · `duraklar.js` uçuş içi duraklar (`basla/adim/ciz/bas/birak/iptal/hud/puan` arayüzü; atlanabilir, atlayana yarım ödül) · `kayit.js` kayıt · `modeller.js` araç, matkap, roket ekleri · `ortak.js` geometri, malzeme, parçacık · `ses.js` sentez
 - Kayıt anahtarı `mars-kolonisi-1`. Şema değişirse `kayit.js` içinde `SURUM` artar, `GOC` adımı ve `test/kayit.test.mjs` örneği eklenir; yeni alan `ac()` içinde de temizlenir.
 - Oynanışı etkileyen rastgelelik tohumlu `rng` ile üretilir. `Math.random` yalnızca görüntü içindir.
 - Yönlendirme yalnızca ilk parmağın `pointerId` değerine bağlıdır.
@@ -23,12 +23,16 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 - Font ayıklanmış (`src/font`). Yeni bir özel harf ya da simge kullanınca `arac/font.py` çalıştır; derleme eksik harfte durur.
 
-## Kalıcı maden denemesi (`src/maden/` → `dist/maden.html`)
-- Asıl oyundan ayrı sayfa, kayıt anahtarı `mars-maden-deneme-1`. Kullanıcı beğenirse kazının yerini alır, beğenmezse silinir; o zamana kadar `kazi.js`e taşıma.
-- `dunya.js` kurallar (çizimsiz, node'da bot oynar) · `sahne.js` oyulan duvar ve hücre başına aydınlık dokusu · `oyun.js` girdi ve arayüz. Test: `test/maden.test.mjs`, `test/maden.cjs`.
+## Kalıcı maden (`src/maden.js`, `src/madensahne.js`)
+- Her gezegenin kendi madeni var: `S.md` kayıttaki sıkışık hali (hücre başına bir harf, ~3 KB), `MD` canlı hali. Kasa ortak: `MD.ban === S.m`; `S` değişince `madenEt()` çağır.
+- `MD.et` dış etkiler (varış, lab, kalıntı, kristal parçası, fırtına, gezegen); yeni etki `madenEt` içinde hesaplanır, kurallar yalnız `et` okur.
+- Vagonlar `vagonlar()` ile her modda çalışır; oyun kapalıyken ya da arkadayken yarı hızda, en çok 2 saat (`yokken`).
+- Canlılar aynı anda en çok bir tane; hırsız ve solucan ışığa giremez (`aydin`). Solucandan 0,3 sn'de kaçan hiç vurulmamalı (testte).
+- Dururken pil ve ısı azalmaz, canlı gelmez.
+- `test/oyuncu.mjs` madeni oynayan bot; `maden.test.mjs` ve `bot.cjs` ortak kullanır.
 
 ## Çalışma
-- Fiyat gezegen başına ×2,5 (`ZOR`), maden geliri ×1,5. Bot ölçümü: gezegen başına yaklaşık 16-28 dk. Kazıdaki çarpanlar (zincir, altın, prizma, derinlik) birbiriyle çarpılır; birini büyütünce geliri yeniden ölç.
+- Fiyat gezegen başına ×2,5 (`ZOR`), maden geliri ×1,5. Bot ölçümü: gezegen başına 1. gezegen 29-31, 2. gezegen 36-42, 3. gezegen 14-22 dk. Madendeki çarpanlar (lab, varış, altın, fırtına, gezegen) birbiriyle çarpılır; birini büyütünce geliri yeniden ölç.
 - Denge sayısı değişince en az iki beceride bot çalıştır, sonucu yaz. Kabul ölçütü sağlanmadan aşama bitmiş sayılmaz.
 - Günlük giriş ödülü, reklam, bekleme duvarı ve ceza sayacı ekleme.
 - Yol haritasından bilinçli sapma: Vite + TypeScript yerine esbuild + JavaScript modülleri. Aynı tek dosyayı üretiyor.
