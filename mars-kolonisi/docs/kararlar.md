@@ -18,6 +18,17 @@ Sıra: 1 amaç, 2 kazı, 3 maden dünyası, 4 üs, 5 uçuş, 6 ilerleme, 7 sunum
 - **Taşın çağrısı** denemesi: ışık kısılınca yankı taşının dalgası izlenir, canlılar sıklaşır, ışıldak yalnız o zaman gelir. Taşınan her taş hepsinin değerini artırır, pili de giderek hızlı yedirir. Pil biterse taşların yarısı kalır. Kullanıcı oynayıp karar verecek, tutmazsa çıkarılır.
 - Botla ölçülen tatlı nokta 7-8 taş. Hiç dönmeyen bot daha fazla kazanmıyor.
 
+- Kullanıcı 3. güne geçti: taşın çağrısı kalıyor.
+
+## 3. gün: maden dünyası
+- Her katın tek kuralı ve tek duygusu var: Kızıl Kabuk (hırsız, merak), Soğuk Damar (buz mağarası ve ışıldak, hayranlık), Av Katı (cam tüneller ve solucan, korku), Vuruş Katı (duvarın ardından vuruş ve gizli oda, tedirginlik), Halka (canlı, ses ve çağrı yok, sessizlik).
+- Özel madenler dağıldı: metan ve altın 1., jeot 2., manyetit 3., uranyum 4. katta ilk kez çıkar. Soğuk Damar'da lav yok.
+- Kuyu bölümleri de bu kurallardan birini taşır (`KUYU[].h`).
+- Ekranda hücre başına 55 metre yazar, ilk halka 5.000 metrede. İç birim değişmedi.
+- İzler sırayla ama kendi derinliğinden önce çıkmaz. Gizli oda da iz verir.
+- Eski madenlerin arazisi değişmez: cam tünel ve yeni maden dağılımı yalnız yeni açılan madende ve kuyu bölümünde. Canlılar, vuruşlar, metre ve renkler her yerde.
+- Derinlerin devi iptal: halka sessiz kalacak.
+
 ## Öykü dosyası (`veyra-oyku.md`): oyuna uydurma notları
 Dosya eski, tur tur kazılan sürüme göre yazılmış. Öneriler, henüz uygulanmadı:
 - Derinlik yalnız ekrandaki sayıdır. Hücre başına 10 yerine 55 m gösterilirse katman sınırları yaklaşık 1.000 / 2.250 / 3.600 metreye, ilk halka 5.000 metreye denk gelir. Harita ve denge değişmez.
@@ -32,6 +43,6 @@ Dosya eski, tur tur kazılan sürüme göre yazılmış. Öneriler, henüz uygul
 - Gizli gerçek hiçbir oyun metninde açıkça yazılmaz.
 
 ## Bekleyen fikirler
-- Derinlerin devi
+- Vuruşa cevap vermek (üç vur, dört gelsin)
 - Matkap türleri ve parçaları
 - Kayıp yerler ve bulmacaları

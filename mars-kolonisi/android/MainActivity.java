@@ -1,6 +1,8 @@
 package com.veyra.oyun;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
@@ -17,11 +19,13 @@ import android.webkit.WebView;
 public class MainActivity extends Activity {
     private WebView web;
     private Vibrator titresim;
+    private ClipboardManager pano;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         titresim = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+        pano = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         web = new WebView(this);
         WebSettings s = web.getSettings();
@@ -46,6 +50,27 @@ public class MainActivity extends Activity {
     }
 
     class Kopru {
+        /* panodaki yazı, yalnız oyuncu "Panodan yapıştır"a basınca okunur */
+        @JavascriptInterface
+        public String pano() {
+            try {
+                ClipData c = pano.getPrimaryClip();
+                return c == null || c.getItemCount() == 0 ? "" : String.valueOf(c.getItemAt(0).coerceToText(MainActivity.this));
+            } catch (RuntimeException e) {
+                return "";
+            }
+        }
+
+        @JavascriptInterface
+        public boolean kopyala(String t) {
+            try {
+                pano.setPrimaryClip(ClipData.newPlainText("Veyra", t));
+                return true;
+            } catch (RuntimeException e) {
+                return false;
+            }
+        }
+
         /* "80" ya da "titre,bekle,titre" (ms), tarayıcıdaki navigator.vibrate ile aynı düzen */
         @JavascriptInterface
         @SuppressWarnings("deprecation")
