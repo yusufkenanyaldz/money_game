@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict'; import { ac, bos, kodYap, kodAc, SURUM } from '../src/kayit.js';
+const v1 = { m: [500, 400, 300, 20], sv: { yakit: 3, motor: 3, govde: 3, lab: 3, rampa: 2 }, varis: 3, rekor: 300, enD: 130, kazi: 9, ucus: 4, sure: 900, ses: 1, son: 0 };
+const a = ac(v1); assert.equal(a.v, SURUM); assert.equal(a.sv.koloni, 0); assert.deepEqual(a.m, v1.m); assert.equal(a.kal.length, 8); assert.equal(a.varis, 3); assert.deepEqual(ac(a), a);
+const s = ac({ ...bos(), m: [1, 2, 3, 4], nesil: 2, kal: [1, 1, 0, 0, 0, 0, 0, 0], gor: [1, 0, 1], say: { halka: 12 }, ton: '#a9c98a' }); const k = kodYap(s); assert.deepEqual(kodAc(k), s); assert.deepEqual(kodAc(' ' + k.slice(0, 40) + '\n' + k.slice(40) + ' '), s);
+for (const x of ['', 'merhaba', k.slice(0, -5), k.replace(/.$/, c => c === 'A' ? 'B' : 'A') + 'x', null]) assert.equal(kodAc(x), null);
+for (const x of [null, {}, { sv: {} }, { ...v1, v: 99 }]) assert.equal(ac(x), null); const z = ac({ ...v1, m: [NaN, -5, 'x', 1e99], sv: { yakit: 99, rampa: 9 }, ton: '"><img>' }); assert.deepEqual(z.m, [0, 0, 0, 1e15]); assert.equal(z.sv.yakit, 8); assert.equal(z.sv.rampa, 4); assert.equal(z.ton, '#ffffff'); console.log(' ✓ kayıt testleri');

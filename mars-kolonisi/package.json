@@ -1,0 +1,12 @@
+{
+  "name": "mars-kolonisi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node derle.mjs",
+    "test": "node test/kayit.test.mjs && node test/akis.cjs && node test/yeni.cjs && node test/parmak.cjs",
+    "bot": "node test/bot.cjs"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "@fontsource/barlow-condensed": "5.3.1", "esbuild": "0.28.2" }
+}
