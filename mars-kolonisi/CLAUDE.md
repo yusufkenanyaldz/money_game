@@ -7,7 +7,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 ## Kimlik
 - Döngü: Üs → Kazı → Yükseltme → Uçuş → Durak → Kapı → yeni gezegen.
 - Sakin, gizemli ton. Türkçe arayüz. Dikey telefon, tek parmak.
-- Dış varlık ve CDN yok: geometri ve ses kodla üretilir, font gömülür. Çıktı tek dosya: `dist/index.html` (en çok 900 KB).
+- Dış varlık ve CDN yok: geometri ve ses kodla üretilir, font gömülür. Çıktı tek dosya: `dist/index.html` (sınır 30 MB; kullanıcı yer tasarrufu istemiyor, asıl sınır telefonun ısınması).
 
 ## Komutlar
 - `npm install`, `npm run build`, `npm test` (Playwright genel kurulu olmalı: `NODE_PATH=$(npm root -g)`)
@@ -26,7 +26,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 ## Kalıcı maden (`src/maden.js`, `src/madensahne.js`)
 - Her gezegenin kendi madeni var: `S.md` kayıttaki sıkışık hali (hücre başına bir harf, ~3 KB), `MD` canlı hali. Kasa ortak: `MD.ban === S.m`; `S` değişince `madenEt()` çağır.
 - `MD.et` dış etkiler (varış, lab, kalıntı, kristal parçası, fırtına, gezegen); yeni etki `madenEt` içinde hesaplanır, kurallar yalnız `et` okur.
-- Vagonlar `vagonlar()` ile her modda çalışır; oyun kapalıyken ya da arkadayken yarı hızda, en çok 2 saat (`yokken`).
+- Vagonlar `vagonlar()` ile her modda çalışır; oyun kapalıyken yarı hızda başlar, depo doldukça yavaşlar, toplamı en çok 12 dakikalık çalışma (`yokken`).
 - Canlılar aynı anda en çok bir tane; hırsız ve solucan ışığa giremez (`aydin`). Solucandan 0,3 sn'de kaçan hiç vurulmamalı (testte).
 - Dururken pil ve ısı azalmaz, canlı gelmez.
 - `test/oyuncu.mjs` madeni oynayan bot; `maden.test.mjs` ve `bot.cjs` ortak kullanır.
@@ -44,7 +44,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Döngü en çok 60 kare/sn (`sira`), 120 Hz telefon ısınmasın.
 
 ## Çalışma
-- Fiyat gezegen başına ×2,5 (`ZOR`), maden geliri ×1,5. Bot ölçümü: gezegen başına 1. gezegen 29-31, 2. gezegen 36-42, 3. gezegen 14-22 dk. Madendeki çarpanlar (lab, varış, altın, fırtına, gezegen) birbiriyle çarpılır; birini büyütünce geliri yeniden ölç.
+- Fiyat gezegen başına ×2,5 (`ZOR`), maden geliri ×1,5. Bot ölçümü (geniş maden): 1. gezegen 30-33, 2. gezegen 26-31, 3. gezegen 18-29 dk. Madendeki çarpanlar (lab, varış, altın, fırtına, gezegen) birbiriyle çarpılır; birini büyütünce geliri yeniden ölç.
 - Denge sayısı değişince en az iki beceride bot çalıştır, sonucu yaz. Kabul ölçütü sağlanmadan aşama bitmiş sayılmaz.
 - Günlük giriş ödülü, reklam, bekleme duvarı ve ceza sayacı ekleme.
 - Yol haritasından bilinçli sapma: Vite + TypeScript yerine esbuild + JavaScript modülleri. Aynı tek dosyayı üretiyor.
@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 3, 0.3.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 4, 0.4.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -78,3 +78,14 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Kaya kabartması `yH` ile dokudan örneklenir; `dFdx(yuk)` 2x2 blok bırakır, geri dönme.
 - Çözünürlük `dongu` içinde iki yönlü ayarlanır (en az 1,25, en çok 2).
 - Alt sekmeler `GRUP`; `d0`-`d4` matkap seviyeleridir, `BIN` içinde değildir. Test `test/panel.cjs`.
+
+## Şehir, geniş maden, yol oku
+- `src/sehir.js`: derinlik mahalle doğurur (`sehirN` olması gereken, `S.say.mah` doğmuş olan, `dogur` gösterir). Açılışta da çizilir. Testi `test/sehir.cjs`.
+- Maden 37 sütun (`EN`, `OX = 18`); eski 21 sütunluk çekirdek `DEN`, kayma `KAY = 8`. Eski kayıt `genis(D)` ile taşınır (`test/genis.test.mjs`, örnek `test/dar-kayit.json`).
+- Haritada işaretler `pinKur/pinCiz`, hedef `hdf`, yol `rota(D, x, y)`, ok `okCiz`. Durak hedefinde varış, Durak düğmesinin çıktığı yerdir. Pil azalınca ok kendiliğinden en yakın durağı gösterir. Testi `test/harita.cjs`.
+
+## Kaya dokusu
+- `arac/kaya.py` `src/doku/kaya.webp` dosyasını pişirir. Maden duvarı `src/kaya.js` ile, yüzey (üs, vadi, aylar) `yerMalz` ile kullanır. `yerU` Normal ayarda kabartmayı kapatır.
+- Zemin gölgelendiricisi ekranın yarısını kaplar: doku okuması ekleyince kare süresini önceki sürümle Normal ve Yüksek ayarda kıyasla.
+- `malz('kaya')` gürültü kabartması büyükse taş benekli durur (0,3 yeter). Farın dibindeki metal için `yumus`.
+- `hT` döngü içinde `textureLod` ile okunur, yoksa kare kare leke çıkar.

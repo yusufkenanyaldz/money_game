@@ -52,3 +52,11 @@ Dosya eski, tur tur kazılan sürüme göre yazılmış. Öneriler, henüz uygul
 - Vuruşa cevap vermek (üç vur, dört gelsin)
 - Matkap türleri ve parçaları
 - Kayıp yerler ve bulmacaları
+
+## 4. gün ekleri: mahalleler, geniş maden, oynayarak düzeltme
+- Yapıldı: derinlikten doğan mahalleler, 37 sütunluk maden, haritada yapı işaretleri ve yol oku.
+- Oyun bir insan gibi baştan oynandı; bulunanlar düzeltildi (kaya, buz, titanyum, halka, Phobos, kalkış vadisi, far parlaması, uzun yazılar, durağa varış).
+- Karar: oyun kapalıyken kazanç en çok 12 dakikalık çalışma kadar. Önceki kural (2 saat, yarı hız) bütün binaların toplam fiyatının dört katını veriyordu.
+- 6. güne: ileri aşamada görev ödülleri (60 demir) çok küçük kalıyor; maden seviyeleri bitince vagon geliri fiyatları çabuk aşıyor.
+- Fikir: şehrin adını oyuncu versin.
+- Sıradaki: elçiler (ilk 6 olay). Kullanıcı şehri oynayıp onaylayınca.

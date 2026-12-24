@@ -1,6 +1,7 @@
 // Uçuşun içindeki kısa duraklar: Phobos'ta zıplama, Jüpiter'de kalkan. Tek parmak: basılı tut, bırak.
 import * as T from 'three'; import { ham } from './son.js';
 import { P, G, ag, birles, malz, parilti, roket, rng, fbm, kis, yak, zaman, GLSL, AR } from './ortak.js';
+import { yerMalz } from './kaya.js';
 import { kure } from './ucus.js';
 import { ses } from './ses.js';
 import { gez } from './gezegen.js';
@@ -15,7 +16,7 @@ const ton = (o, S) => { const g = gez(S.nesil); o.tn.value.setRGB(...g.zemin.map
 // ---- Phobos
 const YC = 2.2, HIZ = p => 1.5 + p * 3.65, ACI = .96; // yerçekimi, güç → hız, sıçrama açısı
 export function phobosKur(cevre) {
-  const o = sahne(cevre), { sc, cam, par, mm, mp } = o, mk = malz('kaya', {}, .6), mars = kure(60, '.5,.2,.1', '.27,.11,.07', '.95,.5,.3', 0, o.tn); mars.position.set(-16, 42, -150); sc.add(mars);
+  const o = sahne(cevre), { sc, cam, par, mm, mp } = o, mk = yerMalz({}, .13, .7), mars = kure(60, '.5,.2,.1', '.27,.11,.07', '.95,.5,.3', 0, o.tn); mars.position.set(-16, 42, -150); sc.add(mars);
   const adam = new T.Group(); { const a = AR.astronot(); adam.add(ag([...a.m, ...a.i], mm, 0));  } sc.add(adam);
   const num = [0, 1, 2].map(() => { const g = new T.Group(); g.add(new T.Mesh(birles([P(G.okta, '#8ff0ff', [0, 0, 0], [0, 0, 0], [.34, .62, .34]), P(G.okta, '#d8fbff', [.3, -.12, .1], [0, 0, .5], [.17, .36, .17])]), mp)); sc.add(g); return g; });
   let yer = null, kay = null, F = [], sd = 0, r; const U = { sc, cam, par, ad: 'Phobos', bitti: 0 };

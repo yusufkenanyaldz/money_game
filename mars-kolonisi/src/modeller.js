@@ -56,7 +56,7 @@ export function aracModelleri(P, G) {
     return { m, i, c }; };
   // Kuyudaki yerler: orta nokta (0,0), taban y=-1.75, +z kameraya. k = kendi ışığı olan parçalar
   M.yer = t => { const m = [], i = [], k = [], T0 = -1.75, D1 = "#2d2a27", D2 = "#4a4640", BOY = "#8d8675", PAS = "#6e4024", KE = "#cbbd9f", KE2 = "#a8997c";
-    if (t === 0) for (let n = 0; n < 15; n++) { const x = -3 + n * .43, h = .8 + (n * 53 % 13) / 13 * 1.5, u = n % 3 === 2, e = ((n * 31 % 9) / 9 - .5) * .7; k.push(P(G.sil8, n % 2 ? "#5fd6ae" : "#8ff0d0", [x, u ? 1.7 - h * .4 : T0 + h * .42, -.35 - n % 4 * .12], [0, n, e], [.15 + n % 3 * .05, h * .8, .15 + n % 3 * .05]), P(G.koni, n % 2 ? "#5fd6ae" : "#8ff0d0", [x + (u ? 1 : -1) * Math.sin(e) * h * .52, (u ? 1.7 - h * .4 : T0 + h * .42) + (u ? -1 : 1) * Math.cos(e) * h * .52, -.35 - n % 4 * .12], [u ? Math.PI : 0, n, u ? -e : e], [.15 + n % 3 * .05, h * .26, .15 + n % 3 * .05])); }
+    if (t === 0) for (let n = 0; n < 15; n++) { const x = -3 + n * .43, h = .8 + (n * 53 % 13) / 13 * 1.5, u = n % 3 === 2, e = ((n * 31 % 9) / 9 - .5) * .7; k.push(P(G.okta, ["#4fc49c", "#8ff0d0", "#6fdcb8"][n % 3], [x, u ? 1.75 - h * .3 : T0 + h * .3, -.35 - n % 4 * .12], [0, n, e], [.17 + n % 3 * .06, h * .78, .17 + n % 3 * .06])); }
     if (t === 1) for (let n = 0; n < 9; n++) m.push(P(G.kaya[n % 4], "#2b1712", [-3.2 + n * .8, T0 + .1 + n % 2 * .12, .1 - n % 3 * .3], [n, n * 2, 0], [.45, .28, .4]));
     if (t === 2) { // burnunu kayaya saplamış kargo gemisi
       const e = -.13; m.push(P(G.sil, BOY, [-.3, -.72, -.3], [0, 0, Math.PI / 2 + e], [.92, 3.6, .72]), P(G.koni, D2, [2.05, -1.03, -.3], [0, 0, -Math.PI / 2 + e], [.92, 1.3, .72]), P(G.sil, D1, [-2.2, -.47, -.3], [0, 0, Math.PI / 2 + e], [1.02, .34, .8]));
