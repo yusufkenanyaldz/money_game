@@ -38,6 +38,9 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Ekran renginde yazan `ShaderMaterial` mutlaka `ham()` ile sarılır; `colorspace_fragment` içerenler zaten doğru.
 - Kazma: duvar matkabın ucuyla oyulur (`oyBas/oyAdim`, `HM` en derin hâli tutar, kapanmaz); kırıntılar gerçek taş (`tasAdim`, en çok 240), parıltı değil. Nesne tek karede silinmesin, önce `titret` ile ufalsın. Kırıntı z'si −0,4'ü geçmesin, yoksa duvarın yüzünden kayar.
 - Sarsıntı: `vurus` (yaylı darbe) + `gum` (kazarken); `sarsG` ve telefon titreşimi (`titre`) menüdeki Sarsıntı ayarına bağlı.
+- Matkap `AR.agir(kd)`: m gövde, i ışık, b kesici, p kayan palet. `kirlet` gövdeyi ve yapıları katmanın tozuyla kirletir. Parlak beyaz/temiz renk kullanma, oyuncak gibi duruyor.
+- Yeraltı yapıları: metan patlayınca `D.oda` kaydı açılır (t -1 boş, 0 rafineri, 1 jeneratör, 2 sera; s 1-3). Durağa açık yolu (`yol`) olunca çalışır, katmanda türden bir tane. Eski kayıtta odalar tohumdan bulunur. Panel `odaP`, model `AR.yapi`, test `test/yapi.cjs`.
+- Testte `__mr.dur(1)` iken sahne kendiliğinden yenilenmez; ekrana geldiğini denetlerken `dur(0)` ile gerçek döngüyü çalıştır.
 - Döngü en çok 60 kare/sn (`sira`), 120 Hz telefon ısınmasın.
 
 ## Çalışma
