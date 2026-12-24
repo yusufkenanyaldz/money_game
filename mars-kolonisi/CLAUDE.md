@@ -1,6 +1,6 @@
 # Mars Kolonisi: proje kuralları
 
-Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla ayarlanır). **Durum: Aşama 0 tamam, sırada Aşama 1.**
+Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla ayarlanır). **Durum:** Aşama 0 tamam. Kullanıcının onayladığı sıra: rafineri + zırh ve gezegen kuralları (tamam) → deneme olarak iki durak oyunu (Phobos, Jüpiter) → gerisi.
 
 ## Kimlik
 - Döngü: Üs → Kazı → Yükseltme → Uçuş → Durak → Kapı → yeni gezegen.
@@ -13,13 +13,14 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - İki sürümü kıyaslamak için iki tarafta da `KIYAS=1`, aynı beceri ve tohum.
 
 ## Kaynak
-- `src/oyun.js` ana akış, ekonomi, arayüz · `us.js` üs · `kazi.js` kazı · `ucus.js` uçuş · `kayit.js` kayıt · `ortak.js` geometri, malzeme, parçacık · `ses.js` sentez
+- `src/oyun.js` ana akış, ekonomi, arayüz · `us.js` üs · `kazi.js` kazı · `ucus.js` uçuş · `gezegen.js` gezegen kuralları, renkleri, hikâyesi · `kayit.js` kayıt · `ortak.js` geometri, malzeme, parçacık · `ses.js` sentez
 - Kayıt anahtarı `mars-kolonisi-1`. Şema değişirse `kayit.js` içinde `SURUM` artar, `GOC` adımı ve `test/kayit.test.mjs` örneği eklenir; yeni alan `ac()` içinde de temizlenir.
 - Oynanışı etkileyen rastgelelik tohumlu `rng` ile üretilir. `Math.random` yalnızca görüntü içindir.
 - Yönlendirme yalnızca ilk parmağın `pointerId` değerine bağlıdır.
 - three.js WebGLRenderer; WebGPU'ya geçme. Tekrar eden nesne `InstancedMesh`.
 
 ## Çalışma
+- Fiyat gezegen başına ×1,8 (`ZOR`), maden geliri ×1,5. Bot ölçümü: gezegen başına yaklaşık 18-36 dk.
 - Denge sayısı değişince en az iki beceride bot çalıştır, sonucu yaz. Kabul ölçütü sağlanmadan aşama bitmiş sayılmaz.
 - Günlük giriş ödülü, reklam, bekleme duvarı ve ceza sayacı ekleme.
 - Yol haritasından bilinçli sapma: Vite + TypeScript yerine esbuild + JavaScript modülleri. Aynı tek dosyayı üretiyor.
