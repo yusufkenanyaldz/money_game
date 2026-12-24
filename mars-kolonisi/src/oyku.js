@@ -1,0 +1,23 @@
+// Madende bulunan izler, sırayla açılır (kaynak: docs/veyra-oyku.md). Gizli gerçek burada açıkça yazılmaz.
+export const IZ = [
+  ['Eşya', 'Kırık bir ocak tabelası. Arkasında bir başkasının adı var.'],
+  ['Kayıt', 'Taşlar burada susuyor. Rapora boş damar yazdım.'],
+  ['Eşya', 'Durmuş bir cep saati. Kuyudan çıkarınca işliyor.'],
+  ['Yazıt', 'İnenlerin adı solda, dönenlerin sağda. Sağ taraf daha uzun.'],
+  ['Eşya', 'Sıraya dizilmiş on iki kazma. Hepsi temizlenip bırakılmış.'],
+  ['Kayıt', 'Lambayı söndürdük, ses kesildi. Yakınca yine başladı.'],
+  ['Mektup', 'Bana gecikti dediler. Sekiz yıldır gecikiyor.'],
+  ['Eşya', 'Buzun içinde bir eldiven. Altı parmaklı.'],
+  ['Yazıt', 'Işıldak kaçarsa lambana bak. Sonra arkana.'],
+  ['Kayıt', 'Mühür basıldı. İçeride kalanların sayısı yazılmadı.'],
+  ['Eşya', 'Çocuk oyuncağı bir matkap. Ucu yukarı takılmış.'],
+  ['Yazıt', 'Bu duvardaki kazma izleri ters. Yukarı doğru vurulmuş.'],
+  ['Kayıt', 'Solucan bu tünele girmiyor. Tünel ondan yaşlı.'],
+  ['Eşya', 'Bir gemi pusulası. Bu derinliğe hiç gemi inmedi.'],
+  ['Kayıt', 'Üç vurduk, dört geldi. Dört vurduk, sustular.'],
+  ['Yazıt', 'Buraya kadar taşıdık. Gerisini siz taşıyın.'],
+  ['Eşya', 'Kazınmış bir harita. Şehrin sokakları, yarın kurulacak olanlar da.'],
+  ['Kayıt', 'Nöbet defteri, son satır. Işığı gördük, bekliyoruz.'],
+  ['Yazıt', 'Taş artık titremiyor. Demek geldik.'],
+  ['Eşya', 'Halkanın dibinde bir kazma. Sapı sıcak.'],
+];

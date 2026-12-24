@@ -13,6 +13,11 @@ Sıra: 1 amaç, 2 kazı, 3 maden dünyası, 4 üs, 5 uçuş, 6 ilerleme, 7 sunum
 - Öyküleme Dune ağırlığında, ama ondan isim ya da olay alınmaz. Kazıyı kesen uzun konuşma yok. Öykü elçiler, kısa teklifler ve şehirde görünen seçimlerle akar.
 - Taslak: yeşil kristal = yankı taşı (yıldızlar arasında yol bulduran tek şey, derinde güçlenir). Üç güç: Sarn Hanedanı, Kül Kardeşliği, Serbest Ocaklar. Üçü de kalıyor.
 
+## 2. gün: kazı (deneme)
+- Sorun: kazı sıkmıyor ama sürüklemiyor. Çağıran bir şey ve risk yoktu.
+- **Taşın çağrısı** denemesi: ışık kısılınca yankı taşının dalgası izlenir, canlılar sıklaşır, ışıldak yalnız o zaman gelir. Taşınan her taş hepsinin değerini artırır, pili de giderek hızlı yedirir. Pil biterse taşların yarısı kalır. Kullanıcı oynayıp karar verecek, tutmazsa çıkarılır.
+- Botla ölçülen tatlı nokta 7-8 taş. Hiç dönmeyen bot daha fazla kazanmıyor.
+
 ## Öykü dosyası (`veyra-oyku.md`): oyuna uydurma notları
 Dosya eski, tur tur kazılan sürüme göre yazılmış. Öneriler, henüz uygulanmadı:
 - Derinlik yalnız ekrandaki sayıdır. Hücre başına 10 yerine 55 m gösterilirse katman sınırları yaklaşık 1.000 / 2.250 / 3.600 metreye, ilk halka 5.000 metreye denk gelir. Harita ve denge değişmez.

@@ -55,3 +55,8 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Seviyeler (`lv`) ve kasa bütün bölümlerde ortaktır. Her bölüm seviye sınırını 2 artırır (`yukM`).
 - Yerler `YER` listesinde, modelleri `AR.yer(t)` içinde. Dibe inince halka `kapida(D)` ile geçit olur, geçişi `bolum(n, iner)` yapar.
 - Testi `test/kuyu.cjs` (gerçek dokunuş) ve `test/maden.test.mjs` içindeki kuyu botları.
+
+## Taşın çağrısı
+- Kurallar `src/maden.js`: `D.cg` çağıran taş, `D.ts` taşınan sayı, `D.tv` değerleri, `D.kis` ışık kısık (kaydedilmez), `tasK` çarpan, `tasY` pil ağırlığı. `D.et.cag` ilk boşaltmadan sonra açılır.
+- Dalga `nabizAdim` (oyun.js) ile yürür, `kz.nab` üzerinden çizilir. İz metinleri `src/oyku.js`.
+- Testi `test/cagri.cjs`, dengesi `test/maden.test.mjs` içindeki "çağrı" botları.
