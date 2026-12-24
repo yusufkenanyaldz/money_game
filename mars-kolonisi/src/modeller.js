@@ -34,30 +34,6 @@ export function aracModelleri(P, G) {
     i.push(P(G.kutu, C, [.41, 1.25, -.18], [0, 0, 0], [.03, .3, .34]), P(G.kure, "#ffb04a", [.1, 1.5, -.18], [0, 0, 0], .06), P(G.kure, L, [.45, .8, -.3], [0, 0, 0], .07));
     return { m, i }; };
   // --- MATKAPLAR (aşağı kazar, ön yüz +z). burgu ayrı döner. kademe 0-7 görünüşü zenginleştirir ---
-  M.matkap = (tip, kd = 0) => { const m = [], i = [], b = [];
-    const w = tip === "avci" ? .7 : tip === "sondaj" ? .52 : .6;
-    m.push(P(G.sil, A, [0, .78, 0], [0, 0, 0], [w, 1.15, w]), P(G.sil, T, [0, .33, 0], [0, 0, 0], [w * 1.07, .16, w * 1.07]), P(G.sil, K, [0, .12, 0], [0, 0, 0], [w * 1.14, .28, w * 1.14]), P(G.yari, A, [0, 1.35, 0], [0, 0, 0], [w, .26, w]), P(G.sil, K, [0, 1.35, 0], [0, 0, 0], [w * 1.05, .09, w * 1.05]));
-    m.push(P(G.kutu, K, [0, .95, w * .86], [0, 0, 0], [w * .95, .44, .2]), P(G.sil8, S, [0, 1.75, 0], [0, 0, 0], [.07, .5, .07]), P(G.halka, S, [0, 2.02, 0], [0, 0, 0], .12));
-    i.push(P(G.kutu, C, [0, .97, w * .86 + .11], [0, 0, 0], [w * .72, .24, .02]));
-    for (const k of [-1, 1]) { const x = k * (w + .17);
-      m.push(P(G.kutu, K, [x, .75, 0], [0, 0, 0], [.22, 1.25, .62]), P(G.sil, K, [x, .13, 0], [PI / 2, 0, 0], [.11, .62, .11]), P(G.sil, K, [x, 1.37, 0], [PI / 2, 0, 0], [.11, .62, .11]));
-      for (let n = 0; n < 6; n++) m.push(P(G.kutu, S, [x, .22 + n * .21, .33], [0, 0, 0], [.24, .07, .05]));
-      i.push(P(G.kure, L, [k * w * .62, .42, w * .95], [0, 0, 0], .085)); }
-    if (kd > 1) for (const k of [-1, 1]) m.push(P(G.sil8, S, [k * w * .8, 1.05, w * .62], [0, 0, 0], [.05, .8, .05]));
-    if (kd > 3) for (let n = 0; n < 6; n++) { const a = n * PI / 3; m.push(P(G.kutu, T, [Math.cos(a) * w * 1.05, .62, Math.sin(a) * w * 1.05], [0, -a, 0], [.06, .34, .26])); }
-    if (kd > 5) { m.push(P(G.halka, ALT, [0, 1.2, 0], [PI / 2, 0, 0], [w * 1.06, w * 1.06, .9])); i.push(P(G.kure, L, [0, 1.63, w * .45], [0, 0, 0], .07)); }
-    const boy = tip === "sondaj" ? 1.75 : tip === "avci" ? 1 : 1.25, r0 = tip === "avci" ? .78 : tip === "sondaj" ? .5 : .6;
-    b.push(P(G.koni, "#a8adb0", [0, -boy / 2 - .02, 0], [PI, 0, 0], [r0 * .92, boy, r0 * .92]));
-    const tur = tip === "sondaj" ? 9 : 6, uc = kd > 5 ? "#7ff0c4" : kd > 2 ? "#e8edf5" : ALT;
-    for (let n = 0; n < tur; n++) { const t = n / tur, r = r0 * (1 - t); b.push(P(G.halka, "#5b6164", [0, -.06 - t * boy * .94, 0], [PI / 2 + .25, 0, 0], [r, r, 1.5]));
-      for (let q = 0; q < 3; q++) { const a = q * 2.1 + n * .8; b.push(P(G.kutu, uc, [Math.cos(a) * r, -.08 - t * boy * .94, Math.sin(a) * r], [0, -a, .5], [.15, .1, .1])); } }
-    if (tip === "avci") for (const k of [-1, 1]) { // yan toplama kolları
-      m.push(P(G.kutu, ALT, [k * 1.16, .45, .1], [0, 0, k * .7], [.55, .12, .14]), P(G.kutu, ALT, [k * 1.42, .06, .1], [0, 0, k * .12], [.12, .6, .14]), P(G.yari, K, [k * 1.42, -.28, .1], [PI, 0, 0], [.24, .24, .24])); i.push(P(G.halka, C, [k * 1.42, -.27, .1], [PI / 2, 0, 0], [.24, .24, .5])); }
-    if (tip === "bilim") { // tarama çanağı, numune tüpleri
-      m.push(P(G.sil8, S, [.42, 1.62, .1], [0, 0, -.35], [.04, .5, .04]), P(G.yari, A, [.54, 1.9, .16], [2.2, 0, .3], [.3, .16, .3]));
-      for (let n = 0; n < 3; n++) { m.push(P(G.sil8, K, [-.2 + n * .2, .56, w + .06], [0, 0, 0], [.075, .08, .075])); i.push(P(G.sil8, ["#7ff0c4", "#a9dcec", "#ffcf70"][n], [-.2 + n * .2, .68, w + .06], [0, 0, 0], [.055, .2, .055])); } i.push(P(G.kure, "#7ff0c4", [.57, 1.94, .32], [0, 0, 0], .06)); }
-    if (tip === "sondaj") for (const k of [-1, 1]) m.push(P(G.sil8, ALT, [k * .3, -.25, .42], [.25, 0, k * -.18], [.05, .7, .05]));
-    return { m, i, b }; };
   // Yeraltı yapıları: taban y=0, +z kameraya. c cam
   M.yapi = (t, s) => { const m = [], i = [], c = [], D1 = "#2d2a27", D2 = "#45413c", Ç = "#6f6b65", PAS = "#6e4024", BOY = "#7f7868", O = "#8c5c1f", W = "#ffb45e";
     if (t < 0) { m.push(P(G.sil8, Ç, [0, .45, 0], [0, 0, 0], [.03, .9, .03]), P(G.kutu, O, [0, .06, 0], [0, 0, 0], [.5, .1, .3]), P(G.kutu, D1, [0, .95, 0], [0, 0, 0], [.14, .14, .14])); i.push(P(G.kure, "#8ff0c0", [0, 1.06, 0], [0, 0, 0], .06)); return { m, i, c }; }
