@@ -7,7 +7,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 ## Kimlik
 - Döngü: Üs → Kazı → Yükseltme → Uçuş → Durak → Kapı → yeni gezegen.
 - Sakin, gizemli ton. Türkçe arayüz. Dikey telefon, tek parmak.
-- Dış varlık ve CDN yok: geometri ve ses kodla üretilir, font gömülür. Çıktı tek dosya: `dist/index.html` (en çok 800 KB).
+- Dış varlık ve CDN yok: geometri ve ses kodla üretilir, font gömülür. Çıktı tek dosya: `dist/index.html` (en çok 900 KB).
 
 ## Komutlar
 - `npm install`, `npm run build`, `npm test` (Playwright genel kurulu olmalı: `NODE_PATH=$(npm root -g)`)
@@ -30,6 +30,13 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Canlılar aynı anda en çok bir tane; hırsız ve solucan ışığa giremez (`aydin`). Solucandan 0,3 sn'de kaçan hiç vurulmamalı (testte).
 - Dururken pil ve ısı azalmaz, canlı gelmez.
 - `test/oyuncu.mjs` madeni oynayan bot; `maden.test.mjs` ve `bot.cjs` ortak kullanır.
+
+## Grafik (`src/son.js`, `src/kaya.js`)
+- İki ayar (menü, `mars-grafik`): Yüksek = HDR tampon + parlama + gölge + huzme; Normal = doğrudan ekrana, eskisinden ağır olmamalı. `#test` Normal'de açılır (yazılımsal GPU yavaş), yüksek mod `__mr.grf = 1`.
+- Maden gölgesi: duvarın ve üstündeki taşların yüksekliği `hT` dokusunda; gölgelendirici ışığa doğru 14 adım yürür. Gölge haritası (cube) kullanma.
+- `isT` kanalları: R görülen, G lamba, B lav, A soğuk ışık (kristal, mantar, yarık).
+- Ekran renginde yazan `ShaderMaterial` mutlaka `ham()` ile sarılır; `colorspace_fragment` içerenler zaten doğru.
+- Döngü en çok 60 kare/sn (`sira`), 120 Hz telefon ısınmasın.
 
 ## Çalışma
 - Fiyat gezegen başına ×2,5 (`ZOR`), maden geliri ×1,5. Bot ölçümü: gezegen başına 1. gezegen 29-31, 2. gezegen 36-42, 3. gezegen 14-22 dk. Madendeki çarpanlar (lab, varış, altın, fırtına, gezegen) birbiriyle çarpılır; birini büyütünce geliri yeniden ölç.
