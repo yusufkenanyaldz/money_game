@@ -48,3 +48,10 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Denge sayısı değişince en az iki beceride bot çalıştır, sonucu yaz. Kabul ölçütü sağlanmadan aşama bitmiş sayılmaz.
 - Günlük giriş ödülü, reklam, bekleme duvarı ve ceza sayacı ekleme.
 - Yol haritasından bilinçli sapma: Vite + TypeScript yerine esbuild + JavaScript modülleri. Aynı tek dosyayı üretiyor.
+
+## Dipsiz Kuyu
+- `MA[0]` asıl maden, `MA[n]` kuyunun n. bölümü; `MD` içinde olunan bölüm, `S.ak` onun sırası. Kuyu bölümleri `S.ky` içinde paketli durur.
+- Bölüm sıradan bir madendir (`yeni(tohum, [], n)`, `D.kuyu = n`): aynı ızgara, aynı kurallar. Katman gerektiren hesaplar `kat3` kullanır, değer ve fiyat bölüm başına 1,5 kat, taş 1,17 kat artar.
+- Seviyeler (`lv`) ve kasa bütün bölümlerde ortaktır. Her bölüm seviye sınırını 2 artırır (`yukM`).
+- Yerler `YER` listesinde, modelleri `AR.yer(t)` içinde. Dibe inince halka `kapida(D)` ile geçit olur, geçişi `bolum(n, iner)` yapar.
+- Testi `test/kuyu.cjs` (gerçek dokunuş) ve `test/maden.test.mjs` içindeki kuyu botları.
