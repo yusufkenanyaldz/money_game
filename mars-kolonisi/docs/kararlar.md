@@ -13,6 +13,19 @@ Sıra: 1 amaç, 2 kazı, 3 maden dünyası, 4 üs, 5 uçuş, 6 ilerleme, 7 sunum
 - Öyküleme Dune ağırlığında, ama ondan isim ya da olay alınmaz. Kazıyı kesen uzun konuşma yok. Öykü elçiler, kısa teklifler ve şehirde görünen seçimlerle akar.
 - Taslak: yeşil kristal = yankı taşı (yıldızlar arasında yol bulduran tek şey, derinde güçlenir). Üç güç: Sarn Hanedanı, Kül Kardeşliği, Serbest Ocaklar. Üçü de kalıyor.
 
+## Öykü dosyası (`veyra-oyku.md`): oyuna uydurma notları
+Dosya eski, tur tur kazılan sürüme göre yazılmış. Öneriler, henüz uygulanmadı:
+- Derinlik yalnız ekrandaki sayıdır. Hücre başına 10 yerine 55 m gösterilirse katman sınırları yaklaşık 1.000 / 2.250 / 3.600 metreye, ilk halka 5.000 metreye denk gelir. Harita ve denge değişmez.
+- Dosyadaki "her 1.500 metrede halka", bizde bölüm başına yaklaşık 5.000 metre olur.
+- "Pay", "sonraki 5 kazı", "3 kazıda bir elçi" kalıcı madende karşılıksız. Süreye, gelire ya da derinliğe bağlanacak.
+- Asansör durağı sorunu zaten çözük (duraklar ve Dipsiz Kuyu var).
+- Yankı taşı beşinci maden olur, yeşil kristal kristal olarak kalır (önceki taslağın yerine geçer).
+- Işıldak lambadan kaçar, lamba kısılınca gelir: yeni kural, 2. ya da 3. gün konuşulacak.
+- Halka katında canlı yok, "derinlerin devi" fikri buna ters.
+- Elçinin adı dosyada iki türlü yazılmış, doğrusu İldera.
+- Önce 30 hazır olay yapılır. Sonsuz olay üretimi (7. bölüm) en sona kalır.
+- Gizli gerçek hiçbir oyun metninde açıkça yazılmaz.
+
 ## Bekleyen fikirler
 - Derinlerin devi
 - Matkap türleri ve parçaları
