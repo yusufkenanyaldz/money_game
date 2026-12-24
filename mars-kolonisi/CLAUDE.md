@@ -36,7 +36,8 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Maden gölgesi: duvarın ve üstündeki taşların yüksekliği `hT` dokusunda; gölgelendirici ışığa doğru 14 adım yürür. Gölge haritası (cube) kullanma.
 - `isT` kanalları: R görülen, G lamba, B lav, A soğuk ışık (kristal, mantar, yarık).
 - Ekran renginde yazan `ShaderMaterial` mutlaka `ham()` ile sarılır; `colorspace_fragment` içerenler zaten doğru.
-- Kazma: duvar matkabın ucuyla oyulur (`oyBas/oyAdim`, `HM` en derin hâli tutar, kapanmaz); kırıntılar gerçek taş (`tasAdim`, en çok 240), parıltı değil. Nesne tek karede silinmesin, önce `titret` ile ufalsın.
+- Kazma: duvar matkabın ucuyla oyulur (`oyBas/oyAdim`, `HM` en derin hâli tutar, kapanmaz); kırıntılar gerçek taş (`tasAdim`, en çok 240), parıltı değil. Nesne tek karede silinmesin, önce `titret` ile ufalsın. Kırıntı z'si −0,4'ü geçmesin, yoksa duvarın yüzünden kayar.
+- Sarsıntı: `vurus` (yaylı darbe) + `gum` (kazarken); `sarsG` ve telefon titreşimi (`titre`) menüdeki Sarsıntı ayarına bağlı.
 - Döngü en çok 60 kare/sn (`sira`), 120 Hz telefon ısınmasın.
 
 ## Çalışma
