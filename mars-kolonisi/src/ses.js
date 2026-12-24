@@ -1,4 +1,5 @@
 let c, ana, efk, pad = [], acik = true, sn = 0, dn = 0, ug, uf, ug2;
+export function sesUyu(v) { if (c) (v ? c.suspend() : c.resume()).catch(() => { }); }
 export function sesAyar(v) { acik = v; if (ana) ana.gain.setTargetAtTime(v ? .8 : 0, c.currentTime, .1); }
 let gB; function gurultu() { if (gB) { const s = c.createBufferSource(); s.buffer = gB; return s; } const b = gB = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), a = b.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; const s = c.createBufferSource(); s.buffer = b; return s; }
 export function sesBasla() { if (c) { if (c.state === 'suspended') c.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { c = new A(); } catch (e) { return; }

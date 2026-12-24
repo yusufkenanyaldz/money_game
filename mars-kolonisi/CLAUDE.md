@@ -60,3 +60,8 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Kurallar `src/maden.js`: `D.cg` çağıran taş, `D.ts` taşınan sayı, `D.tv` değerleri, `D.kis` ışık kısık (kaydedilmez), `tasK` çarpan, `tasY` pil ağırlığı. `D.et.cag` ilk boşaltmadan sonra açılır.
 - Dalga `nabizAdim` (oyun.js) ile yürür, `kz.nab` üzerinden çizilir. İz metinleri `src/oyku.js`.
 - Testi `test/cagri.cjs`, dengesi `test/maden.test.mjs` içindeki "çağrı" botları.
+
+## Android (APK)
+- `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 1, 0.1.
+- Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
