@@ -29,6 +29,12 @@ Sıra: 1 amaç, 2 kazı, 3 maden dünyası, 4 üs, 5 uçuş, 6 ilerleme, 7 sunum
 - Eski madenlerin arazisi değişmez: cam tünel ve yeni maden dağılımı yalnız yeni açılan madende ve kuyu bölümünde. Canlılar, vuruşlar, metre ve renkler her yerde.
 - Derinlerin devi iptal: halka sessiz kalacak.
 
+## 4. gün: üs
+- Araçlar üç kademe: sarı iş makinesi, beyaz taşıyıcı, siyah ve mavi ışıklı. Matkap 3. ve 6. seviyede, roket yakıt+motor+gövde toplamı 9 ve 18 olunca değişir. Kademe sayısını rampa belirler.
+- Sepetin doluluğu araçtan okunur: sarıda lamba yanıp söner, beyazda hazne yığılır, siyahta mavi çubuklar dolar.
+- Alt panel üç sekme: Roket, Üs, Matkap. Rozet alınabilir yükseltme sayısıdır. Matkap seviyeleri artık üsten de alınır.
+- Bekleyen öneri (onaylanmadı): derinlik mahalle doğurur, sonra elçiler.
+
 ## Öykü dosyası (`veyra-oyku.md`): oyuna uydurma notları
 Dosya eski, tur tur kazılan sürüme göre yazılmış. Öneriler, henüz uygulanmadı:
 - Derinlik yalnız ekrandaki sayıdır. Hücre başına 10 yerine 55 m gösterilirse katman sınırları yaklaşık 1.000 / 2.250 / 3.600 metreye, ilk halka 5.000 metreye denk gelir. Harita ve denge değişmez.

@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 2, 0.2.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 3, 0.3.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -72,3 +72,9 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - `D.cam` cam tüneller (kayıtta `cm`), `D.C` ondan hesaplanan hücre haritası. `D.vr` vuran gizli oda.
 - İç derinlik 10/hücre; ekrana yazarken `metreY`.
 - Pencereler (`.pen`) `pointer-events:auto` olmalı, yoksa dokunma sahneye gider. Testi `test/menu.cjs`, kat düzeninin testi `test/kat.test.mjs` ve `test/kat.cjs`.
+
+## Araçlar ve alt panel
+- `araclar.js`: `matkap(seviye)` ve `kademe(...)` (roket). Görünüş eşiği `KADEME`. Matkabın kesici ucu yerel y -1.7 civarında kalmalı, duvar oyuğu ona göre (`test/arac.cjs`).
+- Kaya kabartması `yH` ile dokudan örneklenir; `dFdx(yuk)` 2x2 blok bırakır, geri dönme.
+- Çözünürlük `dongu` içinde iki yönlü ayarlanır (en az 1,25, en çok 2).
+- Alt sekmeler `GRUP`; `d0`-`d4` matkap seviyeleridir, `BIN` içinde değildir. Test `test/panel.cjs`.

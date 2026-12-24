@@ -58,38 +58,6 @@ export function aracModelleri(P, G) {
       for (let n = 0; n < 3; n++) { m.push(P(G.sil8, K, [-.2 + n * .2, .56, w + .06], [0, 0, 0], [.075, .08, .075])); i.push(P(G.sil8, ["#7ff0c4", "#a9dcec", "#ffcf70"][n], [-.2 + n * .2, .68, w + .06], [0, 0, 0], [.055, .2, .055])); } i.push(P(G.kure, "#7ff0c4", [.57, 1.94, .32], [0, 0, 0], .06)); }
     if (tip === "sondaj") for (const k of [-1, 1]) m.push(P(G.sil8, ALT, [k * .3, -.25, .42], [.25, 0, k * -.18], [.05, .7, .05]));
     return { m, i, b }; };
-  // Ağır tünel makinesi: +y arka, -y kesici, +z kameraya. m gövde, i ışık, b dönen kesici, p kayan palet dişleri
-  M.agir = (kd = 0) => { const m = [], i = [], b = [], p = [], O = "#8c5c1f", O2 = "#6b4417", D1 = "#2b2825", D2 = "#3b3733", Ç = "#6d6a66", PAS = "#5a3420", k6 = [-1, 1];
-    for (const k of k6) { const x = k * .64; // palet
-      m.push(P(G.kutu, D1, [x, .86, -.05], [0, 0, 0], [.3, 1.62, .5]), P(G.sil, D1, [x, .05, -.05], [0, 0, PI / 2], [.25, .3, .25]), P(G.sil, D1, [x, 1.67, -.05], [0, 0, PI / 2], [.25, .3, .25]), P(G.kutu, O2, [x - k * .17, .86, .1], [0, 0, 0], [.07, 1.5, .34]));
-      for (const y of [.05, 1.67]) m.push(P(G.sil8, Ç, [x + k * .16, y, -.05], [0, 0, PI / 2], [.12, .04, .12]));
-      for (let n = 0; n < 12; n++) p.push(P(G.kutu, n % 3 ? "#4a453f" : "#57504a", [x, .1 + n * .14, .215], [0, 0, 0], [.33, .05, .07])); }
-    // şasi ve eğimli zırh
-    m.push(P(G.kutu, D2, [0, .85, -.02], [0, 0, 0], [.98, 1.8, .4]), P(G.kutu, O, [0, .98, .24], [0, 0, 0], [.74, 1.2, .22]), P(G.kutu, O, [0, .3, .16], [-.42, 0, 0], [.8, .42, .2]));
-    for (const k of k6) m.push(P(G.kutu, O2, [k * .4, .98, .18], [0, k * .75, 0], [.24, 1.18, .1]), P(G.kutu, "#b0884a", [k * .37, .98, .352], [0, 0, 0], [.02, 1.16, .012]));
-    m.push(P(G.kutu, D2, [0, .5, .37], [0, 0, 0], [.7, .035, .02]), P(G.kutu, D2, [.02, 1.02, .355], [0, 0, 0], [.7, .03, .02]));
-    // yana kaçık kabin: koyu cam, koruma ızgarası
-    m.push(P(G.kutu, D2, [-.17, .74, .43], [0, 0, 0], [.38, .42, .24]), P(G.kutu, "#10151a", [-.17, .7, .555], [0, 0, 0], [.29, .27, .02]), P(G.kutu, O2, [-.17, .97, .5], [0, 0, 0], [.4, .06, .14]));
-    for (let n = 0; n < 4; n++) m.push(P(G.kutu, Ç, [-.275 + n * .07, .7, .575], [0, 0, 0], [.012, .3, .02])); i.push(P(G.kutu, "#7a4d1c", [-.17, .62, .567], [0, 0, 0], [.2, .05, .01]));
-    // motor kapağı: ızgara, egzozlar, hortumlar, depo
-    m.push(P(G.kutu, D1, [.02, 1.33, .37], [0, 0, 0], [.56, .46, .05])); for (let n = 0; n < 7; n++) m.push(P(G.kutu, Ç, [.02, 1.14 + n * .064, .4], [.5, 0, 0], [.52, .035, .012]));
-    for (const y of [1.2, 1.42]) m.push(P(G.sil8, PAS, [.4, y, .4], [0, 0, -.12], [.055, .34, .055]), P(G.sil8, "#141210", [.42, y + .172, .4], [0, 0, -.12], [.042, .02, .042]));
-    m.push(P(G.sil, PAS, [.2, .76, .4], [0, 0, 0], [.1, .36, .1]), P(G.sil, D2, [.2, .64, .4], [0, 0, 0], [.106, .03, .106]), P(G.sil, D2, [.2, .88, .4], [0, 0, 0], [.106, .03, .106]), P(G.kutu, D1, [0, 1.8, .1], [0, 0, 0], [.7, .14, .4]), P(G.kutu, Ç, [0, 1.89, .1], [0, 0, 0], [.2, .08, .12]));
-    for (let n = 0; n < 5; n++) { const a = n / 4; m.push(P(G.sil8, "#171513", [.31 + Math.sin(a * PI) * .06, .98 - a * .72, .37], [0, 0, 0], [.022, .19, .022])); }
-    for (const x of [-.33, .33]) for (let n = 0; n < 5; n++) m.push(P(G.sil8, "#7d7060", [x, .52 + n * .23, .355], [PI / 2, 0, 0], [.018, .02, .018]));
-    // boyun: dişli kutusu ve dört hidrolik
-    m.push(P(G.sil, D2, [0, .02, .02], [0, 0, 0], [.36, .34, .36]), P(G.sil, Ç, [0, -.13, .02], [0, 0, 0], [.42, .07, .42]), P(G.sil, D1, [0, -.2, .02], [0, 0, 0], [.33, .1, .33]));
-    for (const k of k6) m.push(P(G.sil8, D1, [k * .3, .3, .36], [0, 0, k * -.1], [.052, .34, .052]), P(G.sil8, "#a9adb0", [k * .325, .04, .35], [0, 0, k * -.1], [.028, .3, .028]), P(G.kure, D2, [k * .34, -.1, .34], [0, 0, 0], .055), P(G.kutu, D1, [k * .5, .2, .3], [0, 0, 0], [.13, .11, .13])), i.push(P(G.sil8, L, [k * .5, .15, .37], [0, 0, 0], [.042, .03, .042]));
-    // seviye: yan zırh, ek hidrolik, tavan lambası ve büyük depo
-    if (kd > 1) for (const k of k6) m.push(P(G.kutu, O2, [k * .82, .86, .06], [0, 0, 0], [.05, 1.1, .4]), P(G.kutu, "#b0884a", [k * .85, .86, .26], [0, 0, 0], [.02, 1.1, .02]));
-    if (kd > 2) { m.push(P(G.kutu, D1, [0, .46, .47], [0, 0, 0], [.5, .07, .08])); for (const x of [-.17, 0, .17]) i.push(P(G.sil8, L, [x, .42, .49], [0, 0, 0], [.035, .03, .035])); }
-    if (kd > 3) for (const k of k6) m.push(P(G.sil, PAS, [k * .3, 1.62, .42], [0, 0, 0], [.09, .3, .09]), P(G.kutu, D2, [k * .84, .3, .12], [0, 0, k * .25], [.09, .34, .46]));
-    if (kd > 5) { m.push(P(G.kutu, D1, [0, .98, .39], [0, 0, 0], [.12, .5, .06])); for (let n = 0; n < 4; n++) i.push(P(G.kutu, "#4fd8a8", [0, .8 + n * .12, .425], [0, 0, 0], [.05, .06, .01])); }
-    // kesici: koyu çelik gövde, sarmal kanat, karbür dişler
-    const boy = 1.5, r0 = .56 + kd * .008, kr = kd > 5 ? "#3f8f70" : kd > 2 ? "#8d9194" : "#6f675a", tur = 3.4, N = 54; b.push(P(G.koni, "#262524", [0, -.22 - boy / 2, 0], [PI, 0, 0], [r0 * .74, boy, r0 * .74]), P(G.sil, "#55524f", [0, -.24, 0], [0, 0, 0], [r0 * .9, .1, r0 * .9]));
-    for (let n = 0; n < N; n++) { const t = n / N, a = t * tur * 2 * PI, r = r0 * (1 - t * .93), y = -.28 - t * (boy - .06); b.push(P(G.kutu, n % 2 ? "#47484a" : "#3c3d3f", [Math.cos(a) * r * .84, y, Math.sin(a) * r * .84], [.12, -a, 0], [r * .5 + .03, .06, r * tur * 2 * PI / N * 1.5 + .035]));
-      if (n % 3 === 0) b.push(P(G.koni, kr, [Math.cos(a) * r * 1.04, y - .05, Math.sin(a) * r * 1.04], [PI, -a, .35], [.038, .15, .038])); }
-    b.push(P(G.koni, kr, [0, -.2 - boy, 0], [PI, 0, 0], [.055, .16, .055])); return { m, i, b, p }; };
   // Yeraltı yapıları: taban y=0, +z kameraya. c cam
   M.yapi = (t, s) => { const m = [], i = [], c = [], D1 = "#2d2a27", D2 = "#45413c", Ç = "#6f6b65", PAS = "#6e4024", BOY = "#7f7868", O = "#8c5c1f", W = "#ffb45e";
     if (t < 0) { m.push(P(G.sil8, Ç, [0, .45, 0], [0, 0, 0], [.03, .9, .03]), P(G.kutu, O, [0, .06, 0], [0, 0, 0], [.5, .1, .3]), P(G.kutu, D1, [0, .95, 0], [0, 0, 0], [.14, .14, .14])); i.push(P(G.kure, "#8ff0c0", [0, 1.06, 0], [0, 0, 0], .06)); return { m, i, c }; }
@@ -129,17 +97,6 @@ export function aracModelleri(P, G) {
     if (t === 5) for (let n = 0; n < 11; n++) k.push(P(G.kaya[n % 4], "#e0a02a", [-2.9 + n * .58, n % 2 ? T0 + .08 : 1.5 - n % 3 * .15, -.7 + n % 3 * .15], [n, n * 2, 0], [.26 + n % 3 * .08, .2, .22]));
     return { m, i, k }; };
   M.rotor = () => { const b = [P(G.sil, "#5a5651", [0, 0, 0], [PI / 2, 0, 0], [.2, .22, .2]), P(G.sil, "#8a5228", [0, 0, .1], [PI / 2, 0, 0], [.11, .1, .11])]; for (let n = 0; n < 7; n++) { const a = n / 7 * 2 * PI; b.push(P(G.kutu, n % 2 ? "#75716b" : "#67635e", [Math.cos(a) * .45, Math.sin(a) * .45, 0], [.5, 0, a], [.56, .15, .03])); } return b; };
-  // --- ROKET EKLERİ: K = kademeler [{h, r}], her kademe için parça listesi. motor seviyesi lüle sayısını belirler ---
-  M.roketEk = (kademe, tip, motor) => kademe.map(({ h, r }, u) => { const m = [], i = [], son = u === kademe.length - 1, n = motor > 5 ? 5 : motor > 2 ? 3 : 1;
-    if (n > 1) for (let q = 0; q < n; q++) { const a = q / n * 2 * PI + .3; m.push(P(G.koni, "#54595d", [Math.cos(a) * r * .58, .02, Math.sin(a) * r * .58], [0, 0, 0], [r * .3, .62, r * .3])); }
-    m.push(P(G.sil8, S, [0, h * .5 + .35, r * 1.03], [0, 0, 0], [.045, h * .86, .045]), P(G.halka, S, [0, h * .3 + .3, 0], [PI / 2, 0, 0], [r * 1.01, r * 1.01, .35]), P(G.halka, S, [0, h * .85 + .3, 0], [PI / 2, 0, 0], [r * 1.01, r * 1.01, .35]));
-    for (const a of [0, PI]) m.push(P(G.kutu, K, [Math.cos(a) * r * 1.04, h * .93 + .2, Math.sin(a) * r * 1.04], [0, -a, 0], [.1, .16, .24]));
-    if (tip === "hafif") m.push(P(G.sil, "#4f9fb8", [0, h * .45 + .3, 0], [0, 0, 0], [r * 1.014, .07, r * 1.014]), P(G.sil, ALT, [0, h * .16 + .35, 0], [0, 0, 0], [r * 1.012, .2, r * 1.012]));
-    if (tip === "zirhli") for (let q = 0; q < 6; q++) { const a = q * PI / 3 + .52; m.push(P(G.kutu, q % 2 ? "#6a7073" : "#878d90", [Math.cos(a) * r * 1.05, h * .5 + .35, Math.sin(a) * r * 1.05], [0, -a, 0], [.13, h * .72, r * .86]), P(G.kutu, T, [Math.cos(a) * r * 1.15, h * .72 + .3, Math.sin(a) * r * 1.15], [0, -a, 0], [.03, .1, r * .6])); }
-    if (tip === "kargo") { if (!u) for (const k of [-1, 1]) m.push(P(G.sil, A, [k * r * 1.72, h * .45 + .3, 0], [0, 0, 0], [r * .52, h * .78, r * .52]), P(G.yari, T, [k * r * 1.72, h * .84 + .3, 0], [0, 0, 0], [r * .52, r * .9, r * .52]), P(G.sil, K, [k * r * 1.72, h * .1 + .3, 0], [0, 0, 0], [r * .54, .14, r * .54]), P(G.koni, "#54595d", [k * r * 1.72, h * .06 + .14, 0], [0, 0, 0], [r * .42, .5, r * .42]), P(G.kutu, K, [k * r * 1.15, h * .6 + .3, 0], [0, 0, 0], [r * .4, .1, .16]));
-      if (son) m.push(P(G.sil, "#e4e3dc", [0, h * .72 + .3, 0], [0, 0, 0], [r * 1.24, h * .42, r * 1.24]), P(G.sil, T, [0, h * .52 + .3, 0], [0, 0, 0], [r * 1.25, .08, r * 1.25])); }
-    if (son) i.push(...[-.4, 0, .4].map(a => P(G.kure, L, [Math.sin(a) * r * (tip === "kargo" ? 1.22 : 1), h * .8 + .3, Math.cos(a) * r * (tip === "kargo" ? 1.22 : 1)], [0, 0, 0], [.075, .1, .05])));
-    return { m, i }; });
   // --- ÜS AYRINTILARI ---
   M.astronot = (renk = T) => ({ m: [P(G.sil8, "#e4e3dc", [0, .42, 0], [0, 0, 0], [.13, .34, .1]), P(G.kure, "#e4e3dc", [0, .72, 0], [0, 0, 0], .14), P(G.kutu, renk, [-.13, .47, 0], [0, 0, 0], [.1, .3, .22]), P(G.sil8, "#c9c7bf", [0, .13, .07], [0, 0, .12], [.05, .3, .05]), P(G.sil8, "#c9c7bf", [0, .13, -.07], [0, 0, -.12], [.05, .3, .05]), P(G.sil8, "#c9c7bf", [.04, .44, .16], [.25, 0, .35], [.04, .3, .04]), P(G.sil8, "#c9c7bf", [.04, .44, -.16], [-.25, 0, .35], [.04, .3, .04])], i: [P(G.kure, ALT, [.06, .73, 0], [0, 0, 0], [.1, .09, .11])] });
   M.gunes = () => { const m = [], i = []; m.push(P(G.sil8, S, [0, .5, 0], [0, 0, 0], [.06, 1, .06])); for (const k of [-1, 1]) { m.push(P(G.kutu, "#1d2c55", [k * .62, 1, 0], [.6, 0, 0], [1.1, .05, 1.2]), P(G.kutu, S, [k * .62, .97, 0], [.6, 0, 0], [1.18, .04, 1.28])); for (const x of [-.27, .27]) m.push(P(G.kutu, "#8fa6d8", [k * .62 + x, 1.03, .02], [.6, 0, 0], [.02, .02, 1.2])); } return { m, i }; };
