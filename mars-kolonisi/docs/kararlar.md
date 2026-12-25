@@ -158,3 +158,8 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 - **Metin üslubu:** kullanıcı bilmece gibi, gizemli cümleleri saçma buldu. Metinler kısa, düz ve ne dediği belli olmalı. Gizemi yalnız elçiler ve yeraltı izleri taşır.
 - Phobos, Deimos ve Jüpiter adları uçuş gününde değişecek.
 - Kullanıcı 0.19'u deneyip dönecek; bu sırada Paket C'nin Kayıp Madenciler kısmına geçilmesini istedi.
+
+## Paket C, birinci yarı: Kayıp Madenciler yapıldı (0.20)
+- Dört kişi: Mirel (fırın), Tovan (lamba atölyesi), Sefa (harita masası), Osk (çan kulesi). Sözler düz üslupla yeniden yazıldı.
+- Fikir dosyasından farkı: pil +5 yerine %8 (yüksek seviyede de hissedilsin), büyük sepette kişi beş yerine sepetin dörtte birini tutuyor.
+- Sonraki: Seçimin geri dönsün (elçi güveni işe yarasın, kalan elçi olayları).

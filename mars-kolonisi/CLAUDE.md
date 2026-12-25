@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 19, 0.19.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 20, 0.20.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -126,3 +126,10 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - 5. sürümden gelen ve kapıdan geçmiş kayıtta eski şehir `-yedek` anahtarından geri gelir; yoksa `onar` binaları kurar.
 - Ekranda oyunun ve ana gezegenin adı Veyra'dır. `mars-kolonisi-1` kayıt anahtarı ve `mars-*` ayar anahtarları **değişmez** (değişirse kayıtlar kaybolur). Yedek kodu `VEYRA` ile başlar, `MARS` ile başlayanlar da okunur.
 - Jüpiter mesajları tam 10 kelime olmalıdır (kelime başına bir sinyal).
+
+## Kayıp madenciler (`src/kayip.js`)
+- Ana madenin her katmanında bir kişi (kuyuda yok). `kisiKur` bir kez yerleştirir, eski ve bitmiş madenlerde de çalışır. Maden durumu: `D.kp` bekleyenler `{x, y, i, gor}`, `D.kr` taşınan kişi + 1; ikisi de `paket`/`acPaket` içinde.
+- Kişi asla ölmez: pil biterse ya da bölüm değişirse olduğu yerde bekler. Sepette `kisiYer` yer tutar; boş yer için `sepM` değil `yerM` kullan.
+- `S.say.kr0..3` = kurtarıldığı gezegen + 1 (bütün gezegenlerde geçerli), `kg0..3` yapısı üste gösterildi. Etkiler `madenEt` içinde: Mirel pil %8, Tovan lamba bedeli ve ışığı, Sefa haritada işaret, Osk pil bitince üçte bir düşüş (`et.can`).
+- Üsteki yer, boy ve kamera `KYER` dizisinde. Yeni yapı varsayılan bakışta görünmeli, kamerasının önünü vinç ya da çan kulesi kapatmamalı.
+- Testler: `test/kayip.test.mjs`, `test/kayip.cjs`.
