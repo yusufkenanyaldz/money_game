@@ -122,3 +122,7 @@ Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" ka
 - **Ritim:** Vuruş Katı'ndaki gizli oda artık üç vuruşluk ritimle açılır (iki aralık, kısa .32 sn ya da uzun .78 sn). Yanlışta ceza yok, ritim değişir. Hiç dokunulmazsa baştan çalar. Ses kapalıyken ekrandaki noktalar yanar. İlk ritim hep uzun-uzun.
 - Arayüzsüz bot için oda eskisi gibi kendiliğinden açılır (`D.rtY` yalnız oyunda 1).
 - Soğuk mavi ışık oyuğun ve hediyelerin rengi. Buz katmanı da mavi; ayrım görsel kurallar adımında ele alınacak.
+
+## Sesler (0.12)
+- Kullanıcı parlak maddelerdeki çan sesini beğenmedi. Demir, titanyum, kristal, altın ve buz artık Gemini'de yaptırdığı kayıtlardan çalıyor; diğerleri hesaplanan seslerle duruyor, hangileri kötüyse numarasını söyleyecek.
+- Dört müzik (üs, üst katlar, derin katlar, uçuş) kullanıcıdan. Menüde ayrı Müzik düğmesi var.
