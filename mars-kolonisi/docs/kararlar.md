@@ -112,3 +112,13 @@ Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" ka
 - `src/kirik.js`: 16 madde sesi hesapla üretilir (dosya yok). Kazarken aynı maddenin ufalanması, kırılınca tam sesi çalar. Her birinin 3 çeşidi var, perde de hafif oynar.
 - Madene inince sesler azar azar hazırlanır; ilk vuruşta takılma olmaz.
 - `test/kirik.test.mjs` seslerin temiz ve birbirinden farklı olduğunu ölçer. Kulakla denetim kullanıcıda.
+- Kullanıcı kırılma seslerini onayladı.
+
+### Adım 2: Aşağıdaki (`src/takas.js`)
+- **Takas oyuğu:** 2., 3. ve 4. durağın 3 ile 6 hücre yanında (kuyu bölümlerinde de). Eski madenlerde de açılır; damara, mağaraya, odaya dokunmaz. Yanındayken 1 ile 5 arası maden bırakılır.
+- **Değişim görülmez:** sepet bir kez boşalmış ve oyuncu 9 hücreden uzakta olmalı. O zaman aşağıdan dört vuruş gelir (3 + 1). Üsteyken de duyulur.
+- **Hediyeler:** dosyadaki altı hediye sırayla. Beşi üsteki rafta (kuyu kulesinin solunda) sergilenir; el izi de rafa girdi. Alınca matkabın önünde büyüyüp döner. Metinler günlükte, Kalıntılar sayfasında.
+- **Altıncıdan sonra sürer:** 3 ve üstü bırakınca en yakın bulunmamış damara ya da mağaraya tünel açılır; az bırakınca parlak taş gelir; arka arkaya üç kez tek parça bırakılırsa oyuk boş kalır.
+- **Ritim:** Vuruş Katı'ndaki gizli oda artık üç vuruşluk ritimle açılır (iki aralık, kısa .32 sn ya da uzun .78 sn). Yanlışta ceza yok, ritim değişir. Hiç dokunulmazsa baştan çalar. Ses kapalıyken ekrandaki noktalar yanar. İlk ritim hep uzun-uzun.
+- Arayüzsüz bot için oda eskisi gibi kendiliğinden açılır (`D.rtY` yalnız oyunda 1).
+- Soğuk mavi ışık oyuğun ve hediyelerin rengi. Buz katmanı da mavi; ayrım görsel kurallar adımında ele alınacak.

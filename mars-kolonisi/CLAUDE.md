@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 4, 0.4.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 11, 0.11.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -94,3 +94,8 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - `src/elci.js`: olaylar `ELC` (metin, bedel, güven, iz), figürler ve izler. Akış `oyun.js` içinde `elciBak`, `elciAc`, `elciSecim`, `elciKapat`. Metin kaynağı `docs/veyra-oyku.md`; gizli gerçek yazılmaz.
 - Durum `S.say` içinde: `elB` kapıdaki olay + 1, `el0..` cevap (1 ya da 2), `gv0-2` güven, `elT` son cevabın süresi, `kulK` kül çizgisinin biteceği sepet. Şema değişmez.
 - İz yerleri ve kamera açısı `IZY`, yarıçapı `IZR`. Yeni iz ekleyince `test/elci.cjs` bina, yol, ayrıntı ve diğer izlerle çakışmayı denetler.
+
+## Aşağıdaki (takas oyuğu, ritim)
+- Kurallar, metinler ve modeller `src/takas.js`; akış `oyun.js` içinde `oyuk*`, `ritim*`, `rafBak`. Durum `S.say`: `hed`, `tkB/tkM/tkA/tkI/tkH/tkC`, `rafG`. Yerler `D.tk` (kayıtta `tk`), görünen içerik `D.tkD` (kaydedilmez, `tkYaz` hesaplar).
+- Karşıdaki hiç görünmez ve metin kim olduğunu söylemez. Oyuk yalnız oyuncu uzaktayken değişir.
+- Gizli oda oyunda ritimle açılır (`D.rtY = 1`), kural testlerindeki botta kendiliğinden. Testi `test/takas.test.mjs`, `test/takas.cjs`.
