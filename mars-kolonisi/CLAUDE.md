@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 26, 0.26.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 27, 0.27.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -152,3 +152,8 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Testlerde `window.__filmsiz = 1` filmi atlatır; film testi `test/film.cjs`.
 - Öteki testlerde ses kapalıdır (`dur(1)`): ses çağrısı eklersen `test/olay.cjs` sesli oynayıp dener.
 - Başlangıç logosu: `arac/logo.py girdi.mp4` yeşil perdeli animasyonu `src/film/logo.webm` + `logo.webp` yapar. `logoKur` (film.js) bir kez oynatır, sonra taş yanıp söner. Tarayıcı dokunmadan ses açtırmaz, APK'da sesli başlar.
+
+## Ray hattı (0.27)
+Otomatik matkap kurulunca hat hemen bağlanmaz: `rayPlan` HER ZAMAN en kısa yolu çizer, üstündeki kayayı oyuncu temizler; eşit uzunlukta açık tüneli seçer, taş uydurmaz (kullanıcı kuralı), `rayDose` saniyede 1,4 hücre döşer. Önü kapalıysa `d.tik=1`, `rayTik` olayı ve "Ray yolu kapalı" iğnesi gelir; maden `d.ham`da en çok 90 saniyelik birikir. Bitince `d.pl` silinir, `d.yol` olur. Planı olmayan (eski kayıttaki) hatlar eskisi gibi çalışır. Test: `test/ray.cjs`, `test/maden.test.mjs`.
+
+Oyun her açılışta logoyla başlar (`girisBasla`); testte `#testg`.

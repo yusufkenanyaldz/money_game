@@ -184,3 +184,8 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 - Düzeltilen: gizli oda hatası, Kırağı'da ısınma ile soğuğun çakışması, uçuş ödülünün madenin yanında önemsiz kalması, demir darlığı (yüksek matkap seviyesi titanyum da ister), dibin uçuştan çok önce bitmesi (alt katman toprağı ağırlaştı), kurtarılacak madencinin matkabın altında kalması.
 - Kalıntılar bölümündeki 20 not düz cümleye çevrildi (0.25, kullanıcı onayladı).
 - Açılış ekranında kullanıcının logo animasyonu sesiyle oynar, bitince yalnız taş yanıp söner (0.26). Menü → Açılışı izle de logodan başlar.
+
+## 0.27
+- Logo animasyonu her açılışta oynar, dokununca geçilir.
+- Madendeki hışırtı müzikten değil, oyunun kendi motor ve rüzgâr sesindendi. Kısıldı, müzik öne alındı.
+- Otomatik matkabın rayı yavaş döşenir. Önünde kaya varsa durur, haber verir, yol açılınca sürer.
