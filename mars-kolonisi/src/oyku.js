@@ -22,4 +22,4 @@ export const IZ = [
   ['Eşya', 'Halkanın dibinde bir kazma. Sapı sıcak.', 5000],
 ];
 // Bir kata ilk girişte bir kez: başlık, söz, yapılacak iş (katın kuralı: maden.js hal)
-export const KATS = [null, ['Soğuk Damar', 'Işıldak lambana değil, sana bakıyor. Işığını kıs ve peşinden git.'], ['Av Katı', 'Bu tünelleri solucan açmadı. Solucan onları kullanıyor. Sen de kullan, ama oyalanma.'], ['Vuruş Katı', 'Duvarın ardından vuruşlar geliyor. Tozun döküldüğü yöne kaz.'], ['Halka', 'Taş artık susuyor. Burada hiçbir canlı yok.']];
+export const KATS = [null, ['Soğuk Damar', 'Işıldaklar burada yaşar. Işığını kıs, peşlerinden git, sana maden gösterirler.'], ['Av Katı', 'Cam tünellerde hızlı gidersin. Ama solucan da buradan geçer, oyalanma.'], ['Vuruş Katı', 'Duvarın ardından vuruşlar geliyor. Tozun döküldüğü yöne kaz.'], ['Halka', 'Madenin dibi burası. Ortadaki halkaya git.']];

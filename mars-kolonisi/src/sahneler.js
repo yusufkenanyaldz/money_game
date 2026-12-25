@@ -19,7 +19,7 @@ export function yolda(D, L, s) { const n = L.length - 1; if (n < 1) return; cons
 export function dur(D, x, y) { D.x = D.cx = D.tx = x; D.y = D.cy = D.ty = y; D.p = 1; D.kaz = 0; }
 // ---- kaçış: alttan yükselen ışık. Uzaktaysa yetişir, yaklaşınca yavaşlar: hep ensende olur ama şans da verir
 export const kacUygun = (D, S) => !S.say.kacis && D.bitti && D.p >= 1 && D.y >= BOY - 9;
-export const kacKur = D => ({ hal: 0, t: 0, y: BOY + 5, goc: [], gt: 0, L: null, bit: 0, y0: D.y });
+export const kacKur = D => (D.et.yum = 1, /* derin toprak kaçışta ağırlaşmaz */ { hal: 0, t: 0, y: BOY + 5, goc: [], gt: 0, L: null, bit: 0, y0: D.y });
 export const isikHiz = u => u > 6 ? 1.35 + (u - 6) * 1.7 : u < 3 ? .6 : 1.35;
 export function kacAdim(D, k, dt, olay) { k.t += dt; D.yar = null; D.yt = Math.max(D.yt, 40); D.pil = Math.max(D.pil, pilM(D) * .35);
   if (k.hal === 0) { if (k.t >= KC.SUS) { k.hal = 1; k.t = 0; olay('uyan'); } return; }

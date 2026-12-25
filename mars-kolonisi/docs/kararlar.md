@@ -179,3 +179,7 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 
 ## Açılış hikâye filmi yapıldı (0.23) (4. fikir)
 - Beş sahne, 22 saniye: gezegen, yankı taşı, üç güç, eski ocak, iniş. Sonunda ışıklar söner, üç vuruş gelir. Menü → Açılışı izle ile yeniden izlenir.
+
+## Baştan sona oynama turu (0.24)
+- Düzeltilen: gizli oda hatası, Kırağı'da ısınma ile soğuğun çakışması, uçuş ödülünün madenin yanında önemsiz kalması, demir darlığı (yüksek matkap seviyesi titanyum da ister), dibin uçuştan çok önce bitmesi (alt katman toprağı ağırlaştı), kurtarılacak madencinin matkabın altında kalması.
+- Açık: Kalıntılar bölümündeki kısa öykü notları hâlâ bilmece gibi; kullanıcıya soruldu.
