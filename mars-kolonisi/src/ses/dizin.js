@@ -59,5 +59,7 @@ import ktitanyum from './k-titanyum.ogg';
 import kkristal from './k-kristal.ogg';
 import kaltin from './k-altin.ogg';
 import kbuz from './k-buz.ogg';
+import ktas from './k-tas.ogg';
+import ktoprak from './k-toprak.ogg';
 export const PARCA = { us: [us0, us1, us2, us3, us4, us5, us6, us7, us8, us9, us10, us11, us12], maden: [maden0, maden1, maden2, maden3, maden4, maden5, maden6, maden7, maden8, maden9, maden10, maden11, maden12, maden13], derin: [derin0, derin1, derin2, derin3, derin4, derin5, derin6, derin7, derin8, derin9, derin10, derin11, derin12, derin13], ucus: [ucus0, ucus1, ucus2, ucus3, ucus4, ucus5, ucus6, ucus7, ucus8, ucus9, ucus10, ucus11, ucus12, ucus13] };
-export const KIRIK = { demir: kdemir, titanyum: ktitanyum, kristal: kkristal, altin: kaltin, buz: kbuz }, BIN = 0.08;
+export const KIRIK = { demir: kdemir, titanyum: ktitanyum, kristal: kkristal, altin: kaltin, buz: kbuz, tas: ktas, toprak: ktoprak }, BIN = 0.08;
