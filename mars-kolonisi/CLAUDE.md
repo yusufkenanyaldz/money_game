@@ -55,6 +55,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Seviyeler (`lv`) ve kasa bütün bölümlerde ortaktır. Her bölüm seviye sınırını 2 artırır (`yukM`).
 - Yerler `YER` listesinde, modelleri `AR.yer(t)` içinde. Dibe inince halka `kapida(D)` ile geçit olur, geçişi `bolum(n, iner)` yapar.
 - Kuyudaki bütün bedeller (seviye `KUYUB`, durak, otomatik matkap, oda) toplam olarak verilir ve `KUYUO` ile kuyunun gerçek gelir oranında dört madene bölünür. Tek madene yüklersen o maden darboğaz olur, matkap büyümez (0.32 öncesi böyleydi). Gelir oranı değişirse yeniden ölç.
+- Yerler: `YER` 0-5 ilk bölümden, 6-11 (`YERY`) 2. bölümden başlayarak birer birer (`yerIlk`). Bölümün kendi yeri iki kez çıkar. İşleri `yerAdim`, görünüşleri `AR.yer(t)` ve `yeniYer`. Yeni yer eklerken sona ekle, kayıttaki `m.t` sıraya bağlı. Testi `test/yerler.cjs`.
 - Testi `test/kuyu.cjs` (gerçek dokunuş) ve `test/maden.test.mjs` içindeki kuyu botları.
 
 ## Taşın çağrısı
@@ -64,7 +65,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 32, 0.32.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 33, 0.33.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
