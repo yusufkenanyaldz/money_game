@@ -81,7 +81,7 @@ function genis(D) { const r = rng(D.tohum * 13 + D.kuyu * 101 + 5), eK = D.K, eM
   for (let y = 0; y < BOY; y++) for (let x = 0; x < DEN; x++) { const i = ix(x + KAY, y), e = nix(x, y); K[i] = eK[e]; M[i] = eM[e]; G[i] = eG[e]; }
   Object.assign(D, { K, M, G, C: null, x: D.x + KAY }); for (const L of [D.cam, D.lamba, D.gizli]) for (const q of L) q[0] += KAY; for (const L of [D.dam, D.magara, D.oda]) for (const q of L) q.x += KAY; for (const a of ['vr', 'cg']) if (D[a]) D[a][0] += KAY; D.altL = D.altL.map(L => L.map(i => ix(i % DEN + KAY, i / DEN | 0))); D.dam.push(...dm); D.magara.push(...mg); return D; }
 export const pilM = D => Math.round((60 + D.lv[1] * 25 + D.et.pil) * (D.et.pk || 1)), sepM = D => 20 + D.lv[2] * 12 + (D.et.sp || 0), sepN = D => D.sn, gorR = D => 2 + D.lv[3] + D.et.gor, bos = (D, x, y) => ic(x, y) && D.K[ix(x, y)] === 0;
-const hazirla = D => { if (!D.C) camMi(D); D.cx = D.x; D.cy = D.y; D.tx = D.x; D.ty = D.y; D.p = 1; D.kaz = 0; D.bek = 0; };
+export const hazirla = D => { if (!D.C) camMi(D); D.cx = D.x; D.cy = D.y; D.tx = D.x; D.ty = D.y; D.p = 1; D.kaz = 0; D.bek = 0; };
 export const durakNo = D => D.p >= 1 && Math.abs(D.x - OX) <= 1 ? DURAK.indexOf(Math.max(1, D.y)) : -1;
 export const durakYan = D => DURAK.some(y => Math.abs(D.y - y) < 2 && Math.abs(D.x - OX) < 3);
 export const yeter = (D, f) => f.every((v, i) => D.ban[i] >= v), ode = (D, f) => { f.forEach((v, i) => D.ban[i] -= v); };

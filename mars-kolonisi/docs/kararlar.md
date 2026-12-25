@@ -146,3 +146,6 @@ Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" ka
 5. **Matkap ısınsın:** Uzun ve sert kazınca ısınıp yavaşlasın, soğuyunca toparlansın. (1 ve 2 ile aynı denge işinde ele alınmalı; Kırağı'daki "ısını koru" kuralıyla çakışmamalı.)
 
 Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
+
+## Paket A yapıldı (0.17)
+İlk 60 saniye ve Kaçış oyunda; kullanıcının yorumu bekleniyor. Sonraki: Paket B (Kapı ve hikâye). Gemini'nin hikâye animasyonu gelince açılıştaki üç vuruşun önüne konur.

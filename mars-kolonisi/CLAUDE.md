@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 16, 0.16.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 17, 0.17.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -111,3 +111,10 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 ## Astronot (Phobos)
 - `python arac/astro.py <klasör>` yeşil perdeli videolardan (`durus, comelme, sicrama, inis`, varsa `sevinc` .mp4) `src/doku/astro.webp` ve `astro.js` pişirir. Videolar depoda değil. `sevinc` videosunun yalnız 8-34. kareleri kullanılır (sonrasında ışık patlıyor, kamera yaklaşıyor); üç numunede oynar, kamera yaklaşır, sonuç 3,2 sn sonra gelir.
 - `src/adam.js` kareyi seçer: çömelme `U.guc` ile derinleşir, kalkış çömelmenin tersidir. Sıçrama videosunun başındaki duman kullanılmaz. Kare sayısını azaltma: saniyede 4-8 kare kullanıcıya kesik geldi, şimdi 12-24. Testi `test/adam.cjs`.
+
+## Açılış ve kaçış (`src/sahneler.js`, akış `src/oyun.js` sonunda)
+- `acl` açılış, `kac` kaçış durumudur. İkisi sürerken `kaydet()` yazmaz, `anons()` susar; sahnenin kendi yazısı `soyle()` ile çıkar.
+- Açılış yalnız yepyeni kayıtta başlar. `#test` adresinde başlamaz, `#testa` ile başlar. Menüdeki "Açılışı izle" geçici bir `S/MD/MA` kurar, sonunda aslını geri koyar.
+- `acilisKur` yolun üstündeki zengin damarı taşır (damar delinmez, oyuncu takılırdı). `test/sahne.test.mjs` 400 haritada bakar.
+- Kaçış, uyanmış halkada bir kez başlar (`S.say.kacis`). Halkada duran testler bu bayrağı 1 yapmalıdır. Göçükler geçicidir, `gocAc` geri açar. Yakalanmak ceza değildir.
+- Zorluk `isikHiz` ile ayarlanır; aynı test üç tür oyuncunun kurtulma oranını yazar.
