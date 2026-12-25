@@ -101,3 +101,9 @@ Sıra: 1 Yük Zinciri ve Son Nefes (yapıldı), 2 Aşağıdaki, 3 ilk 60 saniye,
 Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" kararına tersti.
 - Bina en üst seviyeye gelince yükseltme sürer: "Usta 1, 2, 3…". Roketin dengesi değişmez, etkisi madene yazılır (`USTA`, `S.say.u_<bina>`). Fiyat her adımda ×1,45. Yeni gezegene de gelir.
 - Kristal parçaların 6 sınırı kalktı (Tarayıcı hariç). Matkap, pil, sepet ve vagon sınırını Dipsiz Kuyu bölümleri yükseltir; panel bunu söyler.
+
+### Kazma görüntüsü (oyunun kalbi)
+- Kaya matkabın önünde levhalara ayrılır (`KIRIK` gölgelendiricisi, `madensahne.js`): çatlak büyür, levhalar tek tek kopar. Çatlağın rengi maddeye göre: taş ve toprak kızıl, buz mavi, kristal yeşil.
+- Temas yerinde kıvılcım çizgileri ve toz; kırılınca iri parçalar; kazılmış tünelin tabanında kalıcı moloz.
+- Isı parlaması kısık tutulur: ilk denemede kaynak makinesi gibi patlayıp çatlakları örtüyordu.
+- "Normal" grafikte çatlak ve ısı kapalı, moloz ve parçalar açık.
