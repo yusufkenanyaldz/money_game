@@ -183,4 +183,4 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 ## Baştan sona oynama turu (0.24)
 - Düzeltilen: gizli oda hatası, Kırağı'da ısınma ile soğuğun çakışması, uçuş ödülünün madenin yanında önemsiz kalması, demir darlığı (yüksek matkap seviyesi titanyum da ister), dibin uçuştan çok önce bitmesi (alt katman toprağı ağırlaştı), kurtarılacak madencinin matkabın altında kalması.
 - Kalıntılar bölümündeki 20 not düz cümleye çevrildi (0.25, kullanıcı onayladı).
-- Açılış ekranında logo var (0.25). Kullanıcı Gemini'ye logo animasyonu yaptırıyor; gelince `src/film/logo.webp` yerine geçecek.
+- Açılış ekranında kullanıcının logo animasyonu sesiyle oynar, bitince yalnız taş yanıp söner (0.26). Menü → Açılışı izle de logodan başlar.

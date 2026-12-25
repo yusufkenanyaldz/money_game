@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 25, 0.25.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 26, 0.26.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -151,3 +151,4 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Sıra: dokunuş (`acl.hal` 0) → film (0.5) → üç vuruş (1). İlk Geç filmi, ikincisi açılışı geçer. Açılamazsa ya da 4-6 sn takılırsa kendiliğinden geçer. Film sürerken 3B çizilmez.
 - Testlerde `window.__filmsiz = 1` filmi atlatır; film testi `test/film.cjs`.
 - Öteki testlerde ses kapalıdır (`dur(1)`): ses çağrısı eklersen `test/olay.cjs` sesli oynayıp dener.
+- Başlangıç logosu: `arac/logo.py girdi.mp4` yeşil perdeli animasyonu `src/film/logo.webm` + `logo.webp` yapar. `logoKur` (film.js) bir kez oynatır, sonra taş yanıp söner. Tarayıcı dokunmadan ses açtırmaz, APK'da sesli başlar.
