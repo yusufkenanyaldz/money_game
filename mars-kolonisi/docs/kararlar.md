@@ -191,5 +191,6 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 - Otomatik matkabın rayı yavaş döşenir. Önünde kaya varsa durur, haber verir, yol açılınca sürer.
 
 ## Kısım kısım oynama turu
-Sıra: 1) ilk 10 dakika ✅ 0.28, 2) orta maden ve raylar, 3) üs ve elçiler, 4) uçuş ve duraklar, 5) Dipsiz Kuyu.
+Sıra: 1) ilk 10 dakika ✅ 0.28, 2) orta maden ve raylar ✅ 0.29, 3) üs ve elçiler, 4) uçuş ve duraklar, 5) Dipsiz Kuyu.
 - 0.28: harita keşfedilen yere sığacak kadar yaklaşır; tek seçenekli sekmeler gizli; vagon yükseltmesi ilk otomatik matkapla, koloni görevi koloni yeriyle açılır.
+- 0.29: ilk 9 dakikada demir yetişmiyor, buz birikiyordu; durak, otomatik matkap ve matkap (2. seviyeden sonra) buz da ister. Hırsız belirginleşti, ok peşinden gider, haritada iğnesi var.
