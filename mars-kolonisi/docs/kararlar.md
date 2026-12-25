@@ -170,3 +170,9 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 - Eski "açık sorular" kalktı, yerine madende bulunan ipuçları geldi.
 - Teklifler bitince üç güç sırayla sipariş veriyor, sonu yok.
 - Paketler (A, B, C) tamam. Sonraki: kullanıcının 1, 2 ve 5. fikirleri (zor başlangıç, matkap ve roket seviyeleri, ısınma) tek denge işi olarak.
+
+## Zor başlangıç, araç seviyeleri ve ısınma yapıldı (0.22) (1, 2 ve 5. fikirler)
+- Matkap %55 hızla başlar. Botta 2. seviye 2,6 yerine 6, 3. seviye 10 yerine 11-18. dakikada geliyor; ilk gezegen 28 dakikadan 27-31'e çıktı.
+- Her seviyede matkap değişiyor: üç seviyede bir yeni araç, arada yeni parça. Roket aynı.
+- Matkap ısınıyor. Dikkatli oynayan çok az vakit kaybeder, güçlü matkap zor ısınır.
+- Kalan fikirler: 4 (açılış hikâye animasyonu), 3 ve 6 (çok ileride).

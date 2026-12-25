@@ -1,4 +1,4 @@
-import * as T from 'three'; import { kademe, rokKad } from './araclar.js';
+import * as T from 'three'; import { kademe, rokKad, rokPuan } from './araclar.js';
 import { ham } from './son.js'; import { aracModelleri } from './modeller.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 export const zaman = { value: 0 }, kis = (v, a, b) => Math.max(a, Math.min(b, v)), yak = (a, b, h, dt) => a + (b - a) * (1 - Math.exp(-h * dt)), yum = t => t * t * (3 - 2 * t);
@@ -35,7 +35,7 @@ export function parilti(sahne, N = 700) {
     zer(o) { if (Z.length < 330) Z.push({ o: 1, om: 1, vx: 0, vy: 0, vz: 0, g: 0, s: 0, b: .5, bb: 0, rk: [1, 1, 1], a: 1, tur: 0, ...o }); }, adim(dt, kx = 0, ky = 0) { Z = Z.filter(z => { z.o -= dt / z.om; if (z.o <= 0) return false; const f = Math.exp(-dt * z.s); z.vx *= f; z.vy = z.vy * f - z.g * dt; z.vz *= f; z.x += (z.vx + kx) * dt; z.y += (z.vy + ky) * dt; z.z += z.vz * dt; A.ekle(z.x, z.y, z.z, z.b + (1 - z.o) * z.bb, z.rk[0], z.rk[1], z.rk[2], z.a * (z.tur ? z.o * z.o : z.o), z.tur); if (z.iz) for (let i = 1; i < 5; i++) A.ekle(z.x - z.vx * i * .011, z.y - z.vy * i * .011, z.z, z.b * (1 - i * .13), z.rk[0], z.rk[1] * (1 - i * .1), z.rk[2], z.a * z.o * (1 - i * .19)); return true; }); }, temiz() { Z = []; } };
   return A; }
 // ---- roket: seviyelere göre biçimlenir. Dönen: grup + alttan üste kademeler
-export function roket(sv, mm, mp, tip = sv.zirh ? 'zirhli' : 'hafif') { mm = aracM ??= malz('arac');
-  const g = new T.Group(), K = [], n = kis(sv.rampa, 1, 4), R = .7 + sv.motor * .03, kt = rokKad(sv), rr = i => R * (1 - i * .11), sk = [1, .84, .7, .62][n - 1]; let y = 0;
-  for (let i = 0; i < n; i++) { const s = new T.Group(), r = rr(i), h = (2.3 + sv.yakit * .15) * (1 - i * .08) * sk, q = kademe(kt, i, n, r, h, rr(i + 1), sv, tip === 'zirhli'); s.add(ag(q.m, mm)); if (mp && q.i.length) s.add(new T.Mesh(birles(q.i), mp)); s.position.y = y; g.add(s); K.push({ g: s, h, r }); y += h + .42; }
+export function roket(sv, mm, mp, tip = sv.zirh ? 'zirhli' : 'hafif', say = {}) { mm = aracM ??= malz('arac');
+  const g = new T.Group(), K = [], n = kis(sv.rampa, 1, 4), R = .7 + sv.motor * .03, pu = rokPuan(sv, say), kt = rokKad(sv, say), rr = i => R * (1 - i * .11), sk = [1, .84, .7, .62][n - 1]; let y = 0;
+  for (let i = 0; i < n; i++) { const s = new T.Group(), r = rr(i), h = (2.3 + sv.yakit * .15) * (1 - i * .08) * sk, q = kademe(pu, i, n, r, h, rr(i + 1), sv, tip === 'zirhli'); s.add(ag(q.m, mm)); if (mp && q.i.length) s.add(new T.Mesh(birles(q.i), mp)); s.position.y = y; g.add(s); K.push({ g: s, h, r }); y += h + .42; }
   g.userData = { K, kt, boy: y + rr(n - 1) * 2.6 }; return g; }

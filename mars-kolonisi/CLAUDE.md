@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 21, 0.21.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 22, 0.22.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -140,3 +140,8 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - İpucu: cevap verilince `iq{i}`, bulununca `ik{i}`; yeri `D.kn` (kayıtta `kn`), haritada hep işaretli. Aynı anda bir tane.
 - Süreli etkiler `kulK/hrsK/slnK/satK`, `S.kazi` sayar ve gezegene özeldir (`SALAN`). Fayda çarpanları `etkile` ile `D.et` içine girer (`trt`, `st`, `hrs`, `sln`).
 - Metinler düz olmalı; cevapsız soru bırakılmaz. Testler: `test/siyaset.test.mjs`, `test/siyaset.cjs`, `test/elci.cjs`.
+
+## Kazı gücü, ısı ve araç görünüşleri
+- `kazHiz(n, esk)`: yeni oyuncu ağır başlar (%55), 6. seviyeden sonra eski eğriyle aynıdır. `S.say.esk` (0.22 öncesi kayıt) ve sonraki gezegenler eski eğriyi kullanır; kimse güç kaybetmez.
+- Isı `D.sic` (0-100), `D.kzg` kızgın. Sert taş hızlı ısıtır; durmak hızlı, tünel yavaş, buz kırmak anında soğutur. 100'de kazı hızı `KIZ`, `SOGU`'da biter. İlk iki inişte, açılışta ve kaçışta kapalı (`et.isn`). Kırağı'da sıcak matkap donmayı yavaşlatır.
+- Görünüş (`src/araclar.js`): her 3 seviyede yeni araç (`kad`), arada parça (`n % 3`), renk `boya(n)`. Tavan yok. Roket seviyesi `rokPuan(sv, say)`, usta seviyeler dahil.
