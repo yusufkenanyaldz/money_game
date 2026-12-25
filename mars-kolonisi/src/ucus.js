@@ -7,8 +7,8 @@ import { P, G, ag, birles, malz, parilti, roket, rng, fbm, kis, yak, yum, zaman,
 import { ses } from './ses.js';
 import { gez as gezB, firtina } from './gezegen.js';
 export const HED = [
-  { ad: 'Uzay sınırı', m: 38, km: 100, not: 'Gök karardı. Aşağıda kızıl bir küre kaldı.' }, { ad: 'Eski uydu', m: 115, km: 400, not: 'Ölü sandığımız uydu hâlâ bir sinyal kaydediyor.' }, { ad: 'Phobos', m: 290, km: 6000, not: 'Sinyal buradan gelmiyor. Daha uzaktan geliyor.' }, { ad: 'Deimos', m: 700, km: 20000, not: 'Yüzeyde bizden önce açılmış bir sondaj deliği var.' },
-  { ad: 'Asteroit kuşağı', m: 1900, km: 1.8e8, not: 'Kayalar bir şeyin çevresinde dizilmiş gibi.' }, { ad: 'Jüpiter', m: 4000, km: 5.5e8, not: 'Sinyal artık bir ses gibi. Adımızı biliyor.' }, { ad: 'Kapı', m: 6600, km: 9e8, not: 'Binlerce yıldır birinin gelmesini bekliyormuş.' }];
+  { ad: 'Uzay sınırı', m: 38, km: 100, not: 'Gök karardı. Aşağıda kızıl bir küre kaldı.' }, { ad: 'Eski uydu', m: 115, km: 400, not: 'Eski bir uydu. Yıllar geçmiş ama hâlâ çalışıyor.' }, { ad: 'Phobos', m: 290, km: 6000, not: 'Yerçekimi neredeyse yok. İnip numune toplayabilirsin.' }, { ad: 'Deimos', m: 700, km: 20000, not: 'Yüzeyde bizden önce açılmış bir sondaj deliği var.' },
+  { ad: 'Asteroit kuşağı', m: 1900, km: 1.8e8, not: 'Her yer kaya. Yavaşla, aralarından geç.' }, { ad: 'Jüpiter', m: 4000, km: 5.5e8, not: 'Radyasyon çok güçlü. Kalkanla dayanırsan sinyal toplarsın.' }, { ad: 'Kapı', m: 6600, km: 9e8, not: 'Dev bir halka. Öbür tarafı başka bir gezegene çıkıyor.' }];
 export const km = m => { let a = 0, k = 0; for (const h of HED) { if (m <= h.m) { const t = (m - a) / (h.m - a); return k < 1e3 ? k + (h.km - k) * t : k * (h.km / k) ** t; } a = h.m; k = h.km; } return k * (1 + (m - a) / 3000); };
 export const guc = (sv, S, hz = [0, 0]) => ({ yan: (5 + sv.yakit * 1.1) * (1 + hz[0] * .07) * (S?.say?.el3 ? 1.1 : 1), it: (1 + sv.motor * .42) * (S?.kal[4] ? 1.08 : 1) * (1 + (S?.nesil || 0) * .06), can: 2 + sv.govde + hz[1], kad: sv.rampa });
 const X = 4.3;

@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 18, 0.18.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 19, 0.19.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -124,3 +124,5 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - `gezegeneGit(n)` iki yöne de geçer, hiçbir şey silmez. `gecis()` yeni koloni kurar. Yeni gezegen için en uzak dünyanın `son` bayrağı gerekir.
 - Park eden dünyalar yarı hızda kazanır (`gonder`): kolonininki n=0'a, ana şehrinki kendi kasasına. Dakikalık kazanç ayrılırken `kazanc()` ile ölçülür.
 - 5. sürümden gelen ve kapıdan geçmiş kayıtta eski şehir `-yedek` anahtarından geri gelir; yoksa `onar` binaları kurar.
+- Ekranda oyunun ve ana gezegenin adı Veyra'dır. `mars-kolonisi-1` kayıt anahtarı ve `mars-*` ayar anahtarları **değişmez** (değişirse kayıtlar kaybolur). Yedek kodu `VEYRA` ile başlar, `MARS` ile başlayanlar da okunur.
+- Jüpiter mesajları tam 10 kelime olmalıdır (kelime başına bir sinyal).

@@ -153,4 +153,6 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 ## Paket A onaylandı, Paket B yapıldı (0.18)
 - Kullanıcı kaçışı beğendi ("iyi iyi"); ışıktan kolay kaçtığını söyledi ama değişiklik istemedi.
 - Kapı artık silmiyor: ana şehir ve koloniler arasında gidip gelinir, koloniler ana şehre maden yollar, üste kapı dikilir.
-- "Mesajı gönderen sensin" metinleri kullanıcıya listelendi. **Onaylanana kadar değişmez.** Mars adının Veyra olması da aynı onayı bekliyor.
+- "Mesajı gönderen sensin" metinleri kaldırıldı, Mars adı Veyra oldu (0.19, kullanıcı onayladı).
+- **Metin üslubu:** kullanıcı bilmece gibi, gizemli cümleleri saçma buldu. Metinler kısa, düz ve ne dediği belli olmalı. Gizemi yalnız elçiler ve yeraltı izleri taşır.
+- Phobos, Deimos ve Jüpiter adları uçuş gününde değişecek.

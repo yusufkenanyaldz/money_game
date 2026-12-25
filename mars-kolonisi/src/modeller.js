@@ -1,4 +1,4 @@
-// Mars Kolonisi araç ve ayrıntı modelleri (yalnız geometri, dış varlık yok).
+// Veyra araç ve ayrıntı modelleri (yalnız geometri, dış varlık yok).
 // P(geometri, renk, [konum], [dönüş], ölçek) = oyundaki parça üreticisi, G = ortak geometriler
 // (kutu, sil, sil8, koni, kure, yari, halka, okta, kaya[]). Her model { m: metal parçalar, i: ışıklı parçalar } döndürür.
 export function aracModelleri(P, G) {

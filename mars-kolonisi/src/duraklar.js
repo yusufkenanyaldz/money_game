@@ -5,7 +5,7 @@ import { yerMalz } from './kaya.js';
 import { kure } from './ucus.js';
 import { ses } from './ses.js'; import { adamKur } from './adam.js';
 import { gez } from './gezegen.js';
-export const MESAJ = ['Kapı kapalı değil. Siz henüz gelmediniz. Geldiğinizde biz orada olacağız.', 'Buzun altındaki yapıyı siz kurdunuz. Kapıyı da siz açtınız. Hatırlayın.', 'Fırtına dindiğinde bu mesajı siz göndereceksiniz. Adınızı en sona yazın.'].map(m => m.split(' '));
+export const MESAJ = ['Yolun açık. Kapı ileride, yakıtını idareli kullan. Az kaldı, dayan.', 'Buzun altında zengin maden var. Derine inen kazanır. Işığını unutma.', 'Fırtına yaklaşıyor. Rayları kontrol et, lambaları açık bırak. Kolay gelsin.'].map(m => m.split(' '));
 export const mesajY = (n, mask) => MESAJ[n % 3].map((k, i) => mask >> i & 1 ? k : k.replace(/[^.]/g, '·')).join(' ');
 function sahne(cevre) {
   const sc = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, .5, 600), mm = malz('metal'), mp = new T.MeshBasicMaterial({ vertexColors: true }), gun = new T.DirectionalLight('#ffe6c8', 3.4), hemi = new T.HemisphereLight('#b89a88', '#2a1a14', .55); sc.environment = cevre; sc.environmentIntensity = .5; sc.background = new T.Color('#05060b'); gun.position.set(-9, 8, 7); sc.add(gun, hemi);
