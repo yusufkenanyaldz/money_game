@@ -89,3 +89,8 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Zemin gölgelendiricisi ekranın yarısını kaplar: doku okuması ekleyince kare süresini önceki sürümle Normal ve Yüksek ayarda kıyasla.
 - `malz('kaya')` gürültü kabartması büyükse taş benekli durur (0,3 yeter). Farın dibindeki metal için `yumus`.
 - `hT` döngü içinde `textureLod` ile okunur, yoksa kare kare leke çıkar.
+
+## Elçiler
+- `src/elci.js`: olaylar `ELC` (metin, bedel, güven, iz), figürler ve izler. Akış `oyun.js` içinde `elciBak`, `elciAc`, `elciSecim`, `elciKapat`. Metin kaynağı `docs/veyra-oyku.md`; gizli gerçek yazılmaz.
+- Durum `S.say` içinde: `elB` kapıdaki olay + 1, `el0..` cevap (1 ya da 2), `gv0-2` güven, `elT` son cevabın süresi, `kulK` kül çizgisinin biteceği sepet. Şema değişmez.
+- İz yerleri ve kamera açısı `IZY`, yarıçapı `IZR`. Yeni iz ekleyince `test/elci.cjs` bina, yol, ayrıntı ve diğer izlerle çakışmayı denetler.

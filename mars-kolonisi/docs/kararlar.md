@@ -59,4 +59,12 @@ Dosya eski, tur tur kazılan sürüme göre yazılmış. Öneriler, henüz uygul
 - Karar: oyun kapalıyken kazanç en çok 12 dakikalık çalışma kadar. Önceki kural (2 saat, yarı hız) bütün binaların toplam fiyatının dört katını veriyordu.
 - 6. güne: ileri aşamada görev ödülleri (60 demir) çok küçük kalıyor; maden seviyeleri bitince vagon geliri fiyatları çabuk aşıyor.
 - Fikir: şehrin adını oyuncu versin.
-- Sıradaki: elçiler (ilk 6 olay). Kullanıcı şehri oynayıp onaylayınca.
+
+## 4. gün ekleri: elçiler (ilk 6 olay)
+- Kullanıcı şehri onayladı, elçiler yapıldı. Sıra: Ödünç Kazma, İlk Sözleşme, Kül Çizgisi; ekranda 500 metreyi geçince İki Anahtar, Dayanışma Salonu, Bacalı Ev.
+- İlk elçi ilk mahalle doğduktan ve 3 sepet boşaldıktan sonra gelir. Sonrakiler arasında en az 4 dakika oyun süresi var. Kapıda süresiz bekler, kazıyı bölmez.
+- Dosyadaki "pay" bina seviyesine göre büyüyen maden miktarı oldu. "Sonraki 5 kazı" 5 sepet oldu. Bütün bedel ve etkiler düğmenin üstünde yazar.
+- Seçimler, güven ve izler yeni gezegene geçince silinmez.
+- Güvenin şimdilik oyuna etkisi yok, yalnız birikiyor ve şehir panelinde görünüyor. Kalan olaylarda işe yarayacak.
+- Dosyadan sapma: Bacalı Ev'in ikinci yeri pazarın yanı değil yol kenarı (mahalle yamacında yer yoktu).
+- Bekleyen: kalan 24 olay.

@@ -80,7 +80,7 @@ function genis(D) { const r = rng(D.tohum * 13 + D.kuyu * 101 + 5), eK = D.K, eM
   BANT.forEach((b, i) => { for (let x = 0; x < EN; x++) if (yan(x)) for (const y of [b, b + 1]) K[ix(x, y)] = D.yar_[i] > 0 ? 4 : 0; }); for (let i = 0; i < K.length; i++) if (K[i] > 1 || BANT.some(b => (i / EN | 0) === b || (i / EN | 0) === b + 1)) M[i] = 0;
   for (let y = 0; y < BOY; y++) for (let x = 0; x < DEN; x++) { const i = ix(x + KAY, y), e = nix(x, y); K[i] = eK[e]; M[i] = eM[e]; G[i] = eG[e]; }
   Object.assign(D, { K, M, G, C: null, x: D.x + KAY }); for (const L of [D.cam, D.lamba, D.gizli]) for (const q of L) q[0] += KAY; for (const L of [D.dam, D.magara, D.oda]) for (const q of L) q.x += KAY; for (const a of ['vr', 'cg']) if (D[a]) D[a][0] += KAY; D.altL = D.altL.map(L => L.map(i => ix(i % DEN + KAY, i / DEN | 0))); D.dam.push(...dm); D.magara.push(...mg); return D; }
-export const pilM = D => 60 + D.lv[1] * 25 + D.et.pil, sepM = D => 20 + D.lv[2] * 12, sepN = D => D.sn, gorR = D => 2 + D.lv[3] + D.et.gor, bos = (D, x, y) => ic(x, y) && D.K[ix(x, y)] === 0;
+export const pilM = D => Math.round((60 + D.lv[1] * 25 + D.et.pil) * (D.et.pk || 1)), sepM = D => 20 + D.lv[2] * 12, sepN = D => D.sn, gorR = D => 2 + D.lv[3] + D.et.gor, bos = (D, x, y) => ic(x, y) && D.K[ix(x, y)] === 0;
 const hazirla = D => { if (!D.C) camMi(D); D.cx = D.x; D.cy = D.y; D.tx = D.x; D.ty = D.y; D.p = 1; D.kaz = 0; D.bek = 0; };
 export const durakNo = D => D.p >= 1 && Math.abs(D.x - OX) <= 1 ? DURAK.indexOf(Math.max(1, D.y)) : -1;
 export const durakYan = D => DURAK.some(y => Math.abs(D.y - y) < 2 && Math.abs(D.x - OX) < 3);
@@ -159,8 +159,8 @@ export function canliKoy(D, k, olay) { const Y = { k, x: D.x, y: D.y, t: 0 };
   if (k === 0) { const L = []; D.dam.forEach((d, n) => { if (d.kur && d.yol && (D.kuyu || d.k === katNo(D.y))) d.yol.forEach(([x, y], i) => { if (i && !aydin(D, x, y)) L.push([n, i]); }); }); if (!L.length) return false; const [n, i] = L[zar(D) * L.length | 0]; [Y.x, Y.y] = D.dam[n].yol[i]; Object.assign(Y, { d: n, i, cal: 0 }); }
   if (k === 1) { const b = bolme(D, D.y), L = []; for (const d of D.dam) if (!d.gor) L.push([d.x, d.y]); D.K.forEach((v, i) => { if (v > 7 && v !== 10 && !D.G[i]) L.push([i % EN, i / EN | 0]); }); const U = L.filter(([x, y]) => bolme(D, y) === b && Math.hypot(x - D.x, y - D.y) < 13 && Math.hypot(x - D.x, y - D.y) > 4).sort((p, q) => Math.hypot(p[0] - D.x, p[1] - D.y) - Math.hypot(q[0] - D.x, q[1] - D.y)); if (!U.length) return false; const h = U[zar(D) * Math.min(3, U.length) | 0]; Object.assign(Y, { hx: h[0], hy: h[1], bek: 0 }); const u = Math.hypot(h[0] - D.x, h[1] - D.y); Y.x += (h[0] - D.x) / u * 1.8; Y.y += (h[1] - D.y) / u * 1.8; }
   if (k === 2) Object.assign(Y, { hal: 0, u: 0, n: 0, H: [] }); D.yar = Y; olay('yarGel', k); return true; }
-function canliBit(D, olay, x) { const Y = D.yar; D.yar = null; D.yt = 40 + zar(D) * 35; olay('yarBit', Y.k, x, Y); }
-function canliGit(D, olay, n) { const Y = D.yar; D.yar = null; D.yt = 30 + zar(D) * 30; olay('yarGit', Y.k, n, Y); }
+function canliBit(D, olay, x) { const Y = D.yar; D.yar = null; D.yt = (40 + zar(D) * 35) * (Y.k === 2 && D.et.ssr || 1); olay('yarBit', Y.k, x, Y); }
+function canliGit(D, olay, n) { const Y = D.yar; D.yar = null; D.yt = (30 + zar(D) * 30) * (Y.k === 2 && D.et.ssr || 1); olay('yarGit', Y.k, n, Y); }
 function canli(D, dt, olay) { const X = D.cx + (D.tx - D.cx) * D.p, Z = D.cy + (D.ty - D.cy) * D.p, Y = D.yar;
   if (!Y) { if (D.har <= 0 || durakNo(D) >= 0 || (D.yt -= dt * (1 + (D.kis ? 1.2 : 0) + D.ts * .2 + (D.C[ix(D.x, D.y)] ? 1 : 0))) > 0) return; for (const k of CANLI[hal(D, D.y)]) if ((k !== 1 || D.kis || !D.et.cag) && (k !== 2 || !aydin(D, D.x, D.y)) && canliKoy(D, k, olay)) return; D.yt = 8; return; }
   if (Y.k && sessiz(D.y)) return canliGit(D, olay);
