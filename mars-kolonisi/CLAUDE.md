@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 17, 0.17.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 18, 0.18.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -118,3 +118,9 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - `acilisKur` yolun üstündeki zengin damarı taşır (damar delinmez, oyuncu takılırdı). `test/sahne.test.mjs` 400 haritada bakar.
 - Kaçış, uyanmış halkada bir kez başlar (`S.say.kacis`). Halkada duran testler bu bayrağı 1 yapmalıdır. Göçükler geçicidir, `gocAc` geri açar. Yakalanmak ceza değildir.
 - Zorluk `isikHiz` ile ayarlanır; aynı test üç tür oyuncunun kurtulma oranını yazar.
+
+## Kapı ve koloniler (`src/koloni.js`, kayıt sürümü 6)
+- `S` etkin dünyadır, ötekiler `S.dny` içinde park eder. Dünyaya ait alanlar `ALAN` ve `SALAN`'dadır; yeni bir alan eklersen hangisine ait olduğuna karar ver (dünyaya aitse `ALAN`'a ve `kayit.js` içindeki `dunya()`'ya ekle).
+- `gezegeneGit(n)` iki yöne de geçer, hiçbir şey silmez. `gecis()` yeni koloni kurar. Yeni gezegen için en uzak dünyanın `son` bayrağı gerekir.
+- Park eden dünyalar yarı hızda kazanır (`gonder`): kolonininki n=0'a, ana şehrinki kendi kasasına. Dakikalık kazanç ayrılırken `kazanc()` ile ölçülür.
+- 5. sürümden gelen ve kapıdan geçmiş kayıtta eski şehir `-yedek` anahtarından geri gelir; yoksa `onar` binaları kurar.

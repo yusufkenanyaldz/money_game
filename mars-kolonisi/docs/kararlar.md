@@ -8,7 +8,7 @@ Sıra: 1 amaç, 2 kazı, 3 maden dünyası, 4 üs, 5 uçuş, 6 ilerleme, 7 sunum
 - Son ekran yok. Büyük anlar yeni bir kapı açar.
 - Her yeni derinlik şehirde gözle görülür bir şey ekler, şehir de daha derine inecek gücü verir.
 - Oyuncunun kurduğu hiçbir şey elinden alınmaz.
-- Yeni gezegen sıfırlama değildir: ana şehir kalır, diğer gezegenler ona maden yollayan bağlı koloniler olur. (Koddaki `gecis()` buna henüz uymuyor.)
+- Yeni gezegen sıfırlama değildir: ana şehir kalır, diğer gezegenler ona maden yollayan bağlı koloniler olur.
 - Dünya uydurma: ana gezegenin adı **Veyra**. Mars, Phobos, Jüpiter adları kalkacak.
 - Öyküleme Dune ağırlığında, ama ondan isim ya da olay alınmaz. Kazıyı kesen uzun konuşma yok. Öykü elçiler, kısa teklifler ve şehirde görünen seçimlerle akar.
 - Taslak: yeşil kristal = yankı taşı (yıldızlar arasında yol bulduran tek şey, derinde güçlenir). Üç güç: Sarn Hanedanı, Kül Kardeşliği, Serbest Ocaklar. Üçü de kalıyor.
@@ -149,3 +149,8 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 
 ## Paket A yapıldı (0.17)
 İlk 60 saniye ve Kaçış oyunda; kullanıcının yorumu bekleniyor. Sonraki: Paket B (Kapı ve hikâye). Gemini'nin hikâye animasyonu gelince açılıştaki üç vuruşun önüne konur.
+
+## Paket A onaylandı, Paket B yapıldı (0.18)
+- Kullanıcı kaçışı beğendi ("iyi iyi"); ışıktan kolay kaçtığını söyledi ama değişiklik istemedi.
+- Kapı artık silmiyor: ana şehir ve koloniler arasında gidip gelinir, koloniler ana şehre maden yollar, üste kapı dikilir.
+- "Mesajı gönderen sensin" metinleri kullanıcıya listelendi. **Onaylanana kadar değişmez.** Mars adının Veyra olması da aynı onayı bekliyor.
