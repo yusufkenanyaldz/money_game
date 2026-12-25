@@ -1,8 +1,9 @@
 // Müzik: ~12 sn'lik parçalar sırası gelince açılır, bindirilerek dikişsiz çalınır; bellekte en çok birkaç parça durur.
-import { PARCA, KIRIK, BIN } from './ses/dizin.js';
+import { PARCA, KIRIK, BIN } from './ses/dizin.js'; import gol from './ses/y-gol.ogg'; import dev from './ses/y-dev.ogg'; import cark from './ses/y-cark.ogg';
 const ac = (c, u) => { const s = atob(u.slice(u.indexOf(',') + 1)), b = new Uint8Array(s.length); for (let i = 0; i < b.length; i++) b[i] = s.charCodeAt(i); return new Promise((o, k) => { const p = c.decodeAudioData(b.buffer, o, k); p?.catch?.(k); }); };
 // kırılma örnekleri: ad -> tampon (beş kırılma, birer saniye). Açılamazsa boş kalır, hesaplanan ses çalar.
 export function kirikAc(c, K) { for (const a in KIRIK) ac(c, KIRIK[a]).then(b => { K[a] = b; }, () => { }); }
+export function yerAc(c, K) { const L = { gol, dev, cark }; for (const a in L) ac(c, L[a]).then(b => { K[a] = b; }, () => { }); } // kuyudaki yerler (arac/yerses.py)
 export function muzikKur(c, cikis) {
   const G = c.createGain(); G.gain.value = .8; const P = c.createBiquadFilter(); P.type = 'highshelf'; P.frequency.value = 380; P.gain.value = 8; G.connect(P); P.connect(cikis); /* küçük hoparlörde melodi duyulsun */ const yer = {}, ger = {}; let ad = null, su = null, bozuk = 0, acik = 1;
   const birak = (s, sn) => { const t = c.currentTime; s.g.gain.cancelScheduledValues(t); s.g.gain.setValueAtTime(s.g.gain.value, t); s.g.gain.linearRampToValueAtTime(0, t + sn); s.bitti = 1; for (const k of s.kay) try { k.stop(t + sn + .1); } catch { } setTimeout(() => s.g.disconnect(), sn * 1000 + 400); };
