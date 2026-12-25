@@ -130,3 +130,19 @@ Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" ka
 ## 0.13 ve astronot
 - Kullanıcı müziği ve madde seslerini beğendi. Toprağın teneke sesi ve roketin çarpma sesi değişti.
 - Phobos astronotu "çok donuk" bulundu: Gemini'de karakter ve hareketleri yaptırılacak, Phobos'a kare kare gömülecek (duruş, çömelme, sıçrama, iniş, sevinme). Karakter sağa bakar, sola giderken aynalanır.
+
+## Kalan işlerin paketleri (kullanıcı onayladı: A ile başla)
+
+- **A:** İlk 60 saniye + Kaçış. Menüye "Açılışı izle".
+- **B:** Kapı ve hikâye, tek başına (kayda dokunuyor; "mesajı gönderen sensin" metinleri önce listelenir, onaysız değişmez).
+- **C:** Kayıp Madenciler + Seçimin geri dönsün.
+
+### Kullanıcının yeni fikirleri (henüz yapılmadı)
+
+1. **Zor başlangıç:** Yeni oyuncu toprakta "yağ gibi" ilerlemesin; kazmak başta ağır olsun, güçlendikçe açılsın.
+2. **Matkap ve roket seviyeleri:** Her seviyenin ayrı görünüşü olsun, seviyeler şimdiki kadar hızlı ilerlemesin. (1 ile birlikte denge işi; eski kayıtlar güç kaybetmemeli.)
+3. **Astronotla gezme:** Gezegene inip içeride astronotla dolaşmak. Kullanıcı "çok ilerisi" dedi, unutulmasın.
+4. **Açılış hikâye animasyonu:** Gemini'ye yaptırılacak. A'daki oynanan açılışın önüne gelir, atlanabilir olmalı.
+5. **Matkap ısınsın:** Uzun ve sert kazınca ısınıp yavaşlasın, soğuyunca toparlansın. (1 ve 2 ile aynı denge işinde ele alınmalı; Kırağı'daki "ısını koru" kuralıyla çakışmamalı.)
+
+Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
