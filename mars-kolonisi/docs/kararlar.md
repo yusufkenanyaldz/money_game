@@ -126,3 +126,7 @@ Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" ka
 ## Sesler (0.12)
 - Kullanıcı parlak maddelerdeki çan sesini beğenmedi. Demir, titanyum, kristal, altın ve buz artık Gemini'de yaptırdığı kayıtlardan çalıyor; diğerleri hesaplanan seslerle duruyor, hangileri kötüyse numarasını söyleyecek.
 - Dört müzik (üs, üst katlar, derin katlar, uçuş) kullanıcıdan. Menüde ayrı Müzik düğmesi var.
+
+## 0.13 ve astronot
+- Kullanıcı müziği ve madde seslerini beğendi. Toprağın teneke sesi ve roketin çarpma sesi değişti.
+- Phobos astronotu "çok donuk" bulundu: Gemini'de karakter ve hareketleri yaptırılacak, Phobos'a kare kare gömülecek (duruş, çömelme, sıçrama, iniş, sevinme). Karakter sağa bakar, sola giderken aynalanır.

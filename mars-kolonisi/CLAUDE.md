@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 12, 0.12.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 13, 0.13.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -105,4 +105,5 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - `src/muzik.js` ~12 sn'lik parçaları sırası gelince açar; bütün parçayı bir kerede açma, bellekte onlarca MB tutar. Hangi yerde ne çaldığı `ses.js` `CAL`.
 - Derin müzikteki vurmalı kısım bilerek ayıklandı: oyunda vuruş gerçek bir işarettir. Son nefeste ve halkada müzik susar.
 - Demir, titanyum, kristal, altın, buz kayıttan çalar (`KY`); açılamazsa `kirik.js` hesaplar. Metalik çınlama kullanıcıya çan gibi geliyor, ekleme.
+- Toprak notasızdır (`t` türü 3) ve yankıya girmez: nota ya da biriken yankı kullanıcıya boş teneke gibi geldi. Roketin çarpması `ses.carp`.
 - Testi `test/muzik.cjs`.

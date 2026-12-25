@@ -1,11 +1,11 @@
 // Kırılma sesleri: her madde kendi titreşimiyle örnek örnek hesaplanır, dosya yok. Saf hesap; Node testinde de çalışır.
 // s: süre · v: gürlük · g: vuruş gürültüsü [düzey, sönüm, alt kesim, üst kesim] · b: gövde [başı, sonu, sönüm, düzey]
-// m: çınlama [frekans, sönüm, düzey] · t: dökülen tane [adet, yayılma, frekans, frekans aralığı, sönüm, düzey, tür(0 taş, 1 çınlak, 2 kabarcık)]
+// m: çınlama [frekans, sönüm, düzey] · t: dökülen tane [adet, yayılma, frekans, frekans aralığı, sönüm, düzey, tür(0 taş, 1 çınlak, 2 kabarcık, 3 kum: notasız, süzülmüş hışırtı)]
 export const SES = {
-  toprak0: { s: .42, v: .62, g: [.9, .055, 90, 1500], b: [210, 80, .07, .8], m: [], t: [22, .3, 500, 900, .008, .3, 0] },
-  toprak1: { s: .5, v: .62, g: [.8, .045, 500, 3400], b: [260, 120, .05, .6], m: [[1480, .05, .1], [2230, .04, .07]], t: [24, .34, 1500, 2200, .009, .3, 0] },
-  toprak2: { s: .5, v: .7, g: [1, .085, 50, 800], b: [160, 55, .11, 1], m: [], t: [16, .36, 280, 400, .013, .36, 0] },
-  toprak3: { s: .95, v: .64, g: [.6, .045, 150, 1700], b: [220, 100, .07, .7], m: [[392, .3, .24], [623, .24, .18], [1108, .15, .1]], t: [14, .5, 800, 900, .03, .24, 0] },
+  toprak0: { s: .5, v: .6, g: [1, .06, 60, 700], b: [95, 48, .045, .5], m: [], t: [46, .36, 200, 330, .016, .7, 3] },
+  toprak1: { s: .55, v: .58, g: [.8, .05, 250, 2000], b: [120, 60, .03, .3], m: [], t: [60, .42, 480, 760, .011, .7, 3] },
+  toprak2: { s: .6, v: .68, g: [1, .1, 35, 380], b: [80, 40, .08, .8], m: [], t: [34, .42, 110, 170, .024, .8, 3] },
+  toprak3: { s: .85, v: .62, g: [.7, .035, 120, 1300], b: [100, 50, .05, .5], m: [], t: [22, .62, 330, 420, .034, .85, 3] },
   tas: { s: .85, v: 1, g: [1, .03, 300, 6500], b: [230, 70, .13, 1], m: [[540, .045, .4], [905, .035, .32], [1390, .028, .22]], t: [38, .6, 420, 1500, .013, .5, 0] },
   lav: { s: 1.1, v: .85, g: [.6, .3, 1800, 7000], b: [150, 48, .16, .6], m: [], t: [22, .85, 130, 260, .045, .75, 2] },
   demir: { s: .95, v: .74, g: [.55, .02, 400, 5000], b: [240, 110, .06, .6], m: [[417, .24, .5], [1003, .2, .4], [1594, .15, .3], [2521, .09, .2]], t: [9, .4, 900, 1500, .03, .22, 1] },
@@ -26,5 +26,7 @@ export function kirikSes(ad, sr = 44100, tohum = 1, ufak = 0) { const q = SES[ad
   { const [a, d, al, ust] = q.g, ka = 1 - Math.exp(-P * Math.min(ust, sr * .45) / sr), kb = 1 - Math.exp(-P * al / sr), D = ufak ? Math.min(d, .03) : d; let x = 0, y = 0; for (let i = 0; i < n; i++) { const t = i / sr; x += ka * (r() * 2 - 1 - x); y += kb * (x - y); o[i] += (x - y) * a * Math.exp(-t / D) * 1.6; } }
   if (!ufak) { const [f0, f1, d, a] = q.b; let f = 0; for (let i = 0; i < n; i++) { const t = i / sr; f += P * (f1 + (f0 - f1) * Math.exp(-t / d * 1.6)) / sr; o[i] += Math.sin(f) * a * Math.exp(-t / d); } }
   for (const [f, d, a] of q.m) { const w = P * f * (f > 1000 ? sap() : 1) / sr, D = ufak ? Math.min(d * .5, .05) : d, g = a * (ufak ? .6 : 1), z = r() * P; for (let i = 0; i < n; i++) o[i] += Math.sin(w * i + z) * g * Math.exp(-i / sr / D); }
-  { const [c, y, f, ar, d, a, tur] = q.t, N = ufak ? 3 : c; for (let j = 0; j < N; j++) { const u = r(), b = Math.floor((ufak ? u * .06 : .015 + u * u * y) * sr), F = f + r() * ar, g = a * (.35 + .65 * r()) * (1 - u * .6), L = Math.min(n - b, Math.floor(d * 7 * sr)), D = d * (.6 + r() * .8); let h = 0; for (let i = 0; i < L; i++) { const t = i / sr, e = Math.exp(-t / D); h += P * (tur === 2 ? F * (1 + t * 9) : F) / sr; o[b + i] += (tur ? Math.sin(h) : Math.sin(h) * .6 + (r() * 2 - 1) * .5) * g * e * Math.min(1, i / (sr * .0008)); } } }
+  { const [c, y, f, ar, d, a, tur] = q.t, N = ufak ? 3 : c; for (let j = 0; j < N; j++) { const u = r(), b = Math.floor((ufak ? u * .06 : .015 + u * u * y) * sr), F = f + r() * ar, g = a * (.35 + .65 * r()) * (1 - u * .6), L = Math.min(n - b, Math.floor(d * 7 * sr)), D = d * (.6 + r() * .8); let h = 0;
+    if (tur === 3) { const ku = 1 - Math.exp(-P * F * 1.5 / sr), ka = 1 - Math.exp(-P * F * .5 / sr); let x = 0, x2 = 0, y = 0; for (let i = 0; i < L; i++) { x += ku * (r() * 2 - 1 - x); x2 += ku * (x - x2); y += ka * (x2 - y); o[b + i] += (x2 - y) * 5 * g * Math.exp(-i / sr / D) * Math.min(1, i / (sr * .002)); } continue; }
+    for (let i = 0; i < L; i++) { const t = i / sr, e = Math.exp(-t / D); h += P * (tur === 2 ? F * (1 + t * 9) : F) / sr; o[b + i] += (tur ? Math.sin(h) : Math.sin(h) * .6 + (r() * 2 - 1) * .5) * g * e * Math.min(1, i / (sr * .0008)); } } }
   let u = 0; for (const v of o) u = Math.max(u, Math.abs(v)); const g = q.v / (u || 1), son = Math.round(ufak ? sr * .02 : n * .3); for (let i = 0; i < n; i++) o[i] *= g * Math.min(1, i / (sr * .0006), (n - 1 - i) / son); return o; }
