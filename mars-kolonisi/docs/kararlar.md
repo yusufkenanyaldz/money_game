@@ -96,3 +96,8 @@ Sıra: 1 Yük Zinciri ve Son Nefes (yapıldı), 2 Aşağıdaki, 3 ilk 60 saniye,
 - Çarpanlar ×1,05 / ×1,15 / ×1,7 / ×2,5. ×3 geliri %25 sınırının üstüne çıkardı. Ölçüm: sepet dolunca dönen +%15, 1,5 kat kalan +%18, 2 kat kalan +%26.
 - Sepet doluyken kazılan maden sepete girmez, zinciri büyütür ve aynı katmanda başka bir kayada yeniden çıkar; maden tükenmez.
 - Pil bitince yarı yük (yankı taşlarının payı dahil) düştüğü yerde bekler. Yeni sepet düşerse eskisinin yarısı kasaya gelir. Haritada iğnesi var.
+
+### Usta seviyeler (tavan yok)
+Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" kararına tersti.
+- Bina en üst seviyeye gelince yükseltme sürer: "Usta 1, 2, 3…". Roketin dengesi değişmez, etkisi madene yazılır (`USTA`, `S.say.u_<bina>`). Fiyat her adımda ×1,45. Yeni gezegene de gelir.
+- Kristal parçaların 6 sınırı kalktı (Tarayıcı hariç). Matkap, pil, sepet ve vagon sınırını Dipsiz Kuyu bölümleri yükseltir; panel bunu söyler.
