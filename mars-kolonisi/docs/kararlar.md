@@ -85,3 +85,14 @@ Sıra: 1 başlangıç ve ilk kazılar (yapıldı), 2 üs ve ilk fırlatış, 3 d
 - Düzeltildi: üsse ilk çıkış geceye denk geliyordu. Gün 200 → 300 saniye, oyun gündüz başlıyor.
 - Düzeltildi: uzaydan gezegen düz bir topa benziyordu; ilk kademe ayrılması önceden anlatılmıyordu; kurulabilir yer "Yeni bina" diye duyuruluyordu.
 - Açık: ilk uçuş yaklaşık 14 saniye. Rampa 2 (800 demir, 400 buz, 250 titanyum) ilk uçuştan sonra uzak bir sıçrama (6. güne).
+
+## Sürükleyici fikirler (`surukleyici-fikirler.md`)
+Kullanıcı dosyayı "uygula, dene, düzelt" diye verdi. Yön: **Aşağıda biri var. Sana cevap veriyor. Ve ışığın bitmek üzere.** Her eklenti merak, bağ ya da gerilimden birini besler.
+Sıra: 1 Yük Zinciri ve Son Nefes (yapıldı), 2 Aşağıdaki, 3 ilk 60 saniye, 4 kapı ve hikâye kararı, 5 Kayıp Madenciler, 6 seçimin geri dönsün, 7 kaçış. Her adımdan sonra oynanır; adım yeni iniş isteği doğurmuyorsa sonrakine geçilmez. Hikâye metinleri kullanıcı onayı olmadan değişmez (4. adım: önce liste).
+
+### Adım 1: Yük Zinciri ve Son Nefes
+- Kural `maden.js`: `zn` zincirdeki parça, `ZF`/`ZK` basamak ve çarpanlar, `du` düşen sepet, `nefes()` 0..1.
+- Dosyadan sapma: basamaklar 5 parçada bir değil, sepetin yarısı / tamamı / 1,5 / 2 katında. 5'er parçayla sepet dolunca hep en üst basamaktaydı, risk kalmıyordu.
+- Çarpanlar ×1,05 / ×1,15 / ×1,7 / ×2,5. ×3 geliri %25 sınırının üstüne çıkardı. Ölçüm: sepet dolunca dönen +%15, 1,5 kat kalan +%18, 2 kat kalan +%26.
+- Sepet doluyken kazılan maden sepete girmez, zinciri büyütür ve aynı katmanda başka bir kayada yeniden çıkar; maden tükenmez.
+- Pil bitince yarı yük (yankı taşlarının payı dahil) düştüğü yerde bekler. Yeni sepet düşerse eskisinin yarısı kasaya gelir. Haritada iğnesi var.
