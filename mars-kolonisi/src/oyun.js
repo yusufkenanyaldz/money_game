@@ -1,3 +1,4 @@
+import LOGO from './film/logo.webp';
 import { filmKur, YAZI } from './film.js';
 import { rokKad, rokPuan, rokTop, kad, matAd, rokAd, matSon, rokSon } from './araclar.js'; import * as T from 'three';
 if (window.VeyraAndroid) navigator.vibrate = p => { window.VeyraAndroid.titre([].concat(p).join()); return true; };
@@ -267,7 +268,7 @@ function acilisAdim(dt) { const a = acl, D = MD; a.t += dt;
   if (a.hal === 3) { const u = kis(a.t / SH.AC.CEK, 0, 1); $('nefes').style.opacity = (1 - u) * .8; SH.yolda(D, a.L, (a.L.length - 1) * u * u * (3 - 2 * u)); kz.yon = null; if ((a.n -= dt) <= 0) { a.n = .34; ses2('tik'); } if (a.t > SH.AC.CEK + .7) { $('nefes').style.opacity = 0; acilisYuzey(); } return; }
   if (a.hal === 4) { if (a.n === 0 && a.t > 1.3) { a.n = 1; soyle('Bu ocağı kimse istemedi', 'Artık senin.', 4600); } if (a.n === 1 && a.t > 7) { a.n = 2; ses2('tek', .8); titre(70); } if (a.t > 8.6) { a.hal = 5; a.t = 0; us.odak(null); $('aclG').hidden = true; sinif('aclG', 1); arayuz(); } return; }
   if (a.t > 3.4) acilisBitir(); }
-$('acl').addEventListener('pointerdown', e => { if (!e.target.closest('button')) acilisDokun(); });
+$('logo').firstElementChild.src = LOGO; $('acl').addEventListener('pointerdown', e => { if (!e.target.closest('button')) acilisDokun(); });
 // ---- kaçış: halkaya ilk ışık değince bir kez. Yakalanmak ceza değildir
 function kacBasla() { const D = MD; D.et.isn = 0; hedefBirak(); yon = null; D.kis = 0; D.yar = null; $('anons').classList.remove('ac'); $('nefes').style.opacity = 0; kac = SH.kacKur(D); kac.ilk = !S.say.kacH; kz.kac = { g: 0, y: kac.y, don: 0, L: null, s: 0 }; sinif('kac', 1); if (!dur) sessizlik(SH.KC.SUS); }
 const kacOlay = (t, a, b) => { const D = MD; if (t === 'uyan') { ses2('uyan'); titre([120, 60, 240]); kz.sars = .9; kz.kac.don = 5; kz.kac.L = SH.acikYol(D, D.x, D.y, W.OX, 1); if (kz.kac.L.length < 9) kz.kac.L = W.rota(D, W.OX, 1); soyle('Halka uyandı', 'Yukarı kaç. İzi takip et.', 3800); } else if (t === 'goc') { ses2('goc'); titre(40); kz.toz(a, b, 1, 14); kz.sars = Math.max(kz.sars, .5); } else if (t === 'deydi') { ses2('icinden'); titre([30, 40, 200]); $('kacF').classList.add('ac'); } else if (t === 'kacti') { ses2('varis'); titre([40, 60, 90]); } };
