@@ -65,7 +65,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 36, 0.36.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 37, 0.37.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -163,3 +163,6 @@ Oyun her açılışta logoyla başlar (`girisBasla`); testte `#testg`.
 
 ## Uçuş durakları ve kapının ötesi (0.31)
 Ekranda Phobos = Orsa, Deimos = Delva, Jüpiter = Tarmun; kodda ve dosyalarda eski adlar durur. Kapıdan sonra hedefler `uzak(n)` (ucus.js) ile sonsuza gider: m = 9000 × 1,45^n, her biri dünya başına bir kez kristal verir (`S.say.uzk`, `SALAN`). Sıradaki hedefi `sirada()` verir, `HED[S.varis]` boş olabilir. Test: `test/uzak.cjs`.
+
+## Hırsız (0.37)
+`python arac/hirsiz.py <klasör>` pembe fonlu videolardan (`yuru, cal, yakala` .mp4; ham dosyalar depoda değil) `src/doku/hirsiz.webp` pişirir. `src/hirsiz.js`: adım hızı gerçek hızına bağlı, yavaşlayınca `cal`, yakalanınca `yakala` oynar (`kz.hirsizSon`); kaçış sahnesindeki sürü aynı kareleri kullanır. Çizim sırası 5,5: farın huzmesinin (5) üstünde olmalı, yoksa hayalet gibi solar. Kristalleri yeşil olduğu için fon yeşil değil pembe istenir.

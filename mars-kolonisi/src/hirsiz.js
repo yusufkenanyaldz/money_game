@@ -1,0 +1,27 @@
+// Hırsız: videodan pişmiş kareler (arac/hirsiz.py). Baş resimde yukarıda. Bir büyük kuş bakışı düzlem, bir de kaçıştaki sürü.
+import { Mesh, InstancedMesh, InstancedBufferAttribute, PlaneGeometry, MeshBasicMaterial, Texture, SRGBColorSpace, Vector2, DoubleSide } from 'three';
+import resim from './doku/hirsiz.webp'; import { HRS as A } from './doku/hirsiz.js'; import { kis, yak } from './ortak.js';
+const GEC = .16, KIV = 24, KAL = 1.5; // klip geçişi, kıvrılma hızı (kare/sn), kabukta bekleme (sn)
+export function hirsizKur(sc, boy = 2.05) {
+  const tx = new Texture(); tx.colorSpace = SRGBColorSpace; tx.anisotropy = 2; const im = new Image(), o = { hazir: 0, klip: '', kare: 0, son: null }; im.onload = () => { tx.image = im; tx.needsUpdate = true; o.hazir = 1; }; im.src = resim;
+  const bas = `vec4 goz(vec2 k){return texture2D(map,(k+clamp(vMapUv,.006,.994))/vec2(${A.sut}.,${A.sat}.));}\n`, kar = 'float sa=mix(a1.a,a2.a,ka);if(sa<.01)discard;diffuseColor.rgb*=mix(a1.rgb*a1.a,a2.rgb*a2.a,ka)/sa;diffuseColor.a*=sa;';
+  const yap = () => new MeshBasicMaterial({ map: tx, transparent: true, side: DoubleSide, depthWrite: false }), u = { k1: { value: new Vector2() }, k2: { value: new Vector2() }, ka: { value: 0 } }, mt = yap();
+  const golge = yap(), prog = p => { Object.assign(p.uniforms, u); p.fragmentShader = p.fragmentShader.replace('void main() {', 'uniform vec2 k1,k2;uniform float ka;' + bas + 'void main() {').replace('#include <map_fragment>', 'vec4 a1=goz(k1),a2=goz(k2);' + kar); }; mt.onBeforeCompile = golge.onBeforeCompile = prog; golge.color.set('#000');
+  const m = new Mesh(new PlaneGeometry(boy, boy), mt); m.renderOrder = 5.5; m.frustumCulled = false; m.visible = false; sc.add(m); // huzmenin üstünde, parıltıların altında
+  const gl = new Mesh(m.geometry, golge); gl.renderOrder = 5.4; gl.frustumCulled = false; gl.visible = false; sc.add(gl);
+  // sürü: her birinin adımı kendi evresinde
+  const N = 14, us = { hT: { value: 0 } }, ms = yap(), gs = new PlaneGeometry(boy, boy); gs.setAttribute('ev', new InstancedBufferAttribute(Float32Array.from({ length: N }, (_, i) => i * 5.3 % A.yuru[1]), 1)); ms.customProgramCacheKey = () => 'suru';
+  ms.onBeforeCompile = p => { Object.assign(p.uniforms, us); p.vertexShader = p.vertexShader.replace('void main() {', 'attribute float ev;varying float vE;void main() {vE=ev;'); p.fragmentShader = p.fragmentShader.replace('void main() {', 'varying float vE;uniform float hT;' + bas + `vec2 yr(float i){return vec2(mod(i,${A.sut}.),${A.sat - 1}.-floor(i/${A.sut}.));}\nvoid main() {`).replace('#include <map_fragment>', `float f=mod(hT+floor(vE+.5),${A.yuru[1]}.),i0=floor(f+.001),ka=f-i0;vec4 a1=goz(yr(i0)),a2=goz(yr(mod(i0+1.,${A.yuru[1]}.)));` + kar); };
+  const s = new InstancedMesh(gs, ms, N); s.renderOrder = 5.5; s.frustumCulled = false; s.count = 0; sc.add(s);
+  const yaz = (v, i) => v.set(i % A.sut, A.sat - 1 - (i / A.sut | 0)); let f = 0, sT = 0, gec = 0, sonK = 0, hz = 0, px = 0, py = 0, ac = 0, calT = 0, soluk = 1;
+  const kare = (ad, x, don) => { const [b, n] = A[ad]; x = don ? (x % n + n) % n : kis(x, 0, n - 1); const i = Math.floor(x), a = b + i, c = b + (don ? (i + 1) % n : Math.min(n - 1, i + 1)); if (ad !== o.klip) { gec = o.klip ? GEC : 0; o.klip = ad; } if (gec > 0) { const q = kis(1 - gec / GEC, 0, 1); yaz(u.k1.value, sonK); yaz(u.k2.value, a); u.ka.value = q * q * (3 - 2 * q); } else { yaz(u.k1.value, a); yaz(u.k2.value, c); u.ka.value = x - i; sonK = x - i < .5 ? a : c; } o.kare = a; };
+  Object.assign(o, { m, s, mt, suruT: us.hT,
+    // yakalandı (1) ya da kaçtı (0): sahnede kısa bir son hareketi kalır
+    bitir(yak_, x, y) { o.son = { y: yak_, t: 0, x, z: y }; },
+    ciz(dt, Y, isik, buyuk) { gec -= dt; m.visible = !!o.hazir && !!(Y || o.son); gl.visible = m.visible; if (!m.visible) { o.klip = ''; soluk = 0; return 0; }
+      if (Y) { if (!o.klip || o.son) { px = Y.x; py = Y.y; ac = Y.a || 0; hz = 1; o.son = null; soluk = 0; o.klip = ''; calT = 1.5; } const v = dt > 0 ? Math.min(4, Math.hypot(Y.x - px, Y.y - py) / dt) : 0; px = Y.x; py = Y.y; hz = yak(hz, v, 6, dt); soluk = yak(soluk, 1, 6, dt); const d = Math.atan2(Math.sin((Y.a || 0) - ac), Math.cos((Y.a || 0) - ac)); ac += d * Math.min(1, dt * 9); sT += dt;
+        calT -= dt; if (calT <= 0 && hz < 1.1) { calT = 3.2; o.cal = 0; } if (o.cal >= 0) { o.cal += dt * 26; kare('cal', o.cal); if (o.cal >= A.cal[1] - 1) o.cal = -1; } else { f += dt * (10 + hz * 30); kare('yuru', f, 1); }
+        m.position.set(Y.x, -Y.y, .62); m.rotation.z = ac + Math.PI + Math.sin(f * .45) * .06 * Math.min(1, hz); }
+      else { const e = o.son; e.t += dt; if (e.y) { kare('yakala', e.t * KIV); const c = A.yakala[1] / KIV; m.position.set(e.x + (e.t < .25 ? Math.sin(e.t * 90) * .05 : 0), -e.z, .62); soluk = kis((c + KAL - e.t) / .5, 0, 1); if (e.t > c + KAL) { o.son = null; m.visible = false; } } else { f += dt * 90; kare('yuru', f, 1); m.position.set(e.x + Math.sin(ac) * e.t * 4.5, -e.z - Math.cos(ac) * e.t * 4.5, .62); soluk = kis(1 - e.t / .7, 0, 1); if (e.t > .7) { o.son = null; m.visible = false; } } m.rotation.z = ac + Math.PI; }
+      m.scale.setScalar(buyuk ? 1.9 : 1); gl.position.set(m.position.x + .09, m.position.y - .13, m.position.z - .01); gl.rotation.z = m.rotation.z; gl.scale.setScalar(m.scale.x * 1.03); golge.opacity = soluk * .5; gl.visible = m.visible; mt.opacity = soluk; mt.color.setRGB(isik, isik * .94, isik * .88); return soluk; } }); o.cal = -1;
+  return o; }
