@@ -23,8 +23,12 @@ export const hal = (D, y) => sessiz(y) ? 4 : D.kuyu ? kuyuT(D.kuyu).h : katNo(y)
 export const METRE = 5.5, metreY = v => Math.round(v * METRE / 5) * 5; // iç derinlik birimi 10/hücre, ekranda 55 m/hücre: ilk halka 5.000 m
 export const kat3 = (D, y) => D.kuyu ? 3 : katNo(y), katAd = (D, y) => sessiz(y) ? `${D.kuyu + 1}. Halka` : D.kuyu ? kuyuT(D.kuyu).ad : !katNo(y) && D.et.kab || KATLAR[katNo(y)], derin = (D, y) => (Math.max(0, y - 1) + D.kuyu * (BOY - 1)) * 10, yukM = (D, i) => YUK[i].m + (i === 3 ? 0 : D.et.mk || 0);
 const zen = D => D.kuyu ? 1.5 ** D.kuyu : 1, car = (D, f) => f.map(v => Math.round(v * D.et.fi)), carK = (D, f) => car(D, f.map(v => v * zen(D)));
-export const yFiy = (D, i) => { const n = D.lv[i]; const m = i ? 1 : [1, 1.15, 1.6, 2.3, 3, 3.6][n] || 4.2; return car(D, [[70, 35, 50, 90, 110][i] * 1.95 ** n * (i || n < 3 ? m : m * .6), [n ? 45 * Math.min(m, 2) : 0, 25, 10, 0, 50][i] * 1.95 ** n, (n > 1 ? 45 * 1.9 ** (n - 2) : 0) + (i || n < 3 ? 0 : 70 * 1.95 ** n * m * .35), n > 3 ? 30 * 1.9 ** (n - 4) : 0]); };
-export const dFiy = (D, n) => D.kuyu ? carK(D, [2400, 0, 1200, 160].map(v => n ? v * (.5 + n * .4) : 0)) : car(D, [[0, 0, 0, 0], [180, 110, 0, 0], [600, 330, 350, 0], [1900, 700, 1200, 160]][n]), oFiy = (D, d) => carK(D, [[60, 30, 0, 0], [190, 110, 60, 0], [600, 320, 350, 0], [1800, 650, 1000, 120]][D.kuyu ? 3 : d.k]), lFiy = D => car(D, [10 * (D.et.lmb || 1), 0, 0, 0]);
+// kuyuda açılan seviyeler (YUK.m ve sonrası): toplam bedel KUYUB × KUYUA^adım, madenlere kuyunun verdiği oranda bölünür
+const KUYUB = [8000, 6000, 6300, 0, 6800], KUYUA = 1.26;
+export const yFiy = (D, i) => { const n = D.lv[i]; if (KUYUB[i] && n >= YUK[i].m) return car(D, kuyuB(KUYUB[i] * KUYUA ** (n - YUK[i].m))); const m = i ? 1 : [1, 1.15, 1.6, 2.3, 3, 3.6][n] || 4.2; return car(D, [[70, 35, 50, 90, 110][i] * 1.95 ** n * (i || n < 3 ? m : m * .6), [n ? 45 * Math.min(m, 2) : 0, 25, 10, 0, 50][i] * 1.95 ** n, (n > 1 ? 45 * 1.9 ** (n - 2) : 0) + (i || n < 3 ? 0 : 70 * 1.95 ** n * m * .35), n > 3 ? 30 * 1.9 ** (n - 4) : 0]); };
+// kuyunun gelir oranı (bot ölçümü): demir, buz, titanyum, kristal
+const KUYUO = [.32, .19, .4, .09], kuyuB = t => KUYUO.map(o => t * o);
+export const dFiy = (D, n) => D.kuyu ? carK(D, kuyuB(n ? 2600 * (.5 + n * .4) : 0)) : car(D, [[0, 0, 0, 0], [180, 110, 0, 0], [600, 330, 350, 0], [1900, 700, 1200, 160]][n]), oFiy = (D, d) => carK(D, [[60, 30, 0, 0], [190, 110, 60, 0], [600, 320, 350, 0], [1800, 650, 1000, 120], kuyuB(2600)][D.kuyu ? 4 : d.k]), lFiy = D => car(D, [10 * (D.et.lmb || 1), 0, 0, 0]);
 // Kazı gücü: ilk altı seviye ağır başlar, 6'dan sonra eski eğriyle aynıdır. esk: eski kayıt ya da sonraki gezegen, eski eğri
 export const kazHiz = (n, esk) => !esk && n < 6 ? [.55, .8, 1.12, 1.5, 1.98, 2.52][n] : 1 + .35 * n;
 const kis = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -34,7 +38,7 @@ function isit(D, dt, olay) { const kz = D.kaz && D.p < 1 && !(D.bek > 0), d = du
 export const etki0 = () => ({ esk: 0, isn: 0, hiz: 1, pil: 0, gor: 0, ver: [1, 1, 1, 1], lav: 1, din: 1, buz: 0, sog: 1, cag: 0, tar: 0, pus: 0, fi: 1, lam: 0, sol: 1, duy: 13, lmb: 1, can: 0, trt: 1, hrs: 0, sln: 0, st: 1 });
 const rng = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const ix = (x, y) => y * EN + x, ic = (x, y) => x >= 0 && x < EN && y >= 0 && y < BOY, katNo = y => BANT.filter(b => y > b + 1).length;
-export const odaFiy = (D, o, s = o.s) => carK(D, [[120, 60, 0, 0], [420, 160, 90, 0], [1300, 420, 520, 0], [3400, 900, 1500, 180]][kat3(D, o.y)].map(v => v * 1.9 ** s));
+export const odaFiy = (D, o, s = o.s) => carK(D, [[120, 60, 0, 0], [420, 160, 90, 0], [1300, 420, 520, 0], [3400, 900, 1500, 180], kuyuB(4600)][D.kuyu ? 4 : kat3(D, o.y)].map(v => v * 1.9 ** s));
 export const yapi = (D, t, k) => D.oda.find(o => o.t === t && o.yol && katNo(o.y) === k)?.s || 0, seraT = D => D.oda.reduce((a, o) => a + (o.t === 2 && o.yol ? o.s : 0), 0), odaYan = D => D.p < 1 ? null : D.oda.find(o => Math.hypot(o.x - D.x, o.y - D.y) < 1.5) || null, odaDolu = (D, o, t) => D.oda.some(q => q !== o && q.t === t && katNo(q.y) === katNo(o.y));
 const odaAc = (D, x, y) => { if (!D.oda.some(o => Math.hypot(o.x - x, o.y - y) < 3.2)) D.oda.push({ x, y, t: -1, s: 0, yol: null }); };
 export function odaKur(D, t, olay) { const o = odaYan(D); if (!o || !YAPI[t] || o.s >= YAPM || (o.t >= 0 ? o.t !== t : odaDolu(D, o, t)) || !yeter(D, odaFiy(D, o))) return false; ode(D, odaFiy(D, o)); o.t = t; o.s++; D.kirli = 1; acildi(D, () => { }); olay('yapi', o); return true; }
