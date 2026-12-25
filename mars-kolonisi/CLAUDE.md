@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 20, 0.20.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 21, 0.21.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -133,3 +133,10 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - `S.say.kr0..3` = kurtarıldığı gezegen + 1 (bütün gezegenlerde geçerli), `kg0..3` yapısı üste gösterildi. Etkiler `madenEt` içinde: Mirel pil %8, Tovan lamba bedeli ve ışığı, Sefa haritada işaret, Osk pil bitince üçte bir düşüş (`et.can`).
 - Üsteki yer, boy ve kamera `KYER` dizisinde. Yeni yapı varsayılan bakışta görünmeli, kamerasının önünü vinç ya da çan kulesi kapatmamalı.
 - Testler: `test/kayip.test.mjs`, `test/kayip.cjs`.
+
+## Siyaset (`src/siyaset.js`)
+- 18 teklif (`ELC`), güven basamakları (30, 60, 80), ipuçları ve siparişler burada; figürler, izler ve avlular `src/elci.js`. İlk altı olayın (`IZLI`) üste kendi izi var, sonrakiler gücün avlusuna bir parça ekler (`AVLU`, en çok dört).
+- `olay(S, i)` önceki seçimi hatırlayan sözü verir (`eski`). 1000 ve üstü sıra sipariştir; aynı sayı hep aynı siparişi üretir, sonu yoktur. Ödeme çarpanı `S.say.elK` elçi gelince sabitlenir ki ekranda yazan ile alınan aynı olsun.
+- İpucu: cevap verilince `iq{i}`, bulununca `ik{i}`; yeri `D.kn` (kayıtta `kn`), haritada hep işaretli. Aynı anda bir tane.
+- Süreli etkiler `kulK/hrsK/slnK/satK`, `S.kazi` sayar ve gezegene özeldir (`SALAN`). Fayda çarpanları `etkile` ile `D.et` içine girer (`trt`, `st`, `hrs`, `sln`).
+- Metinler düz olmalı; cevapsız soru bırakılmaz. Testler: `test/siyaset.test.mjs`, `test/siyaset.cjs`, `test/elci.cjs`.

@@ -163,3 +163,10 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 - Dört kişi: Mirel (fırın), Tovan (lamba atölyesi), Sefa (harita masası), Osk (çan kulesi). Sözler düz üslupla yeniden yazıldı.
 - Fikir dosyasından farkı: pil +5 yerine %8 (yüksek seviyede de hissedilsin), büyük sepette kişi beş yerine sepetin dörtte birini tutuyor.
 - Sonraki: Seçimin geri dönsün (elçi güveni işe yarasın, kalan elçi olayları).
+
+## Paket C, ikinci yarı: Seçimin geri dönsün yapıldı (0.21)
+- Güven 30, 60 ve 80'de işe yarıyor; o gücün adamı madende durakta bekliyor.
+- 12 yeni teklif eklendi (toplam 18), hepsi önceki bir seçimi ya da kurtarılan kişiyi hatırlıyor. Öykü dosyasındaki 30 olaydan 12'si daha duruyor; kalanlar bilmece gibi olduğu için alınmadı.
+- Eski "açık sorular" kalktı, yerine madende bulunan ipuçları geldi.
+- Teklifler bitince üç güç sırayla sipariş veriyor, sonu yok.
+- Paketler (A, B, C) tamam. Sonraki: kullanıcının 1, 2 ve 5. fikirleri (zor başlangıç, matkap ve roket seviyeleri, ısınma) tek denge işi olarak.
