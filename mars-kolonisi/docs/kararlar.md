@@ -144,6 +144,7 @@ Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" ka
 3. **Astronotla gezme:** Gezegene inip içeride astronotla dolaşmak. Kullanıcı "çok ilerisi" dedi, unutulmasın.
 4. **Açılış hikâye animasyonu:** Gemini'ye yaptırılacak. A'daki oynanan açılışın önüne gelir, atlanabilir olmalı.
 5. **Matkap ısınsın:** Uzun ve sert kazınca ısınıp yavaşlasın, soğuyunca toparlansın. (1 ve 2 ile aynı denge işinde ele alınmalı; Kırağı'daki "ısını koru" kuralıyla çakışmamalı.)
+6. **Çevrim içi birlikte kazma (çok ileride, Play Store'a çıkarsa):** arkadaş roketiyle oyuncunun gezegenine gelir, kendi matkabını getirir, ikisi yeraltını aynı anda kazar. Seviyeye bağlı olacak: herkes herkese yardım edemez.
 
 Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 
@@ -156,3 +157,4 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 - "Mesajı gönderen sensin" metinleri kaldırıldı, Mars adı Veyra oldu (0.19, kullanıcı onayladı).
 - **Metin üslubu:** kullanıcı bilmece gibi, gizemli cümleleri saçma buldu. Metinler kısa, düz ve ne dediği belli olmalı. Gizemi yalnız elçiler ve yeraltı izleri taşır.
 - Phobos, Deimos ve Jüpiter adları uçuş gününde değişecek.
+- Kullanıcı 0.19'u deneyip dönecek; bu sırada Paket C'nin Kayıp Madenciler kısmına geçilmesini istedi.
