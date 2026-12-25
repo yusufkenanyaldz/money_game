@@ -77,3 +77,11 @@ Sıra: 1 başlangıç ve ilk kazılar (yapıldı), 2 üs ve ilk fırlatış, 3 d
 - Düzeltildi: ilk inişten 55 demirle dönülüyor, en ucuz matkap yükseltmesi 60'tı. Pil 35 demir + 25 buz, Sepet 50 + 10, Otomatik matkap 110 + 50 oldu. Buz da harcanıyor, iki maden birden gerektiği için seçim oluyor. Bot: 84 → 80 dakika, ilk 3 dakikada 5 → 7 alım.
 - Düzeltildi: buz çiçeğe benziyordu; haritada etiketler üst üste biniyordu ve damarın madeni yazmıyordu; mavi ışıkların mağara olduğu anlatılmıyordu; lamba yokken "lamba koy" deniyordu; pil çubuğu yazılarla hizasızdı.
 - Açık: ilk 5 dakikada buz hâlâ fazla birikiyor (6. güne). Karanlık alanlar ekranın büyük kısmını boş bırakıyor.
+
+### Tur 2: üs ve ilk fırlatış
+- Düzeltildi: kalkış yeri üsten kopuktu. Artık aynı arazi, aynı rampa ve arkada oyuncunun şehri var (`ucus.js`, `zem`). Ateşlemede yer dumanı, sarsıntı, titreşim ve ortada büyük geri sayım eklendi. Yerin rengi gezegene uyuyor.
+- Düzeltildi: roketin dört parçası tamamlanınca oyun susuyordu. "Roketin hazır" çıkıyor, Fırlat düğmesi ilk uçuşa kadar parlıyor.
+- Düzeltildi: ilk elçi üsse ilk çıkışta, roket kurulmadan geliyordu. İlk uçuştan sonra geliyor.
+- Düzeltildi: üsse ilk çıkış geceye denk geliyordu. Gün 200 → 300 saniye, oyun gündüz başlıyor.
+- Düzeltildi: uzaydan gezegen düz bir topa benziyordu; ilk kademe ayrılması önceden anlatılmıyordu; kurulabilir yer "Yeni bina" diye duyuruluyordu.
+- Açık: ilk uçuş yaklaşık 14 saniye. Rampa 2 (800 demir, 400 buz, 250 titanyum) ilk uçuştan sonra uzak bir sıçrama (6. güne).
