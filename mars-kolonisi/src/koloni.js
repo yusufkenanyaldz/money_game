@@ -1,6 +1,6 @@
 // Gezegenler arası bağ: her gezegen kendi üssünü, madenini ve kasasını saklar. S etkin olandır, ötekiler S.dny içinde park eder.
 // Veyra (n = 0) ana şehirdir. Oyuncu başka yerdeyken koloniler yarı hızda çalışır ve madeni ana şehrin kasasına yollar.
-export const ALAN = ['m', 'sv', 'hz', 'md', 'ky', 'ak', 'depo', 'hava', 'varis', 'rekor', 'enD', 'kazi', 'ucus', 'son'], SALAN = ['mah', 'kulK', 'hrsK', 'slnK', 'satK'], HIZ = .5, UST = 9e8;
+export const ALAN = ['m', 'sv', 'hz', 'md', 'ky', 'ak', 'depo', 'hava', 'varis', 'rekor', 'enD', 'kazi', 'ucus', 'son'], SALAN = ['mah', 'uzk', 'kulK', 'hrsK', 'slnK', 'satK'], HIZ = .5, UST = 9e8;
 const kop = v => v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
 export const enUzak = S => Math.max(S.nesil, ...S.dny.map(d => d.n));
 // kapının ardında yeni bir gezegen var mı: en uzaktaki dünyanın kapısına ulaşılmış olmalı

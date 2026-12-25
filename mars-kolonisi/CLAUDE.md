@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 30, 0.30.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 31, 0.31.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -157,3 +157,6 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 Otomatik matkap kurulunca hat hemen bağlanmaz: `rayPlan` HER ZAMAN en kısa yolu çizer, üstündeki kayayı oyuncu temizler; eşit uzunlukta açık tüneli seçer, taş uydurmaz (kullanıcı kuralı), `rayDose` saniyede 1,4 hücre döşer. Önü kapalıysa `d.tik=1`, `rayTik` olayı ve "Ray yolu kapalı" iğnesi gelir; maden `d.ham`da en çok 90 saniyelik birikir. Bitince `d.pl` silinir, `d.yol` olur. Planı olmayan (eski kayıttaki) hatlar eskisi gibi çalışır. Test: `test/ray.cjs`, `test/maden.test.mjs`.
 
 Oyun her açılışta logoyla başlar (`girisBasla`); testte `#testg`.
+
+## Uçuş durakları ve kapının ötesi (0.31)
+Ekranda Phobos = Orsa, Deimos = Delva, Jüpiter = Tarmun; kodda ve dosyalarda eski adlar durur. Kapıdan sonra hedefler `uzak(n)` (ucus.js) ile sonsuza gider: m = 9000 × 1,45^n, her biri dünya başına bir kez kristal verir (`S.say.uzk`, `SALAN`). Sıradaki hedefi `sirada()` verir, `HED[S.varis]` boş olabilir. Test: `test/uzak.cjs`.
