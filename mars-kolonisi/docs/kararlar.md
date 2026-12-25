@@ -198,4 +198,5 @@ Sıra: 1) ilk 10 dakika ✅ 0.28, 2) orta maden ve raylar ✅ 0.29, 3) üs ve el
 - 0.31: kapıdan sonra uçuşun hedefi yoktu; artık sonsuz gezegen dizisi var, her biri bir kez kristal verir. Adlar: Phobos → Orsa, Deimos → Delva, Jüpiter → Tarmun. Fikir (sorulmadı): Delva'ya sondaj deliği durağı.
 - 0.32: kuyuda seviye fiyatı 1,95 kat büyüyor, maden 1,5 kat değerleniyordu; matkap beş bölüm 6'da kalıyordu. Fiyat 1,26 kat büyür, dört madene bölünür. Fikir: altı yerin hepsi ilk bölümde görülüyor; ileriki bölümlere yeni yerler.
 - 0.32: taş ve toprak kırılma sesleri kullanıcının yeni kayıtlarıyla değişti; toprak daha gür ve uzun olduğu için `TOP` düzeyi kısıldı.
-- 0.33: kuyuya altı yeni yer (göl, eski istasyon, durmuş çark, yıldız odası, dikili taşlar, uyuyan dev); 2-7. bölümler birer tane açar. Eskiden açılmış bölümler değişmez. Bekleyen: kullanıcı demir sesini cızırtılı buldu, Gemini'den ASMR demir gelecek.
+- 0.33: kuyuya altı yeni yer (göl, eski istasyon, durmuş çark, yıldız odası, dikili taşlar, uyuyan dev); 2-7. bölümler birer tane açar. Eskiden açılmış bölümler değişmez.
+- 0.34: demir sesi kullanıcının yeni kaydıyla değişti (eskisi cızırtılıydı).
