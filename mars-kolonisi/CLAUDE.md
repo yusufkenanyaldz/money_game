@@ -63,7 +63,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 22, 0.22.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 23, 0.23.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -145,3 +145,8 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - `kazHiz(n, esk)`: yeni oyuncu ağır başlar (%55), 6. seviyeden sonra eski eğriyle aynıdır. `S.say.esk` (0.22 öncesi kayıt) ve sonraki gezegenler eski eğriyi kullanır; kimse güç kaybetmez.
 - Isı `D.sic` (0-100), `D.kzg` kızgın. Sert taş hızlı ısıtır; durmak hızlı, tünel yavaş, buz kırmak anında soğutur. 100'de kazı hızı `KIZ`, `SOGU`'da biter. İlk iki inişte, açılışta ve kaçışta kapalı (`et.isn`). Kırağı'da sıcak matkap donmayı yavaşlatır.
 - Görünüş (`src/araclar.js`): her 3 seviyede yeni araç (`kad`), arada parça (`n % 3`), renk `boya(n)`. Tavan yok. Roket seviyesi `rokPuan(sv, say)`, usta seviyeler dahil.
+
+## Açılış filmi
+- `src/film/acilis.webm` (VP9+Opus, 22 sn, beş Gemini sahnesi) `arac/film.sh` ile kurulur; ham videolar depoda yoktur. Yazılar videoda değil `src/film.js` `YAZI`'dadır.
+- Sıra: dokunuş (`acl.hal` 0) → film (0.5) → üç vuruş (1). İlk Geç filmi, ikincisi açılışı geçer. Açılamazsa ya da 4-6 sn takılırsa kendiliğinden geçer. Film sürerken 3B çizilmez.
+- Testlerde `window.__filmsiz = 1` filmi atlatır; film testi `test/film.cjs`.

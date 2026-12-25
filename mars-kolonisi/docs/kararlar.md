@@ -176,3 +176,6 @@ Kullanıcı aklına geldikçe yazacak: buraya ekle, sırası gelince yapılır.
 - Her seviyede matkap değişiyor: üç seviyede bir yeni araç, arada yeni parça. Roket aynı.
 - Matkap ısınıyor. Dikkatli oynayan çok az vakit kaybeder, güçlü matkap zor ısınır.
 - Kalan fikirler: 4 (açılış hikâye animasyonu), 3 ve 6 (çok ileride).
+
+## Açılış hikâye filmi yapıldı (0.23) (4. fikir)
+- Beş sahne, 22 saniye: gezegen, yankı taşı, üç güç, eski ocak, iniş. Sonunda ışıklar söner, üç vuruş gelir. Menü → Açılışı izle ile yeniden izlenir.
