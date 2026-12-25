@@ -23,7 +23,7 @@ export const hal = (D, y) => sessiz(y) ? 4 : D.kuyu ? kuyuT(D.kuyu).h : katNo(y)
 export const METRE = 5.5, metreY = v => Math.round(v * METRE / 5) * 5; // iç derinlik birimi 10/hücre, ekranda 55 m/hücre: ilk halka 5.000 m
 export const kat3 = (D, y) => D.kuyu ? 3 : katNo(y), katAd = (D, y) => sessiz(y) ? `${D.kuyu + 1}. Halka` : D.kuyu ? kuyuT(D.kuyu).ad : KATLAR[katNo(y)], derin = (D, y) => (Math.max(0, y - 1) + D.kuyu * (BOY - 1)) * 10, yukM = (D, i) => YUK[i].m + (i === 3 ? 0 : D.et.mk || 0);
 const zen = D => D.kuyu ? 1.5 ** D.kuyu : 1, car = (D, f) => f.map(v => Math.round(v * D.et.fi)), carK = (D, f) => car(D, f.map(v => v * zen(D)));
-export const yFiy = (D, i) => { const n = D.lv[i]; return car(D, [[70, 60, 60, 90, 150][i] * 1.95 ** n, 0, n > 1 ? 45 * 1.9 ** (n - 2) : 0, n > 3 ? 30 * 1.9 ** (n - 4) : 0]); };
+export const yFiy = (D, i) => { const n = D.lv[i]; return car(D, [[70, 35, 50, 90, 110][i] * 1.95 ** n, [0, 25, 10, 0, 50][i] * 1.95 ** n, n > 1 ? 45 * 1.9 ** (n - 2) : 0, n > 3 ? 30 * 1.9 ** (n - 4) : 0]); };
 export const dFiy = (D, n) => D.kuyu ? carK(D, [2400, 0, 1200, 160].map(v => n ? v * (.5 + n * .4) : 0)) : car(D, [[0, 0, 0, 0], [250, 0, 0, 0], [800, 0, 350, 0], [2400, 0, 1200, 160]][n]), oFiy = (D, d) => carK(D, [[80, 0, 0, 0], [260, 0, 60, 0], [800, 0, 350, 0], [2200, 0, 1000, 120]][D.kuyu ? 3 : d.k]), lFiy = D => car(D, [10, 0, 0, 0]);
 export const etki0 = () => ({ hiz: 1, pil: 0, gor: 0, ver: [1, 1, 1, 1], lav: 1, din: 1, buz: 0, sog: 1, cag: 0, tar: 0, pus: 0, fi: 1, lam: 0, sol: 1, duy: 13 });
 const rng = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

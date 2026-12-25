@@ -68,3 +68,12 @@ Dosya eski, tur tur kazılan sürüme göre yazılmış. Öneriler, henüz uygul
 - Güvenin şimdilik oyuna etkisi yok, yalnız birikiyor ve şehir panelinde görünüyor. Kalan olaylarda işe yarayacak.
 - Dosyadan sapma: Bacalı Ev'in ikinci yeri pazarın yanı değil yol kenarı (mahalle yamacında yer yoktu).
 - Bekleyen: kalan 24 olay.
+
+## Oynayarak eksik bulma turları
+Kullanıcı isteği: her seferinde oyunun bir kısmı oynanır, eksikler çıkarılır (grafik, mekanik, mantık, hız).
+Sıra: 1 başlangıç ve ilk kazılar (yapıldı), 2 üs ve ilk fırlatış, 3 derin katmanlar ve canlılar, 4 duraklar ve uçuşun sonu, 5 Dipsiz Kuyu ve yeni gezegen.
+
+### Tur 1: başlangıç ve ilk 5 dakika
+- Düzeltildi: ilk inişten 55 demirle dönülüyor, en ucuz matkap yükseltmesi 60'tı. Pil 35 demir + 25 buz, Sepet 50 + 10, Otomatik matkap 110 + 50 oldu. Buz da harcanıyor, iki maden birden gerektiği için seçim oluyor. Bot: 84 → 80 dakika, ilk 3 dakikada 5 → 7 alım.
+- Düzeltildi: buz çiçeğe benziyordu; haritada etiketler üst üste biniyordu ve damarın madeni yazmıyordu; mavi ışıkların mağara olduğu anlatılmıyordu; lamba yokken "lamba koy" deniyordu; pil çubuğu yazılarla hizasızdı.
+- Açık: ilk 5 dakikada buz hâlâ fazla birikiyor (6. güne). Karanlık alanlar ekranın büyük kısmını boş bırakıyor.
