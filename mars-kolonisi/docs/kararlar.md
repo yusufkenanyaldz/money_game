@@ -107,3 +107,8 @@ Kullanıcı her şeyi en üst seviyeye çıkarıp "bitti" dedi; bu "sonu yok" ka
 - Temas yerinde kıvılcım çizgileri ve toz; kırılınca iri parçalar; kazılmış tünelin tabanında kalıcı moloz.
 - Isı parlaması kısık tutulur: ilk denemede kaynak makinesi gibi patlayıp çatlakları örtüyordu.
 - "Normal" grafikte çatlak ve ısı kapalı, moloz ve parçalar açık.
+
+### Kırılma sesleri
+- `src/kirik.js`: 16 madde sesi hesapla üretilir (dosya yok). Kazarken aynı maddenin ufalanması, kırılınca tam sesi çalar. Her birinin 3 çeşidi var, perde de hafif oynar.
+- Madene inince sesler azar azar hazırlanır; ilk vuruşta takılma olmaz.
+- `test/kirik.test.mjs` seslerin temiz ve birbirinden farklı olduğunu ölçer. Kulakla denetim kullanıcıda.
