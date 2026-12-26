@@ -211,3 +211,4 @@ Sıra: 1) ilk 10 dakika ✅ 0.28, 2) orta maden ve raylar ✅ 0.29, 3) üs ve el
 
 - 0.40 oynama turlarında bulunanlar: üs kamerası bazı açılarda tepenin içine giriyordu (eski hata), koşu/yürüyüş arası karışık kalıyordu, tezgâhların dokunma alanı küçüktü. Hepsi düzeldi, testleri var. Kullanılmayan videolar (zıplama, yerden alma, yandan ve önden yürüyüş/koşu) 2. adım (üste küçük işler) için bekliyor.
 - 0.41: astronot durunca adım ortasında donuyordu (duruş yürüyüş karesinden alınmıştı). Artık adımını tamamlayıp gerçek duruşa geçiyor; geçişler solma yerine üretilmiş ara kareler.
+- Astronotun çantası her videoda başka çıkmıştı (hepsi yandan resimle başlıyordu). Kullanıcı sırttan başlangıç resmiyle yeni videolar yaptırıyor: yürüme+durma, koşma+durma, göğe bakma. Kalkış ve duruş kareleri de o videolardan alınacak, üretilmiş ara kare kullanılmayacak. Yedek yol: arac/canta.py.
