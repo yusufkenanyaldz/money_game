@@ -65,7 +65,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 38, 0.38.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 39, 0.39.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -169,3 +169,6 @@ Ekranda Phobos = Orsa, Deimos = Delva, Jüpiter = Tarmun; kodda ve dosyalarda es
 
 ## Menüler (0.38)
 Bütün pencereler `sablon.html` sonundaki ortak levha kuralını kullanır (perçin, ışık, gölge); yeni pencere eklenince seçicisi oraya yazılır. Simge: `sim('ad')` → `#s-ad` sembolü. Açma-kapama ayarı `.anh` (role=switch) ile yapılır, 'Kapat' yazan düğmeyle değil. Turuncu dolu düğme ekranda tek olmalı.
+
+## Solucan ve ışıldak (0.39)
+`python arac/canli.py <klasör>` yeşil fonlu `saldir, carp` ve siyah fonlu `uc, buldu` videolarından (ham dosyalar depoda değil) `solucan.webp`, `isildak.webp` pişirir. `src/canlilar.js`: solucan `yer(d)` ile verilen yol boyunca bükülen bir şerit (kaçış sahnesi de bunu kullanır), ışıldak ekran karışımıyla çizilir ve başı hedefine bakar. Son hareketler `kz.canliSon(k, bit, Y)` ile başlar.

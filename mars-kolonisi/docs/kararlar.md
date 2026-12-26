@@ -203,4 +203,5 @@ Sıra: 1) ilk 10 dakika ✅ 0.28, 2) orta maden ve raylar ✅ 0.29, 3) üs ve el
 - 0.35: Uygulama simgesi açılış logosunun amblemi (`android/icon.py`). Delva durağı: halatla iniş, basılı tut fren, 8 kapak, 3 kristal; sonunda delik devam eder, dibi gösterilmez. Sırada Gemini'den gelecek üç ses var: `gol`, `cark`, `dev`; sonra menüler ve 2.-3. gezegen dengesi.
 - 0.36: Göl, çark ve devin kendi sesi var (kullanıcının Gemini kayıtları); dev uyurken nefesi duyulur. Sırada: hırsıza animasyon (resim + `yuru`, `cal`, `yakala` videoları, pembe fon #FF00FF), menüler, 2.-3. gezegen dengesi.
 - 0.37: Hırsız artık kullanıcının Gemini videolarından gerçek görünümlü yaratık (yürür, maden koparır, yakalanınca kabuğuna çekilir). İstenirse aynı yöntemle ışıldak ve solucan yapılır. Sırada menüler ve 2.-3. gezegen dengesi.
-- 0.38: Menüler elden geçti (simgeler, anahtarlar, ortak levha). Solucan ve ışıldak videoları kullanıcıdan bekleniyor.
+- 0.38: Menüler elden geçti (simgeler, anahtarlar, ortak levha). 
+- 0.39: Solucan ve ışıldak da kullanıcının videolarından gerçek görünümlü oldu. Sırada 2. ve 3. gezegen dengesi.
