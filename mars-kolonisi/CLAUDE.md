@@ -65,7 +65,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 43, 0.43.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 44, 0.44.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -178,4 +178,5 @@ Bütün pencereler `sablon.html` sonundaki ortak levha kuralını kullanır (per
 `src/gezi.js`: yürüme, çarpma, arkadan kamera; elçiler gibi yumuşak engellerin (4. alan) içinden kamera geçer. `us.gezi(1)` engel listesini o anki üsse göre kurar (`engeller`), `us.gzYakin()` yanına varılan işi söyler (`isler`): kazi, rampa, kapi, elci, kisi0-3. Yeni bina eklenince ikisine de yazılır. Dokunma ve düğmeler `oyun.js`te `gzi` ile: alt yarı yürütür, üst yarı ya da ikinci parmak baktırır. Göğün iki ayı (Orsa sabit, Delva gezer) `us.js` gök gölgelendiricisindeki `ay()`. Müzik `PARCA.gezinti` (`arac/ses.py <ham> gezinti`). Test: `gezi.cjs`.
 - **Resim olduğunu belli etme:** tepeden bakış `EGIM` ile sınırlı, levha kameraya doğru yatar (`egil`), derinliği `m2` ayrıca yazar (yoksa arkadaki ışıklar üstüne taşar), kamera dönünce kare aynı anda döner.
 - **Küçük işler (`src/isler.js`):** arıza (vana: basılı tut, yeşilde bırak; ibre: yeşildeyken vur) ve göktaşı. Ceza yok, bozuk makine çalışmaya devam eder. Onarım bir sonraki sepete fayda verir (`isEtki`). Yeni makine `ARIZA` listesine yazılır. `S.say.ar*`, `gt*` gezegene özeldir (`SALAN`). Onarma ve yerden alma videoları gelince `gz.is` sırasında oynatılacak. Testler: `isler.test.mjs`, `isler.cjs`.
+- **Gökyüzü (0.44, `us.js` `gokU`):** gece kuzey ışıkları (`perde`, renkleri gezegene göre `PERDE`), titreyen yıldızlar, kayan yıldız (`kyAdim`), her üç gecenin birinde yıldız yağmuru (`yagmurVar`); gündüz sürüklenen bulut. Fırtına (`fi`) kapatır. Gök en son çizilir (`renderOrder 1`), önü kapalı yer hesaplanmaz; yeni katman ekleyince kare süresini kıyasla. Test: `gokyuzu.cjs`.
 - **Üs kamerası:** `us.js` içindeki `kalk`, kamera ile üs arasındaki tepelerin üstünden baktırır; `test/sehir.cjs` 24 açıyı dener. Gezintide içinden geçilmeyecek yeni sabit eşya `KATI` listesine yazılır; `test/katilar.js` atlananı bulur.
