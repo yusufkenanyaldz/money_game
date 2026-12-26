@@ -65,7 +65,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 37, 0.37.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 38, 0.38.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -166,3 +166,6 @@ Ekranda Phobos = Orsa, Deimos = Delva, Jüpiter = Tarmun; kodda ve dosyalarda es
 
 ## Hırsız (0.37)
 `python arac/hirsiz.py <klasör>` pembe fonlu videolardan (`yuru, cal, yakala` .mp4; ham dosyalar depoda değil) `src/doku/hirsiz.webp` pişirir. `src/hirsiz.js`: adım hızı gerçek hızına bağlı, yavaşlayınca `cal`, yakalanınca `yakala` oynar (`kz.hirsizSon`); kaçış sahnesindeki sürü aynı kareleri kullanır. Çizim sırası 5,5: farın huzmesinin (5) üstünde olmalı, yoksa hayalet gibi solar. Kristalleri yeşil olduğu için fon yeşil değil pembe istenir.
+
+## Menüler (0.38)
+Bütün pencereler `sablon.html` sonundaki ortak levha kuralını kullanır (perçin, ışık, gölge); yeni pencere eklenince seçicisi oraya yazılır. Simge: `sim('ad')` → `#s-ad` sembolü. Açma-kapama ayarı `.anh` (role=switch) ile yapılır, 'Kapat' yazan düğmeyle değil. Turuncu dolu düğme ekranda tek olmalı.
