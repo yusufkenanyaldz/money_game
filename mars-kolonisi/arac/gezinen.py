@@ -6,6 +6,7 @@ from scipy.ndimage import label, binary_dilation, distance_transform_edt, gaussi
 from PIL import Image
 HAM, CIK = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'doku'); W, H = 720, 952
 BOY, HW, HH, AY, SUT = 360, 236, 384, 376, 17; AX = HW // 2
+# don'un 62-86. kareleri sık örneklenir: videoda dönüş orada hızlanıyor
 # ad: (ilk kare, son kare, kat, döngü mü, adım). Kat 2: ara kareler hareket tahminiyle üretilir (48 kare/sn)
 KLIP = { 'yuru': ('arka-yuru', 123, 154, 2, 1, 1), 'kos': ('arka-kos', 115, 137, 2, 1, 1), 'don': ('don', 8, 180, 1, 0, 2), 'selam': ('selam', 48, 104, 1, 0, 2) }
 def oku(ad, kat, a, b): # videonun üstü altı siyah bantlı: kesilir
@@ -22,9 +23,15 @@ def buk(p, q, w): # iki kare arası: her parça kendi yolunda yürütülür, kop
     al = lambda z, u: cv2.remap(z, xx - u[..., 0], yy - u[..., 1], cv2.INTER_LINEAR); A, B = al(P, f * w), al(Q, g * (1 - w)); h = np.clip(w * 3 - 1, 0, 1); return son(A * (1 - h) + B * h)
 def olcu(m): # kafanın ortası, tepesi, ayak altı
     y, x = np.where(m); t, d = y.min(), y.max() + 1; q = x[y < t + (d - t) * .13]; return (q.min() + q.max()) / 2, t, d
+# duruştan adıma ve el siperine geçiş: gerçek duruş (don 34) ile hedef kare arasındaki hareket üretilir, resimler üst üste solmaz
+def gecis(p, q, n):
+    P, Q = on(p.astype('f4')), on(q.astype('f4')); gri = lambda z: np.clip(z[..., :3].mean(-1) * .75 + z[..., 3] * .25, 0, 255).astype('u1'); d = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); d.setFinestScale(0); a, b = gri(P), gri(Q); f, g = [cv2.GaussianBlur(z, (0, 0), 5) for z in (d.calc(a, b, None), d.calc(b, a, None))]; al = lambda z, u: cv2.remap(z, xx - u[..., 0], yy - u[..., 1], cv2.INTER_LINEAR); R = []
+    for j in range(n):
+        v = j / (n - 1); h = np.clip(v * 2 - .5, 0, 1); R.append(np.clip(son(al(P, f * v) * (1 - h) + al(Q, g * (1 - v)) * h), 0, 255).round().astype('u1'))
+    R[0], R[-1] = p, q; return R
 G, D, hedef = [], {}, None
 for ad, (dos, a, b, kat, dongu, adim) in KLIP.items():
-    a0 = max(0, a - 3); V = oku(dos, kat, a0, min(192, b + 9)); n0 = (a - a0) * kat; ek = 8 if dongu else 0; L = list(range(n0, n0 + (b - a) * kat + ek, adim)); print(ad, len(V), 'kare', L[0], L[-1]); L = [min(i, len(V) - 1) for i in L]
+    a0 = max(0, a - 3); V = oku(dos, kat, a0, min(192, b + 9)); n0 = (a - a0) * kat; ek = 8 if dongu else 0; L = list(range(n0, n0 + (b - a) * kat + ek, adim)); L = L[:62] + list(range(L[62], L[74])) + L[74:] if ad == 'don' else L; print(ad, len(V), 'kare', L[0], L[-1]); L = [min(i, len(V) - 1) for i in L]
     with ThreadPoolExecutor(4) as h: P = list(h.map(lambda i: ayir(V[i]), L))
     O = np.array([olcu(p[2]) for p in P], 'f8'); n = len(L) - ek; boy = np.percentile(O[:, 2], 85) - np.median(O[:, 1]); s = BOY / boy
     x = gaussian_filter1d(O[:, 0], 1.2, mode='nearest'); tp = O[:, 1]; k = (tp[n + ek - 1] - tp[ek - 1]) / n if dongu else 0; y = np.percentile(O[:, 2], 85) + (np.arange(len(L)) - len(L) / 2) * k # kayma giderilir, adımın iniş çıkışı kalır
@@ -42,7 +49,12 @@ for ad, (dos, a, b, kat, dongu, adim) in KLIP.items():
     if ad == 'yuru': yr = R
     if ad == 'kos': # koşu, yürüyüşle aynı adım evresinden başlasın: bacak biçimi en çok uyan kayma
         bc = lambda q: (np.array([q[int(i * len(q) / 32)][230:, :, 3] for i in range(32)]) > 128).astype('f4'); ya, ka = bc(yr), bc(R); u = [float(np.abs(ya - np.roll(ka, -j, 0)).mean()) for j in range(32)]; j = int(np.argmin(u)); kay = round(j * len(R) / 32); print('  evre', j, np.round(u, 3).tolist()); R = R[kay:] + R[:kay]
-    D[ad] = [len(G), len(R)]; G += [np.clip(r, 0, 255).round().astype('u1') for r in R]
+    R = [np.clip(r, 0, 255).round().astype('u1') for r in R]
+    if ad == 'don': R = R[:68] + [z for i in range(68, 77) for z in (R[i], gecis(R[i], R[i + 1], 3)[1])] + R[77:] # en hızlı yere birer ara kare
+    D[ad] = [len(G), len(R)]; G += R
+dur = G[D['don'][0] + 34]
+for ad, q, n in (('gec0', G[D['yuru'][0] + 12], 14), ('gec1', G[D['yuru'][0] + 43], 14), ('gec2', G[D['selam'][0]], 10)): D[ad] = [len(G), n]; G += gecis(dur, q, n)
+for ad, a, b in (('gec3', 16, 66), ('gec4', 103, 103)): D[ad] = [len(G), 10]; G += gecis(G[D['don'][0] + a], G[D['don'][0] + b][:, ::-1].copy(), 10) # yan ve ön: aynalanan yarıya bağlanır (açıları gezinen.js kareYon'da)
 sat = -(-len(G) // SUT); A = np.zeros((sat * HH, SUT * HW, 4), 'u1')
 for i, g in enumerate(G): y, x = i // SUT * HH, i % SUT * HW; A[y:y + HH, x:x + HW] = g
 Image.fromarray(A, 'RGBA').save(f'{CIK}/gezinen.webp', quality=84, alpha_quality=92, method=4, exact=True)
