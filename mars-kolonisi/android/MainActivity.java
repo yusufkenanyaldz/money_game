@@ -29,6 +29,16 @@ public class MainActivity extends Activity {
         titresim = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         pano = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        /* görüntü kamera deliğinin arkasına kadar uzanır (Android 9 ve sonrası), üstte siyah şerit kalmaz */
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            try {
+                WindowManager.LayoutParams p = getWindow().getAttributes();
+                p.getClass().getField("layoutInDisplayCutoutMode").setInt(p, 1);
+                getWindow().setAttributes(p);
+            } catch (Exception e) {
+                /* desteklemeyen telefonda eskisi gibi kalır */
+            }
+        }
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
