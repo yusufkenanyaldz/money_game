@@ -205,3 +205,8 @@ Sıra: 1) ilk 10 dakika ✅ 0.28, 2) orta maden ve raylar ✅ 0.29, 3) üs ve el
 - 0.37: Hırsız artık kullanıcının Gemini videolarından gerçek görünümlü yaratık (yürür, maden koparır, yakalanınca kabuğuna çekilir). İstenirse aynı yöntemle ışıldak ve solucan yapılır. Sırada menüler ve 2.-3. gezegen dengesi.
 - 0.38: Menüler elden geçti (simgeler, anahtarlar, ortak levha). 
 - 0.39: Solucan ve ışıldak da kullanıcının videolarından gerçek görünümlü oldu. Sırada 2. ve 3. gezegen dengesi.
+- Karar: Üste gezinti. Üsse in → astronot arkadan görünür, parmakla yürür; gökte iki ay (Orsa, Delva); göğe bakma; ayrı müzik. Sonra kapılar, insanlar, arızalar (ceza yok). Eski düğmeler kalır. Videolar (arka, on, yan, gok) ve gezinti müziği kullanıcıdan bekleniyor.
+- 0.40: Gezintinin ilk adımı yapıldı (yürüme, iki ay, göğe bakma, ayak sesi; madene, rokete, kapıya, elçiye ve madencilere yürüyerek ulaşma). Müzik ve astronot videoları bekleniyor. İkinci adım: bina önlerinde işler, arızalar (ceza yok).
+- 0.40: Kullanıcının 15 astronot videosu ve gezinti müziği geldi. Kullanılan: arkadan yürüyüş, arkadan koşu, kendi çevresinde dönüş, eli kaskında bakış. İleride: zıplama, yerden alma, yandan/önden yürüyüş ve koşu. Kural: kareler kesik kesik olmasın, karakter yalpalamasın, hareketten harekete geçiş kesiksiz.
+
+- 0.40 oynama turlarında bulunanlar: üs kamerası bazı açılarda tepenin içine giriyordu (eski hata), koşu/yürüyüş arası karışık kalıyordu, tezgâhların dokunma alanı küçüktü. Hepsi düzeldi, testleri var. Kullanılmayan videolar (zıplama, yerden alma, yandan ve önden yürüyüş/koşu) 2. adım (üste küçük işler) için bekliyor.

@@ -61,7 +61,7 @@ export function elciKur(sc, par, yer, cevre) {
   const BAS = [[13.5, 21.5], [12.5, 21.5], [12.5, 21.5]], YANLAR = [[0, 0], [-.8, -.72], [.8, -.62]];
   const bosalt = g => { for (const o of [...g.children]) { g.remove(o); o.traverse(q => q.geometry?.dispose()); } };
   const izYap = (i, c) => { const L = [], I = [], [x, z, a] = IZY[i][c]; const y0 = IZR[i] ? 0 : yer(x, z); IZF[i][c](L, I, (u, w) => yer(x + u, z + w) - y0); const g = grup(L, I, mk), y = IZR[i] ? Math.min(...[[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].map(([u, v]) => yer(x + u * IZR[i] * .7, z + v * IZR[i] * .7))) : yer(x, z); g.position.set(x, Math.max(y, i === 1 && !c ? .02 : y) + .02, z); g.rotation.y = a; return g; };
-  return { kok, get var() { return gucN; }, get yol() { return yol; }, get mesgul() { return !!dogan || !!avD; }, get n() { return izK.children.length; },
+  return { kok, get kL() { return kisiL; }, get var() { return gucN; }, get yol() { return yol; }, get mesgul() { return !!dogan || !!avD; }, get n() { return izK.children.length; },
     gel(g, hemen) { if (gucN === g && hedY) return; bosalt(kok); gucN = g; kisiL = g === 0 ? [ildera(), muhafiz(), muhafiz()] : g === 1 ? [nehan(), cirak(), cirak()] : [ocakci(1, 0), ocakci(0, 1), ocakci(0, 2)]; for (const k of kisiL) kok.add(k.g); arac = g ? null : mekik(); if (arac) kok.add(arac); yol = hemen ? 1 : 0; hedY = 1; },
     avlu(say, yeni = -1) { return avluKur(say, yeni); }, figur: g => g === 0 ? muhafiz() : g === 1 ? cirak() : ocakci(0, 1),
     git() { hedY = 0; }, sil() { bosalt(kok); gucN = -1; kisiL = []; arac = null; yol = hedY = 0; },

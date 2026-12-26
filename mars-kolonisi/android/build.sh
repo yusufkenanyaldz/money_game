@@ -22,7 +22,7 @@ fi
 [ -f "$T/dx.jar" ] || al com/jakewharton/android/repackaged/dalvik-dx/14.0.0_r21/dalvik-dx-14.0.0_r21.jar "$T/dx.jar"
 CP="$T/lib/*"
 # 1) oyun dosyaları
-mkdir -p "$W/assets" && cp ../dist/index.html "$W/assets/"
+mkdir -p "$W/assets" && cp ../dist/index.html ../dist/ses.js ../dist/resim.js "$W/assets/"
 # 2) simge
 python3 icon.py "$W/res"
 cp -r res/. "$W/res/"

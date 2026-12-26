@@ -7,7 +7,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 ## Kimlik
 - Döngü: Üs → Kazı → Yükseltme → Uçuş → Durak → Kapı → yeni gezegen.
 - Sakin, gizemli ton. Türkçe arayüz. Dikey telefon, tek parmak.
-- Dış varlık ve CDN yok: geometri kodla üretilir; font, kaya dokusu ve kullanıcının Gemini'de yaptırdığı müzik ile kırılma kayıtları gömülür. Çıktı tek dosya: `dist/index.html` (sınır 30 MB; kullanıcı yer tasarrufu istemiyor, asıl sınır telefonun ısınması).
+- Dış varlık ve CDN yok: geometri kodla üretilir; font, kaya dokusu ve kullanıcının Gemini'de yaptırdığı müzik ile kırılma kayıtları gömülür. Çıktı üç dosya: `dist/index.html`, `dist/ses.js` (müzik, kırılmalar, film), `dist/resim.js` (görüntü levhaları). Yan yana durur, yayına ve APK'ya üçü birden gider; dosya başına sınır 31 MB (kullanıcı yer tasarrufu istemiyor, asıl sınır telefonun ısınması).
 
 ## Komutlar
 - `npm install`, `npm run build`, `npm test` (Playwright genel kurulu olmalı: `NODE_PATH=$(npm root -g)`)
@@ -47,7 +47,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 - Fiyat gezegen başına ×2,5 (`ZOR`), maden geliri ×1,5. Bot ölçümü (geniş maden): 1. gezegen 30-33, 2. gezegen 26-31, 3. gezegen 18-29 dk. Madendeki çarpanlar (lab, varış, altın, fırtına, gezegen) birbiriyle çarpılır; birini büyütünce geliri yeniden ölç.
 - Denge sayısı değişince en az iki beceride bot çalıştır, sonucu yaz. Kabul ölçütü sağlanmadan aşama bitmiş sayılmaz.
 - Günlük giriş ödülü, reklam, bekleme duvarı ve ceza sayacı ekleme.
-- Yol haritasından bilinçli sapma: Vite + TypeScript yerine esbuild + JavaScript modülleri. Aynı tek dosyayı üretiyor.
+- Yol haritasından bilinçli sapma: Vite + TypeScript yerine esbuild + JavaScript modülleri. Çevrimdışı çalışan aynı çıktıyı üretiyor.
 
 ## Dipsiz Kuyu
 - `MA[0]` asıl maden, `MA[n]` kuyunun n. bölümü; `MD` içinde olunan bölüm, `S.ak` onun sırası. Kuyu bölümleri `S.ky` içinde paketli durur.
@@ -65,7 +65,7 @@ Yol haritası: `docs/yol-haritasi.md` (araştırma ve öneri; sayıları botla a
 
 ## Android (APK)
 - `KEYSTORE=/yol/veyra.p12 KEYPASS=... VCODE=n VNAME=x ./android/build.sh cikti.apk`. SDK istemez, `dist/index.html` dosyasını paketler: önce `node derle.mjs`.
-- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 39, 0.39.
+- Paket `com.veyra.oyun`, anahtar takma adı `veyra`. Anahtar ve şifre kullanıcıda, depoya girmez. Güncellemenin üstüne kurulması için aynı anahtar ve daha büyük `VCODE` gerekir. Son verilen: VCODE 40, 0.40.
 - Oyun tarafı: `window.VeyraGeri` (geri tuşu) ve `VeyraAndroid.titre` (titreşim). Testi `test/android.cjs`.
 
 ## Kat düzeni
@@ -172,3 +172,8 @@ Bütün pencereler `sablon.html` sonundaki ortak levha kuralını kullanır (per
 
 ## Solucan ve ışıldak (0.39)
 `python arac/canli.py <klasör>` yeşil fonlu `saldir, carp` ve siyah fonlu `uc, buldu` videolarından (ham dosyalar depoda değil) `solucan.webp`, `isildak.webp` pişirir. `src/canlilar.js`: solucan `yer(d)` ile verilen yol boyunca bükülen bir şerit (kaçış sahnesi de bunu kullanır), ışıldak ekran karışımıyla çizilir ve başı hedefine bakar. Son hareketler `kz.canliSon(k, bit, Y)` ile başlar.
+
+## Üste gezinti (0.40)
+`src/gezinen.js`: astronot, kullanıcının videolarından pişmiş kareler (`arac/gezinen.py`: arka-yuru, arka-kos, don, selam). Altı katman ağırlıkla erir; **kullanıcı kuralı: kare atlaması ve bir hareketten öbürüne kesiklik yok, karakter yalpalamaz**. Duruş, yürüyüşün ayakların yan yana geldiği karesidir (`DUR`), yani çanta hiç değişmez; yürüyüş ve koşu aynı adım evresinde (`ev`) döner, evre katedilen yola bağlıdır. Astronot yürürken hep arkadan görünür: yana çekince kamera onunla döner, geriye çekince yarım tur atıp düz gider (`ref`). Dururken kamera dönerse `don` levhası o yönü gösterir (`kareYon`).
+`src/gezi.js`: yürüme, çarpma, arkadan kamera; elçiler gibi yumuşak engellerin (4. alan) içinden kamera geçer. `us.gezi(1)` engel listesini o anki üsse göre kurar (`engeller`), `us.gzYakin()` yanına varılan işi söyler (`isler`): kazi, rampa, kapi, elci, kisi0-3. Yeni bina eklenince ikisine de yazılır. Dokunma ve düğmeler `oyun.js`te `gzi` ile: alt yarı yürütür, üst yarı ya da ikinci parmak baktırır. Göğün iki ayı (Orsa sabit, Delva gezer) `us.js` gök gölgelendiricisindeki `ay()`. Müzik `PARCA.gezinti` (`arac/ses.py <ham> gezinti`). Test: `gezi.cjs`.
+- **Üs kamerası:** `us.js` içindeki `kalk`, kamera ile üs arasındaki tepelerin üstünden baktırır; `test/sehir.cjs` 24 açıyı dener. Gezintide içinden geçilmeyecek yeni sabit eşya `KATI` listesine yazılır; `test/katilar.js` atlananı bulur.

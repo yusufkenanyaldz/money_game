@@ -15,7 +15,7 @@ def vursuz(a):
     return np.stack(o, 1)
 def denge(a, hedef=-20.0, koru=.3): # yavaş kazanç: iniş çıkışın onda üçü kalır
     g = SR // 10; n = len(a) // g; e = 10 * np.log10(np.array([np.mean(a[i * g:(i + 1) * g] ** 2) for i in range(n)]) + 1e-9); y = 10 * np.log10(uniform_filter1d(10 ** (e / 10), 80, mode='nearest')); k = np.clip((hedef - y) * (1 - koru) + (hedef - np.median(y)) * koru, -24, 14); k = uniform_filter1d(k, 40, mode='nearest'); return a * (10 ** (np.interp(np.arange(len(a)), (np.arange(n) + .5) * g, k) / 20))[:, None]
-for ad in [] if 'kirik' in sys.argv[2:] else ['us', 'maden', 'derin', 'ucus']: # 'kirik' eklenirse yalnız kırılmalar pişer
+for ad in [] if 'kirik' in sys.argv[2:] else ['gezinti'] if 'gezinti' in sys.argv[2:] else ['us', 'maden', 'derin', 'ucus', 'gezinti']: # 'kirik' eklenirse yalnız kırılmalar, 'gezinti' eklenirse yalnız o müzik pişer
     a = oku(f'{HAM}/{ad}.mp3', 2)
     if ad == 'derin': a = vursuz(a)
     e = np.array([np.sqrt(np.mean(a[i:i + SR // 10] ** 2)) for i in range(0, len(a) - SR // 10, SR // 10)]); iyi = np.where(e > np.median(e) * 10 ** (-20 / 20))[0]; a = denge(a[iyi[0] * SR // 10:(iyi[-1] + 1) * SR // 10])
@@ -31,7 +31,7 @@ def parcalar(a): # sessizlikle ayrılmış kırılmaların başları
         if i - son > 40: B.append(i * h)
         son = i
     return B
-for ad in KIR: # beş kırılma, her biri tam 1 sn, başı sıfırda
+for ad in [] if 'gezinti' in sys.argv[2:] else KIR: # beş kırılma, her biri tam 1 sn, başı sıfırda
     f = next(p for p in (f'{HAM}/{ad}.wav', f'{HAM}/{ad}.mp3') if os.path.exists(p)); a = oku(f, 1)[:, 0]; T = []; B = parcalar(a); assert len(B) == 5, (ad, len(B))
     for i, s0 in enumerate(B):
         s0 = max(0, s0 - SR // 20); q = a[s0:min(s0 + int(1.1 * SR), (B[i + 1] if i < 4 else len(a)) - SR // 50)]; b = max(0, int(np.argmax(np.abs(q) > .04 * np.abs(q).max())) - 48); q = np.pad(q[b:b + SR - 2400], (0, SR))[:SR]; q[:48] *= np.linspace(0, 1, 48); q[SR - 9600:SR - 2400] *= np.linspace(1, 0, 7200); q[SR - 2400:] = 0
@@ -40,6 +40,6 @@ for ad in KIR: # beş kırılma, her biri tam 1 sn, başı sıfırda
 print(sum(os.path.getsize(f) for f in glob.glob(CIK + '/*')) // 1024, 'KB')
 # derlemenin gömeceği dizin
 with open(CIK + '/dizin.js', 'w') as f:
-    M = {ad: len(glob.glob(f'{CIK}/{ad}[0-9]*.ogg')) for ad in ['us', 'maden', 'derin', 'ucus']}; K = KIR; f.write('// arac/ses.py üretir\n')
+    M = {ad: len(glob.glob(f'{CIK}/{ad}[0-9]*.ogg')) for ad in ['us', 'maden', 'derin', 'ucus', 'gezinti']}; K = KIR; f.write('// arac/ses.py üretir\n')
     for a, n in M.items(): f.write(''.join(f"import {a}{i} from './{a}{i}.ogg';\n" for i in range(n)))
     f.write(''.join(f"import k{a} from './k-{a}.ogg';\n" for a in K) + 'export const PARCA = { ' + ', '.join(f"{a}: [{', '.join(f'{a}{i}' for i in range(n))}]" for a, n in M.items()) + ' };\nexport const KIRIK = { ' + ', '.join(f'{a}: k{a}' for a in K) + f' }}, BIN = {BIN};\n')
