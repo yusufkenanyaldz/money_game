@@ -6,6 +6,7 @@ const DZ = [0, 2, 4, 7, 9, 12, 14, 16];
 export const ses = { kur, get acik() { return ac; }, ayar(v) { ac = v ? 1 : 0; },
   boya(n) { const f = 196 * 2 ** (DZ[n % 8] / 12); vur(f, .11, .22, .92); vur(f * 2.76, .035, .05, .9); }, yanlis() { vur(120, .09, .16, .7); }, renkBitti() { [0, 4, 7].forEach((q, i) => vur(262 * 2 ** (q / 12), .22, .16, .97, 'sine', i * .08)); },
   canlan() { vur(70, .7, .5, .5); [0, 4, 7, 12].forEach((q, i) => vur(196 * 2 ** (q / 12), .5, .14, .98, 'sine', .1 + i * .11)); }, silkin() { for (let i = 0; i < 7; i++) pat(.05, 700, .3, i * .09); },
+  kalp(g) { vur(58, .13, .55 * g, .7); vur(50, .12, .38 * g, .7, 'sine', .17); },
   adim(g = 1) { pat(.055, 420, .3 * g); vur(85, .05, .12 * g, .6); }, zip() { vur(150, .16, .16, 1.9); pat(.08, 500, .2); }, in() { pat(.1, 380, .5); vur(75, .1, .3, .6); }, kay() { pat(.3, 520, .32); }, serit() { pat(.07, 600, .14); },
   damla(n) { const f = 330 * 2 ** (DZ[n % 8] / 12); vur(f, .1, .15, 1.04); }, carp() { vur(95, .3, .7, .4); pat(.28, 900, .8); for (let i = 0; i < 5; i++) vur(180 + Math.random() * 120, .06, .14, .7, 'sine', .08 + Math.random() * .3); }, kir() { pat(.2, 800, .7); vur(110, .16, .4, .5); },
   tamam() { [0, 5, 9].forEach((q, i) => vur(247 * 2 ** (q / 12), .16, .18, 1, 'sine', i * .06)); }, patla() { vur(60, .9, .6, .6); [0, 7, 12, 16].forEach((q, i) => vur(262 * 2 ** (q / 12), .4, .13, 1, 'sine', i * .07)); }, tik() { vur(210, .05, .14, .8); } };

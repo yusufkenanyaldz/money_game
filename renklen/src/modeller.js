@@ -1,7 +1,8 @@
+import { tavsan, geyik, baykus, kaplan, ayi, ejder, degirmen, kule, kapi, kulube, dev } from './modeller2.js';
 // Hayvanlar: her küp [x, y, z, renk no]. Ön taraf -z, ayak tabanı y = 0. Parçalar eklemlidir (ust = bağlı olduğu parça).
-const kutu = (x0, x1, y0, y1, z0, z1, r) => { const L = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) { const c = typeof r === 'function' ? r(x, y, z) : r; if (c) L.push([x, y, z, c]); } return L; };
-const ikiz = (ad, f) => ({ [ad + 'L']: f(-1), [ad + 'R']: f(1) });
-const yan = (s, a, b) => s < 0 ? [-b, -a] : [a, b];
+export const kutu = (x0, x1, y0, y1, z0, z1, r) => { const L = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) { const c = typeof r === 'function' ? r(x, y, z) : r; if (c) L.push([x, y, z, c]); } return L; };
+export const ikiz = (ad, f) => ({ [ad + 'L']: f(-1), [ad + 'R']: f(1) });
+export const yan = (s, a, b) => s < 0 ? [-b, -a] : [a, b];
 
 const tilki = () => ({
   ad: 'Tilki', guc: 'Kuyruğu boyaları kendine çeker', fiyat: 0, can: 3, zip: 8.8, ozel: 'cek', yuru: 'dort',
@@ -57,10 +58,12 @@ export function hazirla(m) {
   ad.forEach((a, p) => { for (const [x, y, z, c] of m.parca[a].vox) { const k = x + ',' + y + ',' + z; if (dolu.has(k)) continue; dolu.set(k, kup.length); kup.push({ x, y, z, c, p, boya: false, acik: false }); } });
   const bos = (x, y, z) => !dolu.has(x + ',' + y + ',' + z);
   // bakış yönleri: kameranın gidebildiği yerler. Hiçbirinden görünmeyen küp boyatılmaz, sonunda kendisi boyanır
-  const yon = []; for (let a = 0; a < 16; a++) for (const e of [-.12, .25, .7, 1.05]) yon.push([Math.sin(a * Math.PI / 8) * Math.cos(e), Math.sin(e), Math.cos(a * Math.PI / 8) * Math.cos(e)]);
+  const yon = []; for (let a = 0; a < 16; a++) for (const e of [-1.3, -.75, -.12, .25, .7, 1.2]) yon.push([Math.sin(a * Math.PI / 8) * Math.cos(e), Math.sin(e), Math.cos(a * Math.PI / 8) * Math.cos(e)]);
   const gorur = (q, d) => { let x = q.x, y = q.y, z = q.z; for (let t = .55; t < 30; t += .3) { const a = Math.round(q.x + d[0] * t), b = Math.round(q.y + d[1] * t), c = Math.round(q.z + d[2] * t); if ((a !== x || b !== y || c !== z) && !(a === q.x && b === q.y && c === q.z)) { x = a; y = b; z = c; if (!bos(a, b, c)) return false; } } return true; };
-  for (const q of kup) { let n = 0; for (const d of yon) if (gorur(q, d) && ++n > 5) break; q.acik = n > 5; }
+  for (const q of kup) { let n = 0; for (const d of yon) if (gorur(q, d) && ++n > 10) break; q.acik = n > 10; }
   let e = [99, 99, 99, -99, -99, -99]; for (const q of kup) e = [Math.min(e[0], q.x), Math.min(e[1], q.y), Math.min(e[2], q.z), Math.max(e[3], q.x), Math.max(e[4], q.y), Math.max(e[5], q.z)];
   return { ...m, adlar: ad, kup, dolu, kenar: e, gorur, say: m.renk.map((_, i) => kup.filter(q => q.acik && q.c === i + 1).length) };
 }
-export const HAYVAN = [tilki, kurbaga, kaplumbaga].map(f => hazirla(f()));
+// sıra kayıtta kullanılır: yeni hayvan yalnız sona eklenir
+export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder].map(f => hazirla(f()));
+export const YAPI = [degirmen, kule, kapi, kulube].map(f => hazirla(f())), TUM = [...HAYVAN, ...YAPI], DEV = hazirla(dev());
