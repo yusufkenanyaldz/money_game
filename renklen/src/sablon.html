@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Renklen</title>
+<meta name="claude:search" content="Üç boyutlu boyama ve koşu oyunu. Küplerden yapılmış bir hayvanı numaralarına göre boyarsın, boyanınca canlanır ve onunla engelli bir yolda koşarsın. Gri dünya koştukça renklenir, toplanan boyayla yeni hayvanlar açılır. Pixel art color by number ile sonsuz koşu oyunu karışımı, voxel tarzı.">
+<style>/*FONT*/
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#2a2430;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;font-family:Rubik,system-ui,sans-serif;font-weight:500;color:#fff6ea}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#perde{position:fixed;inset:0;background:#2a2430;opacity:0;pointer-events:none}
+#ui{position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 18px);pointer-events:none;display:flex;flex-direction:column}
+#ui button{pointer-events:auto;font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ust{display:flex;align-items:center;gap:8px;min-height:48px}.ust .bos{flex:1}
+.kk{width:48px;height:48px;border-radius:10px;background:rgba(28,21,30,.62);display:grid;place-items:center}.kk svg{width:24px;height:24px;fill:none;stroke:#fff6ea;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.et{white-space:nowrap;background:rgba(28,21,30,.62);border-radius:10px;height:48px;padding:0 11px;display:flex;align-items:center;gap:7px;font-size:17px;font-variant-numeric:tabular-nums}.et i{width:16px;height:16px;border-radius:4px;background:#e8742c;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+.alt{margin-top:auto;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.ana{height:66px;border-radius:14px;background:#e8742c;font-size:23px;font-weight:700;box-shadow:0 5px 0 #a3461a;transition:transform .08s,box-shadow .08s;flex:1}.ana:active{transform:translateY(4px);box-shadow:0 1px 0 #a3461a}.ana[disabled]{background:#5d5058;box-shadow:0 5px 0 #40363d;color:#cbbfc0}
+.ik{height:52px;border-radius:12px;background:rgba(28,21,30,.72);font-size:17px;padding:0 16px;flex:1}.ik:active{background:rgba(28,21,30,.9)}
+.sat{display:flex;gap:10px;align-items:center}
+h1{font-size:34px;line-height:1.1;font-weight:700;text-shadow:0 2px 14px rgba(20,12,22,.55)}.ac{font-size:17px;line-height:1.35;text-shadow:0 1px 8px rgba(20,12,22,.75);max-width:30ch}
+.ok{width:52px;height:66px;border-radius:14px;background:rgba(28,21,30,.72);display:grid;place-items:center;flex:none}.ok svg{width:26px;height:26px;fill:none;stroke:#fff6ea;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cb{flex:1;height:14px;border-radius:7px;background:rgba(28,21,30,.62);overflow:hidden}.cb b{display:block;height:100%;width:0;background:#fff6ea;border-radius:7px;transition:width .15s}
+#renk{display:flex;gap:9px;justify-content:center}#renk button{width:60px;height:66px;border-radius:13px;font-size:22px;font-weight:700;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);transition:transform .15s;overflow:hidden}#renk button.sec{transform:translateY(-9px);box-shadow:inset 0 0 0 4px #fff6ea}
+#renk button span{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.35)}#renk button span b{display:block;height:100%;background:#fff6ea}#renk .tam svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;background:rgba(28,21,30,.82);padding:12px;border-radius:14px;pointer-events:auto}#pal button{aspect-ratio:1;border-radius:9px;min-height:36px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}#pal button.sec{box-shadow:inset 0 0 0 4px #fff6ea}
+#can{display:flex;gap:5px}#can i{width:20px;height:20px;border-radius:5px;background:var(--r);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);transition:.25s}#can i.yok{background:rgba(255,255,255,.12);transform:scale(.72)}
+#soz{position:absolute;left:0;right:0;top:16%;text-align:center;font-size:29px;font-weight:700;text-shadow:0 2px 14px rgba(20,12,22,.8);opacity:0;transition:opacity .2s;padding:0 24px;line-height:1.2}#soz.ac1{opacity:1}#soz small{display:block;font-size:18px;font-weight:500;margin-top:6px}
+.pan{background:rgba(28,21,30,.84);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;pointer-events:auto}.pan h2{font-size:46px;line-height:1;font-weight:700}.pan p{font-size:17px;line-height:1.4}.say{display:flex;justify-content:space-between;font-size:18px}.gz{display:none!important}
+@media (max-width:360px){#renk button{width:52px}#renk{gap:6px}#pal{gap:5px;padding:9px}#pal button{min-height:0}.ust{gap:5px}.et{padding:0 7px;font-size:15px;gap:5px}.kk{width:44px}#can i{width:16px;height:16px}.ik{padding:0 8px;font-size:15px}#can{gap:4px}}
+@media (max-height:480px) and (orientation:landscape){.alt{width:340px;align-self:flex-end;gap:8px}#pal{padding:8px;gap:5px}#pal button{min-height:0}#renk button{height:52px;width:56px}.ana{height:54px}.ok{height:54px}.ik{height:44px}.pan{padding:14px 16px;gap:9px}.pan h2{font-size:34px}#soz{top:22%}}
+</style></head><body><canvas id="c" aria-label="Oyun alanı"></canvas><div id="perde"></div><div id="ui"></div><script type="module">/*KOD*/</script></body></html>

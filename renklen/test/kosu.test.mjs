@@ -1,0 +1,7 @@
+import { yeniKosu, adim, bot, planla } from '../src/kosu.js'; import { HAYVAN } from '../src/modeller.js';
+let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : ' ✗ HATA', a, e); };
+for (const m of HAYVAN) { const n = m.kup.length, s = m.say.reduce((a, b) => a + b); console.log(m.ad, 'küp', n, 'boyanacak', s, m.say.join('/')); T(m.ad + ' her renkten boyanacak küp var', m.say.every(q => q > 1)); }
+const r = (t => () => (t = t * 16807 % 2147483647) / 2147483647)(7), med = a => a.sort((x, y) => x - y)[a.length >> 1];
+for (const m of HAYVAN) for (const [ad, h] of [['kusursuz', { hata: 0, titrek: 0 }], ['iyi', { hata: .04, titrek: 1 }], ['orta', { hata: .1, titrek: 1.5 }], ['yeni', { hata: .22, titrek: 2 }]]) { const D = [], B = [], S = [], Z = []; for (let i = 0; i < 40; i++) { const K = yeniKosu(m, i + 1); while (!K.bitti && K.t < 240) { bot(K, h, r); for (const o of K.olay) if (o[0] === 'carp') Z.push(o[1]); K.olay = []; adim(K, 1 / 60); } D.push(K.d); B.push(K.boya); S.push(K.t); } const o = {}; Z.forEach(z => o[z] = (o[z] || 0) + 1); console.log(m.ad, ad, 'metre', Math.round(med(D)), 'süre', Math.round(med(S)), 'boya', med(B), JSON.stringify(o)); if (ad === 'kusursuz') T('kusursuz oyuncu hiç çarpmaz', !Z.length, Z.length); }
+{ let kotu = 0; for (let t = 1; t < 60; t++) { const K = yeniKosu(HAYVAN[0], t); planla(K, 4000); for (const q of K.sira) if (q.L.every(z => z === 2)) kotu++; } T('her sırada geçecek yer var', !kotu); }
+console.log('kötü:', k); process.exitCode = k ? 1 : 0;

@@ -1,0 +1,1 @@
+{"name":"renklen","private":true,"type":"module","scripts":{"build":"node derle.mjs"},"dependencies":{"@fontsource/rubik":"^6.0.0","esbuild":"^0.25.0","three":"^0.188.0"}}
