@@ -8,3 +8,6 @@ Karar (kullanıcı, 28 Aralık 2026): Veyra beklemede, bütün iş Renklen'de. H
 Kullanıcıda: geliştirici hesabı (25 dolar, kimlik doğrulama), 12 test kişisi, müziği Gemini'ye yaptırmak, telefonda denemek.
 Başvurmadan önce Google'ın güncel kuralları (test şartı, hedef Android sürümü) resmî sayfadan doğrulanacak.
 Açık kararlar: oyunun adı, para kazanma biçimi, hedef yaş (çocuk kitlesi seçilirse kurallar ağırlaşır).
+
+Durum (28 Aralık): kullanıcının geliştirici hesabı yok, kişisel hesap açacak. Yani 12 kişi / kesintisiz 14 gün şartı geçerli (support.google.com/googleplay/android-developer/answer/14151465, doğrulandı).
+`android/build.sh` telefon için APK üretir (0.1). Play için kalanlar: AAB, 34 olan hedef Android sürümünü güncel şarta çıkarmak, Play'e özel imza anahtarı (kaybolursa sorun: yedeği kullanıcıda dursun). Paket adı `com.renklen.oyun` Play'e ilk yüklemede kalıcı olur, isim ondan önce kesinleşmeli.
