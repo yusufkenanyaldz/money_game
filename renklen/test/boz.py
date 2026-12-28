@@ -87,10 +87,19 @@ B=[
  ('kaçırılan buz koşu sonunda yazmaz','src/oyun.js',"p.ks = 1; kacL.push(p.q);","p.ks = 1;",['bulunan.cjs a']),
  ('koşu sonunda resimler boş kalır','src/bulunan.js',"kok.querySelectorAll('.bk canvas')","kok.querySelectorAll('.bk canvaz')",['bulunan.cjs a']),
  ('yatay ekranda koşu sonu taşar','src/sablon.html',"bottom:10px;max-height:calc(100% - 20px)}","bottom:10px}",['bulunan.cjs b']),
- ('büyüyünce bütün hayvan yeniden boyanır','src/buyu.js',"hazirla(ham, O ? q => yeniK.has(q.k.join()) : null)","hazirla(ham, null)",['buyu.test.mjs']),
- ('eski oyuncunun tilkisi yavruya döner','src/buyu.js',"return eski ? { s: 3, g: 3,","return eski ? { s: 1, g: 1,",['buyu.test.mjs']),
- ('yarım büyüme boyaması kapanınca silinir','src/oyun.js',"if (S.by.b && eskiP.b0 &&","if (0 && eskiP.b0 &&",['buyu.cjs a']),
- ('kostüm renkleri kayıttan düşer','src/oyun.js',"i === 0 ? tamR(0) : detRenk(m), h.renk","detRenk(m), h.renk",['buyu.cjs a'])
+ ('büyüyünce bütün hayvan yeniden boyanır','src/buyu.js',"yn && yn !== 'd' ? q => ye.has(q.k.join()) : null","null",['buyu.test.mjs 0 1']),
+ ('eski oyuncunun hayvanları yavruya döner','src/buyu.js',"return yeniBy(eski ? 3 : 1);","return yeniBy(1);",['buyu.cjs f']),
+ ('yarım büyüme boyaması kapanınca silinir','src/oyun.js',"if ((B.b || dg) && h && typeof h.b === 'string')","if (0)",['buyu.cjs a']),
+ ('kostüm ve dönüşüm renkleri kayıttan düşer','src/oyun.js',"i < NH ? tamR(i) : m, h.renk","detRenk(m), h.renk",['buyu.cjs f']),
+ ('yediğine dönüşmez','src/buyu.js',"if (a === 'o') B.bo = oKod(B.ye);","if (a === 'o') B.bo = 5;",['buyu.test.mjs 0 1']),
+ ('dönüşüm önceden söylenir','src/oyun.js',"'Tüylerinde bir şeyler kıpırdıyor. Boya, ne olduğunu gör.'","`${donAd(B.bo)} oluyor.`",['buyu.cjs a']),
+ ('özel boya yavruya bedava geçer','src/aile.js',"export const duz = h => { if (!ozNo(h))","export const duz = h => { if (1)",['buyu.test.mjs 0 1']),
+ ('yavru yalnız annesine çeker','src/aile.js',"(s[G[j]] ? a : b)[j]","a[j]",['buyu.test.mjs 0 1']),
+ ('büyüğü yavru doğunca kaybolur','src/oyun.js',"perde(); aileKoy(i); aileAl(i, { ...d, r });","perde(); aileAl(i, { ...d, r });",['buyu.cjs a']),
+ ('çiçek yem vermez','src/oyun.js',"S.yem[tarK] += bereket(S.tar);","",['buyu.cjs d']),
+ ('genişleyen tarlaya ekilmez','src/tarla.js',"i < yatSay(T) && tohumlar(T)","i < 6 && tohumlar(T)",['buyu.cjs d']),
+ ('içte kalan küp istenir','src/buyu.js',"const son = k > 1 && (","const son = (",['buyu.cjs e 0 0 d']),
+ ('yarım yükseltmeyle defter çizilmez','src/oyun.js',"m, renk: [...(h?.renk || m.renk), ...es]","m, renk: h?.renk || m.renk",['buyu.cjs f'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

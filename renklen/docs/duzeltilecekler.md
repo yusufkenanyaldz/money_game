@@ -87,11 +87,14 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 41. ✅ 2.2: **Yanlış verilen renk geri alınamıyordu** (kullanıcı, fil 1 numara ayçiçeği rengi). Renk panelinin başında "Eski rengine döndür"; özel boyanın şişesi geri gelir (test/eskirenk.cjs).
 42. **Hayvan büyüsün** (kullanıcı fikri). 2.3'te yalnız TİLKİ denemesi yapıldı: yavru, genç, yetişkin, atkı, pelerin; her açan çiçek bir yem; yavru da koşar (kullanıcı kararı). Atkı ve pelerini kullanıcı seçmedi, beğenmezse değişecek. Öteki on bir hayvan kullanıcı tilkiyi beğenince. Fikrin aslı: 1. seviye yavru; boya tarlasından beslenir, her seviyede büyür, üst seviyelerde kostüm gelir, hepsi yine boyanır.
 43. **Ne yedirirsen ona dönüşsün + aile** (kullanıcı kararı, 29 Aralık 2026 gecesi; tilki denemesini beğendi: "Çok tatlı oldu"). BÜTÜN hayvanlara yapılacak. Beceri önerisi (çift zıplama vb.) reddedildi.
-    - [ ] a. Büyüme on iki hayvanda (yavru, genç, yetişkin, iki kıyafet)
-    - [ ] b. Dört özel çiçekle beslenince ona çeker (kor, buz, gece, altın), karışığı da var, büyüyene kadar söylenmez
-    - [ ] c. Aile: eş, yavru, anne babanın renkleri karışık
-    - [ ] d. Tarla genişler, yem bütün hayvanlara yeter
-    - [ ] e. Oyuna oturan ayrıntılar (kullanıcı geceyi bana bıraktı), sonra baştan sona oynayıp düzeltme
+    - [x] a. Büyüme on iki hayvanda (yavru, genç, yetişkin, iki kıyafet)
+    - [x] b. Dört özel çiçekle beslenince ona çeker (kor, buz, gece, altın), karışığı da var, büyüyene kadar söylenmez
+    - [x] c. Aile: eş, yavru, anne babanın renkleri karışık
+    - [x] d. Tarla genişler, yem bütün hayvanlara yeter
+    - [x] e. Oyuna oturan ayrıntılar (kullanıcı geceyi bana bıraktı), sonra baştan sona oynayıp düzeltme
+    - **Yapıldı (2.4).** Kurallar buyu.js ve aile.js, kıyafetler kiyafet.js. Adımlar: genç 2, yetişkin 3, dönüşüm 3, kıyafetler 3 ve 4, yuva 5 yem. On dönüşüm var (dördü katışıksız, altısı karışım), her ilk görülen 3 can suyu. Huylar: kor yerinde duramaz, buz ağır durur, gece gündüzleri uyuklar, altın kasılır. Tarla 900, 2600 ve 6000 boyaya genişler: 8 yatak, 10 yatak, çiçek başına iki yem. Adını oyuncu koyar. Aile sayfasından büyüklerine geri dönülür.
+    - Kıyafetleri ben seçtim, kullanıcı beğenmezse değişecek. Fiyat ve yem sayıları da kullanıcının denemesine göre ayarlanacak.
+    - Yolda bulunan eski hata: yarım boyanmış bina yükseltmesi varken defterin resimleri çizilmiyordu, düzeldi.
     - Sıra: önce 35 ve 36 bitecek, kullanıcının başka notları da var, sonra 37-40 birlikte.
 
 ## Oyunun hissi (her kararın ölçüsü)
