@@ -3,8 +3,8 @@ import * as T from 'three'; import { pahli, egri } from './kup.js';
 export const V = .13;
 let atlas; const numara = () => { if (atlas) return atlas; const c = document.createElement('canvas'); c.width = 64 * 9; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 576, 64); x.fillStyle = '#fff'; x.font = '700 46px system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let i = 0; i < 9; i++) x.fillText(i + 1, i * 64 + 32, 35); atlas = new T.CanvasTexture(c); atlas.anisotropy = 4; return atlas; };
 const kis = (v, a, b) => Math.max(a, Math.min(b, v)), yum = (a, b, v) => { v = kis((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
-export function hayvanKur(sahne, m, renkler, boyut = V) {
-  const n = m.kup.length, geo = pahli(.085).clone(), YED = 60, dur = new Float32Array((n + YED) * 4), rn = new Float32Array((n + YED) * 3);
+export function hayvanKur(sahne, m, renkler, boyut = V, sade = 0) {
+  const n = m.kup.length, geo = sade ? new T.BoxGeometry(1, 1, 1) : pahli(.085).clone(), YED = 60, dur = new Float32Array((n + YED) * 4), rn = new Float32Array((n + YED) * 3);
   for (let i = 0; i < n + YED; i++) { dur[i * 4] = i < n ? m.kup[i].c : 1; dur[i * 4 + 1] = i < n ? 0 : 1; dur[i * 4 + 3] = (i * 7919 % 97) / 97; }
   geo.setAttribute('aD', new T.InstancedBufferAttribute(dur, 4)); geo.setAttribute('aC', new T.InstancedBufferAttribute(rn, 3)); // aD: numara, boya 0-1, vurgu, tohum
   const uS = { uNo: { value: numara() }, uSay: { value: 1 }, uZ: { value: 0 } }, mal = egri(new T.MeshStandardMaterial({ roughness: .62, metalness: 0 })), eski = mal.onBeforeCompile;

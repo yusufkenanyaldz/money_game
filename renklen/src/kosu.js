@@ -9,8 +9,8 @@ export const BOY = { 1: [0, .75], 2: [0, 2.05], 3: [1.15, 3.2] }, DERIN = { 1: .
 // sonsuz koşunun başlangıç zorluğu oyuncuya göre: hedef, koşunun bir dakika kadar sürmesi
 export const zorAyar = (z, sn) => Math.max(0, Math.min(7000, z + Math.max(-300, Math.min(500, (sn - 55) * 14))));
 export function yeniKosu(m, tohum = 1, g = null, f = {}, zk = 0) {
-  const en = g?.tip === 'tek' ? 1 : (m.can || 3) + (f.can ? 1 : 0), dv = g?.tip === 'dev';
-  return { m, g, zd: g ? g.zor : zk, bit: g && !dv ? g.hedef : 1e9, pat0: dv ? 26 + Math.min(40, g.i * 2) : m.ozel === 'av' ? PAT / 2 : PAT, patE: m.ozel === 'av' ? 55 : 110, patSn: 5 + (f.patlama ? 2 : 0) + (m.ozel === 'ejder' ? 3 : 0), gucT: 0, vurS: 0, gri: g?.tip === 'kac' ? -19 : null, dev: dv ? { can: 3, d: 34, x: 0, hx: 0, vur: 0 } : null, kazandi: 0, r: mulb(tohum), d: 0, x: 0, s: 0, y: 0, vy: 0, kay: 0, bek: null, v: 9, can: en, enCan: en, boya: 0, dol: f.cubuk && !dv ? Math.floor((m.ozel === 'av' ? PAT / 2 : PAT) / 2) : 0, pat: 0, dok: 0, sira: [], damla: [], parca: [], son: 34, onceki: 1, ip: 0, t: 0, bitti: 0, kirik: 0, olay: [] };
+  const sy = (v, d) => v === true ? d : +v || 0, en = g?.tip === 'tek' ? 1 : (m.can || 3) + sy(f.can, 1), dv = g?.tip === 'dev';
+  return { m, g, zd: g ? g.zor : zk, bit: g && !dv ? g.hedef : 1e9, koru: f.koru || 1.5, pat0: dv ? 26 + Math.min(40, g.i * 2) : (m.ozel === 'av' ? PAT / 2 : PAT), patE: m.ozel === 'av' ? 55 : 110, patSn: 5 + sy(f.patlama, 2) + (m.ozel === 'ejder' ? 3 : 0), gucT: 0, vurS: 0, gri: g?.tip === 'kac' ? -19 : null, dev: dv ? { can: 3, d: 34, x: 0, hx: 0, vur: 0 } : null, kazandi: 0, r: mulb(tohum), d: 0, x: 0, s: 0, y: 0, vy: 0, kay: 0, bek: null, v: 9, can: en, enCan: en, boya: 0, dol: f.cubuk && !dv ? Math.floor((m.ozel === 'av' ? PAT / 2 : PAT) * sy(f.cubuk, .5)) : 0, pat: 0, dok: 0, sira: [], damla: [], parca: [], son: 34, onceki: 1, ip: 0, t: 0, bitti: 0, kirik: 0, olay: [] };
 }
 export function planla(K, ufuk) {
   while (K.son < Math.min(ufuk, K.bit - 20)) {
@@ -40,7 +40,7 @@ export function yap(K, is) { // 'sol' 'sag' 'yukari' 'asagi'
   else if (is === 'asagi') { if (K.y > .02) { K.vy = -17; K.bek = ['asagi', .5]; } else { K.kay = K.m.ozel === 'kabuk' ? .85 : .62; K.olay.push(['kay']); } }
 }
 function carp(K, ne) {
-  K.can--; K.vurS++; K.dok = 1.5; K.v *= .62; K.dol = Math.max(0, K.dol - 8); K.olay.push(['carp', ne]);
+  K.can--; K.vurS++; K.dok = K.koru; K.v *= .62; K.dol = Math.max(0, K.dol - 8); K.olay.push(['carp', ne]);
   if (K.gri !== null) K.gri += 4.5;
   if (K.can <= 0) { K.bitti = 1; K.olay.push(['bitti']); return; }
   K.parca.push({ d: K.d + 55 + 55 * K.vurS + K.r() * 20, s: null, al: 0 }); // her çarpmada can daha uzağa düşer
