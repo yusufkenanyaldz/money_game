@@ -41,6 +41,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 15. **Yarım bırakıp devam etme.** Kullanıcı: "oyuncu yarım bıraksın, daha sonra devam edeceği zaman hayvanın altında boyamaya devam et yazar". Evde yarım hayvanın düğmesi "Boyamaya devam et", yanında yüzde kaç bittiği. Açılışta yarım kalan hayvan öne gelsin.
 16. **Yarım kalan hayvan için bildirim** (Android yerel bildirim, sunucu gerekmez). Kullanıcının örnekleri: "Fil hortumsuz kaldı, neredeyse susuzluktan ölecek", "Baykuşun kanatları olmadan ormanda tam bir hedef", "Bu gidişle tilki kürkçü dükkânına düşecek". Her hayvana kendi esprisi; metin gerçekten boyanmamış parçaya göre seçilsin. Günde en çok bir, gece yok, üst üste açılmayınca seyrekleşsin, ayardan kapanabilsin. Android 13+ bildirim izni ister: izin ilk yarım bırakışta, sebebi söylenerek istensin.
 
+18. **Fener kulesinde boyanacak küp öteki küplerin arasında kalmış** (kullanıcı, ekran resmiyle). Yapıldı, 1.3: gömülü küp istenmez, `parca.test.mjs` bütün hayvan, yapı ve köy parçalarında bakar.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").

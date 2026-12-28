@@ -1,0 +1,54 @@
+# Testlerin testi: oyunu geçici kopyada bilerek bozar, testler fark ediyor mu diye bakar. python3 test/boz.py [sıra numaraları]. Oyunun kendisine dokunmaz
+import os, shutil, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+import tempfile
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); X=tempfile.mkdtemp(prefix='boz')
+B=[
+('çarpma can götürmez','src/kosu.js','  K.can--; K.vurS++;','  K.vurS++;',['kosu.test.mjs','anlar.cjs']),
+('kalp dolu canı da artırır','src/kosu.js','if (K.can < K.enCan) { K.can++;','if (1) { K.can++;',['kosu.test.mjs','anlar.cjs','teknik.cjs a']),
+('kalanı göster bedava','src/oyun.js','S.boya -= f; h.ipu =','h.ipu =',['ipucu.cjs a','ipucu.cjs b','ipucu.cjs c']),
+('hayvan alınca boya düşmez','src/oyun.js','S.boya -= fiyat(S.sec); ','',['kurallar.cjs']),
+('iz sürmeden hayvan açılır','src/oyun.js','function kilit(i) { if (S.acik.includes(i)) return null;','function kilit(i) { if (S.acik.includes(i) || S.boya > fiyat(i)) return S.acik.includes(i) ? null : { tip: "al" };',['kurallar.cjs']),
+('son renk bitince göz beklemeden biter','src/oyun.js','if (ilerleme() >= 1) { gozAc(); return; }','if (ilerleme() >= 1) { bitir(); return; }',['oyku.cjs a','oyku.cjs b','can.cjs','oyna.cjs 0']),
+('yanlış küp iz bırakmaz','src/oyun.js','if (!h.ben && cur < NH) {','if (0) {',['kurallar.cjs']),
+('çevirme ters yöne','src/oyun.js','CH.ya -= dx * hz;','CH.ya += dx * hz;',['his.cjs','oyna.cjs 0','ekran.cjs']),
+('koşu boyası cüzdana girmez','src/oyun.js','S.boya += K.boya + ek; if (yeni)','if (yeni)',['kurallar.cjs']),
+('macera yolu açılmaz','src/oyun.js','if (K.kazandi && g.i === S.mac.ac) S.mac.ac++;','',['macera.cjs a','macera.cjs b']),
+('hediye günde çok kez','src/oyun.js','gunYok().hd = 1; S.boya += hdyB()','S.boya += hdyB()',['oyku.cjs a','oyku.cjs b','kayit.cjs','can.cjs']),
+('yarım boyama kaydolmaz','src/oyun.js',"const yazB = () => { hay().b = H.m.kup.map(q => q.boya ? 1 : 0).join('');","const yazB = () => { hay().b = '';",['kayit.cjs','oyku.cjs a','oyku.cjs b']),
+('kuyu boş verir','src/oyun.js','S.boya += k; S.koy.kb = b - k;','S.koy.kb = b - k;',['koy.cjs a','koy.cjs b','koy.cjs g']),
+('üç yıldız hedefi alınamaz','src/macera.js','return tb(K.boya * .95 / 5) * 5;','return 1e9;',['macera.test.mjs']),
+('gece bildirim','src/hatir.js','t.setHours(18, 40, 0, 0);','t.setHours(3, 40, 0, 0);',['gunluk.test.mjs']),
+('görev ödülü verilmez','src/oyun.js','q.al = 1; S.boya += gunOdul();','q.al = 1;',['kurallar.cjs']),
+('boyarken cisim döner','src/oyun.js',"if (t.is === 'boya' && mod === 'boya') { const n =","if (t.is === 'boya' && mod === 'boya' && Math.random() < .5) { const n =",['his.cjs','oyna.cjs 0']),
+('trambolin zıplatmaz','src/kosu.js','p.al = 1; K.vy = TRV;','p.al = 1; K.vy = 1;',['macera.test.mjs']),
+('reklamla sürünce iki kez sayar','src/oyun.js','K.sayd || [0, 0]','[0, 0]',['kurallar.cjs']),
+('yıldız her seferinde öder','src/oyun.js','yilSay(m | once) - yilSay(once)','yilSay(m)',['kurallar.cjs']),
+('kart dönünce gölge gelmez','src/oyun.js','=> { golgeZ = 3; });','=> { golgeZ = 0; });',['teknik.cjs a']),
+('bozuk kayıtta yedek okunmaz','src/oyun.js',"for (const k of [ANH, ANH + '-y']) try","for (const k of [ANH]) try",['teknik.cjs b','kayit.cjs']),
+('renkler üçüncü satıra taşar','src/sablon.html','grid-template-rows:48px 48px;grid-auto-columns','grid-template-rows:48px 48px 48px;grid-auto-columns',['oyku.cjs a','oyku.cjs b','his.cjs','ekran.cjs','kurallar.cjs']),
+('ipucu düğmesi hep on boya','src/oyun.js','10 * 2 ** (hay().ipu || 0)','10',['ipucu.cjs a']),
+('sinema rengi kapanır','src/oyun.js','rd.toneMapping = T.NeutralToneMapping;','',['kurallar.cjs']),
+('gömülü küp boyatılır','src/modeller.js','q.acik = n > 10 && [','q.acik = n > 10 || 0 && [',['parca.test.mjs']),
+('gömülü küp aradan sızar','src/oyun.js','gomDol(yb, j => pop.set(j, -.08));','',['kurallar.cjs']),
+]
+def bir(no):
+    ad,f,a,b,T=B[no]
+    if a==b: return ''
+    d=f'{X}/{no}'; shutil.rmtree(d,ignore_errors=True); os.makedirs(d)
+    for k in ('src','test','arac'): shutil.copytree(f'{R}/{k}',f'{d}/{k}',ignore=shutil.ignore_patterns('*.png'))
+    for k in ('derle.mjs','package.json'): shutil.copy(f'{R}/{k}',d)
+    os.symlink(f'{R}/node_modules',f'{d}/node_modules'); os.makedirs(d+'/dist',exist_ok=True)
+    s=open(f'{d}/{f}',encoding='utf-8').read(); assert s.count(a)==1,(ad,s.count(a)); open(f'{d}/{f}','w',encoding='utf-8').write(s.replace(a,b))
+    r=subprocess.run(['node','derle.mjs'],cwd=d,capture_output=True,text=True)
+    if r.returncode: return f'{no} {ad}: DERLENMEDİ {r.stderr[:200]}'
+    for t in T:
+        try: r=subprocess.run(['node','test/'+t.split()[0],*t.split()[1:]],cwd=d,capture_output=True,text=True,timeout=105)
+        except subprocess.TimeoutExpired: continue
+        if r.returncode or 'HATA' in r.stdout: shutil.rmtree(d,ignore_errors=True); return f'{no} {ad}: yakalandı ({t}) ' + next((q for q in r.stdout.split('\n') if 'HATA' in q),'')[:110]
+    shutil.rmtree(d,ignore_errors=True); return f'{no} {ad}: *** KAÇTI *** ({", ".join(T)})'
+kac=0
+with ThreadPoolExecutor(4) as e:
+    for q in e.map(bir,map(int,sys.argv[1:]) if len(sys.argv)>1 else range(len(B))):
+        if q: print(q,flush=True); kac+='KAÇTI' in q or 'DERLEN' in q
+shutil.rmtree(X,ignore_errors=True); print('kötü:',kac); sys.exit(1 if kac else 0)

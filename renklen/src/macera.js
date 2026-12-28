@@ -1,8 +1,11 @@
 // Macera: dört bölge, her bölgede beş yol. Yirminci yoldan sonra da sürer, yollar gittikçe hızlanır.
-import { yeniKosu, planla } from './kosu.js';
+import { yeniKosu, planla, adim, bot } from './kosu.js';
 const TIP = ['var', 'boya', 'kac', 'tek', 'dev'];
 const AD = { var: 'Yol açık', boya: 'Boya avı', kac: 'Gri geliyor', tek: 'Tek can', dev: 'Gri dev' };
-const bel = new Map(), sureD = i => 22 + i;
+const bel = new Map(), sureD = i => 22 + Math.min(i, 19); // süre yirminci yoldan sonra uzamaz, yoksa üçüncü yıldız bedava olur
+const bes = v => Math.round(v / 5) * 5, tb = Math.floor;
+// yıldızın boya hedefi alınabilir olsun: yolu gücü olmayan bir hayvanla kusursuz bir oyuncu koşar, hedef onun topladığını aşarsa iner (yol ilk açıldığında bir kez)
+const alinir = g => { const K = yeniKosu({ zip: 9, can: 3, renk: [1, 2, 3] }, g.tohum, g); while (!K.bitti && K.t < 200) { bot(K, { hata: 0, titrek: 0 }, () => .5); K.olay.length = 0; adim(K, 1 / 60); } return tb(K.boya * .95 / 5) * 5; };
 export function yol(i) {
   if (bel.has(i)) return bel.get(i);
   const j = i % 5, tip = TIP[j], no = i + 1, g = { i, no, tip, ad: AD[tip], bolge: Math.floor(i / 5) % 4, tohum: 1000 + i * 77, zor: Math.min(1700, i * 48), hedef: Math.min(1100, 340 + i * 26) };
@@ -11,9 +14,10 @@ export function yol(i) {
   if (tip !== 'dev') { const K = yeniKosu({ zip: 9, can: 3, renk: [1, 2, 3] }, g.tohum, g); planla(K, 1e6); g.toplam = K.damla.filter(p => !p.ek).length; }
   g.boya = tip === 'dev' ? 0 : Math.round(g.toplam * (tip === 'boya' ? .6 : .75) / 5) * 5;
   g.anlat = { var: `${g.hedef} metre sonraki kapıya var.`, boya: `Kapıya varana kadar ${g.boya} boya topla.`, kac: `Arkandan gri geliyor. ${g.hedef} metre kaç, çarparsan yaklaşır.`, tek: `Tek canın var. ${g.hedef} metre hiç çarpma.`, dev: 'Dev önüne kaya atıyor. Boya topladıkça onu renklendir.' }[tip];
-  // yıldızlar: 1 bitir, 2 ve 3 ek hedef
-  g.yil = [{ var: 'Kapıya var', boya: `${g.boya} boyayla var`, kac: 'Griden kaç', tek: 'Çarpmadan var', dev: 'Devi renklendir' }[tip], tip === 'tek' ? `${Math.round(g.boya * .8 / 5) * 5} boya topla` : i < 5 ? 'En çok bir kez çarp' : 'Hiç çarpma', tip === 'boya' ? `${Math.round(g.toplam * .85 / 5) * 5} boya topla` : tip === 'dev' ? `${sureD(i)} saniyede bitir` : `${g.boya} boya topla`];
-  g.yilB = tip === 'tek' ? [Math.round(g.boya * .8 / 5) * 5, g.boya] : [0, tip === 'boya' ? Math.round(g.toplam * .85 / 5) * 5 : g.boya];
+  // yıldızlar: 1 bitir, 2 ve 3 ek hedef. İlk bakıldığında hesaplanır
+  let Y = null; const yl = () => { if (Y) return Y; const b3 = tip === 'dev' ? 0 : Math.min(tip === 'boya' ? bes(g.toplam * .85) : g.boya, alinir(g)), b2 = tip === 'tek' ? Math.min(bes(g.boya * .8), b3 - 10) : 0;
+    return Y = { b: [b2, b3], m: [{ var: 'Kapıya var', boya: `${g.boya} boyayla var`, kac: 'Griden kaç', tek: 'Çarpmadan var', dev: 'Devi renklendir' }[tip], tip === 'tek' ? `${b2} boya topla` : i < 5 ? 'En çok bir kez çarp' : 'Hiç çarpma', tip === 'dev' ? `${sureD(i)} saniyede bitir` : `${b3} boya topla`] }; };
+  Object.defineProperties(g, { yil: { get: () => yl().m }, yilB: { get: () => yl().b } });
   bel.set(i, g); return g;
 }
 export function yildiz(K) { if (!K.kazandi) return 0; const g = K.g; return 1 | (g.tip === 'tek' ? (K.boya >= g.yilB[0] ? 2 : 0) : K.vurS <= (g.i < 5 ? 1 : 0) ? 2 : 0) | (g.tip === 'dev' ? (K.t <= sureD(g.i) ? 4 : 0) : K.boya >= g.yilB[1] ? 4 : 0); }

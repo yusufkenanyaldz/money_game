@@ -23,10 +23,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        /* telefonda dikey, tablette her yöne döner; döndürünce oyun baştan başlamaz (configChanges) */
-        if (getResources().getConfiguration().smallestScreenWidthDp >= 600) {
-            setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER);
-        }
+        yon(getResources().getConfiguration());
         titresim = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         /* görüntü kamera deliğinin arkasına kadar uzanır (Android 9 ve sonrası), üstte siyah şerit kalmaz */
@@ -40,6 +37,18 @@ public class MainActivity extends Activity {
             }
         }
         ac();
+    }
+
+    /* telefonda dikey, tablette ve açılmış katlanır telefonda her yöne döner; döndürünce oyun baştan başlamaz (configChanges) */
+    private void yon(android.content.res.Configuration k) {
+        setRequestedOrientation(k.smallestScreenWidthDp >= 600 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER
+            : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+    }
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration k) {
+        super.onConfigurationChanged(k);
+        yon(k);
     }
 
     /* WebView'i kurar; görüntü işlemi sistemce kapatılırsa (bellek dolunca) yeniden çağrılır */
@@ -113,6 +122,29 @@ public class MainActivity extends Activity {
                 public void run() {
                     if (acik) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                     else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                }
+            });
+        }
+
+        /* bildirimler telefon ayarından kapatılmış olabilir: oyun "açık" demesin, ayarı açtırsın */
+        @JavascriptInterface
+        public boolean izinVar() {
+            return Build.VERSION.SDK_INT < 24 || ((android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE)).areNotificationsEnabled();
+        }
+
+        @JavascriptInterface
+        public void izinAyar() {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    try {
+                        android.content.Intent i = new android.content.Intent("android.settings.APP_NOTIFICATION_SETTINGS");
+                        i.putExtra("android.provider.extra.APP_PACKAGE", getPackageName());
+                        i.putExtra("app_package", getPackageName());
+                        i.putExtra("app_uid", getApplicationInfo().uid);
+                        startActivity(i);
+                    } catch (RuntimeException e) {
+                        /* ayar ekranı yoksa bir şey olmaz */
+                    }
                 }
             });
         }

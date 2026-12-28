@@ -17,6 +17,15 @@ Kullanıcı: "oyunu baştan sona, özellikle teknik özelliklerine yoğunlaşara
 | Hayvan değiştirdikçe bellek | azar azar birikiyordu | sabit |
 | Dingin ekran (boyarken düşünme, durdurulmuş koşu, 20 sn dokunulmayan ev) | 60 kare + gölge | 30 kare; boyarken gölge yenilenmez |
 
+## İkinci bakış (1.3): ilk incelemede "sağlam" deyip geçilen yerler
+Kullanıcı: "Burası sağlam zaten bakmaya gerek yok dediğin yerlere bak."
+- **Gömülü küp** (kullanıcı fener kulesinde yakaladı): "görünür mü" hesabı köşeden çapraz sızan bakışı da sayıyordu. Fenerde 5, değirmende 1 küpün açık yüzü yokken boyanması isteniyordu. Artık en az bir açık yüz şart; gömülü küpler çevreleri boyanınca kendiliğinden dolar (aradan beyaz çizgi sızmaz). Takılı kalmış kayıt açılınca kendini tamamlar.
+- **Üçüncü yıldız** bazı yollarda çoğu hayvana kapalıydı (42. yol 12 hayvandan 1'i, 24. yol 1, 22. yol 3). Hedef artık yolu gücü olmayan hayvanla koşan kusursuz oyuncudan hesaplanır, yalnız gerekiyorsa iner. Dev yolunda süre 41 sn'yi aşmaz.
+- Reklamla sürdürünce (gizli) metre ve boya görevde iki kez sayılıyordu. Bildirim izni kapalıyken düğme "açık" diyordu. Uygulama güncellenince kurulu hatırlatma siliniyordu. Katlanır telefon açılınca ekran dönmüyordu. Hediye kutusu yeni iz yazısını örtüyordu. Ekran kartı geri gelince dingin boyamada gölge çizilmiyordu.
+- Sesler: kükreme ve kalp atışı telefon hoparlöründe duyulmayan kalınlıktaydı, üst tını eklendi. Açılış filmindeki vuruş kısıldı.
+- **Testlerin testi:** `python3 test/boz.py [no]` oyunu geçici kopyada 27 ayrı yerden bozar, testler fark etmeli. İlk denemede altısı kaçtı, `test/kurallar.cjs` (boya defteri, kilit, gömülü küp, iki satır renk, üst üste binen yazı, görüntünün rengi) bunun için yazıldı.
+- Bu incelemede satır içine yazılan bir `//` açıklaması satırın kalanını yutup sinema rengini kapatmıştı; hiçbir test görmedi, iki sürümün resmi yan yana konunca çıktı. Uzun satırlara `//` değil `/* */` yaz.
+
 ## Kurallar (bozma)
 - Küplerin yeri ekran kartında hesaplanır (`hayvan.js`): küp başına `aK` yer ve parça no, `aB` boy, `uPar[16]` parça matrisleri. Bir hayvan en çok 16 parça. Küpün çizildiği yeri `H.cizilen(i, v)` verir, `instanceMatrix` yok.
 - Bitkiler ve arazi yalnız görünürse çizilir (`dunya.js` `sec`). `D.tum = 1` hepsini çizer, test ikisini karşılaştırır.

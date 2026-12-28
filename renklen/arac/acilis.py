@@ -38,7 +38,7 @@ if __name__ == '__main__':
             if n >= BAS: yield n, h, d
     with ProcessPoolExecutor(4) as e: print(len(list(e.map(kare, oku(), chunksize=2))), 'kare')
     p.stdout.close(); t0, sn = BAS / 24, (SON - BAS) / 24
-    ses = f"atrim={t0}:{t0 + sn},asetpts=PTS-STARTPTS,highpass=f=32,volume='if(between(t,{2.45 - t0},{5.6 - t0}),.35,1)':eval=frame,lowpass=f=2600,lowpass=f=2600,volume=1.5,alimiter=limit=.8,afade=t=in:d=0.3,afade=t=out:st={sn - .7:.3f}:d=0.7"
+    ses = f"atrim={t0}:{t0 + sn},asetpts=PTS-STARTPTS,highpass=f=32,volume='if(between(t,{2.45 - t0},{5.6 - t0}),.35,1)':eval=frame,lowpass=f=2600,lowpass=f=2600,volume=1.5,alimiter=limit=.8,volume='if(between(t,1.56,1.72),.16,.63)':eval=frame,afade=t=in:d=0.3,afade=t=out:st={sn - .7:.3f}:d=0.7"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', f'{d}/%04d.png', '-i', V, '-filter_complex', f'[1:a]{ses}[s]', '-map', '0:v', '-map', '[s]', '-c:v', 'libvpx-vp9', '-crf', '27', '-b:v', '0', '-row-mt', '1', '-threads', '4', '-cpu-used', '3', '-g', '48', '-pix_fmt', 'yuv420p', '-c:a', 'libopus', '-b:a', '96k', O], check=True)
     for f in os.listdir(d): os.unlink(f'{d}/{f}')
     os.rmdir(d); print(O, os.path.getsize(O) // 1024, 'KB', round(sn, 2), 'sn')
