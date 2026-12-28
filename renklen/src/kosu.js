@@ -1,19 +1,21 @@
 // Koşunun kuralları (çizimsiz, node'da da çalışır). İleri yön -z; d = gidilen metre.
 export const SERIT = 2.4, G = 27, PAT = 40;
 // hız hiç durulmaz, engellerin arası da mesafeyle kısalır: koşu eninde sonunda biter
-export const hizi = d => 13 + 14 * (1 - Math.exp(-d / 550)) + d / 450, aralik = d => 1.32 - .6 * Math.min(1, d / 850) - .18 * Math.min(1, Math.max(0, d - 850) / 2200);
+export const hizi = d => 13 + 14 * (1 - Math.exp(-d / 550)) + d / 450, aralik = d => 1.32 - .6 * Math.min(1, d / 850) - .18 * Math.min(1, Math.max(0, d - 850) / 2200) - .08 * Math.min(1, Math.max(0, d - 3050) / 5000);
 const mulb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 // engeller: 1 kütük (zıpla), 2 kaya (yana kaç), 3 dal (altından geç), dere: bütün yol (zıpla)
 export const BOY = { 1: [0, .75], 2: [0, 2.05], 3: [1.15, 3.2] }, DERIN = { 1: .5, 2: .85, 3: .4 };
 // g: macera görevi (yoksa sonsuz koşu), f: bölge yapılarının faydaları { can, cubuk, patlama }
-export function yeniKosu(m, tohum = 1, g = null, f = {}) {
+// sonsuz koşunun başlangıç zorluğu oyuncuya göre: hedef, koşunun bir dakika kadar sürmesi
+export const zorAyar = (z, sn) => Math.max(0, Math.min(7000, z + Math.max(-300, Math.min(500, (sn - 55) * 14))));
+export function yeniKosu(m, tohum = 1, g = null, f = {}, zk = 0) {
   const en = g?.tip === 'tek' ? 1 : (m.can || 3) + (f.can ? 1 : 0), dv = g?.tip === 'dev';
-  return { m, g, zd: g ? g.zor : 0, bit: g && !dv ? g.hedef : 1e9, pat0: dv ? 26 + Math.min(40, g.i * 2) : m.ozel === 'av' ? PAT / 2 : PAT, patE: m.ozel === 'av' ? 55 : 110, patSn: 5 + (f.patlama ? 2 : 0) + (m.ozel === 'ejder' ? 3 : 0), gucT: 0, vurS: 0, gri: g?.tip === 'kac' ? -19 : null, dev: dv ? { can: 3, d: 34, x: 0, hx: 0, vur: 0 } : null, kazandi: 0, r: mulb(tohum), d: 0, x: 0, s: 0, y: 0, vy: 0, kay: 0, bek: null, v: 9, can: en, enCan: en, boya: 0, dol: f.cubuk && !dv ? Math.floor((m.ozel === 'av' ? PAT / 2 : PAT) / 2) : 0, pat: 0, dok: 0, sira: [], damla: [], parca: [], son: 34, onceki: 1, ip: 0, t: 0, bitti: 0, kirik: 0, olay: [] };
+  return { m, g, zd: g ? g.zor : zk, bit: g && !dv ? g.hedef : 1e9, pat0: dv ? 26 + Math.min(40, g.i * 2) : m.ozel === 'av' ? PAT / 2 : PAT, patE: m.ozel === 'av' ? 55 : 110, patSn: 5 + (f.patlama ? 2 : 0) + (m.ozel === 'ejder' ? 3 : 0), gucT: 0, vurS: 0, gri: g?.tip === 'kac' ? -19 : null, dev: dv ? { can: 3, d: 34, x: 0, hx: 0, vur: 0 } : null, kazandi: 0, r: mulb(tohum), d: 0, x: 0, s: 0, y: 0, vy: 0, kay: 0, bek: null, v: 9, can: en, enCan: en, boya: 0, dol: f.cubuk && !dv ? Math.floor((m.ozel === 'av' ? PAT / 2 : PAT) / 2) : 0, pat: 0, dok: 0, sira: [], damla: [], parca: [], son: 34, onceki: 1, ip: 0, t: 0, bitti: 0, kirik: 0, olay: [] };
 }
 export function planla(K, ufuk) {
   while (K.son < Math.min(ufuk, K.bit - 20)) {
     const d = K.son, dz = d + K.zd, r = K.r, n = K.ip++; let L, dere = 0, yuv = null;
-    if (K.g && K.g.no > 1 && n < 4) L = [[0, 2, 0], [2, 0, 1], [3, 1, 2], [0, 2, 2]][n]; else if (n === 0) L = [0, 2, 0]; else if (n === 1) L = [1, 1, 1]; else if (n === 2) L = [3, 3, 3]; else if (n === 3) L = [2, 0, 2];
+    if ((K.g ? K.g.no > 1 : K.zd > 250) && n < 4) L = [[0, 2, 0], [2, 0, 1], [3, 1, 2], [0, 2, 2]][n]; else if (n === 0) L = [0, 2, 0]; else if (n === 1) L = [1, 1, 1]; else if (n === 2) L = [3, 3, 3]; else if (n === 3) L = [2, 0, 2];
     else {
       const z = r(), zor = Math.min(1, dz / 700);
       // yuvarlanan kaya: açık duran şeridi son anda kapatır, kendi yerini boşaltır
@@ -28,7 +30,7 @@ export function planla(K, ufuk) {
     const v = hizi(dz), atla = dere || LS[uy] === 1, egil = LS[uy] === 3, ad = 6, ara = 1.55;
     for (let i = 0; i < ad; i++) { const q = (i - (ad - 1) / 2) * ara, tu = q / v, T = K.m.zip / G; const y = atla ? Math.max(.55, .55 + K.m.zip * (tu + T) - G / 2 * (tu + T) ** 2) : egil ? .4 : .55; K.damla.push({ d: d + q, s: uy - 1, x: (uy - 1) * SERIT, y, renk: Math.floor(r() * K.m.renk.length), al: 0 }); }
     if (r() < .4 && n > 3) { const s = Math.floor(r() * 3) - 1, o = d + v * .52; for (let i = 0; i < 3; i++) K.damla.push({ d: o + i * 1.4, s, x: s * SERIT, y: .55, renk: Math.floor(r() * K.m.renk.length), al: 0 }); }
-    K.onceki = uy; K.son += v * aralik(dz) + (n < 4 && !(K.g && K.g.no > 1) ? 9 : 0) + r() * 3;
+    K.onceki = uy; K.son += v * aralik(dz) + (n < 4 && !(K.g ? K.g.no > 1 : K.zd > 250) ? 9 : 0) + r() * 3;
   }
 }
 export function yap(K, is) { // 'sol' 'sag' 'yukari' 'asagi'
