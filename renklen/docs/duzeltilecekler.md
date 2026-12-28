@@ -46,6 +46,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 20. **"Sorun bildir"** düğmesi (12 kişilik test için). Yapıldı, 1.4. Yayın sürümünde kalsın mı, sorulacak.
 21. **Koşuda parmağı kaldırmadan art arda hamle.** Yapıldı, 1.4.
 22. **Koşu yolunun ikinci paketi:** çamur, dikenli çalı, nehirde sal, mağara, buz. Yapıldı, 1.5. Yeni oyuncuya sırayla açılır (çamur, nehir, mağara, çalı, buz); ustalaşınca sonsuz koşuda diyarların sırası her seferinde değişir.
+23. **Birbirine çok benzeyen renkler:** detaylı hayvanlarda ayrı numaralar neredeyse aynı renkte (Lab farkı 10'un altı; ejderhada ekrandaki 1, 8 ve 10 numara 3,5 ile 6,3; en kötüleri ayı 26 çift, penguen 18, kurt 14, tavşan 11). Tonlar açılacak, hayvanın genel rengi ve kayıt aynı kalacak. Kullanıcının ejderha görüntüsünde fark edildi, onayı bekleniyor.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
