@@ -1,11 +1,9 @@
 // Köy sahnesi: meydan, kuyu, dört yapı yeri, dolaşan hayvanlar
-import * as T from 'three'; import { yigin, dunyaMalz } from './kup.js'; import { IKLIM } from './dunya.js'; import { hayvanKur, kosPoz, durPoz } from './hayvan.js'; import { KUYU } from './koykural.js';
+import * as T from 'three'; import { yigin, dunyaMalz } from './kup.js'; import { IKLIM } from './dunya.js'; import { hayvanKur, kosPoz, durPoz } from './hayvan.js'; import { KUYU } from './koykural.js'; import { olcu, yapiVox, kupVox } from './koyparca.js';
 const G = .75, S0 = .29, HB = .088, YER = [[5.7, 6], [-5.7, 5.6], [0, 15.5], [-4.9, -6.6], [0, 0]], RY = [.3, -.3, 0, -.35, 0], RC = [3.3, 2.6, 0, 3.2, 1.9]; // kapının ayrı engeli var
 const ENG = [...[0, 1, 3, 4].map(i => [...YER[i], RC[i]]), [-3.1, 15.5, 1.4], [3.1, 15.5, 1.4]], SIN = 18.5;
 const hs = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); }, kis = (v, a, b) => Math.max(a, Math.min(b, v));
-const kutu = (x0, x1, y0, y1, z0, z1, f) => { const L = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) { const c = typeof f === 'string' ? f : f(x, y, z); if (c) L.push([x, y, z, c]); } return L; };
-const RENK = ['#d9622b', '#e8a92c', '#c22f2b', '#4f9a3e', '#2f6fb0', '#d2608e', '#7a4aa8', '#3fa39a'], ALT = '#e7b43c', TAS = ['#8f887c', '#7b746a'];
-const kuyuL = (dolu = 1) => [...kutu(-3, 3, 0, 3, -3, 3, (x, y, z) => { const h = Math.hypot(x, z); return h > 3.4 ? 0 : h < 2.3 ? (y === 2 && dolu ? RENK[((x + 3) * 2 + z + 3) % 3] : y === 0 ? '#3a333a' : 0) : hs(x + y * 3, z) < .35 ? TAS[1] : TAS[0]; }), ...[-3, 3].flatMap(x => kutu(x, x, 4, 8, 0, 0, '#6b4530')), ...kutu(-3, 3, 8, 8, 0, 0, '#5b3a28'), ...kutu(-4, 4, 9, 12, -3, 3, (x, y, z) => { const u = 3 - (y - 9) - Math.abs(z); return u < 0 || u > 1 ? 0 : '#a8402a'; }), ...kutu(0, 0, 5, 7, 0, 0, (x, y) => y === 5 ? '#c9a06a' : '#3a2a22')];
+const kupla = (x0, x1, y0, y1, z0, z1, f) => { const L = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) { const c = typeof f === 'string' ? f : f(x, y, z); if (c) L.push([x, y, z, c]); } return L; };
 export function koyKur(sahne, pre) {
   const kok = new T.Group(); kok.visible = false; const mal = dunyaMalz(), malT = dunyaMalz(); let kuruldu = 0, hy = [], zm = 0; const Y = YER.map(() => null), rc = new T.Raycaster(), KB = new T.Box3(), VK = new T.Vector3(), PL = new T.Plane(new T.Vector3(0, 1, 0), 0);
   function arazi() {
@@ -23,25 +21,16 @@ export function koyKur(sahne, pre) {
     for (const ad in L) { const n = L[ad].length, m2 = new T.InstancedMesh(pre[ad].geometry, mal, n); L[ad].forEach(([q, r], i) => { m2.setMatrixAt(i, q); m2.setColorAt(i, C.set(r).multiplyScalar(.9 + hs(i, 3) * .2)); }); m2.castShadow = !/ot|cic/.test(ad); m2.receiveShadow = true; m2.frustumCulled = false; kok.add(m2); }
     sahne.add(kok);
   }
-  // durum: 0 kilitli (yalnız temel), 1 kazanıldı ama gri, 2 kurulu
-  function yapi(i, m, renk, durum, s) {
+  // durum: 0 kilitli (yalnız temel), 1 gri, boyanmayı bekler, 2 kurulu. rk(no) parçaların renkleri, bek: boyanmamış yeni parça
+  function yapi(i, m, renk, durum, s, rk, bek = 0) {
     const e = Y[i]; if (e) { kok.remove(e.g); e.g.traverse(o => o.geometry?.dispose()); } const g = new T.Group(), ic = new T.Group(); g.add(ic); const ek = (L, o = ic, b = S0) => { const h = new T.Mesh(yigin(L, b), mal); h.castShadow = h.receiveShadow = true; o.add(h); return h; };
-    let L = [], D = null, dn = null; const gri = durum === 1 ? c => ['#8b878d', '#99959a', '#7d797f', '#a5a1a5', '#8f8b90'][c - 1] : c => renk[c - 1];
-    if (i === KUYU) L = durum ? kuyuL(1) : kuyuL(0).map(q => [q[0], q[1], q[2], '#8b878d']).filter(q => q[1] < 3); else { L = m.kup.filter(q => m.adlar[q.p] !== m.donen).map(q => [q.x, q.y, q.z, gri(q.c)]); if (m.donen && durum) D = m.kup.filter(q => m.adlar[q.p] === m.donen).map(q => [q.x, q.y, q.z, gri(q.c)]); }
-    const kx = q => L.reduce((t, v) => Math.max(t, Math.abs(v[q])), 0), ex = kx(0), ez = kx(2), ust = L.reduce((t, v) => Math.max(t, v[1]), 0), geo = L, X = ex + 2, Z = ez + 2, kp = i === 2, yuk = s > 1 ? 2 : 0; // kapının ortası açık kalır
-    if (!durum && i !== KUYU) L = kutu(-ex, ex, 0, 1, -ez, ez, (x, y, z) => { const k = Math.abs(x) === ex || Math.abs(z) === ez; return kp && Math.abs(x) < 9 ? 0 : k ? (y && hs(x, z) < .5 ? 0 : hs(z, x) < .4 ? '#8a868c' : '#9b979b') : 0; });
-    if (durum === 2 && s > 1) { const E = [], kose = [[-X, -Z], [X, -Z], [-X, Z], [X, Z]], ac = x => kp && Math.abs(x) < 8;
-      E.push(...kutu(-X, X, -2, -1, -Z, Z, (x, y, z) => ac(x) || (Math.abs(x) === X && Math.abs(z) === Z) ? 0 : s > 6 && y === -1 && (Math.abs(x) === X || Math.abs(z) === Z) ? ALT : hs(x + y, z) < .35 ? TAS[1] : TAS[0])); if (!kp) E.push(...kutu(-2, 2, -2, -2, -Z - 2, -Z - 1, TAS[0]));
-      if (s > 2) for (const [x, z] of kose) { const a = x - Math.sign(x), b = z; E.push(...kutu(a, a, 0, 4, b, b, '#4b3a35'), ...kutu(a - 1, a + 1, 5, 6, b - 1, b + 1, (p, y, q) => p !== a && q !== b ? 0 : '#ffc964'), [a, 7, b, '#4b3a35']); }
-      if (s > 3) for (let x = -X + 3; x <= X - 3; x++) if (!ac(x) && Math.abs(x) > 2) { E.push([x, 0, -Z, '#4f7f36']); if (x % 2) E.push([x, 1, -Z, RENK[(x + 40) % 8]]); if (!kp) { E.push([x, 0, Z, '#4f7f36']); if (x % 2) E.push([x, 1, Z, RENK[(x + 43) % 8]]); } }
-      if (s > 4) for (const a of [-1, 1]) { const x = a * (X - 1), z = Z - (kp ? 1 : 3), h = Math.round(ust * .72) + 3; E.push(...kutu(x, x, 0, h, z, z, '#5b4030')); E.push(...kutu(1, 5, h - 3, h - 1, z, z, (q, y) => q === 5 && y === h - 2 ? 0 : renk[(q + 1) % 2 ? 1 : 3] || RENK[q]).map(q => [x + a * q[0], q[1], q[2], q[3]])); }
-      if (s > 7) { const z = kp || i === KUYU ? 0 : L.filter(q => q[1] === ust)[0][2], x = L.filter(q => q[1] === ust)[0][0]; const x2 = kp || i === KUYU ? 0 : x; E.push([x2, ust + 1, z, ALT], ...kutu(x2 - 1, x2 + 1, ust + 2, ust + 4, z - 1, z + 1, (a, y, b) => Math.abs(a - x2) + Math.abs(y - ust - 3) + Math.abs(b - z) > 1 ? 0 : '#ffd25a')); }
-      const h = ek(E); h.position.y = yuk * S0;
-      for (const [n, a] of [[6, -1], [9, 1]]) if (s >= n) { const k = ek(geo); k.scale.setScalar(kp ? .36 : .42); k.position.set(a * (X + (kp ? -1.5 : -2)) * S0, .02, (Z + (kp ? 6 : 4)) * S0); if (D) { const p = ek(D); p.scale.copy(k.scale); p.position.copy(k.position); } }
-      const n = Math.min(16, s - 9); if (n > 0) { dn = new T.Group(); for (let j = 0; j < n; j++) { const c = ek([[0, 0, 0, s > 25 && j < s - 25 ? ALT : RENK[j % 8]]], dn, .42); c.userData.a = j / n * Math.PI * 2; } dn.position.y = (ust * .62 + yuk) * S0; dn.userData.r = (Math.max(ex, ez) + 4.5) * S0; ic.add(dn); } }
-    ek(L).position.y = yuk * S0; let kt = null; if (D) { const p = m.parca[m.donen].pivot; kt = new T.Group(); kt.position.set(p[0] * S0, (p[1] + yuk) * S0, p[2] * S0); const h = ek(D, kt); h.position.set(-p[0] * S0, -p[1] * S0, -p[2] * S0); ic.add(kt); }
-    const b = durum === 2 ? 1 + .04 * Math.min(s - 1, 8) : 1; ic.position.y = S0 / 2 - .02; g.position.set(YER[i][0], 0, YER[i][1]); g.rotation.y = RY[i]; g.scale.setScalar(b); kok.add(g); g.updateMatrixWorld(true);
-    Y[i] = { g, ic, kt, dn, durum, b, t: 9, kutu: new T.Box3(new T.Vector3(YER[i][0] - Math.max(1.5, ex * S0 * b), 0, YER[i][1] - Math.max(1.3, ez * S0 * b)), new T.Vector3(YER[i][0] + Math.max(1.5, ex * S0 * b), Math.max(1.6, (ust + yuk) * S0 * b), YER[i][1] + Math.max(1.3, ez * S0 * b))) };
+    const { ex, ez, ust } = olcu(i), kp = i === 2, yuk = s > 1 || bek > 1 && bek < 10 ? 2 : 0, GR = ['#8b878d', '#99959a', '#7d797f', '#a5a1a5', '#8f8b90']; let kt = null, dn = null;
+    if (!durum) ek(i === KUYU ? kupla(-3, 3, 0, 1, -3, 3, (x, y, z) => { const h = Math.hypot(x, z); return h > 3.4 || h < 2.3 || y && hs(x, z) < .4 ? 0 : hs(z, x) < .4 ? GR[0] : GR[1]; }) : kupla(-ex, ex, 0, 1, -ez, ez, (x, y, z) => { const k = Math.abs(x) === ex || Math.abs(z) === ez; return kp && Math.abs(x) < 9 ? 0 : k ? (y && hs(x, z) < .5 ? 0 : hs(z, x) < .4 ? '#8a868c' : '#9b979b') : 0; }));
+    else { const { L, D } = yapiVox(i, durum === 2 ? s : 1, durum === 1 ? GR : renk, rk, bek); ek(L).position.y = yuk * S0;
+      if (D.length) { const p = m.parca[m.donen].pivot; kt = new T.Group(); kt.position.set(p[0] * S0, (p[1] + yuk) * S0, p[2] * S0); const h = ek(D, kt); h.position.set(-p[0] * S0, -p[1] * S0, -p[2] * S0); ic.add(kt); }
+      const n = Math.min(16, s - 9), N = Math.max(0, n) + (bek > 9 && bek - 10 >= n ? 1 : 0); if (N > 0) { dn = new T.Group(); for (let j = 0; j < N; j++) { const r = bek === 10 + j ? GR : rk(10 + j), c = ek(kupVox().map(q => [q[0], q[1], q[2], r[q[3] - 1]]), dn, .1); c.userData.a = j / N * Math.PI * 2; } dn.position.y = (ust * .62 + yuk) * S0; dn.userData.r = (Math.max(ex, ez) + 5) * S0; ic.add(dn); } }
+    const b = durum === 2 ? 1 + .03 * Math.min(s - 1, 8) : 1; ic.position.y = S0 / 2 - .02; g.position.set(YER[i][0], 0, YER[i][1]); g.rotation.y = RY[i]; g.scale.setScalar(b); kok.add(g); g.updateMatrixWorld(true);
+    Y[i] = { g, ic, kt, dn, durum, b, t: 9, kutu: new T.Box3(new T.Vector3(YER[i][0] - Math.max(1.5, ex * S0 * b), 0, YER[i][1] - Math.max(1.3, ez * S0 * b)), new T.Vector3(YER[i][0] + Math.max(1.5, ex * S0 * b), durum ? Math.max(1.6, (ust + yuk) * S0 * b) : 1.6, YER[i][1] + Math.max(1.3, ez * S0 * b))) };
   }
   const it = (x, z) => { for (const [a, b, r] of ENG) { const h = Math.hypot(x - a, z - b); if (h < r + .7) { const k = (r + .7) / (h || .01), q = .05; const dx = (x - a) * k, dz = (z - b) * k; x = a + dx - dz * q; z = b + dz + dx * q; } } const h = Math.hypot(x, z - 3); if (h > SIN) { x *= SIN / h; z = 3 + (z - 3) * SIN / h; } return [x, z]; };
   const O = { kok, YER, get hy() { return hy; }, Y, yapi, it, lider: null,

@@ -15,8 +15,8 @@ export const anlat = (i, s, hy = 0) => i === KUYU ? `Saatte ${uret(s, hy)} boya 
   () => `Koşularda yüzde ${yuz(YF.boya(s))} fazla boya`, () => `Koşu yüzde ${yuz(YF.cubuk(s))} dolu çubukla başlar${ekB(s)}`,
   () => `Renk patlaması ${on(YF.patlama(s))} saniye uzar`, () => `${YF.can(s)} can fazla, çarpınca ${on(Math.round(YF.koru(s) * 10) / 10)} saniye korunma${ekB(s)}`][i]();
 // her seviyede görünüşe eklenen parça
-export const EKLER = { 2: 'taş teras', 3: 'fenerler', 4: 'çiçekler', 5: 'bayraklar', 6: 'yanına küçük eşi', 7: 'altın kenar', 8: 'altın tepe', 9: 'ikinci küçük eşi' };
-export const ekAd = s => EKLER[s] || (s < 26 ? 'havada dönen bir renk küpü daha' : 'bir küp daha altına döner');
+export const EKLER = { 2: 'taş teras', 3: 'fenerler', 4: 'çiçekler', 5: 'bayraklar', 6: 'boya fıçıları', 7: 'altın kenar', 8: 'altın tepe', 9: 'iki küçük kule' };
+export const ekAd = s => EKLER[s] || (s < 26 ? 'havada dönen renk küpü' : 'renk küplerinden birinin yeni renkleri');
 // kuyuda biriken: kb = önceden ayrılan, ku = son sayım zamanı (ms). Saat geri alınırsa birikmez
 export const birik = (k, s, hy, simdi) => s ? Math.min(tavan(s, hy), (k.kb || 0) + Math.max(0, simdi - k.ku) / 36e5 * uret(s, hy)) : 0;
 // renk ne kadar yayılır: köy büyüdükçe gri çekilir

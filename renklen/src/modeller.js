@@ -53,16 +53,18 @@ const kaplumbaga = () => ({
 });
 
 // küpleri düz listeye çevirir, aynı yere iki küp koymaz, görünen (boyanacak) olanları işaretler
-export function hazirla(m) {
+export function hazirla(m, yeni = null) { // yeni: boyanacak küpleri seçer, ötekiler boyalı sayılır
   const dolu = new Map(), kup = [], ad = Object.keys(m.parca);
   ad.forEach((a, p) => { for (const [x, y, z, c] of m.parca[a].vox) { const k = x + ',' + y + ',' + z; if (dolu.has(k)) continue; dolu.set(k, kup.length); kup.push({ x, y, z, c, p, boya: false, acik: false }); } });
   const bos = (x, y, z) => !dolu.has(x + ',' + y + ',' + z);
   // bakış yönleri: kameranın gidebildiği yerler. Hiçbirinden görünmeyen küp boyatılmaz, sonunda kendisi boyanır
   const yon = []; for (let a = 0; a < 16; a++) for (const e of [-1.3, -.75, -.12, .25, .7, 1.2]) yon.push([Math.sin(a * Math.PI / 8) * Math.cos(e), Math.sin(e), Math.cos(a * Math.PI / 8) * Math.cos(e)]);
   const gorur = (q, d) => { let x = q.x, y = q.y, z = q.z; for (let t = .55; t < 30; t += .3) { const a = Math.round(q.x + d[0] * t), b = Math.round(q.y + d[1] * t), c = Math.round(q.z + d[2] * t); if ((a !== x || b !== y || c !== z) && !(a === q.x && b === q.y && c === q.z)) { x = a; y = b; z = c; if (!bos(a, b, c)) return false; } } return true; };
-  for (const q of kup) { let n = 0; for (const d of yon) if (gorur(q, d) && ++n > 10) break; q.acik = n > 10; }
+  // parmakla dokunulabilir mi: bakana dönük açık bir yüzü var mı ve o yüzün önü boş mu
+  const yuzu = (q, d) => { for (let a = 0; a < 3; a++) { if (Math.abs(d[a]) < .22) continue; const s = Math.sign(d[a]), n = [q.x, q.y, q.z]; n[a] += s; if (!bos(...n)) continue; const o = [q.x, q.y, q.z]; o[a] += s * .52; let ok = true; for (let t = .1; t < 34 && ok; t += .3) ok = bos(...o.map((v, k) => Math.round(v + d[k] * t))); if (ok) return true; } return false; };
+  for (const q of kup) { if (yeni && !yeni(q)) continue; let n = 0; for (const d of yon) if (gorur(q, d) && ++n > 10) break; q.acik = n > 10; }
   let e = [99, 99, 99, -99, -99, -99]; for (const q of kup) e = [Math.min(e[0], q.x), Math.min(e[1], q.y), Math.min(e[2], q.z), Math.max(e[3], q.x), Math.max(e[4], q.y), Math.max(e[5], q.z)];
-  return { ...m, adlar: ad, kup, dolu, kenar: e, gorur, say: m.renk.map((_, i) => kup.filter(q => q.acik && q.c === i + 1).length) };
+  return { ...m, adlar: ad, kup, dolu, kenar: e, gorur, yuzu, say: m.renk.map((_, i) => kup.filter(q => q.acik && q.c === i + 1).length) };
 }
 // sıra kayıtta kullanılır: yeni hayvan yalnız sona eklenir
 export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder].map(f => hazirla(f()));
