@@ -79,7 +79,14 @@ B=[
  ('eski oyuncuya balon çıkar','src/karsila.js',"if (k >= COK) return null;","",['karsila.test.mjs']),
  ('gri dev filmi her girişte oynar','src/film.js',"n <= 1 ? 1 : 2","n <= 9 ? 1 : 2",['film.cjs a']),
  ('tablette filmin adı kesilir','src/sablon.html',"video{width:46.15vh;","video{",['film.cjs c']),
- ('dal dersi çok geç başlar','src/karsila.js',": .3); // zaman",": .02); // zaman",['karsila.test.mjs'])
+ ('dal dersi çok geç başlar','src/karsila.js',": .3); // zaman",": .02); // zaman",['karsila.test.mjs']),
+ ('eğilen dört ayaklı yarı yolda kalır','src/hayvan.js',"- kay * (kab ? 1.8 : kg);","- kay * (kab ? 1.8 : 2.6);",['egil.cjs 0 5']),
+ ('geyik boynuzunu yatırmaz','src/hayvan.js',"H.m.ozel === 'boynuz' ? 1.12 : .1","H.m.ozel === 'boynuz' ? .1 : .1",['egil.cjs 4 4']),
+ ('boyananlar yola uzak ve küçük kalır','src/canli.js',"if (uz < 15 && !e.bas) e.bas = .001; if (e.bas && e.bas < 3.1)","if (e.bas && e.bas < 3.1)",['bulunan.cjs c']),
+ ('yürüyen dost nehrin üstünde koşar','src/canli.js',"* (1 - yum(2.3, 3.1, u)) * su,","* (1 - yum(2.3, 3.1, u)),",['bulunan.cjs c']),
+ ('kaçırılan buz koşu sonunda yazmaz','src/oyun.js',"p.ks = 1; kacL.push(p.q);","p.ks = 1;",['bulunan.cjs a']),
+ ('koşu sonunda resimler boş kalır','src/bulunan.js',"kok.querySelectorAll('.bk canvas')","kok.querySelectorAll('.bk canvaz')",['bulunan.cjs a']),
+ ('yatay ekranda koşu sonu taşar','src/sablon.html',"bottom:10px;max-height:calc(100% - 20px)}","bottom:10px}",['bulunan.cjs b'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
