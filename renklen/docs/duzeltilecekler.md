@@ -97,6 +97,13 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Yolda bulunan eski hata: yarım boyanmış bina yükseltmesi varken defterin resimleri çizilmiyordu, düzeldi.
     - Sıra: önce 35 ve 36 bitecek, kullanıcının başka notları da var, sonra 37-40 birlikte.
 
+44. **Yorum araştırması ve Candy Crush** (28 Aralık 2026, sürüm 2.5). Yorum sayfaları açılamadı, arama özetlerinden okundu; yalnız birden çok oyunda tekrar eden sonuç alındı.
+    - En çok kızılan: iş ortasına giren reklam (boyama, koşu, evcil hayvan, hepsinde). **Kural: boyarken, koşarken ve banner olarak reklam yok.** Yalnız isteğe bağlı "Reklam izle, devam et".
+    - Boyamada küçük ya da okunmayan sayı ve bulunamayan küp; koşuda tekrar; evcil hayvanda bekleme ve reklamla kısaltma. Bizde yaklaştırma, Kalanı göster, diyarlar ve özel yerler, can suyu karşılığı var. Çiçek süresi (29) yine sonraya bırakıldı.
+    - Sevilen: dinlendirmesi, zengin içerik, birleştirme/büyütme, kolay başlaması.
+    - Candy Crush'tan alınan: zincirleme sıçrama (`sicra`), kısa ve tek hedefli yol, kolay-zor dalgası (zaten vardı), "ne kadar kalmıştı" (gerçek değer, `yakinlik`), beceriye denk zorluk (`yardim`: aynı yolda 3 yenilgiden sonra kalkan, geçince sıfırlanır).
+    - Alınmayan: can bitince bekletme, sahte yakınlık, paralı geçiş, seri bozulunca ceza. Kaynak: Larche, Musielak, Dixon 2016 (PMC5445157) az kalan yenilginin oynama isteğini en çok artırdığını, ama istenenden uzun oynatabileceğini de yazıyor.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").

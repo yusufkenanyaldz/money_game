@@ -53,7 +53,7 @@ export const salX = (q, t) => Math.sin(t * q.sal.w + q.sal.f) * SERIT;
 export const ESY = { mik: 8, kan: 4.5 };
 function esyaAl(K, p, tip) { const v = Math.max(K.v, 14);
   if (tip === 'kut') { if (K.r() < .5) return esyaAl(K, p, ['mik', 'kal', 'kan'][Math.floor(K.r() * 3)]); const n = K.m.ozel === 'ez' ? 24 : 12; K.boya += n; if (!K.pat) K.dol = Math.min(Math.round(K.pat0) - 1, K.dol + n); K.olay.push(['esya', p, 'boya', n]); return; }
-  if (tip === 'mik') K.mik = ESY.mik * K.uz; else if (tip === 'kal') K.kalkan = 1; else { const sn = ESY.kan * K.uz; K.kan = sn; K.kay = 0; K.bek = null; let s = K.s, n = 0; for (let q = v * .55; q < v * sn - 3; q += 1.7) { if (++n % 7 === 0) s = Math.max(-1, Math.min(1, s + (s ? -s : K.r() < .5 ? -1 : 1))); bo(K, K.d + q, s, 4, K.r); } K.damla.sort((a, b) => a.d - b.d); }
+  if (tip === 'mik') K.mik = ESY.mik * K.uz; else if (tip === 'kal') K.kalkan = Math.max(1, K.kalkan || 0); else { const sn = ESY.kan * K.uz; K.kan = sn; K.kay = 0; K.bek = null; let s = K.s, n = 0; for (let q = v * .55; q < v * sn - 3; q += 1.7) { if (++n % 7 === 0) s = Math.max(-1, Math.min(1, s + (s ? -s : K.r() < .5 ? -1 : 1))); bo(K, K.d + q, s, 4, K.r); } K.damla.sort((a, b) => a.d - b.d); }
   K.olay.push(['esya', p, tip]); }
 export function planla(K, ufuk) {
   while (K.son < Math.min(ufuk, K.bit - 20)) {
@@ -91,7 +91,7 @@ export function yap(K, is) { // 'sol' 'sag' 'yukari' 'asagi'
   else if (is === 'asagi') { if (K.y > .02) { K.vy = -17; K.bek = ['asagi', .5]; } else { K.kay = K.m.ozel === 'kabuk' ? .85 : K.m.ozel === 'kaygan' ? 1.25 : .62; K.olay.push(['kay']); } }
 }
 function carp(K, ne) {
-  if (K.kalkan) { K.kalkan = 0; K.dok = K.koru; K.olay.push(['kalkanKir']); return; } if (K.dost > 0) { K.dost = 0; K.dok = K.koru; K.olay.push(['dostKir']); return; }
+  if (K.kalkan) { K.kalkan--; K.dok = K.koru; K.olay.push(['kalkanKir']); return; } if (K.dost > 0) { K.dost = 0; K.dok = K.koru; K.olay.push(['dostKir']); return; }
   K.can--; K.vurS++; K.dok = K.koru; K.v *= .62; K.dol = Math.max(0, K.dol - 8); K.olay.push(['carp', ne]);
   if (K.gri !== null) K.gri += 4.5;
   if (K.can <= 0) { K.bitti = 1; K.olay.push(['bitti']); return; }

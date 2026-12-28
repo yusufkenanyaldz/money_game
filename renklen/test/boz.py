@@ -99,7 +99,12 @@ B=[
  ('çiçek yem vermez','src/oyun.js',"S.yem[tarK] += bereket(S.tar);","",['buyu.cjs d']),
  ('genişleyen tarlaya ekilmez','src/tarla.js',"i < yatSay(T) && tohumlar(T)","i < 6 && tohumlar(T)",['buyu.cjs d']),
  ('içte kalan küp istenir','src/buyu.js',"const son = k > 1 && (","const son = (",['buyu.cjs e 0 0 d']),
- ('yarım yükseltmeyle defter çizilmez','src/oyun.js',"m, renk: [...(h?.renk || m.renk), ...es]","m, renk: h?.renk || m.renk",['buyu.cjs f'])
+ ('yarım yükseltmeyle defter çizilmez','src/oyun.js',"m, renk: [...(h?.renk || m.renk), ...es]","m, renk: h?.renk || m.renk",['buyu.cjs f']),
+ ('zincir başka renge taşar','src/akis.js',"if (w.c !== c || w.goz || !w.acik) continue;","if (w.goz || !w.acik) continue;",['akis.test.mjs','akis.cjs']),
+ ('zincir hiç sıçramaz','src/oyun.js',"seri += n; if (!BOS","seri = n; if (!BOS",['akis.cjs']),
+ ('yenilgi sayılmaz','src/oyun.js',"n: yenSay(S.mac.k, g.i) + 1 }","n: 1 }",['akis.cjs']),
+ ('iki kalkan birden kırılır','src/kosu.js',"K.kalkan--; K.dok","K.kalkan = 0; K.dok",['akis.test.mjs']),
+ ('kalan mesafe uydurulur','src/akis.js',"Math.ceil(g.hedef - K.d)","Math.ceil((g.hedef - K.d) / 4)",['akis.test.mjs'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
