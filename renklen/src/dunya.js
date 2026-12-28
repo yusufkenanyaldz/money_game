@@ -17,6 +17,7 @@ const kay = (x0, x1, y0, y1, z0, z1, f) => { const L = []; for (let x = x0; x <=
 const YOLX = [-10.2, 9, 0, -10.4], EVY = [[-13.8, -11.5], [-7.4, -15.5], [-17.5, -24.5], [-13.5, -18.5]], YBOY = [.5, .5, .56, .5]; let YPL = [];
 const yolD = (r, d) => { if (sab >= 0) return sab === r ? 130 + 360 * Math.max(0, Math.ceil((d - 170) / 360)) : -1e5; const b = r * 420 + 210; return b + 1680 * Math.max(0, Math.ceil((d - 40 - b) / 1680)); };
 const yapida = (x, d, p) => { for (const y of YPL) { if (Math.hypot(x - EVY[y][0], d - EVY[y][1]) < p * .7) return 9; const yd = yolD(y, d); if (Math.abs(d - yd) < (y === 2 ? 4 : p) && Math.abs(x - YOLX[y]) < (y === 2 ? 11 : p)) return y; } return -1; };
+const YM = new T.Matrix4(), YR = new T.Matrix4(), YC = new T.Matrix4();
 export function dunyaKur(sahne) {
   const mal = dunyaMalz(), malT = dunyaMalz(), pre = {}, C = new T.Color(), C2 = new T.Color();
   // --- hazır parçalar. Yaprak beyaza yakın, asıl rengi örnek renginden gelir; gövde ayrı parça
@@ -76,6 +77,8 @@ export function dunyaKur(sahne) {
     kur(f) { planD = f; for (const p of par) { sahne.remove(p.m); p.m.geometry.dispose(); p.su?.forEach(s => sahne.remove(s)); } par.length = 0; ilk = son = -3; for (const k in pre) if (k !== 'bulut') { const m = pre[k]; for (let i = 0; i < m.instanceMatrix.count; i++) m.setMatrixAt(i, SIF); m.instanceMatrix.needsUpdate = true; m.userData.i = 0; } for (const k in enG) delete enG[k]; D.ileri(0, 99); },
     ileri(d, en = 1) { while (son * UZ < d + 122 && en-- > 0) { arazi(son); son++; } while (par.length && (par[0].n + 1) * UZ < d - 52) { const p = par.shift(); sahne.remove(p.m); p.m.geometry.dispose(); p.su?.forEach(s => sahne.remove(s)); } },
     engel(q) { if (q.kur) return; q.kur = 1; q.L.forEach((t, i) => { if (t) enG[q.d + '/' + i] = ['e' + t, koy('e' + t, (i - 1) * SERIT, 0, -q.d, t === 2 ? hs(q.d, i) * 6 : 0, t === 2 ? .98 : 1)]; }); },
+    // kaya a şeridinden b şeridine yuvarlanır, u = 0-1
+    yuvar(d, a, b, u) { const e = enG[d + '/' + a] || enG[d + '/' + b]; if (!e) return; if (enG[d + '/' + a]) { delete enG[d + '/' + a]; enG[d + '/' + b] = e; } const k = u * u * (3 - 2 * u), x = ((a - 1) + (b - a) * k) * SERIT; YR.makeRotationZ((a - b) * k * Math.PI * 2).multiply(YM.makeRotationY(hs(d, a) * 6)); YM.makeTranslation(0, -.95, 0); YC.makeTranslation(x, .95 + Math.sin(k * Math.PI) * .3, -d).multiply(YR).multiply(YM); YC.scale(V.setScalar(.98)); pre[e[0]].setMatrixAt(e[1], YC); pre[e[0]].instanceMatrix.needsUpdate = true; },
     kir(d, i) { const e = enG[d + '/' + i]; if (!e) return 0; pre[e[0]].setMatrixAt(e[1], SIF); pre[e[0]].instanceMatrix.needsUpdate = true; delete enG[d + '/' + i]; },
     kare(kam, renk, zm = 0, d = 0) { for (const y of yapG) { const yd = yolD(y.i, d); y.yol.visible = Math.abs(yd - d) < 135; y.yol.position.set(YOLX[y.i], y.i === 2 ? 0 : G - .05, -yd); y.ev.visible = d < 40; for (const o of [y.ev, y.yol]) if (o.userData.d) o.userData.d.rotation.z = zm * .7; } gok.position.copy(kam.position); dag.position.set(kam.position.x * .9, 0, kam.position.z); pre.bulut.position.z = kam.position.z; pre.bulut.material.color.copy(dag.userData.m.color).multiplyScalar(.75 + .25 * renk); gok.material.uniforms.uB.value = renk; dag.userData.m.color.setRGB(1, .82 + .18 * renk, .8 + .2 * renk); }, sayi: () => par.length };
   return D;

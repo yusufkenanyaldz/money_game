@@ -5,7 +5,7 @@ const AD = { var: 'Yol açık', boya: 'Boya avı', kac: 'Gri geliyor', tek: 'Tek
 const bel = new Map(), sureD = i => 22 + i;
 export function yol(i) {
   if (bel.has(i)) return bel.get(i);
-  const j = i % 5, tip = TIP[j], no = i + 1, g = { i, no, tip, ad: AD[tip], bolge: Math.floor(i / 5) % 4, tohum: 1000 + i * 77, zor: Math.min(2600, i * 62), hedef: Math.min(1100, 340 + i * 26) };
+  const j = i % 5, tip = TIP[j], no = i + 1, g = { i, no, tip, ad: AD[tip], bolge: Math.floor(i / 5) % 4, tohum: 1000 + i * 77, zor: Math.min(1700, i * 48), hedef: Math.min(1100, 340 + i * 26) };
   if (tip === 'tek') g.hedef = Math.round(g.hedef * .8); if (tip === 'kac') g.hedef = Math.round(g.hedef * .95);
   g.hedef = Math.round(g.hedef / 10) * 10;
   if (tip !== 'dev') { const K = yeniKosu({ zip: 9, can: 3, renk: [1, 2, 3] }, g.tohum, g); planla(K, 1e6); g.toplam = K.damla.length; }
