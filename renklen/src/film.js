@@ -1,4 +1,4 @@
-// Açılış filmi: siyah ekranda gri tilki renklenir, küplerden ad belirir (arac/acilis.cjs + acilis.py). Dokununca geçilir; açılamaz ya da takılırsa oyun beklemez.
+// Açılış filmi: gri dünyada tilki renklenir, renk her yere yayılır, küplerden ad belirir (arac/acilis.cjs + acilis.py). Dokununca geçilir; açılamaz ya da takılırsa oyun beklemez.
 import VID from './film/acilis.webm';
 export function filmKur(kutu, sesli, bitti) {
   const v = document.createElement('video'); let url = null, bit = 0, son = -1, bek = 0;

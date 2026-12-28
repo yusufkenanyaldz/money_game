@@ -1,10 +1,11 @@
 # Açılış filmini birleştirir: python3 -I arac/acilis.py <yeşil fonlu video> <yazı kareleri> <çıktı.webm>
-# Yeşil fon çıkar, siyah kalır; ayağın altında hafif ışık, küplerden yazı üstte. Cızırtı süzülür.
-import sys, os, subprocess, tempfile, numpy as np
+# Yeşil fon çıkar; tilki, gölgesi ve boya patlaması oyunun dünyasına geo.json'daki yere küçültülüp konur. Cızırtı süzülür.
+import sys, os, json, subprocess, tempfile, numpy as np
 from PIL import Image
 from concurrent.futures import ProcessPoolExecutor
 V, Z, O = sys.argv[1:4]; BAS, SON = 17, 226 # kullanılan kareler (24 kare/sn)
-W, H = 720, 1280
+W, H, YH = 720, 1280, 1560
+G = json.load(open(f'{Z}/geo.json')); E, Y = G['eski'], G['yeni']; S = Y[2] / E[2]
 def tema():
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', V, '-vf', 'select=eq(n\\,0)', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     a = np.frombuffer(p, 'u1').reshape(H, W, 3).astype('f4'); s = np.median(a[:, 610:], 1); k = np.ones(25) / 25 # sağ şerit boş: fon satır satır
@@ -17,14 +18,16 @@ def kare(q):
     if B is None: B = tema()
     a = np.frombuffer(ham, 'u1').reshape(H, W, 3).astype('f4'); g = lambda c: c[..., 1] - np.maximum(c[..., 0], c[..., 2])
     fon = np.clip(g(a) / g(B), 0, 1.2); al = np.clip((1 - fon - .07) / .86, 0, 1) # al: ne kadarı ön
-    on = np.clip(a - (1 - al[..., None]) * B, 0, 255); m = np.maximum(on[..., 0], on[..., 2]) * 1.02; on[..., 1] = np.minimum(on[..., 1], np.maximum(m, 0)) # yeşil sızıntı
-    sari = yum(.25, .6, 1 - on[..., 2] / np.maximum(on[..., 0], 1)); on[..., 1] = np.minimum(on[..., 1], on[..., 0] * (1.02 - .17 * sari) + 255 * (1 - sari)) # sarı ışıktaki yeşil
-    parlak = on.max(-1); on *= yum(4, 26, parlak)[..., None] # gürültü ve gölge siyaha iner
-    yy, xx = np.mgrid[0:H, 0:W]; r = np.sqrt(((xx - 350) / 330) ** 2 + ((yy - 915) / 120) ** 2); golge = np.clip(a.sum(-1) / np.maximum(B.sum(-1), 1), 0, 1) ** 2
-    zem = (np.array([34, 30, 29], 'f4') + np.array([46, 22, 4], 'f4') * yum(146, 160, n)) * (np.clip(1 - r, 0, 1) ** 1.5 * golge)[..., None] * yum(BAS, BAS + 14, n)
-    y = f'{Z}/{n}.png'; alt = zem
-    if os.path.exists(y): alt = np.maximum(alt, np.minimum(255, np.asarray(Image.open(y).convert('RGB')).astype('f4') * 1.3))
-    c = on + (1 - al[..., None]) * alt; c *= yum(BAS - 1, BAS + 10, n)
+    on = np.clip(a - (1 - al[..., None]) * B, 0, 255); on[..., 1] = np.minimum(on[..., 1], np.minimum((on[..., 0] + on[..., 2]) / 2 + np.abs(on[..., 0] - on[..., 2]) * .5, np.maximum(on[..., 0], on[..., 2])) * .985) # yeşil sızıntı
+    sari = yum(.2, .55, 1 - on[..., 2] / np.maximum(on[..., 0], 1)); on[..., 1] = np.minimum(on[..., 1], on[..., 0] * (1.02 - .24 * sari))
+    mx = on.max(-1); notr = 1 - yum(.13, .3, (mx - on.min(-1)) / np.maximum(mx, 1)); on += ((on.mean(-1)[..., None] * np.array([1.05, .995, .95], 'f4')) - on) * notr[..., None] # gri ve beyaz küpler yeşile çalmasın
+    yy, xx = np.mgrid[0:H, 0:W]; k = yum(0, 90, xx) * yum(0, 90, W - 1 - xx) * yum(0, 120, H - 1 - yy) # patlama ve gölge videonun kenarında kesilmesin
+    q4 = np.dstack([on, al * 255]) * k[..., None]
+    q4 = np.dstack([np.asarray(Image.fromarray(q4[..., c].astype('f4'), 'F').resize((round(W * S), round(H * S)), Image.LANCZOS)) for c in range(4)]); h, w = q4.shape[:2]; x0, y0 = round(Y[0] - E[0] * S), round(Y[1] - E[1] * S)
+    kat = np.zeros((YH, W, 4), 'f4'); u, v = max(0, -y0), max(0, -x0); hh, ww = min(h, YH - y0), min(w, W - x0); kat[y0 + u:y0 + hh, x0 + v:x0 + ww] = q4[u:hh, v:ww]; kat = np.clip(kat, 0, 255)
+    y = f'{Z}/{n if n >= 144 else 0:03d}.png'; alt = np.asarray(Image.open(y).convert('RGB')).astype('f4'); t = n / 24
+    gri = (1 - yum(6.3, 7.4, t)) * (1 - yum(420, 620, np.arange(YH)))[:, None, None]; alt = alt + (alt @ np.array([.3, .55, .15], 'f4'))[..., None] * gri - alt * gri # uzak dağ da gri başlar
+    c = kat[..., :3] + (1 - kat[..., 3:] / 255) * alt; c *= yum(BAS - 1, BAS + 14, n)
     Image.fromarray(np.clip(c + np.random.default_rng(n).random(c.shape) - .5, 0, 255).astype('u1')).save(f'{d}/{n - BAS:04d}.png', compress_level=1); return n
 if __name__ == '__main__':
     d = tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(O)) if len(sys.argv) < 5 else sys.argv[4]); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', V, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
