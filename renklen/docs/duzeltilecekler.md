@@ -84,6 +84,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 38. ✅ 2.1: yol %22 genişledi (kosu.js GEN), zorluk aynı, kamera biraz geride. **Yol biraz daha büyüsün** (kullanıcı).
 39. ✅ 2.1: resimli kartlar, kaçırılanlar gölge (src/bulunan.js). **Yolda bulduklarımı koşu sonunda göremiyorum** (kullanıcı).
 40. ✅ 2.1: başında oyuncunun işareti, yürüyenler yanında koşar, daha sık çıkarlar. **Yola konan (boyanmış) şeyleri de göremiyorum** (kullanıcı).
+41. ✅ 2.2: **Yanlış verilen renk geri alınamıyordu** (kullanıcı, fil 1 numara ayçiçeği rengi). Renk panelinin başında "Eski rengine döndür"; özel boyanın şişesi geri gelir (test/eskirenk.cjs).
+42. **Hayvan büyüsün** (kullanıcı fikri, KONUŞULUYOR, yapılmadı): 1. seviye yavru; boya tarlasından beslenir, her seviyede büyür, üst seviyelerde kostüm gelir, hepsi yine boyanır.
     - Sıra: önce 35 ve 36 bitecek, kullanıcının başka notları da var, sonra 37-40 birlikte.
 
 ## Oyunun hissi (her kararın ölçüsü)
