@@ -23,7 +23,7 @@ export const NEDIR = [
   ['def', 'Boya defteri', 'Yolda bulduğun küçük şeyler. Boyayınca canlanıp köyüne gelirler.'],
   ['koy', 'Köy', 'Yapıları boya, koşuda sana güç versinler. Kuyuda boya birikir.'],
   ['tar', 'Boya tarlası', 'Yolda bulduğun tohumlar burada özel renkli çiçek olur.'],
-  ['byu', 'Büyüt', 'Tarlada açan çiçek yem verir. Tilki yedikçe büyür, kıyafetleri gelir.'],
+  ['byu', 'Büyüt', 'Açan çiçek yem verir. Hayvanın büyür, yediğine göre dönüşür, yuva kurar.'],
   ['gor', 'Görevler', 'Her gün üç tane, bitirince boya verir.'],
   ['', 'Kalanı göster', 'Boyarken bulamadığın küpü gösterir. Boya ister.']];
 export const nedir = S => { const a = acik(S), t = S.tar?.n > 0; return NEDIR.filter(([k]) => !k || (k === 'tar' || k === 'byu' ? a.koy && t : a[k])); };

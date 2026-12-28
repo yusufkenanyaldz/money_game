@@ -86,6 +86,12 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 40. ✅ 2.1: başında oyuncunun işareti, yürüyenler yanında koşar, daha sık çıkarlar. **Yola konan (boyanmış) şeyleri de göremiyorum** (kullanıcı).
 41. ✅ 2.2: **Yanlış verilen renk geri alınamıyordu** (kullanıcı, fil 1 numara ayçiçeği rengi). Renk panelinin başında "Eski rengine döndür"; özel boyanın şişesi geri gelir (test/eskirenk.cjs).
 42. **Hayvan büyüsün** (kullanıcı fikri). 2.3'te yalnız TİLKİ denemesi yapıldı: yavru, genç, yetişkin, atkı, pelerin; her açan çiçek bir yem; yavru da koşar (kullanıcı kararı). Atkı ve pelerini kullanıcı seçmedi, beğenmezse değişecek. Öteki on bir hayvan kullanıcı tilkiyi beğenince. Fikrin aslı: 1. seviye yavru; boya tarlasından beslenir, her seviyede büyür, üst seviyelerde kostüm gelir, hepsi yine boyanır.
+43. **Ne yedirirsen ona dönüşsün + aile** (kullanıcı kararı, 29 Aralık 2026 gecesi; tilki denemesini beğendi: "Çok tatlı oldu"). BÜTÜN hayvanlara yapılacak. Beceri önerisi (çift zıplama vb.) reddedildi.
+    - [ ] a. Büyüme on iki hayvanda (yavru, genç, yetişkin, iki kıyafet)
+    - [ ] b. Dört özel çiçekle beslenince ona çeker (kor, buz, gece, altın), karışığı da var, büyüyene kadar söylenmez
+    - [ ] c. Aile: eş, yavru, anne babanın renkleri karışık
+    - [ ] d. Tarla genişler, yem bütün hayvanlara yeter
+    - [ ] e. Oyuna oturan ayrıntılar (kullanıcı geceyi bana bıraktı), sonra baştan sona oynayıp düzeltme
     - Sıra: önce 35 ve 36 bitecek, kullanıcının başka notları da var, sonra 37-40 birlikte.
 
 ## Oyunun hissi (her kararın ölçüsü)
