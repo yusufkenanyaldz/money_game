@@ -372,7 +372,7 @@ const boyut = () => { rd.setPixelRatio(Math.min(devicePixelRatio || 1, net)); rd
 { const y = uyanik(S.sec) ? S.acik.find(i => !uyanik(i) && /1/.test(S.hay[i]?.b || '')) : undefined; if (y !== undefined) S.sec = y; } /* yarım kalan hayvan öne gelir */
 ses.ayar(S.ses); yapiYenile(); getir(S.sec); if (BOS) { S.ort = 1; S.ip = 1; denAc(); } else if (!hay(0).b && !hay(0).bitti) { ev(); C.ya = CH.ya; boyaAc(); CH.ya = C.ya; } else ev(); Object.assign(C, CH);
 // açılış filmi oynarken sahne çizilmez, telefon boşuna ısınmaz
-let film = null; if (BOS || TEST && !/film/.test(location.hash)) $('#film').remove(); else { S.fl = Math.max(0, S.fl | 0) + 1; /* kaçıncı giriş */ kaydet(); film = filmKur($('#film'), filmSec(S.fl, S.hay[anh(0)]?.bitti), S.ses, () => { film = null; if (!hikS) selamla(); if (S.cs && !S.gor.cs && acik(S).cs && !$('.bln') && mod === 'ev' && !hikS && !defA) soz('Can suyun birikti', 'Üstteki damlaya dokun', 4); }); }
+let film = null; if (BOS || TEST && !/film/.test(location.hash)) $('#film').remove(); else { S.fl = Math.max(0, S.fl | 0) + 1; /* kaçıncı giriş */ kaydet(); film = filmKur($('#film'), filmSec(S.fl), S.ses, () => { film = null; if (!hikS) selamla(); if (S.cs && !S.gor.cs && acik(S).cs && !$('.bln') && mod === 'ev' && !hikS && !defA) soz('Can suyun birikti', 'Üstteki damlaya dokun', 4); }); }
 // Ekranın yenileme hızı ölçülür: 60 ve 120 Hz'te 60, 90 Hz'te 90, 144 Hz'te 72 kare çizilir (sabit eşik 90 Hz'te 45'e düşürüyordu)
 let on = 0, hamT = 0, vsN = 0, vsP = 16.7, ekA = 1; const vsL = new Float32Array(24);
 const vsOlc = t => { const h = t - hamT; hamT = t; if (h > 3 && h < 40) { vsL[vsN++] = h; if (vsN === 24) { vsN = 0; vsP = [...vsL].sort((a, b) => a - b)[5]; } } };
