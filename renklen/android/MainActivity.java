@@ -69,6 +69,22 @@ public class MainActivity extends Activity {
     }
 
     class Kopru {
+        /* [{t: ms, b: başlık, m: metin}] sıradaki hatırlatmalar; boş liste hepsini siler */
+        @JavascriptInterface
+        public void bildirimler(String liste) {
+            Hatirlatici.yaz(MainActivity.this, liste);
+        }
+
+        /* Android 13 ve sonrası bildirim için izin ister */
+        @JavascriptInterface
+        public void izinIste() {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[] {"android.permission.POST_NOTIFICATIONS"}, 1);
+                }
+            });
+        }
+
         /* "80" ya da "titre,bekle,titre" (ms), tarayıcıdaki navigator.vibrate ile aynı düzen */
         @JavascriptInterface
         @SuppressWarnings("deprecation")
@@ -116,6 +132,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        ((android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE)).cancel(Hatirlatici.NO);
         web.onResume();
     }
 }

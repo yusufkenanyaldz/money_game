@@ -1,35 +1,35 @@
 // Küplerden hayvan: tek InstancedMesh, eklemli parçalar, boya durumu, düşen küpler
 import * as T from 'three'; import { pahli, egri } from './kup.js';
 export const V = .13;
-let atlas; const numara = () => { if (atlas) return atlas; const c = document.createElement('canvas'); c.width = 64 * 9; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 576, 64); x.fillStyle = '#fff'; x.font = '700 46px system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let i = 0; i < 9; i++) x.fillText(i + 1, i * 64 + 32, 35); atlas = new T.CanvasTexture(c); atlas.anisotropy = 4; return atlas; };
+let atlas; const numara = () => { if (atlas) return atlas; const c = document.createElement('canvas'); c.width = 64 * 24; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, 1536, 64); x.fillStyle = '#fff'; x.font = '700 46px system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let i = 0; i < 24; i++) x.fillText(i + 1, i * 64 + 32, 35, 54); atlas = new T.CanvasTexture(c); atlas.anisotropy = 4; return atlas; };
 const kis = (v, a, b) => Math.max(a, Math.min(b, v)), yum = (a, b, v) => { v = kis((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 export function hayvanKur(sahne, m, renkler, boyut = V, sade = 0) {
-  const n = m.kup.length, geo = sade ? new T.BoxGeometry(1, 1, 1) : pahli(.085).clone(), YED = 60, dur = new Float32Array((n + YED) * 4), rn = new Float32Array((n + YED) * 3);
-  for (let i = 0; i < n + YED; i++) { dur[i * 4] = i < n ? m.kup[i].c : 1; dur[i * 4 + 1] = i < n ? 0 : 1; dur[i * 4 + 3] = (i * 7919 % 97) / 97; }
+  const n = m.kup.length, ince = m.ol < 1, geo = sade || ince ? new T.BoxGeometry(1, 1, 1) : pahli(.085).clone(), YED = 60, dur = new Float32Array((n + YED) * 4), rn = new Float32Array((n + YED) * 3);
+  for (let i = 0; i < n + YED; i++) { dur[i * 4] = i < n ? m.kup[i].goz ? 0 : m.et[m.kup[i].c] : 1; dur[i * 4 + 1] = i < n ? 0 : 1; dur[i * 4 + 3] = (i * 7919 % 97) / 97; }
   geo.setAttribute('aD', new T.InstancedBufferAttribute(dur, 4)); geo.setAttribute('aC', new T.InstancedBufferAttribute(rn, 3)); // aD: numara, boya 0-1, vurgu, tohum
-  const uS = { uNo: { value: numara() }, uSay: { value: 1 }, uZ: { value: 0 } }, mal = egri(new T.MeshStandardMaterial({ roughness: .62, metalness: 0 })), eski = mal.onBeforeCompile;
+  const uS = { uNo: { value: numara() }, uSay: { value: 1 }, uZ: { value: 0 }, uKe: { value: ince ? 1 : 0 }, uKo: { value: 0 } }, mal = egri(new T.MeshStandardMaterial({ roughness: .62, metalness: 0 })), eski = mal.onBeforeCompile;
   mal.onBeforeCompile = (s, r) => { eski.call(mal, s, r); Object.assign(s.uniforms, uS); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aD;attribute vec3 aC;varying vec4 vD;varying vec3 vC;varying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvD=aD;vC=aC;vU=uv;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uNo;uniform float uSay,uZ;varying vec4 vD;varying vec3 vC;varying vec2 vU;').replace('#include <color_fragment>', `
-      vec3 alci=vec3(.60,.585,.57)*(.94+.12*vD.w);alci=mix(alci,mix(vec3(.9),vC,.72)*1.15,max(vD.z,0.)*(.8+.2*sin(uZ*5.)));
-      if(vU.x>-1.&&uSay>0.){float d=texture2D(uNo,vec2((vD.x-1.+clamp(vU.x*1.12-.06,.02,.98))/9.,clamp(vU.y*1.12-.06,0.,1.))).r;alci=mix(alci,vec3(.10,.09,.09),d*uSay*(.5+.5*max(vD.z,0.)));}
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uNo;uniform float uSay,uZ,uKe,uKo;varying vec4 vD;varying vec3 vC;varying vec2 vU;').replace('#include <color_fragment>', `
+      vec3 alci=vec3(.60,.585,.57)*(.94+.12*vD.w)*(1.-.36*uKo);alci=mix(alci,vD.x<.5?vec3(1.,.72,.26):mix(vec3(.92),vC,.72-.3*uKe)*(1.15+.1*uKe),max(vD.z,0.)*(.8+.2*sin(uZ*5.)));
+      if(vU.x>-1.&&uSay>0.&&vD.x>.5){float d=texture2D(uNo,vec2((vD.x-1.+clamp(vU.x*1.12-.06,.02,.98))/24.,clamp(vU.y*1.12-.06,0.,1.))).r;alci=mix(alci,vec3(.10,.09,.09),d*uSay*(.5+.5*max(vD.z,0.)));}
       alci=mix(alci,vec3(.78,.04,.03),max(-vD.z,0.)*.92);
-      diffuseColor.rgb=mix(alci,vC*(.95+.1*vD.w),vD.y);`); };
+      diffuseColor.rgb=mix(alci,vC*(.95+.1*vD.w),vD.y);diffuseColor.rgb*=1.-uKe*.24*smoothstep(.78,1.,max(abs(vU.x-.5),abs(vU.y-.5))*2.);`); };
   const mesh = new T.InstancedMesh(geo, mal, n + YED); mesh.count = n; mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; sahne.add(mesh);
   const goz = new T.Mesh(new T.BoxGeometry(1, 1, 1), egri(new T.MeshStandardMaterial({ roughness: .62 }))); // göz kapağı
   const kapak = new T.InstancedMesh(goz.geometry, goz.material, Math.max(1, m.goz.length)); kapak.count = m.goz.length; kapak.frustumCulled = false; sahne.add(kapak);
-  const boy = new Float32Array(n).fill(1), yok = new Uint8Array(n), rk = new T.Color(), mod = m.kup, kok = new T.Object3D(), par = {}; kok.rotation.order = 'YXZ';
+  const ol = m.ol, boy = new Float32Array(n).fill(1), yok = new Uint8Array(n), rk = new T.Color(), mod = m.kup, kok = new T.Object3D(), par = {}; kok.rotation.order = 'YXZ';
   for (const a of m.adlar) { const p = m.parca[a], g = new T.Object3D(), u = p.ust ? m.parca[p.ust].pivot : [0, 0, 0]; g.position.set(p.pivot[0] - u[0], p.pivot[1] - u[1], p.pivot[2] - u[2]); g.userData.o = g.position.clone(); par[a] = g; (p.ust ? par[p.ust] : kok).add(g); }
   const pl = m.adlar.map(a => par[a]), uc = []; // havada uçan küpler
   const JN = m.adlar.length * 9, gorS = new Float32Array(JN), hamS = new Float32Array(JN), fark = new Float32Array(JN);
   const H = { m, mesh, kok, par, boy, yok, kapak, uS, goz: 1, V,
-    renk(i) { rk.set(renkler[mod[i].c - 1]); rn.set([rk.r, rk.g, rk.b], i * 3); },
-    renkle() { for (let i = 0; i < n; i++) H.renk(i); geo.attributes.aC.needsUpdate = true; kapR(); },
+    oz: null, renk(i) { rk.set(H.oz?.get(i) || mod[i].hr || renkler[mod[i].c - 1]); rn.set([rk.r, rk.g, rk.b], i * 3); },
+    ozel(o) { H.oz = o; H.renkle(); }, renkle() { for (let i = 0; i < n; i++) H.renk(i); geo.attributes.aC.needsUpdate = true; kapR(); },
     gz: 0, gizle(v) { H.gz = v; mesh.visible = !v; },
     yeniRenk(L) { renkler = L; H.renkle(); },
     durum() { geo.attributes.aD.needsUpdate = true; },
     boya(i, v) { dur[i * 4 + 1] = v; }, vurgu(i, v) { dur[i * 4 + 2] = v; }, dur,
-    sac(i, hiz) { H.yaz(i, M1); const p = new T.Vector3().setFromMatrixPosition(M1); uc.push({ i, p, v: hiz, r: new T.Vector3(Math.random() * 6, Math.random() * 6, 0), t: 0, k: kok.scale.x * boy[i] }); },
-    yaz(i, M) { const q = mod[i], pv = m.parca[m.adlar[q.p]].pivot; M.copy(pl[q.p].matrixWorld); const e = M.elements, x = q.x - pv[0], y = q.y - pv[1], z = q.z - pv[2], b = yok[i] ? 0 : boy[i]; e[12] += e[0] * x + e[4] * y + e[8] * z; e[13] += e[1] * x + e[5] * y + e[9] * z; e[14] += e[2] * x + e[6] * y + e[10] * z; for (let j = 0; j < 12; j++) e[j] *= b; return M; },
+    sac(i, hiz) { H.yaz(i, M1); const p = new T.Vector3().setFromMatrixPosition(M1); uc.push({ i, p, v: hiz, r: new T.Vector3(Math.random() * 6, Math.random() * 6, 0), t: 0, k: kok.scale.x * boy[i] * ol }); },
+    yaz(i, M) { const q = mod[i], pv = m.parca[m.adlar[q.p]].pivot; M.copy(pl[q.p].matrixWorld); const e = M.elements, x = q.x - pv[0], y = q.y - pv[1], z = q.z - pv[2], b = yok[i] ? 0 : boy[i] * ol; e[12] += e[0] * x + e[4] * y + e[8] * z; e[13] += e[1] * x + e[5] * y + e[9] * z; e[14] += e[2] * x + e[6] * y + e[10] * z; for (let j = 0; j < 12; j++) e[j] *= b; return M; },
     // yumuşak geçiş: hareket değişince son görünen duruşla yenisi arasındaki fark sönerek kapanır
     gsn: 0, gs: 1, gec(sn = .22) { H.yeniG = sn; },
     yumusat(dt) { let j = 0; for (const a of m.adlar) { const p = par[a], L = [p.position, p.rotation, p.scale]; for (let q = 0; q < 3; q++) for (const e of 'xyz') { const ham = L[q][e]; if (H.yeniG && H.gor) { let f = gorS[j] - ham; if (q === 1) f = Math.atan2(Math.sin(f), Math.cos(f)); fark[j] = f; } hamS[j] = ham; j++; } } if (H.yeniG) { H.gs = H.yeniG; H.gsn = H.gor ? H.yeniG : 0; H.yeniG = 0; } H.gsn = Math.max(0, H.gsn - dt); const u = H.gsn / H.gs, k = u * u * (3 - 2 * u); j = 0; for (const a of m.adlar) { const p = par[a], L = [p.position, p.rotation, p.scale]; for (let q = 0; q < 3; q++) for (const e of 'xyz') { gorS[j] = L[q][e] = hamS[j] + fark[j] * k; j++; } } H.gor = 1; },
@@ -38,7 +38,7 @@ export function hayvanKur(sahne, m, renkler, boyut = V, sade = 0) {
       m.goz.forEach((g, i) => { const pv = m.parca.kafa.pivot; M1.copy(par.kafa.matrixWorld); const k = Math.max(.001, 1 - H.goz); M2.makeScale(1.07, 1.07 * k, 1.07).setPosition(g[0] - pv[0], g[1] - pv[1] + .53 * (1 - k), g[2] - pv[2]); M1.multiply(M2); kapak.setMatrixAt(i, M1); }); kapak.instanceMatrix.needsUpdate = true; kapak.visible = H.goz < .98 && !H.gz; H.geri(); },
     poz() { for (const a of m.adlar) { par[a].rotation.set(0, 0, 0); par[a].position.copy(par[a].userData.o); par[a].scale.set(1, 1, 1); } },
     yokEt() { sahne.remove(mesh, kapak); mesh.dispose(); geo.dispose(); mal.dispose(); kapak.dispose(); } };
-  function kapR() { if (!m.goz.length) return; rk.set(renkler[mod[m.dolu.get(m.goz[0][0] + ',' + (m.goz[0][1] + 1) + ',' + (m.goz[0][2] + (m.goz[0][2] < -8 ? 1 : 0)))]?.c - 1] || renkler[0]); goz.material.color.copy(rk); }
+  function kapR() { if (!m.goz.length) return; const g = m.goz[0], w = ol < 1 ? .25 : 0, z = g[2] < -8 ? 1 : 0; rk.set(renkler[mod[[[-w, -w], [w, -w], [-w, w], [w, w]].map(([a, b]) => m.no(g[0] + a, g[1] + 1 - w, g[2] + z * (ol < 1 ? 0 : 1) + b)).find(v => v !== undefined)]?.c - 1] || renkler[0]); goz.material.color.copy(rk); }
   kok.scale.setScalar(boyut); H.renkle(); return H;
 }
 const M1 = new T.Matrix4(), M2 = new T.Matrix4(), V1 = new T.Vector3(), E1 = new T.Euler();
@@ -110,6 +110,10 @@ const UYAN = {
   Ejderha: { gz: .8, an: [[.5, 'nefes'], [1.3, 'kanat'], [1.62, 'kanat'], [1.86, 'kanat'], [2.1, 'kanat'], [2.35, 'kukre'], [2.35, 'renk'], [3.35, 'in', .8]], f(P, t) { const u = yum(0, .5, t) * (1 - yum(.8, 1.35, t)); cok(P, u * .7); P.kafa.rotation.x -= u * .7; P.kafa.rotation.y += u * .5; P.kuy1.rotation.y += u * .7; P.kuy2.rotation.y += u * .7; const a = ar(t, 1, 1.4, 3.05, 3.5), h = yum(1.5, 2.3, t) * (1 - yum(2.8, 3.35, t)); kanat(P, a, 0, false, t * 1.3); P.govde.rotation.x += h * .42; P.kafa.rotation.x -= h * .3; for (const q of L2) { P['on' + q].rotation.x += h * .5; P['ark' + q].rotation.x -= h * .6; } const k = ar(t, 2.25, 2.45, 2.8, 3); P.kafa.rotation.x += k * .5; P.kafa.rotation.z += Math.sin(t * 32) * k * .06; P.kuy1.rotation.x -= h * .3; kon(P, t, 3.35); return h * 2 + Math.sin(t * 17) * h * .1; } } };
 const YAPI_AN = [[.5, 'silkin'], [2.04, 'zip'], [2.59, 'in', .5], [2.59, 'renk']];
 export const uyanAn = m => UYAN[m.ad]?.an || YAPI_AN;
+// boyayana dönüp bakar: k = 0-1, yon = kameranın evdeki yönü
+export function bak(H, k, yon, egim = .14) { const P = H.par; if (!P.kafa) return; const y = kis(Math.atan2(Math.sin(yon + Math.PI), Math.cos(yon + Math.PI)), -1.1, 1.1); P.kafa.rotation.y += (y - P.kafa.rotation.y) * k; P.kafa.rotation.x += (egim - P.kafa.rotation.x) * k; P.kafa.rotation.z *= 1 - k; }
+// girişte selam: tur 0 sevinçle zıplar, 1 silkinir, 2 başını yana eğer, 3 ayağını vurur, 4 getirdiğini önüne iter
+export const SELAM = 3.4; export function selam(H, t, tur, yon) { const P = H.par; bak(H, ar(t, .15, .6, 2.9, 3.4), yon); if (tur === 0) { const h = zp(t, 1, .34, .34) + zp(t, 1.42, .3, .24); P.govde.position.y -= ar(t, .8, .95, .98, 1.05) * 1; kon(P, t, 1.34, .5); kon(P, t, 1.72, .5); return h; } if (tur === 1) silk(P, t, 1, .8, .9); else if (tur === 2) P.kafa.rotation.z += ar(t, .9, 1.3, 2.4, 2.8) * .42; else if (tur === 3) { const e = Math.max(0, Math.sin((t - 1) * 11)) * ar(t, 1, 1.05, 2.1, 2.2); if (P.onR) P.onR.rotation.x += e * .7; P.kafa.rotation.x += e * .08; } else { const e = ar(t, .9, 1.3, 1.6, 2); P.kafa.rotation.x -= e * .6; P.govde.rotation.x -= e * .08; } return 0; }
 export function uyan(H, t) {
   if (!m0(H)) return { y: yapiUyan(H, t) }; const u = UYAN[H.m.ad]; durPoz(H, t, yum(3.1, 3.8, t)); H.goz = kis(1 - yum(0, .14, t) + yum(u.gz, u.gz + .2, t) - ar(t, u.gz + .32, u.gz + .38, u.gz + .42, u.gz + .48), 0, 1); return { y: u.f(H.par, t, H) };
 }

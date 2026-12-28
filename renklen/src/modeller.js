@@ -26,7 +26,7 @@ const tilki = () => ({
 });
 
 const kurbaga = () => ({
-  ad: 'Kurbağa', guc: 'Kayaların bile üstünden atlar', fiyat: 800, can: 3, zip: 11.4, ozel: 'zipla', yuru: 'hop',
+  ad: 'Kurbağa', guc: 'Kayaların bile üstünden atlar', fiyat: 2000, fiyatE: 800, can: 3, zip: 11.4, ozel: 'zipla', yuru: 'hop',
   renk: ['#4f9a3d', '#23582f', '#e6dfa8', '#211d18', '#e2912a'],
   parca: {
     govde: { pivot: [0, 3, 2], vox: kutu(-3, 3, 1, 5, -3, 5, (x, y, z) => { const a = Math.abs(x); if (y === 1 && (a === 3 || z > 4)) return 0; if (y === 5 && (a === 3 || z > 2)) return 0; if (z === 5 && (a > 1 || y > 3)) return 0; if (y === 1) return 3; if (a === 3 && y < 3) return 3; return (a === 2 && y > 3) || (y > 3 && !a && z % 3 === 0) ? 2 : 1; }) },
@@ -40,7 +40,7 @@ const kurbaga = () => ({
 });
 
 const kaplumbaga = () => ({
-  ad: 'Kaplumbağa', guc: 'Kabuğuna girince kütükleri kırar', fiyat: 1200, can: 4, zip: 8.6, ozel: 'kabuk', yuru: 'dort',
+  ad: 'Kaplumbağa', guc: 'Kabuğuna girince kütükleri kırar', fiyat: 4000, fiyatE: 1200, can: 4, zip: 8.6, ozel: 'kabuk', yuru: 'dort',
   renk: ['#7d8f3f', '#4c5b2c', '#5d3b26', '#b98549', '#1f1a16'],
   parca: {
     govde: { pivot: [0, 4, 0], vox: kutu(-5, 5, 2, 8, -6, 6, (x, y, z) => { const e = (x / 5.4) ** 2 + (z / 6.4) ** 2; if (y === 2) return e < .8 ? 4 : 0; if (y === 3) return e < 1.05 ? 2 : 0; if (e + ((y - 3) / 5.6) ** 2 > 1.02) return 0; const c = (((z + 9) % 4) === 0) || (((x + 10 + (Math.floor((z + 9) / 4) % 2 ? 2 : 0)) % 4) === 0); return c ? 3 : 4; }) },
@@ -52,21 +52,29 @@ const kaplumbaga = () => ({
   goz: [[-1, 5, -10], [1, 5, -10]],
 });
 
-// küpleri düz listeye çevirir, aynı yere iki küp koymaz, görünen (boyanacak) olanları işaretler
-export function hazirla(m, yeni = null) { // yeni: boyanacak küpleri seçer, ötekiler boyalı sayılır
-  const dolu = new Map(), kup = [], ad = Object.keys(m.parca);
-  ad.forEach((a, p) => { for (const [x, y, z, c] of m.parca[a].vox) { const k = x + ',' + y + ',' + z; if (dolu.has(k)) continue; dolu.set(k, kup.length); kup.push({ x, y, z, c, p, boya: false, acik: false }); } });
-  const bos = (x, y, z) => !dolu.has(x + ',' + y + ',' + z);
+// küpleri düz listeye çevirir, aynı yere iki küp koymaz, görünen (boyanacak) olanları işaretler. k: ızgaradaki yeri, goz: 1 sol 2 sağ göz (en son boyanır)
+export function hazirla(m, yeni = null, hz = null) { // yeni: boyanacak küpleri seçer, ötekiler boyalı sayılır. hz: hazır küp listesi (detaylı model)
+  const dolu = new Map(), kup = [], ad = Object.keys(m.parca), bol = hz?.bol || 1, of = (bol - 1) / 2, gz = new Map((m.goz || []).map(g => [g.join(), g[0] > 0 ? 2 : 1])), pr = [0, 0, 0];
+  const ek = q => { const n = q.k.join(); if (dolu.has(n)) return; dolu.set(n, kup.length); kup.push(Object.assign(q, { boya: false, acik: false, goz: gz.get([q.x, q.y, q.z].map(Math.round).join()) || 0 })); };
+  if (hz) hz.kup.forEach(ek); else ad.forEach((a, p) => { for (const [x, y, z, c] of m.parca[a].vox) ek({ x, y, z, c, p, k: [x, y, z] }); });
+  if (hz) for (const q of kup) if (q.goz && !pr[q.goz] && q.k[1] === Math.max(...kup.filter(w => w.goz === q.goz).map(w => w.k[1])) && q.k[2] === Math.min(...kup.filter(w => w.goz === q.goz).map(w => w.k[2]))) { pr[q.goz] = 1; q.hr = '#fbf6ee'; } // gözdeki ışık
+  const kg = [99999, 99999, 99999, -99999, -99999, -99999]; for (const q of kup) for (let a = 0; a < 3; a++) { kg[a] = Math.min(kg[a], q.k[a]); kg[a + 3] = Math.max(kg[a + 3], q.k[a]); }
+  const [ax, ay, az] = kg, bx = kg[3] - ax + 1, by = kg[4] - ay + 1, bz = kg[5] - az + 1, G = new Uint8Array(bx * by * bz); for (const q of kup) G[((q.k[0] - ax) * by + q.k[1] - ay) * bz + q.k[2] - az] = 1;
+  const ic = (x, y, z) => x >= ax && x <= kg[3] && y >= ay && y <= kg[4] && z >= az && z <= kg[5], bos = (x, y, z) => !ic(x, y, z) || !G[((x - ax) * by + y - ay) * bz + z - az];
   // bakış yönleri: kameranın gidebildiği yerler. Hiçbirinden görünmeyen küp boyatılmaz, sonunda kendisi boyanır
   const yon = []; for (let a = 0; a < 16; a++) for (const e of [-1.3, -.75, -.12, .25, .7, 1.2]) yon.push([Math.sin(a * Math.PI / 8) * Math.cos(e), Math.sin(e), Math.cos(a * Math.PI / 8) * Math.cos(e)]);
-  const gorur = (q, d) => { let x = q.x, y = q.y, z = q.z; for (let t = .55; t < 30; t += .3) { const a = Math.round(q.x + d[0] * t), b = Math.round(q.y + d[1] * t), c = Math.round(q.z + d[2] * t); if ((a !== x || b !== y || c !== z) && !(a === q.x && b === q.y && c === q.z)) { x = a; y = b; z = c; if (!bos(a, b, c)) return false; } } return true; };
+  const son = 34 * bol, R = Math.round;
+  const gorur = (q, d) => { const [X, Y, Z] = q.k; let x = X, y = Y, z = Z; for (let t = .55; t < son; t += .3) { const a = R(X + d[0] * t), b = R(Y + d[1] * t), c = R(Z + d[2] * t); if ((a !== x || b !== y || c !== z) && !(a === X && b === Y && c === Z)) { if (!ic(a, b, c)) return true; x = a; y = b; z = c; if (!bos(a, b, c)) return false; } } return true; };
   // parmakla dokunulabilir mi: bakana dönük açık bir yüzü var mı ve o yüzün önü boş mu
-  const yuzu = (q, d) => { for (let a = 0; a < 3; a++) { if (Math.abs(d[a]) < .22) continue; const s = Math.sign(d[a]), n = [q.x, q.y, q.z]; n[a] += s; if (!bos(...n)) continue; const o = [q.x, q.y, q.z]; o[a] += s * .52; let ok = true; for (let t = .1; t < 34 && ok; t += .3) ok = bos(...o.map((v, k) => Math.round(v + d[k] * t))); if (ok) return true; } return false; };
+  const yuzu = (q, d) => { for (let a = 0; a < 3; a++) { if (Math.abs(d[a]) < .22) continue; const s = Math.sign(d[a]), n = [...q.k]; n[a] += s; if (!bos(n[0], n[1], n[2])) continue; const o = [...q.k]; o[a] += s * .52; let ok = true; for (let t = .1; t < son && ok; t += .3) { const u = R(o[0] + d[0] * t), v = R(o[1] + d[1] * t), w = R(o[2] + d[2] * t); if (!ic(u, v, w)) break; ok = bos(u, v, w); } if (ok) return true; } return false; };
   for (const q of kup) { if (yeni && !yeni(q)) continue; let n = 0; for (const d of yon) if (gorur(q, d) && ++n > 10) break; q.acik = n > 10; }
-  let e = [99, 99, 99, -99, -99, -99]; for (const q of kup) e = [Math.min(e[0], q.x), Math.min(e[1], q.y), Math.min(e[2], q.z), Math.max(e[3], q.x), Math.max(e[4], q.y), Math.max(e[5], q.z)];
-  return { ...m, adlar: ad, kup, dolu, kenar: e, gorur, yuzu, say: m.renk.map((_, i) => kup.filter(q => q.acik && q.c === i + 1).length) };
+  const ol = 1 / bol, kay = (bol - 1) / 2 * ol, e = [0, 1, 2].map(a => kg[a] * ol - of * ol + kay).concat([3, 4, 5].map(a => kg[a] * ol - of * ol - kay)); // kenar: kaba küp birimiyle
+  const M = { ...m, adlar: ad, kup, dolu, kenar: e, kg, bol, ol, of, gorur, yuzu, no: (x, y, z) => dolu.get([x, y, z].map(v => R(v * bol + of)).join()) }; if (hz) { M.renk = hz.renk; M.tonB = hz.tonB; }
+  M.say = M.renk.map((_, i) => kup.reduce((t, q) => t + (q.acik && !q.goz && q.c === i + 1), 0)); let n = 0; M.et = [0, ...M.renk.map((_, i) => M.say[i] || !(m.goz || []).length ? ++n : 0)]; // et: oyuncunun gördüğü numara, yalnız gözde olan renk numara almaz
+  return M;
 }
+const dB = new Map(); export const detayli = i => { if (!DET[HAYVAN[i].ad]) return HAYVAN[i]; if (!dB.has(i)) dB.set(i, hazirla(HAYVAN[i], null, detayla(HAYVAN[i]))); return dB.get(i); }; // ilk görüldüğünde kurulur
 // sıra kayıtta kullanılır: yeni hayvan yalnız sona eklenir
-import { kurt, fil, penguen } from './modeller3.js'; import { tonla } from './tonlar.js';
+import { kurt, fil, penguen } from './modeller3.js'; import { tonla } from './tonlar.js'; import { DET, detayla } from './detay.js';
 export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder, kurt, fil, penguen].map(f => hazirla(tonla(f())));
 export const YAPI = [degirmen, kule, kapi, kulube].map(f => hazirla(tonla(f()))), TUM = [...HAYVAN, ...YAPI], DEV = hazirla(dev());

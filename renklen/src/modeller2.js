@@ -3,7 +3,7 @@ import { kutu, ikiz, yan } from './modeller.js';
 const A = Math.abs, el = (s, a, b) => kutu(...yan(s, 1, 2), 0, 0, a, b, 4), LR = s => s < 0 ? 'L' : 'R', r = (x, y, z) => ((x * 73 + y * 179 + z * 283) % 17 + 17) % 17;
 
 export const tavsan = () => ({
-  ad: 'Tavşan', guc: 'Havadayken bir kez daha zıplar', fiyat: 3000, can: 3, zip: 8.8, ozel: 'cift', yuru: 'hop', renk: ['#a08468', '#77604c', '#efe4d2', '#2a2020', '#d09086'],
+  ad: 'Tavşan', guc: 'Havadayken bir kez daha zıplar', fiyat: 16000, fiyatE: 3000, can: 3, zip: 8.8, ozel: 'cift', yuru: 'hop', renk: ['#a08468', '#77604c', '#efe4d2', '#2a2020', '#d09086'],
   parca: {
     govde: { pivot: [0, 4, 2], vox: [...kutu(-2, 2, 2, 7, -3, 4, (x, y, z) => A(x) === 2 && (y === 2 || y === 7 || z === 4) ? 0 : y === 2 || (z === -3 && y < 5) ? 3 : y === 7 ? 2 : 1), ...kutu(-1, 1, 8, 8, 0, 3, 2)] },
     kafa: { ust: 'govde', pivot: [0, 7, -3], vox: [...kutu(-2, 2, 6, 10, -7, -4, (x, y, z) => A(x) === 2 && (y === 6 || y === 10) ? 0 : A(x) === 2 && y === 9 && z === -6 ? 4 : y < 8 && z < -5 ? 3 : y === 10 ? 2 : 1), ...kutu(-1, 1, 6, 8, -8, -8, (x, y) => y === 8 ? (x ? 0 : 5) : 3)] },
@@ -16,7 +16,7 @@ export const tavsan = () => ({
 });
 
 export const geyik = () => ({
-  ad: 'Geyik', guc: 'Boynuzuyla dalları kırıp geçer', fiyat: 200, can: 3, zip: 9.4, ozel: 'boynuz', yuru: 'dort', renk: ['#9a6238', '#6b4128', '#ecdcc0', '#241a18', '#cbb084'],
+  ad: 'Geyik', guc: 'Boynuzuyla dalları kırıp geçer', fiyat: 200, fiyatE: 200, can: 3, zip: 9.4, ozel: 'boynuz', yuru: 'dort', renk: ['#9a6238', '#6b4128', '#ecdcc0', '#241a18', '#cbb084'],
   parca: {
     govde: { pivot: [0, 10, 0], vox: [...kutu(-2, 2, 8, 12, -5, 6, (x, y, z) => A(x) === 2 && (y === 8 || y === 12) ? 0 : y === 8 ? 3 : y === 12 ? 2 : A(x) === 2 && y === 11 && (z + 9) % 3 === 0 ? 3 : 1), ...kutu(-1, 1, 11, 15, -8, -6, (x, y, z) => z > -7 && y > 14 ? 0 : z === -8 && y < 12 ? 0 : z === -8 ? 3 : 1)] },
     kafa: { ust: 'govde', pivot: [0, 15, -7], vox: [...kutu(-1, 1, 16, 19, -10, -7, (x, y, z) => y === 18 && x && z === -9 ? 4 : y === 19 ? 2 : 1), ...kutu(-1, 1, 16, 17, -13, -11, (x, y, z) => z === -13 ? (x ? 0 : y === 17 ? 4 : 3) : y === 16 ? 3 : 1),
@@ -31,7 +31,7 @@ export const geyik = () => ({
 });
 
 export const baykus = () => ({
-  ad: 'Baykuş', guc: 'Zıplayınca süzülür, uzun süre havada kalır', fiyat: 500, can: 3, zip: 9.2, ozel: 'suz', yuru: 'iki', renk: ['#8a6648', '#54392a', '#e8d6b4', '#2b2320', '#e9a531'],
+  ad: 'Baykuş', guc: 'Zıplayınca süzülür, uzun süre havada kalır', fiyat: 800, fiyatE: 500, can: 3, zip: 9.2, ozel: 'suz', yuru: 'iki', renk: ['#8a6648', '#54392a', '#e8d6b4', '#2b2320', '#e9a531'],
   parca: {
     govde: { pivot: [0, 5, 0], vox: kutu(-3, 3, 2, 9, -2, 3, (x, y, z) => { const a = A(x); if (a === 3 && (z === 3 || z === -2 || y === 2)) return 0; if (y === 2 && (z === 3 || z === -2)) return 0; return z === -2 ? (y % 2 ? 3 : (x + y / 2) % 2 ? 2 : 3) : (y + z) % 3 === 0 ? 2 : 1; }) },
     kafa: { ust: 'govde', pivot: [0, 9.5, 0], vox: [...kutu(-3, 3, 10, 14, -3, 2, (x, y, z) => { const a = A(x); if (a === 3 && (y === 14 || z === 2 || z === -3)) return 0; if (z === -3) return y === 12 && a === 2 ? 5 : y === 12 && a === 1 ? 4 : y === 14 ? 2 : !x ? 2 : 3; return (x + y + z + 20) % 3 ? 1 : 2; }), ...kutu(0, 0, 10, 11, -4, -4, 4), ...[-1, 1].flatMap(s => [[3 * s, 14, -1, 2], [3 * s, 15, -1, 2], [2 * s, 15, -2, 2]])] },
@@ -42,7 +42,7 @@ export const baykus = () => ({
 });
 
 export const kaplan = () => ({
-  ad: 'Kaplan', guc: 'Renk çubuğu iki kat hızlı dolar', fiyat: 2400, can: 3, zip: 9, ozel: 'av', yuru: 'dort', renk: ['#d9792a', '#a24f1c', '#f2e6d2', '#221a1a', '#b9c24a'],
+  ad: 'Kaplan', guc: 'Renk çubuğu iki kat hızlı dolar', fiyat: 11000, fiyatE: 2400, can: 3, zip: 9, ozel: 'av', yuru: 'dort', renk: ['#d9792a', '#a24f1c', '#f2e6d2', '#221a1a', '#b9c24a'],
   parca: {
     govde: { pivot: [0, 7, 1], vox: kutu(-3, 3, 5, 10, -5, 6, (x, y, z) => { const a = A(x); if (a === 3 && (y === 5 || y === 10)) return 0; return y === 5 ? 3 : (z + 20) % 3 === 0 && y > 6 && (a + y) % 5 ? 4 : y === 10 ? 2 : 1; }) },
     kafa: { ust: 'govde', pivot: [0, 10, -5], vox: [...kutu(-3, 3, 8, 13, -10, -6, (x, y, z) => { const a = A(x); if (a === 3 && (y === 8 || y === 13)) return 0; if (z === -10 && a === 2 && y === 11) return 5; if (y === 8 || (a === 3 && y < 11 && z < -7)) return 3; if (z === -10 && y === 12 && a === 2) return 3; return (y > 11 && (a === 0 || a === 2) && z % 2) || (a === 3 && y > 10 && z % 2) ? 4 : y === 13 ? 2 : 1; }), ...kutu(-1, 1, 8, 10, -12, -11, (x, y, z) => y === 10 ? (z === -12 ? (x ? 0 : 4) : 1) : 3)] },
@@ -57,7 +57,7 @@ export const kaplan = () => ({
 });
 
 export const ayi = () => ({
-  ad: 'Ayı', guc: 'On saniyede bir kayayı kırıp geçer', fiyat: 3800, can: 5, zip: 8.5, ozel: 'guc', yuru: 'dort', renk: ['#6b4a34', '#46302a', '#c79a6c', '#1e1716'],
+  ad: 'Ayı', guc: 'On saniyede bir kayayı kırıp geçer', fiyat: 23000, fiyatE: 3800, can: 5, zip: 8.5, ozel: 'guc', yuru: 'dort', renk: ['#6b4a34', '#46302a', '#c79a6c', '#1e1716'],
   parca: {
     govde: { pivot: [0, 8, 1], vox: kutu(-4, 4, 4, 12, -6, 6, (x, y, z) => (x / 4.7) ** 2 + ((y - 7.5) / 5.1) ** 2 + (z / 7) ** 4 > 1.02 ? 0 : y > 10 || (z > -2 && z < 2 && y > 9) ? 2 : r(x, y, z) < 2 ? 2 : 1) },
     kafa: { ust: 'govde', pivot: [0, 10, -5], vox: [...kutu(-3, 3, 8, 13, -11, -7, (x, y, z) => { const a = A(x); if (a === 3 && (y === 8 || y === 13 || z === -11)) return 0; return z === -11 && a === 2 && y === 11 ? 4 : y === 13 ? 2 : 1; }), ...kutu(-1, 1, 8, 10, -13, -12, (x, y, z) => y === 10 && z === -13 ? (x ? 0 : 4) : 3)] },

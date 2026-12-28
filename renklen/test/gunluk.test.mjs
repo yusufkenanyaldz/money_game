@@ -1,0 +1,8 @@
+// Günlük görevler ve hatırlatmalar
+import { gunlukKur, GOREV } from '../src/gorev.js'; import { hatirList } from '../src/hatir.js'; import { HAYVAN } from '../src/modeller.js';
+let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : ' ✗ HATA', a, e); };
+const say = {}; let bozuk = 0; for (let g = 20270101; g < 20270101 + 400; g++) for (const o of [{ rekor: 0, kosu: 9, boyar: true, hy: 1 }, { rekor: 3000, kosu: 99, boyar: false, hy: 11 }]) { const L = gunlukKur(g, o); if (L.length !== 3 || new Set(L.map(q => q.k)).size !== 3 || L.some(q => !(q.h > 0) || /NaN|undefined/.test(GOREV[q.k](q.h))) || (!o.boyar && L.some(q => q.k === 'kup')) || JSON.stringify(L) !== JSON.stringify(gunlukKur(g, o))) bozuk++; L.forEach(q => say[q.k] = (say[q.k] || 0) + 1); }
+T('her gün üç ayrı görev, aynı gün aynı liste', !bozuk); T('bütün görev çeşitleri çıkıyor', Object.keys(say).length === Object.keys(GOREV).length, JSON.stringify(say));
+const s = new Date(2027, 0, 5, 23, 50).getTime(); let kt = []; for (const m of HAYVAN) for (const dolu of [0, .5, 1]) { const o = {}; m.adlar.forEach((a, i) => o[a] = [10, dolu === .5 ? i % 2 ? 10 : 0 : dolu * 10]); const L = hatirList(m.ad, o, s); if (L.length !== 4 || L.some((q, i) => { const h = new Date(q.t).getHours(); return !q.m || h < 9 || h > 21 || q.t - s < 12 * 36e5 || (i && q.t - L[i - 1].t < 864e5); })) kt.push(m.ad); } T('on iki hayvanın da hatırlatması var, gece yok, günde en çok bir', !kt.length, kt.join());
+const f = a => { const o = {}; HAYVAN[10].adlar.forEach(p => o[p] = [10, a.test(p) ? 10 : 0]); return hatirList('Fil', o, s)[0].m; }; T('espri boyanmamış yere göre', /hortum/.test(f(/hort/)) && /Kulak/.test(f(/kulak/)), f(/hort/));
+console.log('kötü:', k); process.exitCode = k ? 1 : 0;

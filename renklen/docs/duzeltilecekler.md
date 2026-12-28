@@ -27,6 +27,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 - **Tabletin modeli:** tablet bir abisinin, ona soracak. Söylemeyi unutursa tekrar sor (en geç düzeltmeleri teslim ederken).
 
 ## Yeni liste (1.0 sonrası)
+**11-17 bitti (1.1).** Ayrıca kullanıcı: renkler ne kadar çoğalırsa çoğalsın iki satırda kalsın, gerisi yana kaysın (yapıldı). Bölüm bölüm boyama fikri hâlâ beklemede. Yayın sonrası: maymun, kartal, at, anka kuşu.
+
 11. **Hayvan fiyatları çok ucuz** (kullanıcı: "oyuncu bunu bir çırpıda bitirebilir"). Ölçüldü (`test/ekonomi.mjs iyi|usta [fiyatlar]`): bugünkü fiyatlarla iyi oyuncu on iki hayvanı 2 saatte uyandırıyor. Yeni fiyatlar (uyanma sırasıyla): geyik 200, baykuş 800, kurbağa 2000, kaplumbağa 4000, fil 7000, kaplan 11000, tavşan 16000, ejderha macerada, ayı 23000, kurt 31000, penguen 42000 (7 saatten fazla). Açılmış hayvanlar açık kalır.
 12. **Her gün üç görev** ("filsiz 3 kütük geç", "2 trambolin kullan" gibi), ödülü boya. Yayından sonra düzenli yeni hayvan: maymun, kartal, at, anka kuşu.
 13. **Ortak anahtarına hayvanlarda eski fiyat** (öneri, kullanıcı tek tek onaylamadı, yaparken söyle).
