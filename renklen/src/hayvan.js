@@ -61,33 +61,35 @@ ${BOS ? BOSK : ''}
 }
 const M1 = new T.Matrix4(), M2 = new T.Matrix4(), V1 = new T.Vector3(), E1 = new T.Euler();
 // ---- hareketler. f = adım evresi (radyan), g = güç 0-1
+// Dalın altından geçiş: gövde karnı yere değene, baş yere yaklaşana kadar iner. Ne kadar ineceği her hayvanın kendi küplerinden bir kez ölçülür: g gövde, k baş, l kalın bacağın yere gömülmemesi için kalkışı
+const kayOlc = H => { const m = H.m, v = new T.Vector3(), en = (ad, us) => { let y = 1e9; for (const q of m.kup) { const a = m.adlar[q.p]; if (ad ? a !== ad && !(us && m.parca[a].ust === ad) : !/^(on|ark)/.test(a)) continue; const pv = m.parca[a].pivot, p = H.par[a]; y = Math.min(y, v.set(q.x - pv[0], q.y - pv[1], q.z - pv[2]).applyMatrix4(p.matrixWorld).applyMatrix4(M1).y); } return y; }; H.kd = { g: 0, k: 0 }; kosPoz(H, 0, 0, { kay: 1 }); H.kok.updateMatrixWorld(true); M1.copy(H.kok.matrixWorld).invert(); const g = Math.max(0, en('govde')), b = en('kafa', 1) - g; H.kd = { g, k: m.yuru === 'iki' ? 0 : kis(b - .8, 0, 6.5), l: m.yuru === 'dort' ? Math.max(0, g - en('') - .3) : 0 }; H.poz(); };
 export function kosPoz(H, f, g, o = {}) {
-  const P = H.par, s = Math.sin(f), c = Math.cos(f), iki = H.m.yuru === 'iki', hop = H.m.yuru === 'hop', kab = H.m.ozel === 'kabuk'; H.poz();
+  const P = H.par, s = Math.sin(f), c = Math.cos(f), iki = H.m.yuru === 'iki', hop = H.m.yuru === 'hop', kab = H.m.ozel === 'kabuk'; if (o.kay > 0 && !H.kd) kayOlc(H); H.poz(); const kg = H.kd?.g || 0, kk = H.kd?.k || 0;
   const hv = o.hava || 0, kay = o.kay || 0, k = (1 - hv) * (1 - kay) * g; // havada ve kayarken bacaklar toplanır
   if (hop) {
     const z = Math.max(0, s), it = 1 - z; // sıçra-kon
-    P.govde.position.y += (z * 5.2 * k) - kay * 1.2; P.govde.rotation.x = (c * .32) * k + hv * (.06 + .34 * Math.tanh((o.vy || 0) / 3));
-    for (const a of ['L', 'R']) { const y = a === 'L' ? -1 : 1; P['ark' + a].rotation.x = (z * 1.0) * k + hv * 1.15; P['arkA' + a].rotation.x = (z * .95) * k + hv * 1.1; P['on' + a].rotation.x = (z * -.75 + it * .15) * k - hv * .8; P['on' + a].rotation.z = y * kay * .5; }
+    P.govde.position.y += (z * 5.2 * k) - kay * kg; P.kafa.position.y -= kay * kk; P.govde.rotation.x = (c * .32) * k + hv * (.06 + .34 * Math.tanh((o.vy || 0) / 3));
+    for (const a of ['L', 'R']) { const y = a === 'L' ? -1 : 1; P['ark' + a].rotation.x = (z * 1.0) * k + hv * 1.15; P['arkA' + a].rotation.x = (z * .95) * k + hv * 1.1; P['on' + a].rotation.x = (z * -.75 + it * .15) * k - hv * .8 + kay * 1.35; P['on' + a].rotation.z = y * kay * .5; P['ark' + a].position.y += kay * kg; P['ark' + a].position.x += y * kay * .8; }
     P.kafa.rotation.x = -P.govde.rotation.x * .6;
   } else if (iki) { // iki ayak: dik gövde, sallanan kollar
-    const kyg = H.m.ozel === 'kaygan'; P.govde.position.y += Math.abs(Math.cos(f)) * .9 * k - kay * (kyg ? 1.6 : 2.2); P.govde.rotation.x = .1 * g * (1 - kay) + hv * .35 - (kyg ? kay * 1.42 : -kay * .9); P.govde.rotation.z = s * .07 * k; P.govde.rotation.y = s * .1 * k;
+    const kyg = H.m.ozel === 'kaygan'; P.govde.position.y += Math.abs(Math.cos(f)) * .9 * k - kay * kg; P.govde.rotation.x = .1 * g * (1 - kay) + hv * .35 - kay * 1.42; /* karnının üstünde kayar */ P.govde.rotation.z = s * .07 * k; P.govde.rotation.y = s * .1 * k;
     for (const a of ['L', 'R']) { const y = a === 'L' ? 1 : -1; P['ark' + a].rotation.x = s * y * .85 * k + hv * .7 - kay * .5; if (P['on' + a]) { P['on' + a].rotation.x = -s * y * .75 * k; P['on' + a].rotation.z = -y * .08; } } P.kafa.rotation.x = -P.govde.rotation.x * .85; if (kyg) for (const a of ['L', 'R']) P['on' + a].rotation.z += (a === 'L' ? -1 : 1) * (kay * .9 + hv * .8);
   } else {
     const A = kab ? .55 : .92, sv = Math.sin(f + 2.5);
-    P.govde.position.y += (Math.abs(Math.sin(f + .4)) * (kab ? .5 : 1.5)) * k - kay * (kab ? 1.8 : 2.6); P.govde.rotation.x = Math.sin(f + 1.1) * (kab ? .05 : .13) * k + hv * (.02 + .22 * Math.tanh((o.vy || 0) / 3));
+    P.govde.position.y += (Math.abs(Math.sin(f + .4)) * (kab ? .5 : 1.5)) * k - kay * (kab ? 1.8 : kg); P.govde.rotation.x = Math.sin(f + 1.1) * (kab ? .05 : .13) * k + hv * (.02 + .22 * Math.tanh((o.vy || 0) / 3));
     for (const a of ['L', 'R']) { const b = a === 'L' ? .28 : -.28, q = kab ? (a === 'L' ? 0 : Math.PI) : b; const on = Math.sin(f + q) * A, ar = Math.sin(f + (kab ? Math.PI - q : 2.5 + b)) * A;
-      P['on' + a].rotation.x = on * k + hv * (kab ? .2 : .95) + kay * (kab ? 0 : 1.25); P['ark' + a].rotation.x = ar * k - hv * (kab ? .2 : .75) - kay * (kab ? 0 : 1.05);
-      if (P['onA' + a]) { P['onA' + a].rotation.x = -Math.max(0, Math.cos(f + b)) * 1.15 * k - hv * 1.0 - kay * .35; P['arkA' + a].rotation.x = Math.max(0, Math.cos(f + 2.5 + b)) * 1.0 * k + hv * .55 + kay * .9; }
+      P['on' + a].rotation.x = on * k + hv * (kab ? .2 : .95) + kay * (kab ? 0 : 1.42); P['ark' + a].rotation.x = ar * k - hv * (kab ? .2 : .75) - kay * (kab ? 0 : 1.42); if (!kab) P['on' + a].rotation.z = P['ark' + a].rotation.z = (a === 'L' ? -1 : 1) * kay * .4; if (!kab) for (const e of ['on', 'ark']) P[e + a].position.y += kay * (H.kd?.l || 0);
+      if (P['onA' + a]) { P['onA' + a].rotation.x = -Math.max(0, Math.cos(f + b)) * 1.15 * k - hv * 1.0 - kay * .1; P['arkA' + a].rotation.x = Math.max(0, Math.cos(f + 2.5 + b)) * 1.0 * k + hv * .55 + kay * .1; }
       if (kab) for (const e of ['on', 'ark']) P[e + a].scale.setScalar(1 - kay * .85); }
     if (kab) { P.kafa.position.z += kay * 4; P.kafa.scale.setScalar(1 - kay * .5); P.govde.rotation.y = kay * (o.don || 0); }
-    P.kafa.rotation.x = -P.govde.rotation.x * .9 + Math.sin(f + 1.6) * .05 * k + kay * (kab ? 0 : .3); if (!kab) P.kafa.position.y -= kay * 1.6;
+    P.kafa.rotation.x = -P.govde.rotation.x * .9 + Math.sin(f + 1.6) * .05 * k + kay * (kab ? 0 : H.m.ozel === 'boynuz' ? 1.12 : .1); /* geyik boynuzunu sırtına yatırır */ if (!kab) P.kafa.position.y -= kay * kk; if (P.hort1) P.hort1.rotation.x = kay * 1.25;
   }
   if (P.kanatL) kanat(P, o.kan ?? hv, f, iki, o.zaman || 0, kay);
   if (P.kuy1) { P.kuy1.rotation.x = -.05 + Math.sin(f - .7) * .2 * k + hv * .35 + kay * .2; P.kuy1.rotation.y = Math.sin(f * .5) * .18 * k - (o.yan || 0) * .5; } if (P.kuy2) { P.kuy2.rotation.x = .1 + Math.sin(f - 1.6) * .28 * k + hv * .25; P.kuy2.rotation.y = Math.sin(f * .5 - .8) * .22 * k - (o.yan || 0) * .6; }
-  if (P.kulakL) for (const a of ['L', 'R']) P['kulak' + a].rotation.x = .45 * g + Math.sin(f + 1) * .1 * k;
+  if (P.kulakL) for (const a of ['L', 'R']) P['kulak' + a].rotation.x = .45 * g + Math.sin(f + 1) * .1 * k + kay * (hop ? .95 : .7);
 }
 // kanat: yerde toplu, havada açılır ve çırpar. Baykuşun kanadı yanda aşağı, ejderinki yatay modellenmiştir
-function kanat(P, ac, f, dik, t, kay = 0) { const c = Math.sin(t * 13) * .32 * ac; for (const a of ['L', 'R']) { const y = a === 'L' ? -1 : 1, q = P['kanat' + a]; if (dik) { q.rotation.z = y * (.06 + ac * 1.45 + c) + y * Math.abs(Math.sin(f)) * .1 * (1 - ac); q.rotation.x = kay * .3; } else { q.rotation.z = y * ((1 - ac) * .98 + .12 + c - kay * .5); q.rotation.y = y * (1 - ac) * .12; } } }
+function kanat(P, ac, f, dik, t, kay = 0) { const c = Math.sin(t * 13) * .32 * ac; for (const a of ['L', 'R']) { const y = a === 'L' ? -1 : 1, q = P['kanat' + a]; if (dik) { q.rotation.z = y * (.06 + ac * 1.45 + c) + y * Math.abs(Math.sin(f)) * .1 * (1 - ac); q.rotation.x = 0; q.rotation.y = y * kay * 1.45; /* yere yakın süzülür: kanatlar iki yana yatık */ } else { q.rotation.z = y * ((1 - ac) * .98 * (1 - kay) + .12 * (1 - kay) + c); q.rotation.y = y * ((1 - ac) * .12 * (1 - kay) - kay * 1.15); } } }
 // dururken nefes, kuyruk, kulak
 export function durPoz(H, t, g = 1) { const P = H.par; H.poz(); if (!m0(H)) { if (H.m.donen) P[H.m.donen].rotation.z = t * .7; return; } const n = Math.sin(t * 1.7); P.govde.scale.set(1 + n * .012 * g, 1 + n * .016 * g, 1); P.kafa.rotation.x = Math.sin(t * .8) * .05 * g; P.kafa.rotation.y = (Math.sin(t * .43) * .3 + Math.sin(t * 1.13) * .08) * g; P.kafa.rotation.z = Math.sin(t * .31) * .07 * g; if (P.kuy1) P.kuy1.rotation.y = Math.sin(t * 1.3) * .28 * g; if (P.kuy2) { P.kuy2.rotation.y = Math.sin(t * 1.3 - .8) * .34 * g; P.kuy2.rotation.x = .08 * g; } if (P.kanatL) kanat(P, 0, 0, H.m.yuru === 'iki', 0); if (P.kulakL) { const k = Math.max(0, Math.sin(t * 2.1)) ** 14; P.kulakL.rotation.x = k * .4 * g; P.kulakR.rotation.z = -(Math.max(0, Math.sin(t * 1.37 + 2)) ** 18) * .3 * g; } }
 const m0 = H => H.m.goz.length;
