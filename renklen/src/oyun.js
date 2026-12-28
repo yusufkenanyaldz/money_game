@@ -1,5 +1,5 @@
 // Renklen: boya, canlandır, koş.
-import * as T from 'three'; import { HAYVAN, YAPI, TUM, DEV } from './modeller.js'; import { hayvanKur, kosPoz, durPoz, uyan, uyanAn, V } from './hayvan.js'; import { yol, yildiz, yilSay } from './macera.js'; import { dunyaKur, iklim, IKLIM, iklimSabit } from './dunya.js'; import { renkU, pahli, egri } from './kup.js'; import { yeniKosu, zorAyar, adim as kAdim, planla, yap, bot, SERIT, PAT } from './kosu.js'; import { ses } from './ses.js';
+import * as T from 'three'; import { filmKur } from './film.js'; import { HAYVAN, YAPI, TUM, DEV } from './modeller.js'; import { hayvanKur, kosPoz, durPoz, uyan, uyanAn, V } from './hayvan.js'; import { yol, yildiz, yilSay } from './macera.js'; import { dunyaKur, iklim, IKLIM, iklimSabit } from './dunya.js'; import { renkU, pahli, egri } from './kup.js'; import { yeniKosu, zorAyar, adim as kAdim, planla, yap, bot, SERIT, PAT } from './kosu.js'; import { ses } from './ses.js';
 const $ = s => document.querySelector(s), kis = (v, a, b) => Math.max(a, Math.min(b, v)), TEST = location.hash.startsWith('#test'), ANH = 'renklen-1';
 // ---- kayıt
 const NH = HAYVAN.length, anh = i => i < NH ? i : 'y' + (i - NH); let cur = 0; // cur: ekrandaki model (hayvan ya da yapı)
@@ -101,7 +101,7 @@ const kalk = e => { D0.delete(e.pointerId); const t = tut; if (!t || t.id !== e.
 const hamle = y => { if (!dur && mod === 'kos') yap(K, y); };
 addEventListener('keydown', e => { const y = { ArrowLeft: 'sol', ArrowRight: 'sag', ArrowUp: 'yukari', ArrowDown: 'asagi', a: 'sol', d: 'sag', w: 'yukari', s: 'asagi', ' ': 'yukari' }[e.key]; if (y && mod === 'kos') { e.preventDefault(); if (!e.repeat) hamle(y); } });
 // Android geri tuşu: true dönerse oyun kapanmaz
-window.RenklenGeri = () => { if (mod === 'kos') { if (dur) IS.birak(); else IS.dur(); return true; } if (mod === 'son') { if (K.g) IS.harita(); else IS.evden(); return true; } if (mod === 'ev' && har) { ev(); return true; } if (mod === 'boya') { IS.ev(); return true; } return mod === 'uyan'; };
+window.RenklenGeri = () => { if (film) { film.kapat(); return true; } if (mod === 'kos') { if (dur) IS.birak(); else IS.dur(); return true; } if (mod === 'son') { if (K.g) IS.harita(); else IS.evden(); return true; } if (mod === 'ev' && har) { ev(); return true; } if (mod === 'boya') { IS.ev(); return true; } return mod === 'uyan'; };
 document.addEventListener('visibilitychange', () => { if (document.hidden && mod === 'kos' && !dur && !K.bitti) IS.dur(); });
 // ---- kare
 const M = new T.Matrix4(), E = new T.Euler(), VV = new T.Vector3(), CC = new T.Color(), rn = (() => { const m = new Map(); return h => { let v = m.get(h); if (!v) m.set(h, v = new T.Color(h)); return v; }; })();
@@ -149,6 +149,8 @@ let sonG = 0, kamT = 1, hvS = 0, donA = 0, cz0 = 0, kv = 0, iklimS = 0;
 let net = 2, yavS = 0, yavN = 0; // telefon yetişemezse netlik kademe kademe iner
 const boyut = () => { rd.setPixelRatio(Math.min(devicePixelRatio || 1, net)); rd.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); if (H && (mod === 'boya' || mod === 'ev')) CH.d = sig(H.m) * (mod === 'ev' ? 1.12 : 1); }; addEventListener('resize', boyut); boyut();
 ses.ayar(S.ses); yapiYenile(); getir(S.sec); if (!hay(0).b && !hay(0).bitti) { ev(); C.ya = CH.ya; boyaAc(); CH.ya = C.ya; } else ev(); Object.assign(C, CH);
-let on = 0; const dongu = t => { requestAnimationFrame(dongu); if (TEST && window.__r.el) return; if (on && t - on < 15) return; const dt = Math.min(.05, on ? (t - on) / 1000 : .016); if (!TEST && dt < .05) { yavS += dt; if (++yavN >= 90) { if (yavS / yavN > .0235 && net > 1) { net -= .25; boyut(); } yavS = yavN = 0; } } on = t; kare(dt); };
+// açılış filmi oynarken sahne çizilmez, telefon boşuna ısınmaz
+let film = null; if (TEST && !/film/.test(location.hash)) $('#film').remove(); else film = filmKur($('#film'), S.ses, () => { film = null; });
+let on = 0; const dongu = t => { requestAnimationFrame(dongu); if (film && on) { on = t; return; } if (TEST && window.__r.el) return; if (on && t - on < 15) return; const dt = Math.min(.05, on ? (t - on) / 1000 : .016); if (!TEST && dt < .05) { yavS += dt; if (++yavN >= 90) { if (yavS / yavN > .0235 && net > 1) { net -= .25; boyut(); } yavS = yavN = 0; } } on = t; kare(dt); };
 if (TEST) window.__r = { el: 0, kare, get S() { return S; }, get K() { return K; }, get H() { return H; }, get mod() { return mod; }, C, CH, IS, vur, kalan, get sel() { return sel; }, cam, V, rd, HAYVAN, yap, bot, renkU, hay, ev, getir, bitir, uyT: v => { uyT = v; }, goster, yakin, D, macAc, yol, YAPI, TUM, yapiYenile, get gorev() { return gorev; }, get DV() { return DV; }, get cur() { return cur; }, sonuc, Ray: T.Raycaster };
 requestAnimationFrame(dongu);
