@@ -1,4 +1,4 @@
-// Renklen: boya, canlandır, koş.
+// Voxanima: boya, canlandır, koş.
 import * as T from 'three'; import { filmKur } from './film.js'; import { HAYVAN, YAPI, TUM, DEV } from './modeller.js'; import { hayvanKur, kosPoz, durPoz, uyan, uyanAn, V } from './hayvan.js'; import { yol, yildiz, yilSay } from './macera.js'; import { dunyaKur, iklim, IKLIM, iklimSabit } from './dunya.js'; import { renkU, pahli, egri } from './kup.js'; import { yeniKosu, zorAyar, adim as kAdim, planla, yap, bot, SERIT, PAT } from './kosu.js'; import { ses } from './ses.js';
 const $ = s => document.querySelector(s), kis = (v, a, b) => Math.max(a, Math.min(b, v)), TEST = location.hash.startsWith('#test'), ANH = 'renklen-1';
 // ---- kayıt

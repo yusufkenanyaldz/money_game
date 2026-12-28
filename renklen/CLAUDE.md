@@ -1,4 +1,6 @@
-# Renklen
+# Voxanima (eski adı Renklen)
+
+Adı kullanıcı seçti. Klasör, kayıt anahtarı (`renklen-1`), köprü adları ve paket adı (`com.renklen.oyun`) eski kaldı: değişirse telefondaki kayıt kaybolur. Paket adı Play Store'a ilk yüklemeden önce bir kez değiştirilecek, sonra değişemez.
 Küp hayvanı numarasına göre boya → canlanır → onunla koş → boya topla → yeni hayvan aç. three.js + esbuild, tek dosya: `node derle.mjs` → `dist/index.html`.
 
 - `src/modeller2.js` altı yeni hayvan, dört yapı, gri dev · `src/macera.js` yollar, yıldızlar (beşer yolluk bölge, sonu yok)

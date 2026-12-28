@@ -1,4 +1,4 @@
-# Renklen fikirleri (28 Aralık 2026, henüz yapılmadı)
+# Voxanima fikirleri (28 Aralık 2026, henüz yapılmadı)
 1. Yapı yükseltme: değirmen, kule, kapı ve kulübe boyayla seviye atlar, görünüşü büyür, faydası artar. Kullanıcı bina yükseltmeyi seviyor.
 2. Kendi köyün: boyanan yapılar evde gezilen bir köy olur, boyanan hayvanlar içinde dolaşır.
 3. Günün yolu: her gün herkese aynı yol, günde bir büyük ödül.

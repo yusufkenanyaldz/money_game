@@ -1,5 +1,5 @@
 # Play Store planı
-Karar (kullanıcı, 28 Aralık 2026): Veyra beklemede, bütün iş Renklen'de. Hedef: 1 ay içinde Play Store'a hazır (yaklaşık 27 Ocak 2027).
+Karar (kullanıcı, 28 Aralık 2026): Veyra beklemede, bütün iş Voxanima'da (eski adı Renklen). Hedef: 1 ay içinde Play Store'a hazır (yaklaşık 27 Ocak 2027).
 
 1. **28 Aralık - 5 Ocak, ilk APK ve kapalı test:** Android paketi (AAB), simge, isim kontrolü, gizlilik metni, orta seviye telefonda ısınma ve takılma. Kapalı test 5-6 Ocak'ta başlamalı.
 2. **6 - 19 Ocak, içerik ve 14 günlük test:** yeni hayvanlar, boyadığın şeylerin dünyada kalması, günlük sebep, müzik. Test edenlerin yorumlarıyla düzeltme.
