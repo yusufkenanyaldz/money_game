@@ -71,6 +71,13 @@ B=[
 ('koşuda kalkmak bedava', 'src/oyun.js', 'S.cs -= BED.kos;', '', ['cansuyu.cjs']),
 ('hayvan uyanınca can suyu gelmez', 'src/oyun.js', 'S.cs += KAZ.hayvan;', '', ['cansuyu.cjs']),
 ('tohuma can suyu bedava', 'src/oyun.js', 'S.cs -= BED.cicek;', '', ['cansuyu.cjs']),
+ ('dersten sonra zaman ağır kalır','src/oyun.js',"if (h === 1 && yavas > .97) yavas = 1; if (ok)","if (h === 1) yavas = Math.min(yavas, .3); if (ok)",['karsila.cjs a']),
+ ('ders ortasında çıkınca parmak kalır','src/oyun.js',"if (mod !== 'kos' && kdN) dersSifir();","",['karsila.cjs a']),
+ ('derste yanlış hareket de sayılır','src/oyun.js',"if (!dur && mod === 'kos' && !(kdN && yavas < .5 && ","if (!dur && mod === 'kos' && !(kdN && yavas < -1 && ",['karsila.cjs a']),
+ ('defter baştan gelen şeylerle açılır','src/karsila.js',".filter(q => q.c === 1).length",".length",['karsila.test.mjs']),
+ ('balon düğmeyi örter','src/oyun.js',"if (s) { e.classList.add('ic'); s.before(e);","if (s) { e.classList.add('ic'); e.style.position = 'absolute'; e.style.bottom = '60px'; ui.append(e);",['karsila.cjs b']),
+ ('eski oyuncuya balon çıkar','src/karsila.js',"if (k >= COK) return null;","",['karsila.test.mjs']),
+ ('dal dersi çok geç başlar','src/karsila.js',": .3); // zaman",": .02); // zaman",['karsila.test.mjs'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
