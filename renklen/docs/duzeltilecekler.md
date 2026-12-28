@@ -37,5 +37,6 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
-İkinci öneri (onay bekliyor): **"Ona ben can verdim."** Emek, sahiplik, bağ.
+**"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
 17. a) Son boyanan küp her zaman göz: boyanınca göz açılır ve ilk sana bakar. b) Hayvan boyayanın izini taşır: ilk yanlış dokunulan küp teninde küçük bir ben olarak kalır, iki oyuncunun tilkisi aynı olmaz. c) Yaşadıkları üstünde kalır: ilk koşu, en uzun yol, dev karşılaşması gövdesinde küçük işaretler bırakır. d) Girişte seni tanır, her seferinde başka bir şey yapar, bazen yoldan bulduğu bir şeyi önüne bırakır.
+    - Kullanıcı fili yalnız ekran görüntüsünde görüp "minnoş duruyordu, yerim" dedi: sevgi daha boyamadan, duruştan başlıyor. Madde 14'te detay artarken filin tombul oranları, kısa bacakları ve iri kulakları korunsun; gri hâli de sevimli dursun.
