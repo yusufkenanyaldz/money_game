@@ -27,7 +27,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 - Samsung Galaxy S25+ (kullanıcının telefonu): akıcı.
 - Huawei MatePad Air (kullanıcı "Huwai Mate air" yazdı, ofisteki bir abinin tableti): 0.7 dikeyde akıcıydı. Yan dönme 1.0'da eklendi, bu tablette henüz denenmedi. Huawei'de Google hizmetleri olmadığı için Play kapalı testine bu cihazla katılamaz, APK ile kurulur; Google reklamı da orada çalışmayabilir, düğme reklam hazır değilse zaten görünmez.
 - Tecno Spark 40 (giriş seviyesi): 1.1'de tilki boyandı ve koşuldu, akıcı, takılma yok. Görüntü biraz bulanık. Küçük küplü hayvan ve ısınma orada henüz denenmedi.
-  - Bulanıklığın sebebi belli değil: ekranın kendi çözünürlüğü ya da oyunun netliği düşürmesi (`net`, 2'den 1'e kadar iner, geri çıkmaz). Ayırmak için: açılışta net olup sonra bulanıklaşıyorsa bizim ayar. Öyleyse önce gölge ve uzak ağaç azalsın, netlik en son düşsün, yük azalınca geri çıksın.
+  - Bulanıklık açılışta da oyunda da aynı (kullanıcı baktı), yani büyük ihtimalle ekranın kendi çözünürlüğü. Şimdilik değişiklik yok.
 
 ## Yeni liste (1.0 sonrası)
 **11-17 bitti (1.1).** Ayrıca kullanıcı: renkler ne kadar çoğalırsa çoğalsın iki satırda kalsın, gerisi yana kaysın (yapıldı). Bölüm bölüm boyama fikri hâlâ beklemede. Yayın sonrası: maymun, kartal, at, anka kuşu.
