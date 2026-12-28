@@ -10,6 +10,7 @@ Kullanıcı oynarken söylüyor, "hepsini bir düzeltirsin" dedi: o başla diyen
    - İlk paket (önerilen): trambolin (havadaki boya yolu), mıknatıs, kalkan balonu, kanat (kısa uçuş), çöken köprü, sallanan kütük, çatal yol (kolay taraf az, zor taraf çok boya), gizemli gri kutu.
    - Sonra: rüzgâr tüneli, buzlu zemin, tekerlekli kütük üstünde kayma, sulu boya birikintisi (yavaşlatır), dikenli çalı, mağara, gri kuş sürüsü, nehirde sal.
    - Kurallar: hatasız oynayınca her yer geçilebilir kalsın; zor bölümden sonra kısa ödül bölümü; yenilikler ilk koşuda birden değil uzaklık/macera yolu ilerledikçe gelsin; ilk görülen her şey tehlikesiz yerde tanıtılsın; zorluk ortalaması aynı kalsın (kullanıcı "şimdi iyi" dedi), botlar trambolini ve eşyaları da oynasın; madde 5'teki yeni ölçüyle birlikte yapılsın.
+7. **"Kalanı göster" bedelli olsun** ("ya kaldır ya da bir bedeli olsun, beleşten bulmanın anlamı yok"). Öneri: boyayla ödenir, aynı boyamada her basışta pahalanır (10, 20, 40...), düğmede fiyat yazar, boya yetmezse soluk durur. Renk seçince kendiliğinden kalan küpe dönmesi de bedava ipucu, onu da kaldır (parça ilk açılırkenki bakış kalabilir). **Kullanıcıya bedelsiz** ("ortağınım ben senin"): gizli ortak anahtarı, örneğin evde bir yere art arda 7 dokunuş; oyunculara görünmesin.
 
 ## Kullanıcıya hatırlat
 - **Tabletin modeli:** tablet bir abisinin, ona soracak. Söylemeyi unutursa tekrar sor (en geç düzeltmeleri teslim ederken).
