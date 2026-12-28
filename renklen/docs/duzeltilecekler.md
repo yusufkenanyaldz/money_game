@@ -65,6 +65,15 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 30. **Boşlukta boyama** (karar, kullanıcı: "şimdilik kalsın, sakla kodları, oyunumuzun içinde ayrı bir mod olarak kullanalım"; **rafta, kodu silme**, sırası gelince ayrı mod olarak eklenecek) (kullanıcının fikri): gri gövde yok; numara seçince yalnız o numaranın küpleri boşlukta belirir, boyananlar havada kalır, şekil boyadıkça ortaya çıkar. Önce ayrı deneme, asıl oyuna dokunmadan. Yapıldı: `node derle.mjs --deneme` → `dist/deneme.html` (`DENEME` tanımı, `oyun.js` "boşlukta boyama denemesi", kayıt `renklen-deneme`), testi `bosluk.cjs`; APK'sı ayrı paket adıyla (`com.renklen.deneme`) kurulur.
    - Kullanıcının gördüğü eksik: yalnız doğru numara göründüğü için "insanlar dümdüz rastgele boyayıp geçer, fikri güçlendirecek bir fikir lazım". Mod yapılırken konuşulacak öneri: **yabancı küpler** (gri dev araya kendi küplerini karıştırmış; şekle uymayan, eşi olmayan küp boyanırsa kızarır, fırça kalkar) ve **bil bakalım** (ne olduğunu erken bilene çok boya). Şekiller simetrik (ölçüldü: kaplan %93, ötekiler %96-100), eşi olmayan küp kuralı adil olur; büyük hayvanların desenleri simetrik değil (%56-73), onlarda yabancı küp gövdenin dışında durmalı.
 
+31. **Köy dağınık** (kullanıcı, 1.7).
+   - **Yapıldı (1.8):** köyün yerleri tek dosyada, `src/koyplan.js`: ortada cadde ve meydan, iki yanda sokaklar, çitli tarla, çiçeklik ve sergi bahçesi, gölet. Hayvanlar sokaklarda yürüyor.
+32. **Köyde tarladaki çiçeğe dokununca köy kapanmıyordu**, ev ve boyama köyün içinde açılıyordu; tarlada çiçek yerine ördek ve yengeç büyüyordu (kullanıcı, 1.7, ekran görüntüsü). İlki 1.6'dan beri, ikincisi 1.7'de tür sayısı 40 olunca.
+   - **Yapıldı (1.8):** köy her yerden çıkınca kapanıyor (`getir` ve `kare` içinde iki ayrı koruma), tarla çiçek türlerini `NT + k` ile buluyor. Test: `test/cansuyu.cjs`.
+33. **İkinci, kıymetli bir birim** (kullanıcı: "tek boya birimi var, değerli boya gibi bir şey hoş olur, adını öyle koyma").
+   - **Yapıldı (1.8):** adı **can suyu** (yeni dikilen fidana verilen ilk su). Bir şeye can verdikçe gelir: hayvan 5, küçük şey 1-4, bitmiş görevler 2, dev 5, dolan defter sayfası 10. Harcanır: koşuda düşeni kaldırmak 3 (koşu başına bir kez), tohumu büyütmek 2, defterdeki gölgeyi getirmek 6. Eski kayda en çok 30 verilir. Kurallar `src/cansuyu.js`.
+34. **Baştan sona hata taraması yeniden** (kullanıcı).
+   - **Yapıldı (1.8):** `test/maymun.cjs` her düğmeye rastgele basan, saati ileri alan, uygulamayı kapatıp açan ve dört ekran boyunda sahneyle ekranın tutup tutmadığına bakan deneyici. Bulduğu: koşuda 6-7 canla üst sıra ekrandan taşıyordu, düzeldi. Bütün testler ve yeni bozma sınavları geçti.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").

@@ -59,11 +59,18 @@ B=[
 ('görülen diyar kaydolmaz', 'src/defter.js', 'tam(u.k) & 15 | 1)', '1)', ['ufak.test.mjs']),
 ('yolda başka diyarın şeyi', 'src/canli.js', 'Y = KB[k].filter(su)', 'Y = B.filter(su)', ['diyar.cjs b']),
 ('büyük şey yola taşar', 'src/canli.js', 'e.u.yolX || Math.max(5.2, 4.2 + yan(e.k) * e.b)', '3.4', ['diyar.cjs b']),
-('gezen duranın içinden geçer', 'src/canli.js', 'ko.esya(eng);', 'ko.esya([]);', ['diyar.cjs c']),
+('gezen duranın içinden geçer', 'src/canli.js', [('ko.esya(eng);', 'ko.esya([]);'), ('KO.it(...KO.it(...gez(e.x, e.z)))', '[3 + Math.random() * 6, 1 + Math.random() * 6]')], None, ['diyar.cjs c']),
 ('kayık ile yüzenler aynı gölette', 'src/canli.js', "c === 'yz' && (su === 2 || su && w.kay)", '0', ['diyar.cjs c']),
 ('deve ters kalkar', 'src/ufakkor.js', 'Math.atan2((a - b) * 6.4, 10)', 'Math.atan2((b - a) * 6.4, 10)', ['diyar.cjs a']),
 ('yeni diyarın sayfası açılmaz', 'src/oyun.js', 'S.uf.k |= 1 << iklimS;', '', ['diyar.cjs d']),
 ('parlayan renk parlamaz', 'src/ufak.js', 'if (u.isik) m.isik', 'if (0) m.isik', ['ufak.test.mjs']),
+# 1.8: köy açık kalması, tarlada yanlış tür, can suyu. a bir listeyse [(eski,yeni),…] hepsi birden uygulanır
+('çiçeğe dokununca köy açık kalır', 'src/oyun.js', [("if (KO.acik) koyKap();", ""), ("if (mod !== 'koy' && KO.acik) koyKap();", "")], None, ['cansuyu.cjs']),
+('köy açık kalır, maymun da görür', 'src/oyun.js', [("if (KO.acik) koyKap();", ""), ("if (mod !== 'koy' && KO.acik) koyKap();", "")], None, ['maymun.cjs 33 50 2', 'maymun.cjs 35 50 1']),
+('tarlada çiçek yerine ördek büyür', 'src/tarlasahne.js', 'NT + q.k, v: 0 }', '10 + q.k, v: 0 }', ['cansuyu.cjs']),
+('koşuda kalkmak bedava', 'src/oyun.js', 'S.cs -= BED.kos;', '', ['cansuyu.cjs']),
+('hayvan uyanınca can suyu gelmez', 'src/oyun.js', 'S.cs += KAZ.hayvan;', '', ['cansuyu.cjs']),
+('tohuma can suyu bedava', 'src/oyun.js', 'S.cs -= BED.cicek;', '', ['cansuyu.cjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
@@ -72,7 +79,9 @@ def bir(no):
     for k in ('src','test','arac'): shutil.copytree(f'{R}/{k}',f'{d}/{k}',ignore=shutil.ignore_patterns('*.png'))
     for k in ('derle.mjs','package.json'): shutil.copy(f'{R}/{k}',d)
     os.symlink(f'{R}/node_modules',f'{d}/node_modules'); os.makedirs(d+'/dist',exist_ok=True)
-    s=open(f'{d}/{f}',encoding='utf-8').read(); assert s.count(a)==1,(ad,s.count(a)); open(f'{d}/{f}','w',encoding='utf-8').write(s.replace(a,b))
+    s=open(f'{d}/{f}',encoding='utf-8').read()
+    for p,q in (a if isinstance(a,list) else [(a,b)]): assert s.count(p)==1,(ad,s.count(p)); s=s.replace(p,q)
+    open(f'{d}/{f}','w',encoding='utf-8').write(s)
     r=subprocess.run(['node','derle.mjs'],cwd=d,capture_output=True,text=True)
     if r.returncode: return f'{no} {ad}: DERLENMEDİ {r.stderr[:200]}'
     for t in T:
