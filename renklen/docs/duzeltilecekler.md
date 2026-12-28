@@ -23,8 +23,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - **Ölünce reklamla devam** ("ölürsede reklam izlesin"): isteğe bağlı, koşu başına bir kez, zorla reklam yok. Reklam hesabı kullanıcının olacak, mağaza hesabı açılınca bağlanır; o zamana kadar yeri hazır, düğme gizli.
     - Tanıtım videosu fikri: "benim 1 milyon gücüm var" reklamlarına gönderme, ama oyunda olmayan şeyi gösterme.
 
-## Kullanıcıya hatırlat
-- **Tabletin modeli:** tablet bir abisinin, ona soracak. Söylemeyi unutursa tekrar sor (en geç düzeltmeleri teslim ederken).
+## Denenen cihazlar
+- Samsung Galaxy S25+ (kullanıcının telefonu): akıcı.
+- Huawei MatePad Air (kullanıcı "Huwai Mate air" yazdı, ofisteki bir abinin tableti): 0.7 dikeyde akıcıydı. Yan dönme 1.0'da eklendi, bu tablette henüz denenmedi. Huawei'de Google hizmetleri olmadığı için Play kapalı testine bu cihazla katılamaz, APK ile kurulur; Google reklamı da orada çalışmayabilir, düğme reklam hazır değilse zaten görünmez.
+- Eksik: orta seviye, Google hizmetleri olan bir Android telefon.
 
 ## Yeni liste (1.0 sonrası)
 **11-17 bitti (1.1).** Ayrıca kullanıcı: renkler ne kadar çoğalırsa çoğalsın iki satırda kalsın, gerisi yana kaysın (yapıldı). Bölüm bölüm boyama fikri hâlâ beklemede. Yayın sonrası: maymun, kartal, at, anka kuşu.
