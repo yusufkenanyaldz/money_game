@@ -1,6 +1,6 @@
 // Küp geometrileri, köşe gölgesi ve dünyanın "griden renge" gölgelendiricisi
 import * as T from 'three';
-export const renkU = { uO: { value: new T.Vector3() }, uR: { value: 0 }, uM: { value: 0 }, uEg: { value: new T.Vector2(.0011, 0) }, uT: { value: 0 } };
+export const renkU = { uO: { value: new T.Vector3() }, uR: { value: 0 }, uM: { value: 0 }, uEg: { value: new T.Vector2(.0011, 0) }, uT: { value: 0 }, uKr: { value: 0 } }; // uKr: mağara karanlığı
 const EGRI = 'mvPosition.y-=uEg.x*mvPosition.z*mvPosition.z;mvPosition.x+=uEg.y*mvPosition.z*mvPosition.z;gl_Position=projectionMatrix*mvPosition;';
 // pahlı küp: 6 yüz + 12 kenar + 8 köşe. uv yalnız yüzlerde dolu (numara için)
 export function pahli(b = .09) {
@@ -28,8 +28,8 @@ export function dunyaMalz(ek = {}) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0, ...ek });
   m.onBeforeCompile = s => { Object.assign(s.uniforms, renkU);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform vec2 uEg;varying vec3 vW,vN;').replace('#include <project_vertex>', '#include <project_vertex>\n{vec4 w=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nw=instanceMatrix*w;vN=normalize(mat3(instanceMatrix)*normal);\n#else\nvN=normal;\n#endif\nvW=(modelMatrix*w).xyz;}' + EGRI);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uO;uniform float uR,uM,uT;varying vec3 vW,vN;float kh(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}')
-      .replace('#include <color_fragment>', '#include <color_fragment>\nvec3 hc=floor((vW-vN*.05)/.75);vec3 dl=vW-uO;float ds=mix(length(dl),max(0.,-dl.z)+abs(dl.x)*.12,uM);float tk=(uR-ds)/2.2-kh(hc)*2.6;float bo=clamp(tk,0.,1.);float lu=dot(diffuseColor.rgb,vec3(.3,.55,.15));diffuseColor.rgb=mix(vec3(.80,.84,.92)*(.06+pow(lu,.62)*.74),diffuseColor.rgb,bo);')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uO;uniform float uR,uM,uT,uKr;varying vec3 vW,vN;float kh(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}')
+      .replace('#include <color_fragment>', '#include <color_fragment>\nvec3 hc=floor((vW-vN*.05)/.75);vec3 dl=vW-uO;float ds=mix(length(dl),max(0.,-dl.z)+abs(dl.x)*.12,uM);float tk=(uR-ds)/2.2-kh(hc)*2.6;float bo=clamp(tk,0.,1.);float lu=dot(diffuseColor.rgb,vec3(.3,.55,.15));diffuseColor.rgb=mix(vec3(.80,.84,.92)*(.06+pow(lu,.62)*.74),diffuseColor.rgb,bo);diffuseColor.rgb*=1.-.55*uKr*smoothstep(12.,46.,length(vec2(dl.x*1.3,dl.z+7.)));')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*exp(-pow((tk-.6)*1.6,2.))*1.1;'); };
   return m;
 }

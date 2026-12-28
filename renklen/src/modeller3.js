@@ -36,7 +36,7 @@ export const fil = () => ({
 
 // 1 sırt, 2 kanat ucu, 3 karın, 4 göz, 5 gaga ve ayak, 6 sarı boyun, 7 mavi parıltı, 8 krem göğüs
 export const penguen = () => ({
-  ad: 'Penguen', guc: 'Karnının üstünde uzun kayar, kayarken boya iki sayılır', fiyat: 42000, fiyatE: 5500, can: 3, zip: 8.8, ozel: 'kaygan', yuru: 'iki', renk: ['#2b3040', '#191c27', '#f4f3ee', '#101116', '#e58a2c', '#f2c04a', '#4a5a78', '#e9dcc0'],
+  ad: 'Penguen', guc: 'Karnında uzun kayar, boyası iki sayılır, buzda savrulmaz', fiyat: 42000, fiyatE: 5500, can: 3, zip: 8.8, ozel: 'kaygan', yuru: 'iki', renk: ['#2b3040', '#191c27', '#f4f3ee', '#101116', '#e58a2c', '#f2c04a', '#4a5a78', '#e9dcc0'],
   parca: {
     govde: { pivot: [0, 5, 0], vox: kutu(-3, 3, 2, 11, -3, 3, (x, y, z) => { const q = y < 4 ? 3.1 : y > 9 ? 2.9 : 3.55; if (Math.hypot(x, z) > q) return 0; return z < 0 && A(x) < 3 && z <= -A(x) + 1 - (A(x) === 2 ? 0 : 1) + 1 ? (y > 9 ? 6 : y > 7 ? 8 : 3) : (y + z) % 5 === 0 && A(x) > 1 ? 7 : 1; }) },
     kafa: { ust: 'govde', pivot: [0, 12, 0], vox: [...kutu(-2, 2, 12, 16, -2, 2, (x, y, z) => { const a = A(x); if (a === 2 && (y === 16 || A(z) === 2 && y !== 14 && z > 0)) return 0; if (z === -2 && a === 1 && y === 14) return 4; if (a === 2 && z < 1 && y < 15) return 6; return z === -2 && y < 14 ? 3 : z === 2 && y > 13 ? 7 : 1; }), ...kutu(0, 0, 13, 13, -5, -3, 5), ...kutu(-1, 1, 13, 13, -3, -3, 5)] },

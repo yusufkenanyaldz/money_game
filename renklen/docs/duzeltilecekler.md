@@ -45,7 +45,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 19. **Sürüyerek boyarken başka sayının üstünden geçilebiliyor**, rastgele karalamak işi kolaylaştırıyor (kullanıcı). Yapıldı, 1.4: başka sayıya girince küp kızarır, hata yazılır, fırça kalkar.
 20. **"Sorun bildir"** düğmesi (12 kişilik test için). Yapıldı, 1.4. Yayın sürümünde kalsın mı, sorulacak.
 21. **Koşuda parmağı kaldırmadan art arda hamle.** Yapıldı, 1.4.
-22. **Koşu yolunun ikinci paketi:** çamur, dikenli çalı, nehirde sal, mağara, buz. Sırada, 1.5.
+22. **Koşu yolunun ikinci paketi:** çamur, dikenli çalı, nehirde sal, mağara, buz. Yapıldı, 1.5. Yeni oyuncuya sırayla açılır (çamur, nehir, mağara, çalı, buz); ustalaşınca sonsuz koşuda diyarların sırası her seferinde değişir.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.

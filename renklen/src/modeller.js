@@ -26,7 +26,7 @@ const tilki = () => ({
 });
 
 const kurbaga = () => ({
-  ad: 'Kurbağa', guc: 'Kayaların bile üstünden atlar', fiyat: 2000, fiyatE: 800, can: 3, zip: 11.4, ozel: 'zipla', yuru: 'hop',
+  ad: 'Kurbağa', guc: 'Kayaların üstünden atlar, çamura batmaz', fiyat: 2000, fiyatE: 800, can: 3, zip: 11.4, ozel: 'zipla', yuru: 'hop',
   renk: ['#4f9a3d', '#23582f', '#e6dfa8', '#211d18', '#e2912a'],
   parca: {
     govde: { pivot: [0, 3, 2], vox: kutu(-3, 3, 1, 5, -3, 5, (x, y, z) => { const a = Math.abs(x); if (y === 1 && (a === 3 || z > 4)) return 0; if (y === 5 && (a === 3 || z > 2)) return 0; if (z === 5 && (a > 1 || y > 3)) return 0; if (y === 1) return 3; if (a === 3 && y < 3) return 3; return (a === 2 && y > 3) || (y > 3 && !a && z % 3 === 0) ? 2 : 1; }) },

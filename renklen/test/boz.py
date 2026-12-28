@@ -36,6 +36,12 @@ B=[
 ('kavisli kaydırma iki hamle olur','src/kaydir.js','u > v * 2.2','u > v * .2',['kaydir.test.mjs']),
 ('kaldırmadan ikinci hamle işlemez','src/kaydir.js',"  const iz = k.iz, s = iz.at(-1);","  return null; const iz = k.iz, s = iz.at(-1);",['kaydir.test.mjs']),
 ('sorun mesajı hataları yazmaz','src/oyun.js','...L.slice(-3).map(','...[].map(',['dokun.cjs']),
+('kapalı kalması gereken çalı açılır', 'src/dunya.js', 'b1 = t < 0 || !ac ? 0 :', 'b1 = t < 0 ? 0 :', ['yergor.cjs']),
+('sal hayvanı izlemez', 'src/dunya.js', 'z.x += (K.x - z.x) * (bin ? 1 : .12);', 'z.x += (K.x - z.x) * .02;', ['yergor.cjs']),
+('sarkıt geç düşer', 'src/dunya.js', '5.4 - w * w * 60', '5.4 - w * w * 4', ['yergor.cjs']),
+('mağara karanlığı evde de kalır', 'src/oyun.js', "const z = (mod === 'kos' || mod === 'son') && yerde(K, 'mgr')", "const z = yerde(K, 'mgr')", ['yergor.cjs']),
+('çamurda kuru yer yok', 'src/kosu.js', 'pay = v * .3; K.yer', 'pay = -v * .3; K.yer', ['yerler.test.mjs']),
+('yerler ilk koşuda hepsi birden gelir', 'src/kosu.js', 'bat: 230, nhr: 440, mgr: 800, dik: 820, buz: 1190', 'bat: 0, nhr: 0, mgr: 0, dik: 0, buz: 0', ['yerler.test.mjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
