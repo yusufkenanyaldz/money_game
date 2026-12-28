@@ -15,7 +15,7 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a'; (a
   }
   if (g === 'c') {
     const c = await M(() => { const R = __r; R.S.kosu = 9; R.hay(0).bitti = 1; R.getir(0); R.ev(); R.IS.kos(); il(1.2); const K = R.K, L = []; K.sira = []; K.son = 1e9; K.damla = []; const al = can => { K.can = can; K.kalp = [{ d: K.d + 6, s: 0, x: K.x, al: 0 }]; const b0 = K.boya; il(1); return [K.can, K.boya - b0]; }; L.push(al(2), al(K.enCan)); return { L, en: K.enCan }; }); T('kalp canı artırır, doluyken boşa gider', c.L[0][0] === 3 && c.L[1][0] === c.en && !c.L[1][1], c);
-    await M(() => { const K = __r.K; K.kalp = [{ d: K.d + 15, s: 0, x: 0, al: 0 }, { d: K.d + 40, s: 1, x: 2.7, al: 0 }]; il(.25); }); await cek('kalp');
+    await M(() => { const K = __r.K; K.kalp = [{ d: K.d + 15, s: 0, x: 0, al: 0 }, { d: K.d + 40, s: 1, x: 3.294, al: 0 }]; il(.25); }); await cek('kalp');
     const s = await M(() => { const R = __r, K = R.K; const once = R.S.boya; K.d = 800; K.boya = 50; K.can = 0; K.bitti = 1; K.olay.push(['bitti']); il(2.5); const yok = !document.querySelector('[data-i=reklam]'), m1 = R.mod, a1 = R.S.boya; window.RenklenAndroid = { reklamHazir: () => true, reklamGoster: () => window.RenklenOdul(), titre() {} }; R.sonuc(); const d = document.querySelector('[data-i=reklam]'); d?.click(); il(.5); const L = [yok, m1, a1 - once, !!d, R.mod, K.can]; K.bitti = 1; K.can = 0; K.olay.push(['bitti']); il(3); L.push(R.mod, !document.querySelector('[data-i=reklam]')); delete window.RenklenAndroid; return L; }); T('reklam yokken düğme yok; varken bir kez sürdürür', s[0] && s[3] && s[4] === 'kos' && s[5] === 1 && s[6] === 'son' && s[7], s);
   }
   console.log('kötü:', k); await b.close(); process.exitCode = k ? 1 : 0; })();
