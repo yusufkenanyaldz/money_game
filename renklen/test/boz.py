@@ -86,7 +86,11 @@ B=[
  ('yürüyen dost nehrin üstünde koşar','src/canli.js',"* (1 - yum(2.3, 3.1, u)) * su,","* (1 - yum(2.3, 3.1, u)),",['bulunan.cjs c']),
  ('kaçırılan buz koşu sonunda yazmaz','src/oyun.js',"p.ks = 1; kacL.push(p.q);","p.ks = 1;",['bulunan.cjs a']),
  ('koşu sonunda resimler boş kalır','src/bulunan.js',"kok.querySelectorAll('.bk canvas')","kok.querySelectorAll('.bk canvaz')",['bulunan.cjs a']),
- ('yatay ekranda koşu sonu taşar','src/sablon.html',"bottom:10px;max-height:calc(100% - 20px)}","bottom:10px}",['bulunan.cjs b'])
+ ('yatay ekranda koşu sonu taşar','src/sablon.html',"bottom:10px;max-height:calc(100% - 20px)}","bottom:10px}",['bulunan.cjs b']),
+ ('büyüyünce bütün hayvan yeniden boyanır','src/buyu.js',"hazirla(ham, O ? q => yeniK.has(q.k.join()) : null)","hazirla(ham, null)",['buyu.test.mjs']),
+ ('eski oyuncunun tilkisi yavruya döner','src/buyu.js',"return eski ? { s: 3, g: 3,","return eski ? { s: 1, g: 1,",['buyu.test.mjs']),
+ ('yarım büyüme boyaması kapanınca silinir','src/oyun.js',"if (S.by.b && eskiP.b0 &&","if (0 && eskiP.b0 &&",['buyu.cjs a']),
+ ('kostüm renkleri kayıttan düşer','src/oyun.js',"i === 0 ? tamR(0) : detRenk(m), h.renk","detRenk(m), h.renk",['buyu.cjs a'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
