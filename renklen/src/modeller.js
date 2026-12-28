@@ -26,7 +26,7 @@ const tilki = () => ({
 });
 
 const kurbaga = () => ({
-  ad: 'Kurbağa', guc: 'Kayaların bile üstünden atlar', fiyat: 200, can: 3, zip: 11.4, ozel: 'zipla', yuru: 'hop',
+  ad: 'Kurbağa', guc: 'Kayaların bile üstünden atlar', fiyat: 800, can: 3, zip: 11.4, ozel: 'zipla', yuru: 'hop',
   renk: ['#4f9a3d', '#23582f', '#e6dfa8', '#211d18', '#e2912a'],
   parca: {
     govde: { pivot: [0, 3, 2], vox: kutu(-3, 3, 1, 5, -3, 5, (x, y, z) => { const a = Math.abs(x); if (y === 1 && (a === 3 || z > 4)) return 0; if (y === 5 && (a === 3 || z > 2)) return 0; if (z === 5 && (a > 1 || y > 3)) return 0; if (y === 1) return 3; if (a === 3 && y < 3) return 3; return (a === 2 && y > 3) || (y > 3 && !a && z % 3 === 0) ? 2 : 1; }) },
@@ -40,7 +40,7 @@ const kurbaga = () => ({
 });
 
 const kaplumbaga = () => ({
-  ad: 'Kaplumbağa', guc: 'Kabuğuna girince kütükleri kırar', fiyat: 500, can: 4, zip: 8.6, ozel: 'kabuk', yuru: 'dort',
+  ad: 'Kaplumbağa', guc: 'Kabuğuna girince kütükleri kırar', fiyat: 1200, can: 4, zip: 8.6, ozel: 'kabuk', yuru: 'dort',
   renk: ['#7d8f3f', '#4c5b2c', '#5d3b26', '#b98549', '#1f1a16'],
   parca: {
     govde: { pivot: [0, 4, 0], vox: kutu(-5, 5, 2, 8, -6, 6, (x, y, z) => { const e = (x / 5.4) ** 2 + (z / 6.4) ** 2; if (y === 2) return e < .8 ? 4 : 0; if (y === 3) return e < 1.05 ? 2 : 0; if (e + ((y - 3) / 5.6) ** 2 > 1.02) return 0; const c = (((z + 9) % 4) === 0) || (((x + 10 + (Math.floor((z + 9) / 4) % 2 ? 2 : 0)) % 4) === 0); return c ? 3 : 4; }) },
@@ -67,6 +67,6 @@ export function hazirla(m, yeni = null) { // yeni: boyanacak küpleri seçer, ö
   return { ...m, adlar: ad, kup, dolu, kenar: e, gorur, yuzu, say: m.renk.map((_, i) => kup.filter(q => q.acik && q.c === i + 1).length) };
 }
 // sıra kayıtta kullanılır: yeni hayvan yalnız sona eklenir
-import { tonla } from './tonlar.js';
-export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder].map(f => hazirla(tonla(f())));
+import { kurt, fil, penguen } from './modeller3.js'; import { tonla } from './tonlar.js';
+export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder, kurt, fil, penguen].map(f => hazirla(tonla(f())));
 export const YAPI = [degirmen, kule, kapi, kulube].map(f => hazirla(tonla(f()))), TUM = [...HAYVAN, ...YAPI], DEV = hazirla(dev());

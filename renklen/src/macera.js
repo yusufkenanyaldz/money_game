@@ -8,7 +8,7 @@ export function yol(i) {
   const j = i % 5, tip = TIP[j], no = i + 1, g = { i, no, tip, ad: AD[tip], bolge: Math.floor(i / 5) % 4, tohum: 1000 + i * 77, zor: Math.min(1700, i * 48), hedef: Math.min(1100, 340 + i * 26) };
   if (tip === 'tek') g.hedef = Math.round(g.hedef * .8); if (tip === 'kac') g.hedef = Math.round(g.hedef * .95);
   g.hedef = Math.round(g.hedef / 10) * 10;
-  if (tip !== 'dev') { const K = yeniKosu({ zip: 9, can: 3, renk: [1, 2, 3] }, g.tohum, g); planla(K, 1e6); g.toplam = K.damla.length; }
+  if (tip !== 'dev') { const K = yeniKosu({ zip: 9, can: 3, renk: [1, 2, 3] }, g.tohum, g); planla(K, 1e6); g.toplam = K.damla.filter(p => !p.ek).length; }
   g.boya = tip === 'dev' ? 0 : Math.round(g.toplam * (tip === 'boya' ? .6 : .75) / 5) * 5;
   g.anlat = { var: `${g.hedef} metre sonraki kapıya var.`, boya: `Kapıya varana kadar ${g.boya} boya topla.`, kac: `Arkandan gri geliyor. ${g.hedef} metre kaç, çarparsan yaklaşır.`, tek: `Tek canın var. ${g.hedef} metre hiç çarpma.`, dev: 'Dev önüne kaya atıyor. Boya topladıkça onu renklendir.' }[tip];
   // yıldızlar: 1 bitir, 2 ve 3 ek hedef
@@ -17,4 +17,6 @@ export function yol(i) {
   bel.set(i, g); return g;
 }
 export function yildiz(K) { if (!K.kazandi) return 0; const g = K.g; return 1 | (g.tip === 'tek' ? (K.boya >= g.yilB[0] ? 2 : 0) : K.vurS <= (g.i < 5 ? 1 : 0) ? 2 : 0) | (g.tip === 'dev' ? (K.t <= sureD(g.i) ? 4 : 0) : K.boya >= g.yilB[1] ? 4 : 0); }
+// On iki hayvan uyanınca açılan büyük karşılaşma; her yenilgide dev daha güçlü döner
+export const buyuk = n => { const k = 'b' + n; if (!bel.has(k)) bel.set(k, { i: 99 + n, no: 25 + n, tip: 'dev', buyuk: n + 1, canD: 5 + Math.min(4, n), pat: Math.min(75, 46 + n * 5), ad: 'Büyük karşılaşma', bolge: (3 + n) % 4, tohum: 7000 + n * 31, zor: Math.min(2600, 500 + n * 260), hedef: 1000, anlat: `Dev ${5 + Math.min(4, n)} kez boyanmadan durmaz. Dostların yanında.`, odul: 500 + n * 250 }); return bel.get(k); };
 export const yilSay = m => (m & 1) + (m >> 1 & 1) + (m >> 2 & 1);
