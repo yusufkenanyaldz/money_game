@@ -73,6 +73,13 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
    - **Yapıldı (1.8):** adı **can suyu** (yeni dikilen fidana verilen ilk su). Bir şeye can verdikçe gelir: hayvan 5, küçük şey 1-4, bitmiş görevler 2, dev 5, dolan defter sayfası 10. Harcanır: koşuda düşeni kaldırmak 3 (koşu başına bir kez), tohumu büyütmek 2, defterdeki gölgeyi getirmek 6. Eski kayda en çok 30 verilir. Kurallar `src/cansuyu.js`.
 34. **Baştan sona hata taraması yeniden** (kullanıcı).
    - **Yapıldı (1.8):** `test/maymun.cjs` her düğmeye rastgele basan, saati ileri alan, uygulamayı kapatıp açan ve dört ekran boyunda sahneyle ekranın tutup tutmadığına bakan deneyici. Bulduğu: koşuda 6-7 canla üst sıra ekrandan taşıyordu, düzeldi. Bütün testler ve yeni bozma sınavları geçti.
+35. **Oyuncu karşılaması** (kullanıcı: "ilk indiren adam neyin ne işe yaradığını bilmezse üff der kapatır"). Bulunan: tilki uyanınca tek pencerede beş şey birden anlatılıyor, evde altı düğme aynı anda açılıyor.
+36. **Açılış animasyonuna başka seçenekler**, Gemini'ye yaptırılacak (kullanıcı).
+37. **Eğilme belli olmuyor** (kullanıcı): bazı hayvanlar engelin altından geçerken sanki hiç eğilmiyor. On iki hayvanın eğilmesine tek tek bakılacak.
+38. **Yol biraz daha büyüsün** (kullanıcı).
+39. **Yolda bulduklarımı koşu sonunda göremiyorum** (kullanıcı).
+40. **Yola konan (boyanmış) şeyleri de göremiyorum** (kullanıcı).
+    - Sıra: önce 35 ve 36 bitecek, kullanıcının başka notları da var, sonra 37-40 birlikte.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
