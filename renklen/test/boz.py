@@ -18,7 +18,7 @@ B=[
 ('yarım boyama kaydolmaz','src/oyun.js',"const yazB = () => { hay().b = H.m.kup.map(q => q.boya ? 1 : 0).join('');","const yazB = () => { hay().b = '';",['kayit.cjs','oyku.cjs a','oyku.cjs b']),
 ('kuyu boş verir','src/oyun.js','S.boya += k; S.koy.kb = b - k;','S.koy.kb = b - k;',['koy.cjs a','koy.cjs b','koy.cjs g']),
 ('üç yıldız hedefi alınamaz','src/macera.js','return tb(K.boya * .95 / 5) * 5;','return 1e9;',['macera.test.mjs']),
-('gece bildirim','src/hatir.js','t.setHours(18, 40, 0, 0);','t.setHours(3, 40, 0, 0);',['gunluk.test.mjs']),
+('gece bildirim','src/hatir.js','t.getDate() + g); t.setHours(18, 40, 0, 0);','t.getDate() + g); t.setHours(3, 40, 0, 0);',['gunluk.test.mjs']),
 ('görev ödülü verilmez','src/oyun.js','q.al = 1; S.boya += gunOdul();','q.al = 1;',['kurallar.cjs']),
 ('boyarken cisim döner','src/oyun.js',"if (t.is === 'boya' && mod === 'boya') { const px =","if (t.is === 'boya' && mod === 'boya' && Math.random() < .5) { const px =",['his.cjs','oyna.cjs 0']),
 ('trambolin zıplatmaz','src/kosu.js','p.al = 1; K.vy = TRV;','p.al = 1; K.vy = 1;',['macera.test.mjs']),
@@ -42,6 +42,18 @@ B=[
 ('mağara karanlığı evde de kalır', 'src/oyun.js', "const z = (mod === 'kos' || mod === 'son') && yerde(K, 'mgr')", "const z = yerde(K, 'mgr')", ['yergor.cjs']),
 ('çamurda kuru yer yok', 'src/kosu.js', 'pay = v * .3; K.yer', 'pay = -v * .3; K.yer', ['yerler.test.mjs']),
 ('yerler ilk koşuda hepsi birden gelir', 'src/kosu.js', 'bat: 230, nhr: 440, mgr: 800, dik: 820, buz: 1190', 'bat: 0, nhr: 0, mgr: 0, dik: 0, buz: 0', ['yerler.test.mjs']),
+('küçük küpte boyama anı görünmez', 'src/oyun.js', 'const pg = pop.size ?', 'const pg = 0 ?', ['pat.cjs']),
+('çiçek şişe vermez', 'src/tarla.js', 'T.a[q.k]++; T.s[q.k]++;', 'T.a[q.k]++;', ['tarla.test.mjs']),
+('saat geri alınınca çiçek günlerce bekler', 'src/tarla.js', 'Math.min(q.s, q.b + q.s - an)', '(q.b + q.s - an)', ['tarla.test.mjs']),
+('tohum her yerde', 'src/kosu.js', 'TOHA = [700, 600]', 'TOHA = [60, 60]', ['tarla.test.mjs']),
+('özel boya bedava', 'src/oyun.js', 'S.tar.s[oz - 1]--;', '', ['tarla.cjs a']),
+('değişen rengin şişesi yanar', 'src/oyun.js', 'if (o) S.tar.s[o - 1]++;', '', ['tarla.cjs a']),
+('özel boya düz çizilir', 'src/hayvan.js', '? 0 : ozNo(renkler[mod[i].c - 1])', '? 0 : 0', ['tarla.cjs a']),
+('tarla kaydolmaz', 'src/oyun.js', 'S.tar = tarOku(S.tar);', 'S.tar = tarOku(null);', ['tarla.cjs b']),
+('defterde bekleyen azalır', 'src/defter.js', 'for (let i = 0; i < HEP && ', 'for (let i = 0; i < 1 && ', ['ufak.test.mjs']),
+('biten şey yeniden gelir', 'src/defter.js', "if (!L.has(t + '/' + v) && !B.has(t + '/' + v)) V.push(v);", "if (!L.has(t + '/' + v)) V.push(v);", ['ufak.test.mjs']),
+('işaret kaydolmaz', 'src/oyun.js', 'S.uf.m = m; kaydet();', 'kaydet();', ['defter.cjs a']),
+('iki renk birbirine benzer', 'src/cicek.js', "'#3f6e38'", "'#7f9f45'", ['tarla.test.mjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
