@@ -18,16 +18,16 @@ export const DET = {
 export const detRenk = m => DET[m.ad] ? { renk: [...m.renk, ...DET[m.ad].renk.map(q => q[0])], tonB: [...(m.tonB || m.renk.map(() => 0)), ...DET[m.ad].renk.map(q => q[1])] } : m;
 // kaba modelden küçük küplü model; es: küpün kaba modeldeki sırası (yarım kalmış boyama oradan taşınır)
 export function detayla(m) {
-  const D = DET[m.ad]; if (!D) return null; const k = D.k, of = (k - 1) / 2, gz = new Set(m.goz.map(g => g.join())), par = {}, tum = new Map(), KP = m.adlar.map(() => new Map()), an = (x, y, z) => x + ',' + y + ',' + z, YN = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-  m.kup.forEach((q, i) => { tum.set(an(q.x, q.y, q.z), i); KP[q.p].set(an(q.x, q.y, q.z), i); });
+  const D = DET[m.ad]; if (!D) return null; const k = D.k, of = (k - 1) / 2, tum = new Set(), KP = m.adlar.map(() => new Map()), an = (x, y, z) => ((x + 500) * 2048 + y + 500) * 2048 + z + 500, coz = n => [F(n / 4194304) - 500, F(n / 2048) % 2048 - 500, n % 2048 - 500], gz = new Set(m.goz.map(g => an(...g))), YN = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], YA = YN.map(([a, b, c]) => (a * 2048 + b) * 2048 + c); // an: yer -> tek sayı, YA: komşu farkı
+  const IK = []; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) for (let l = 0; l < k; l++) IK.push([i, j, l, Math.sign(i - of), Math.sign(j - of), Math.sign(l - of)]);
+  m.kup.forEach((q, i) => { const n = an(q.x, q.y, q.z); tum.add(n); KP[q.p].set(n, i); });
   const kup = [], kul = new Set();
   m.adlar.forEach((a, p) => { const P = KP[p], cik = new Map(), koy = (x, y, z, i, j, l, es, c, g) => { const X = x * k + i, Y = y * k + j, Z = z * k + l, n = an(X, Y, Z); if (cik.has(n) || kul.has(n)) return; cik.set(n, [X, Y, Z, es, c, g]); };
-    const alt = f => { for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) for (let l = 0; l < k; l++) f(i, j, l, Math.sign(i - of), Math.sign(j - of), Math.sign(l - of)); };
-    for (const [n, es] of P) { const [x, y, z] = n.split(',').map(Number), g = gz.has(n), c = m.kup[es].c; alt((i, j, l, a1, b1, c1) => { let t = 0; if (!g) for (const d of [[a1, 0, 0], [0, b1, 0], [0, 0, c1]]) if ((d[0] || d[1] || d[2]) && !tum.has(an(x + d[0], y + d[1], z + d[2])) && P.has(an(x - d[0], y - d[1], z - d[2]))) t++; if (t < 2) koy(x, y, z, i, j, l, es, c, g); }); }
+    for (const [n, es] of P) { const [x, y, z] = coz(n), g = gz.has(n), c = m.kup[es].c, kes = YA.map(e => !g && !tum.has(n + e) && P.has(n - e)); for (const [i, j, l, a1, b1, c1] of IK) { const t = (a1 && kes[a1 > 0 ? 0 : 1] ? 1 : 0) + (b1 && kes[b1 > 0 ? 2 : 3] ? 1 : 0) + (c1 && kes[c1 > 0 ? 4 : 5] ? 1 : 0); if (t < 2) koy(x, y, z, i, j, l, es, c, g); } }
     // iç köşeler dolar
-    const bak = new Set(); for (const n of P.keys()) { const [x, y, z] = n.split(',').map(Number); for (const d of YN) { const e = an(x + d[0], y + d[1], z + d[2]); if (!tum.has(e)) bak.add(e); } }
-    for (const n of bak) { const [x, y, z] = n.split(',').map(Number); if (y < 0) continue; alt((i, j, l, a1, b1, c1) => { const L = [[0, b1, 0], [a1, 0, 0], [0, 0, c1]].filter(d => (d[0] || d[1] || d[2]) && P.has(an(x + d[0], y + d[1], z + d[2]))).map(d => an(x + d[0], y + d[1], z + d[2])); if (L.length > 1 && !L.some(e => gz.has(e))) koy(x, y, z, i, j, l, P.get(L[0]), m.kup[P.get(L[0])].c, false); }); }
+    const bak = new Set(); for (const n of P.keys()) for (const e of YA) if (!tum.has(n + e)) bak.add(n + e);
+    for (const n of bak) { const [x, y, z] = coz(n); if (y < 0) continue; const v = YA.map(e => P.has(n + e) ? n + e : 0); if (v.filter(Boolean).length < 2) continue; for (const [i, j, l, a1, b1, c1] of IK) { const L = [b1 && v[b1 > 0 ? 2 : 3], a1 && v[a1 > 0 ? 0 : 1], c1 && v[c1 > 0 ? 4 : 5]].filter(Boolean); if (L.length > 1 && !L.some(e => gz.has(e))) koy(x, y, z, i, j, l, P.get(L[0]), m.kup[P.get(L[0])].c, false); } }
     for (const n of cik.keys()) kul.add(n);
-    for (const [X, Y, Z, es, c, g] of cik.values()) { if (YN.every(d => cik.has(an(X + d[0], Y + d[1], Z + d[2])))) continue; const x = (X - of) / k, y = (Y - of) / k, z = (Z - of) / k; kup.push({ x, y, z, c: g ? c : D.f(x, y, z, a, c) || c, p, es, k: [X, Y, Z] }); } });
+    for (const [n, [X, Y, Z, es, c, g]] of cik) { if (YA.every(e => cik.has(n + e))) continue; const x = (X - of) / k, y = (Y - of) / k, z = (Z - of) / k; kup.push({ x, y, z, c: g ? c : D.f(x, y, z, a, c) || c, p, es, k: [X, Y, Z] }); } });
   return { kup, bol: k, ...detRenk(m) };
 }

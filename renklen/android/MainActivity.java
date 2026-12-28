@@ -39,6 +39,11 @@ public class MainActivity extends Activity {
                 /* desteklemeyen telefonda eskisi gibi kalır */
             }
         }
+        ac();
+    }
+
+    /* WebView'i kurar; görüntü işlemi sistemce kapatılırsa (bellek dolunca) yeniden çağrılır */
+    private void ac() {
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -56,9 +61,24 @@ public class MainActivity extends Activity {
                 return Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
             }
         });
+        if (Build.VERSION.SDK_INT >= 26) web.setWebViewClient(new Istemci());
         web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
         tamEkran();
+    }
+
+    /* Oyunun çalıştığı işlem kapanırsa uygulama çökmesin, kayıttan yeniden açılsın */
+    @android.annotation.TargetApi(26)
+    private class Istemci extends android.webkit.WebViewClient {
+        @Override
+        public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+            if (v != web) return true;
+            android.view.ViewGroup ust = (android.view.ViewGroup) v.getParent();
+            if (ust != null) ust.removeView(v);
+            v.destroy();
+            ac();
+            return true;
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -73,6 +93,28 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void bildirimler(String liste) {
             Hatirlatici.yaz(MainActivity.this, liste);
+        }
+
+        /* kaydın telefondaki ikinci kopyası: WebView deposu geç yazar, uygulama aniden kapanırsa son dakikalar kaybolmasın */
+        @JavascriptInterface
+        public void yedek(String kayit) {
+            getSharedPreferences("yedek", MODE_PRIVATE).edit().putString("k", kayit).apply();
+        }
+
+        @JavascriptInterface
+        public String yedekOku() {
+            return getSharedPreferences("yedek", MODE_PRIVATE).getString("k", "");
+        }
+
+        /* oyun oynanırken ekran kararmaz, uzun süre dokunulmazsa telefonun kendi ayarı işler */
+        @JavascriptInterface
+        public void ekranAcik(final boolean acik) {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    if (acik) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                }
+            });
         }
 
         /* Android 13 ve sonrası bildirim için izin ister */
@@ -127,6 +169,15 @@ public class MainActivity extends Activity {
         if (titresim != null) titresim.cancel();
         web.onPause();
         super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (web != null) {
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
     }
 
     @Override
