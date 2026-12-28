@@ -74,7 +74,11 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 34. **Baştan sona hata taraması yeniden** (kullanıcı).
    - **Yapıldı (1.8):** `test/maymun.cjs` her düğmeye rastgele basan, saati ileri alan, uygulamayı kapatıp açan ve dört ekran boyunda sahneyle ekranın tutup tutmadığına bakan deneyici. Bulduğu: koşuda 6-7 canla üst sıra ekrandan taşıyordu, düzeldi. Bütün testler ve yeni bozma sınavları geçti.
 35. **Oyuncu karşılaması** (kullanıcı: "ilk indiren adam neyin ne işe yaradığını bilmezse üff der kapatır"). Bulunan: tilki uyanınca tek pencerede beş şey birden anlatılıyor, evde altı düğme aynı anda açılıyor.
+    - Yapıldı (1.9): `src/karsila.js` kurallar, `src/el.js` işaret eden parmak. İlk boyamada dokun, sürü, çevir; ilk koşuda ilk üç engelde zaman ağırlaşıp hareketi bekler; evdeki düğmeler koşu sayısına ya da bulunan şeye göre açılır, her biri bir kez balonla tanıtılır; evde "?" sayfası. Eski kayıtlarda hiçbir şey kapanmaz. `karsila.test.mjs`, `karsila.cjs a|b`, boz 66-72.
+    - Baştan denemek için ayrı paket: android klasörünün kopyasında `com.renklen.oyun` yerine `com.renklen.yeni`, adı "Voxanima Baştan".
 36. **Açılış animasyonuna başka seçenekler**, Gemini'ye yaptırılacak (kullanıcı).
+    - Üç seçenek verildi, video bekleniyor: 1 Gri dev geçiyor (öneri: yalnız ilk girişte oynar, oyunun ilk gri ekranına bağlanır), 2 Tek küp, 3 Uyanış (sonraki girişler için). Referans kareler `arac/acilis-kareleri.cjs` ile oyundan alınır; başlık küplerini `arac/acilis.cjs` ekler.
+    - Bugünkü film renklenerek bitiyor, oyun ise gri açılıyor: ilk girişte ters düşüyor.
 37. **Eğilme belli olmuyor** (kullanıcı): bazı hayvanlar engelin altından geçerken sanki hiç eğilmiyor. On iki hayvanın eğilmesine tek tek bakılacak.
 38. **Yol biraz daha büyüsün** (kullanıcı).
 39. **Yolda bulduklarımı koşu sonunda göremiyorum** (kullanıcı).
