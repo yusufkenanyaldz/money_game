@@ -1,6 +1,6 @@
 // Boya defterindeki küçük şeyler: on tür, her birinin 3 deseni ve 5 rengi (v = 0..14), günün boyamasında 7 taş rengi (v = 100..120).
 // Koşarken yol kenarında gri bulunur, bedava boyanır, sonra oyuncunun renkleriyle yolda ve köyde yaşar. dam: oyuncunun işaretinin duracağı yer
-import { kutu, ikiz, hazirla } from './modeller.js'; import { UFAK_RENK } from './ufakrenk.js';
+import { kutu, ikiz, hazirla } from './modeller.js'; import { UFAK_RENK } from './ufakrenk.js'; import { CICEK, CICEK_RENK } from './cicek.js';
 const A = Math.abs, H = Math.hypot, hs = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 269.5 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
 const ob = (x, y, z) => hs(Math.floor(x / 2), Math.floor(y / 2), Math.floor(z / 2)); // öbek öbek leke
 const cizim = (L, z, f = c => +c) => (s, y0 = 0) => L.flatMap((sat, j) => [...sat].map((c, i) => c === '.' ? 0 : [s * (i + 1), y0 + L.length - 1 - j, z, f(c)]).filter(Boolean));
@@ -87,8 +87,9 @@ export const NT = UFAK.length, DESEN = 3, RENKL = 5, TAS = ['Yakut', 'Amber', 'Z
 export const cozV = v => v >= 100 ? { d: Math.floor((v - 100) / 7) % DESEN, p: RENKL + (v - 100) % 7, g: 1 } : { d: v % DESEN, p: v % RENKL, g: 0 };
 const kucuk = s => s[0].toLocaleLowerCase('tr') + s.slice(1);
 export const ufakAd = (t, v) => { const { d, p, g } = cozV(v), r = g ? TAS[p - RENKL] : UFAK_RENK[t].ad[p], s = r[0] === '=' ? r.slice(1) : r + ' ' + kucuk(UFAK[t].ad), e = UFAK[t].des[d]; return e ? e + ' ' + kucuk(s) : s; };
+UFAK.push(...CICEK); UFAK_RENK.push(...CICEK_RENK); // tarlanın çiçekleri: t = NT ve sonrası, defterde kendiliğinden çıkmaz
 // boyama uzunluğu: 0 kısa, 1 orta, 2 uzun. Kart yazarken model kurulmasın diye tablodur, test küp sayısıyla karşılaştırır
-export const BOYT = [[1, 0, 1], [0, 0, 0], [1, 1, 1], [1, 1, 1], [1, 1, 1], [0, 1, 0], [2, 2, 2], [0, 0, 0], [2, 2, 2], [2, 2, 2]], BOYAD = ['Kısa', 'Orta', 'Uzun'], boyU = q => BOYT[q.t][cozV(q.v).d], ufakOdul = q => [10, 20, 35][boyU(q)] * (q.v >= 100 ? 2 : 1);
+export const BOYT = [[1, 0, 1], [0, 0, 0], [1, 1, 1], [1, 1, 1], [1, 1, 1], [0, 1, 0], [2, 2, 2], [0, 0, 0], [2, 2, 2], [2, 2, 2], [0], [0], [0], [0]], BOYAD = ['Kısa', 'Orta', 'Uzun'], boyU = q => BOYT[q.t][cozV(q.v).d], ufakOdul = q => [10, 20, 35][boyU(q)] * (q.v >= 100 ? 2 : 1);
 // boyanacak model. Aynı desenin küpleri ortaktır, çeşitler yalnız renkte ayrılır. Kullanılmayan renk düşer, numaralar art arda kalır
 const DM = new Map(); function desen(t, d) { const an = t + '/' + d; let e = DM.get(an); if (e) return e; const u = UFAK[t], q = u.f(d), n = UFAK_RENK[t].p[0].length, kul = Array.from({ length: n }, (_, i) => Object.values(q.parca).some(w => w.vox.some(k => k[3] === i + 1))), yeni = kul.map((_, i) => kul.slice(0, i + 1).filter(Boolean).length), parca = {}; for (const a in q.parca) parca[a] = { ...q.parca[a], vox: q.parca[a].vox.map(k => [k[0], k[1], k[2], yeni[k[3] - 1]]) };
   const m = hazirla({ ad: u.ad, ufak: 1, t, goz: q.goz || [], parca, renk: UFAK_RENK[t].p[0].filter((_, i) => kul[i]), dam: q.dam, uyan: u.uyan, guc: '' }); m.nk = m.say.reduce((a, b) => a + b, 0); e = { m, kul }; DM.set(an, e); return e; }

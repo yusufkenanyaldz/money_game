@@ -15,3 +15,6 @@ const M = {
 // o: parça -> [boyanacak, kalan]. Sonuç: zaman, başlık, metin. Aralar açılır, gece yok
 export function hatirList(ad, o, simdi) { const L = M[ad]; if (!L) return []; const bos = L.map(([k], i) => { let a = 0, b = 0; for (const p in o) if (k.test(p.replace(/^kanat/, 'kanat').replace(/^kuy/, 'kuy')) && !(k.source === 'on|ark' && !/^(on|ark)/.test(p))) { a += o[p][0]; b += o[p][1]; } return [i === L.length - 1 ? .45 : a ? b / a : 0, L[i][1]]; }).filter(q => q[0] > .4).sort((a, b) => b[0] - a[0]);
   return [1, 3, 8, 18].map((g, i) => { const t = new Date(simdi); t.setDate(t.getDate() + g); t.setHours(18, 40, 0, 0); return { t: t.getTime(), b: `${ad} seni bekliyor`, m: bos[i % bos.length][1] }; }); }
+
+// yarım kalan hayvan yoksa tarladaki çiçek: ilk büyüyen, ertesi akşam haber verir. Tek satır, tekrarlamaz
+export function cicekHatir(T, simdi) { const L = T.y.filter(Boolean).map(q => q.b + q.s); if (!L.length) return []; const t = new Date(Math.max(simdi, Math.min(...L)) + 3600e3); if (t.getHours() > 18 || t.getHours() === 18 && t.getMinutes() > 40) t.setDate(t.getDate() + 1); t.setHours(18, 40, 0, 0); return [{ t: t.getTime(), b: 'Tarlanda bir çiçek büyüdü', m: 'Hâlâ gri. Boyasını senden bekliyor.' }]; }
