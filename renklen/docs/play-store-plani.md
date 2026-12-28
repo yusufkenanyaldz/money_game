@@ -15,3 +15,4 @@ Durum (28 Aralık): kullanıcının geliştirici hesabı yok, kişisel hesap aç
 ## Geliştirici hesabı
 - Hesap açıldı, kimlik belgeleri yüklendi, Google inceliyor (birkaç gün sürebilir, sonuç e-postayla gelir).
 - Onaydan sonra telefon numarası doğrulaması açılacak, onu kullanıcı yapacak.
+- Tacir beyanı verildi ve kabul edildi. Reklam geliri düşünüldüğü için doğru taraf. Bireysel hesapta tacirin telefonu ve adresi mağazada görünür, 1 Mart 2027'den sonra her ülkede (Google yardım sayfası 17594752). Kullanıcı ev adresini göstermek istemezse yayından önce konuşulacak.
