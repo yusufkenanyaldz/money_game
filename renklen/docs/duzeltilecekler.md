@@ -25,3 +25,6 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 ## Kullanıcıya hatırlat
 - **Tabletin modeli:** tablet bir abisinin, ona soracak. Söylemeyi unutursa tekrar sor (en geç düzeltmeleri teslim ederken).
+
+## Yeni liste (1.0 sonrası)
+11. **Hayvan fiyatları çok ucuz** (kullanıcı: "oyuncu bunu bir çırpıda bitirebilir"). Ölçüldü (`test/ekonomi.mjs`): bugünkü fiyatlarla iyi oyuncu on iki hayvanı 2 saatte uyandırıyor. Öneri ona yazıldı, onayı bekleniyor.
