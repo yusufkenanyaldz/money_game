@@ -78,7 +78,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Baştan denemek için ayrı paket: android klasörünün kopyasında `com.renklen.oyun` yerine `com.renklen.yeni`, adı "Voxanima Baştan".
 36. **Açılış animasyonuna başka seçenekler**, Gemini'ye yaptırılacak (kullanıcı).
     - Üç seçenek verildi, video bekleniyor: 1 Gri dev geçiyor (öneri: yalnız ilk girişte oynar, oyunun ilk gri ekranına bağlanır), 2 Tek küp, 3 Uyanış (sonraki girişler için). Referans kareler `arac/acilis-kareleri.cjs` ile oyundan alınır; başlık küplerini `arac/acilis.cjs` ekler.
-    - Bugünkü film renklenerek bitiyor, oyun ise gri açılıyor: ilk girişte ters düşüyor.
+    - **Yapıldı (2.0):** üçü de kullanılıyor. 1 Gri dev yalnız ilk girişte (eski oyuncular da bir kez görür), sonu ilk gri boyama ekranına yumuşak geçer. Sonraki girişlerde 2 ve 3 sırayla; tilki uyanmadan 3 oynamaz. Sayaç `S.fl`. 1 ve 3 uzun ekrana sığsın diye oyunun kendi zeminiyle aşağı uzatıldı, ad küpleri oyundan, hışırtı ve çınlama süzüldü. Tablette yanlar filmin renkleriyle dolar. Test `test/film.cjs a|b|c`, boz 72-73.
+    - Eski film git geçmişinde (`src/film/acilis.webm`).
 37. **Eğilme belli olmuyor** (kullanıcı): bazı hayvanlar engelin altından geçerken sanki hiç eğilmiyor. On iki hayvanın eğilmesine tek tek bakılacak.
 38. **Yol biraz daha büyüsün** (kullanıcı).
 39. **Yolda bulduklarımı koşu sonunda göremiyorum** (kullanıcı).

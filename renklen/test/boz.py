@@ -77,6 +77,8 @@ B=[
  ('defter baştan gelen şeylerle açılır','src/karsila.js',".filter(q => q.c === 1).length",".length",['karsila.test.mjs']),
  ('balon düğmeyi örter','src/oyun.js',"if (s) { e.classList.add('ic'); s.before(e);","if (s) { e.classList.add('ic'); e.style.position = 'absolute'; e.style.bottom = '60px'; ui.append(e);",['karsila.cjs b']),
  ('eski oyuncuya balon çıkar','src/karsila.js',"if (k >= COK) return null;","",['karsila.test.mjs']),
+ ('gri dev filmi her girişte oynar','src/film.js',"n <= 1 ? 1 : !uyandi","n <= 9 ? 1 : !uyandi",['film.cjs a']),
+ ('tablette filmin adı kesilir','src/sablon.html',"#film[data-no='2'] video{object-position:50% 75%}","",['film.cjs c']),
  ('dal dersi çok geç başlar','src/karsila.js',": .3); // zaman",": .02); // zaman",['karsila.test.mjs'])
 ]
 def bir(no):
