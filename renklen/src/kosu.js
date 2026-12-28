@@ -126,9 +126,9 @@ export function adim(K, dt) {
       const gc = t === 2 && K.m.ozel === 'guc' && !K.gucT; if (K.pat > 0 || gc || (t === 3 && K.m.ozel === 'boynuz') || (t === 1 && (K.m.ozel === 'ez' || K.kay > 0 && K.m.ozel === 'kabuk'))) { if (gc && !K.pat) K.gucT = 10; q.L[i] = 0; K.kirik++; K.olay.push(['kir', t, i, q.d]); continue; }
       if (K.dok > 0) continue; carp(K, t); q.L[i] = 0; K.olay.push(['kir', t, i, q.d]); if (K.bitti) return; break; }
     if (K.d > q.d + 2) { q.gecti = 1; if (K.m.ozel === 'suru' && K.t - K.seritT < .75 && q.L[K.seritE + 1] === 2 && !K.dok) { K.boya += 3; if (!K.pat) K.dol = Math.min(Math.round(K.pat0) - 1, K.dol + 3); K.v += 1; K.olay.push(['kilpayi']); } } }
-  const cek = K.mik > 0 ? 6.5 : K.pat > 0 || K.dost > 0 ? 3.4 : K.m.ozel === 'cek' ? 2.6 : 0;
+  const cek = (K.mik > 0 ? 6.5 : K.pat > 0 || K.dost > 0 ? 3.4 : K.m.ozel === 'cek' ? 2.6 : 0) * GEN;
   for (const p of K.damla) { if (p.al || p.d > K.d + 5) continue; const dz = p.d - K.d;
-    if (cek && dz < 4 && dz > -1 && Math.abs(p.x - K.x) < cek && Math.abs(p.x - K.x) > .05) p.x += (K.x - p.x) * Math.min(1, dt * 9);
+    if (cek && dz < 4 && dz > -1 && Math.abs(p.x - K.x) < cek && Math.abs(p.x - K.x) > .05 * GEN) p.x += (K.x - p.x) * Math.min(1, dt * 9);
     if (dz < .9 && dz > -1.2 && Math.abs(p.x - K.x) < 1.05 * GEN && (p.y > K.y - .5 || K.mik > 0) && p.y < K.y + 1.9) { p.al = 1; K.boya += K.kay > 0 && K.m.ozel === 'kaygan' ? 2 : 1; if (K.gri !== null) K.gri -= .13; K.olay.push(['damla', p]); if (!K.pat && ++K.dol >= Math.round(K.pat0)) { K.dol = 0; if (K.dev) { K.dev.can--; K.dev.vur = .8; K.olay.push(['devvur']); if (K.dev.can <= 0) { K.bitti = K.kazandi = 1; K.olay.push(['kazandi'], ['bitti']); return; } } else { K.pat = K.patSn; K.pat0 = Math.min(K.patE, K.pat0 * 1.3); K.olay.push(['patla']); } } } }
   for (const p of K.esya) if (!p.al && !K.kan && p.d < K.d + 1.1 && p.d > once - 1.1 && Math.abs(p.x - K.x) < 1.35 * GEN && K.y < 2.2) { p.al = 1; esyaAl(K, p, p.tip); }
   for (const p of K.kalp) if (!p.al && p.d < K.d + 1.1 && p.d > once - 1.1 && Math.abs(p.x - K.x) < 1.35 * GEN && K.y < 2) { p.al = 1; if (K.can < K.enCan) { K.can++; K.olay.push(['kalp', p]); } else K.olay.push(['bosKalp', p]); } // can doluyken alınan kalp boşa gider

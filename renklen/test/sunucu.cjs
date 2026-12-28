@@ -1,0 +1,3 @@
+// dist/ klasörünü yerel sunucudan verir. Sınav tarayıcısı file:// sayfalarında yenileyince localStorage'ı bazen boş getiriyor (oyunsuz boş sayfada da), http'de hiç getirmiyor
+const http = require('http'), fs = require('fs'), path = require('path');
+module.exports = (d = 'index.html') => new Promise(ok => { const s = http.createServer((q, r) => { r.setHeader('content-type', 'text/html; charset=utf-8'); r.end(q.url.startsWith('/index') ? fs.readFileSync(path.join(__dirname, '../dist', d)) : ''); }).listen(0, '127.0.0.1', () => { s.unref(); ok({ ad: `http://127.0.0.1:${s.address().port}/index.html`, kapat: () => { s.closeAllConnections?.(); s.close(); } }); }); });
