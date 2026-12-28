@@ -52,6 +52,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
    - **Boya defteri:** bekleyenler bir arada, kısa (1-2 dk), orta, uzun; en az beş şey hep bekler; yarım kalanlar yüzdesiyle.
    - **Günün boyaması:** her gün yeni bir şey, kaçıran sonra da boyayabilir.
    - Önce ormana on küçük şeyle dene, kullanıcı beğenirse öteki diyarlara yay.
+   - **Kullanıcı onayladı:** küçük şeyler hem koşuda bulunur hem günde biri hediye gelir. "Oyuncu o boyadığı kelebeği, mantarı sonra yine görebilsin, üzerinde bir işaret olsun hatta." Öneri: oyuncu kendi işaretini 5'e 5 küple bir kez çizer, boyadığı her şey onu taşır.
+25. **Boya tarlası** (kullanıcının fikri, "nasıl bağlanır bilemedim"). Öneri, onay bekliyor: köyün yanında tarla; koşuda tohum bulunur, ekilir, birkaç saatte gri çiçek olur, oyuncu boyar, açınca özel boya verir (altın, kor, buz, gece). Özel boya "Rengi değiştir"de kullanılır, hayvan koşuda öyle görünür. Kuyudan farkı: kuyu sayı verir, tarla renk verir. Boyanan kelebek ve arılar tarlaya konar, çiçek çabuk büyür. Çiçek solmaz, bekler. Sırası 24'ten sonra.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
