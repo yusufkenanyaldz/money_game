@@ -67,5 +67,6 @@ export function hazirla(m, yeni = null) { // yeni: boyanacak küpleri seçer, ö
   return { ...m, adlar: ad, kup, dolu, kenar: e, gorur, yuzu, say: m.renk.map((_, i) => kup.filter(q => q.acik && q.c === i + 1).length) };
 }
 // sıra kayıtta kullanılır: yeni hayvan yalnız sona eklenir
-export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder].map(f => hazirla(f()));
-export const YAPI = [degirmen, kule, kapi, kulube].map(f => hazirla(f())), TUM = [...HAYVAN, ...YAPI], DEV = hazirla(dev());
+import { tonla } from './tonlar.js';
+export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder].map(f => hazirla(tonla(f())));
+export const YAPI = [degirmen, kule, kapi, kulube].map(f => hazirla(tonla(f()))), TUM = [...HAYVAN, ...YAPI], DEV = hazirla(dev());

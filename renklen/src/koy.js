@@ -24,7 +24,7 @@ export function koyKur(sahne, pre) {
   // durum: 0 kilitli (yalnız temel), 1 gri, boyanmayı bekler, 2 kurulu. rk(no) parçaların renkleri, bek: boyanmamış yeni parça
   function yapi(i, m, renk, durum, s, rk, bek = 0) {
     const e = Y[i]; if (e) { kok.remove(e.g); e.g.traverse(o => o.geometry?.dispose()); } const g = new T.Group(), ic = new T.Group(); g.add(ic); const ek = (L, o = ic, b = S0) => { const h = new T.Mesh(yigin(L, b), mal); h.castShadow = h.receiveShadow = true; o.add(h); return h; };
-    const { ex, ez, ust } = olcu(i), kp = i === 2, yuk = s > 1 || bek > 1 && bek < 10 ? 2 : 0, GR = ['#8b878d', '#99959a', '#7d797f', '#a5a1a5', '#8f8b90']; let kt = null, dn = null;
+    const { ex, ez, ust } = olcu(i), kp = i === 2, yuk = s > 1 || bek > 1 && bek < 10 ? 2 : 0, GR = ['#8b878d', '#99959a', '#7d797f', '#a5a1a5', '#8f8b90', '#95919a', '#87838a', '#9f9ba0']; let kt = null, dn = null;
     if (!durum) ek(i === KUYU ? kupla(-3, 3, 0, 1, -3, 3, (x, y, z) => { const h = Math.hypot(x, z); return h > 3.4 || h < 2.3 || y && hs(x, z) < .4 ? 0 : hs(z, x) < .4 ? GR[0] : GR[1]; }) : kupla(-ex, ex, 0, 1, -ez, ez, (x, y, z) => { const k = Math.abs(x) === ex || Math.abs(z) === ez; return kp && Math.abs(x) < 9 ? 0 : k ? (y && hs(x, z) < .5 ? 0 : hs(z, x) < .4 ? '#8a868c' : '#9b979b') : 0; }));
     else { const { L, D } = yapiVox(i, durum === 2 ? s : 1, durum === 1 ? GR : renk, rk, bek); ek(L).position.y = yuk * S0;
       if (D.length) { const p = m.parca[m.donen].pivot; kt = new T.Group(); kt.position.set(p[0] * S0, (p[1] + yuk) * S0, p[2] * S0); const h = ek(D, kt); h.position.set(-p[0] * S0, -p[1] * S0, -p[2] * S0); ic.add(kt); }

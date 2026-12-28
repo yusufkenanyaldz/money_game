@@ -23,6 +23,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        /* telefonda dikey, tablette her yöne döner; döndürünce oyun baştan başlamaz (configChanges) */
+        if (getResources().getConfiguration().smallestScreenWidthDp >= 600) {
+            setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER);
+        }
         titresim = (Vibrator) getSystemService(VIBRATOR_SERVICE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         /* görüntü kamera deliğinin arkasına kadar uzanır (Android 9 ve sonrası), üstte siyah şerit kalmaz */

@@ -28,7 +28,7 @@ export function hayvanKur(sahne, m, renkler, boyut = V, sade = 0) {
     yeniRenk(L) { renkler = L; H.renkle(); },
     durum() { geo.attributes.aD.needsUpdate = true; },
     boya(i, v) { dur[i * 4 + 1] = v; }, vurgu(i, v) { dur[i * 4 + 2] = v; }, dur,
-    sac(i, hiz) { H.yaz(i, M1); const p = new T.Vector3().setFromMatrixPosition(M1); uc.push({ i, p, v: hiz, r: new T.Vector3(Math.random() * 6, Math.random() * 6, 0), t: 0, k: boyut * boy[i] }); },
+    sac(i, hiz) { H.yaz(i, M1); const p = new T.Vector3().setFromMatrixPosition(M1); uc.push({ i, p, v: hiz, r: new T.Vector3(Math.random() * 6, Math.random() * 6, 0), t: 0, k: kok.scale.x * boy[i] }); },
     yaz(i, M) { const q = mod[i], pv = m.parca[m.adlar[q.p]].pivot; M.copy(pl[q.p].matrixWorld); const e = M.elements, x = q.x - pv[0], y = q.y - pv[1], z = q.z - pv[2], b = yok[i] ? 0 : boy[i]; e[12] += e[0] * x + e[4] * y + e[8] * z; e[13] += e[1] * x + e[5] * y + e[9] * z; e[14] += e[2] * x + e[6] * y + e[10] * z; for (let j = 0; j < 12; j++) e[j] *= b; return M; },
     // yumuşak geçiş: hareket değişince son görünen duruşla yenisi arasındaki fark sönerek kapanır
     gsn: 0, gs: 1, gec(sn = .22) { H.yeniG = sn; },
