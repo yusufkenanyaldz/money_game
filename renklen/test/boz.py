@@ -48,12 +48,22 @@ B=[
 ('tohum her yerde', 'src/kosu.js', 'TOHA = [700, 600]', 'TOHA = [60, 60]', ['tarla.test.mjs']),
 ('özel boya bedava', 'src/oyun.js', 'S.tar.s[oz - 1]--;', '', ['tarla.cjs a']),
 ('değişen rengin şişesi yanar', 'src/oyun.js', 'if (o) S.tar.s[o - 1]++;', '', ['tarla.cjs a']),
-('özel boya düz çizilir', 'src/hayvan.js', '? 0 : ozNo(renkler[mod[i].c - 1])', '? 0 : 0', ['tarla.cjs a']),
+('özel boya düz çizilir', 'src/hayvan.js', ': ozNo(renkler[mod[i].c - 1])', ': 0', ['tarla.cjs a']),
 ('tarla kaydolmaz', 'src/oyun.js', 'S.tar = tarOku(S.tar);', 'S.tar = tarOku(null);', ['tarla.cjs b']),
 ('defterde bekleyen azalır', 'src/defter.js', 'for (let i = 0; i < HEP && ', 'for (let i = 0; i < 1 && ', ['ufak.test.mjs']),
 ('biten şey yeniden gelir', 'src/defter.js', "if (!L.has(t + '/' + v) && !B.has(t + '/' + v)) V.push(v);", "if (!L.has(t + '/' + v)) V.push(v);", ['ufak.test.mjs']),
 ('işaret kaydolmaz', 'src/oyun.js', 'S.uf.m = m; kaydet();', 'kaydet();', ['defter.cjs a']),
 ('iki renk birbirine benzer', 'src/cicek.js', "'#3f6e38'", "'#7f9f45'", ['tarla.test.mjs']),
+('buzdaki başka diyardan', 'src/defter.js', 'D = diyarT(k), Y', 'D = HT, Y', ['ufak.test.mjs']),
+('günün boyaması görülmeyen diyardan', 'src/defter.js', 'gunun(gunNo(d), acikT(u))', 'gunun(gunNo(d))', ['ufak.test.mjs']),
+('görülen diyar kaydolmaz', 'src/defter.js', 'tam(u.k) & 15 | 1)', '1)', ['ufak.test.mjs']),
+('yolda başka diyarın şeyi', 'src/canli.js', 'Y = KB[k].filter(su)', 'Y = B.filter(su)', ['diyar.cjs b']),
+('büyük şey yola taşar', 'src/canli.js', 'e.u.yolX || Math.max(5.2, 4.2 + yan(e.k) * e.b)', '3.4', ['diyar.cjs b']),
+('gezen duranın içinden geçer', 'src/canli.js', 'ko.esya(eng);', 'ko.esya([]);', ['diyar.cjs c']),
+('kayık ile yüzenler aynı gölette', 'src/canli.js', "c === 'yz' && (su === 2 || su && w.kay)", '0', ['diyar.cjs c']),
+('deve ters kalkar', 'src/ufakkor.js', 'Math.atan2((a - b) * 6.4, 10)', 'Math.atan2((b - a) * 6.4, 10)', ['diyar.cjs a']),
+('yeni diyarın sayfası açılmaz', 'src/oyun.js', 'S.uf.k |= 1 << iklimS;', '', ['diyar.cjs d']),
+('parlayan renk parlamaz', 'src/ufak.js', 'if (u.isik) m.isik', 'if (0) m.isik', ['ufak.test.mjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

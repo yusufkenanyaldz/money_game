@@ -5,7 +5,7 @@ export const hizi = d => 13 + 14 * (1 - Math.exp(-d / 550)) + d / 450, aralik = 
 const mulb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 // engeller: 1 kütük (zıpla), 2 kaya (yana kaç), 3 dal (altından geç), dere: bütün yol (zıpla)
 export const BOY = { 1: [0, .75], 2: [0, 2.05], 3: [1.15, 3.2] }, DERIN = { 1: .5, 2: .85, 3: .4 };
-export const BULA = [620, 520], TOHA = [700, 600]; // yolda donmuş duran küçük şeyler: arası bu kadar metre + rastgele
+export const BULA = [330, 240], TOHA = [700, 600]; // yolda donmuş duran küçük şeyler: arası bu kadar metre + rastgele
 export const KALP = 330; // iki kalp arası en az bu kadar metre
 // g: macera görevi (yoksa sonsuz koşu), f: bölge yapılarının faydaları { can, cubuk, patlama }
 // sonsuz koşunun başlangıç zorluğu oyuncuya göre: hedef, koşunun bir dakika kadar sürmesi

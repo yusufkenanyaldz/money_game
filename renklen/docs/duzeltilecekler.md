@@ -56,7 +56,11 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 25. **Boya tarlası** (kullanıcının fikri, "nasıl bağlanır bilemedim"). Yapıldı, 1.6: köyün yanında tarla; koşuda tohum bulunur, ekilir, birkaç saatte gri çiçek olur, oyuncu boyar, açınca özel boya verir (altın, kor, buz, gece). Özel boya "Rengi değiştir"de kullanılır, hayvan koşuda öyle görünür. Kuyudan farkı: kuyu sayı verir, tarla renk verir. Boyanan kelebek ve arılar tarlaya konar, çiçek çabuk büyür. Çiçek solmaz, bekler. İlk tohum bir dakikada, sonrakiler dört saatte büyür.
 26. **Küçük küplerde boyama animasyonu görünmüyor** (kullanıcı, 1.5, ejderha: "düz boyanıyor"). Yapıldı, 1.6: küp ekranda küçükse daha çok büyür ve parlar; büyük küplerde eskisi gibi. Testi `pat.cjs`.
 27. **Ejderhanın kuyruk ucunda tek kalmış "1" küpü** (kullanıcı önce "arada kalmış" dedi, sonra "arada değilse karışma, ben bulamamışım"). Küp görünür ve dokunulur; **bilerek dokunulmadı.**
-28. **Defterdeki küçük şeyler çoğaltılsın** (kullanıcı, 1.6'yı denedi: "Defterdekiler çoğaltılmalı"). Beklemede, önce 30.
+28. **Defterdeki küçük şeyler çoğaltılsın** (kullanıcı, 1.6: "Defterdekiler çoğaltılmalı"; onay: "Başla gülüm, 30 yeni şeyi yap"). Yapıldı, 1.7: 10 türden 40 türe, her diyarda on tür.
+    - Su kıyısı: yengeç, ördek, denizatı, deniz kabuğu, nilüfer, karetta, olta, şamandıra, yusufçuk, yunus. Kor diyarı: semender, akrep, kaktüs, kor taşı, fener, çöl tilkisi, testi, deve, yanardağ, ateş böceği. Karlı dağ: kardan adam, kızak, fok yavrusu, kar baykuşu, çam ağacı, kardelen, eldiven, kutup ayısı, kulübe, kupa.
+    - Bir diyarın şeyleri yalnız o diyarda koşarken bulunur ve boyanınca orada yaşar; diyara ilk varışta defterde sayfası açılır. Bulunmayanlar defterde siluet.
+    - Dört uzun boyama ("Çok uzun"): deve, yanardağ, kutup ayısı, kulübe (yaklaşık 600-1000 küp).
+    - Modeller evdeyken hazırlanır ki koşuda ilk göründüğünde kare düşmesin.
 29. **Çiçeğin büyüme süresi** sonra ayarlanacak (kullanıcı: "çiçek zamanını ayarlarız sonra"; şimdi ilki 75 sn, sonrakiler 4 saat).
 30. **Boşlukta boyama** (karar, kullanıcı: "şimdilik kalsın, sakla kodları, oyunumuzun içinde ayrı bir mod olarak kullanalım"; **rafta, kodu silme**, sırası gelince ayrı mod olarak eklenecek) (kullanıcının fikri): gri gövde yok; numara seçince yalnız o numaranın küpleri boşlukta belirir, boyananlar havada kalır, şekil boyadıkça ortaya çıkar. Önce ayrı deneme, asıl oyuna dokunmadan. Yapıldı: `node derle.mjs --deneme` → `dist/deneme.html` (`DENEME` tanımı, `oyun.js` "boşlukta boyama denemesi", kayıt `renklen-deneme`), testi `bosluk.cjs`; APK'sı ayrı paket adıyla (`com.renklen.deneme`) kurulur.
    - Kullanıcının gördüğü eksik: yalnız doğru numara göründüğü için "insanlar dümdüz rastgele boyayıp geçer, fikri güçlendirecek bir fikir lazım". Mod yapılırken konuşulacak öneri: **yabancı küpler** (gri dev araya kendi küplerini karıştırmış; şekle uymayan, eşi olmayan küp boyanırsa kızarır, fırça kalkar) ve **bil bakalım** (ne olduğunu erken bilene çok boya). Şekiller simetrik (ölçüldü: kaplan %93, ötekiler %96-100), eşi olmayan küp kuralı adil olur; büyük hayvanların desenleri simetrik değil (%56-73), onlarda yabancı küp gövdenin dışında durmalı.
@@ -66,3 +70,9 @@ Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her gi
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
 17. a) Son boyanan küp her zaman göz: boyanınca göz açılır ve ilk sana bakar. b) Hayvan boyayanın izini taşır: ilk yanlış dokunulan küp teninde küçük bir ben olarak kalır, iki oyuncunun tilkisi aynı olmaz. c) Yaşadıkları üstünde kalır: ilk koşu, en uzun yol, dev karşılaşması gövdesinde küçük işaretler bırakır. d) Girişte seni tanır, her seferinde başka bir şey yapar, bazen yoldan bulduğu bir şeyi önüne bırakır.
     - Kullanıcı fili yalnız ekran görüntüsünde görüp "minnoş duruyordu, yerim" dedi: sevgi daha boyamadan, duruştan başlıyor. Madde 14'te detay artarken filin tombul oranları, kısa bacakları ve iri kulakları korunsun; gri hâli de sevimli dursun.
+
+## Piyasa notu (28 Aralık 2026, web araması)
+- 3B küp boyama oyunu çok: Voxly, Animals 3D Color by Number, Painting 3D Models by Number (Google Play), Wild Voxels (App Store). Hepsi boya, bitir, sıradakine geç.
+- Boyanan hayvanın canlanıp koştuğu, köy kurulan bir oyuna rastlanmadı. En yakını Pixelwoods (boyadıkça konak onarma, düz resim). "Voxanima" adlı oyun çıkmadı.
+- Sonuç: tanıtımda "3B boyama oyunu" denmesin; ilk saniyede gri hayvanın gözünü açıp koşması görünsün.
+

@@ -26,6 +26,7 @@ ${BOS ? BOSK : ''}
         if(oz<1.5){float g=pow(max(0.,sin(uT*1.15+sd*2.2+(vU.x+vU.y)*.9)),18.);diffuseColor.rgb*=.92+.2*sd;ozI=vec3(1.,.78,.32)*(g*.95+.07);ozR=.34;}
         else if(oz<2.5){float n=.5+.5*sin(uT*2.1+sd*39.),k=smoothstep(.45,1.,kn);diffuseColor.rgb=mix(vec3(.24,.035,.015),diffuseColor.rgb,.25+.35*n);ozI=mix(vec3(.95,.13,.01),vec3(1.,.5,.08),k*(.35+.65*n))*(.16+k*(.55+.75*n));}
         else if(oz<3.5){float p=pow(max(0.,sin(uT*1.7+sd*63.)),26.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.98,1.),smoothstep(.72,1.,kn)*.55);ozI=vec3(.35,.62,.85)*(.13+.2*(1.-kn))+vec3(p*.85);ozR=.16;}
+        else if(oz>4.5){ozI=diffuseColor.rgb*(.5+.28*sin(uT*1.9+sd*9.));ozR=.42;}
         else{vec2 h=floor(vU*5.);float s=fract(sin(dot(h,vec2(12.9898,78.233))+sd*417.)*43758.5453),p=step(.93,s)*(.35+.65*pow(.5+.5*sin(uT*2.4+s*400.),2.));vec2 c=abs(fract(vU*5.)-.5);p*=1.-smoothstep(.16,.4,max(c.x,c.y));diffuseColor.rgb*=.75+.3*vU.y;ozI=vec3(.86,.9,1.)*p*1.5+vec3(.05,.06,.2);ozR=.3;}
         ozI*=by;}
       if(pr>0.){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.97,.9),pr*.55);ozI+=vC*pr*.6;}`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif(ozR>0.)roughnessFactor=mix(roughnessFactor,ozR,by);').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=ozI;' + (BOS ? 'if(uBos>.5&&by<.5)totalEmissiveRadiance+=diffuseColor.rgb*.3;' : '')); };
@@ -38,7 +39,7 @@ ${BOS ? BOSK : ''}
   const pl = m.adlar.map(a => par[a]), uc = []; // havada uçan küpler
   const JN = m.adlar.length * 9, gorS = new Float32Array(JN), hamS = new Float32Array(JN), fark = new Float32Array(JN);
   const H = { m, mesh, kok, par, boy, yok, kapak, uS, goz: 1, V,
-    oz: null, renk(i) { rk.set(H.oz?.get(i) || mod[i].hr || renkler[mod[i].c - 1]); rn.set([rk.r, rk.g, rk.b], i * 3); const o = H.oz?.get(i) || mod[i].hr ? 0 : ozNo(renkler[mod[i].c - 1]), w = o + (i * 7919 % 97) / 100 + .012; if (dur[i * 4 + 3] !== Math.fround(w)) { dur[i * 4 + 3] = w; geo.attributes.aD.needsUpdate = true; } },
+    oz: null, renk(i) { rk.set(H.oz?.get(i) || mod[i].hr || renkler[mod[i].c - 1]); rn.set([rk.r, rk.g, rk.b], i * 3); const o = H.oz?.get(i) || mod[i].hr ? 0 : m.isik?.includes(mod[i].c) ? 5 : ozNo(renkler[mod[i].c - 1]), w = o + (i * 7919 % 97) / 100 + .012; if (dur[i * 4 + 3] !== Math.fround(w)) { dur[i * 4 + 3] = w; geo.attributes.aD.needsUpdate = true; } },
     ozel(o) { H.oz = o; H.renkle(); }, renkle() { for (let i = 0; i < n; i++) H.renk(i); geo.attributes.aC.needsUpdate = true; kapR(); },
     gz: 0, gizle(v) { H.gz = v; mesh.visible = !v; if (ucM) ucM.visible = !v; }, cizilen(i, v) { return v.fromArray(aK, i * 4).applyMatrix4(uPar.value[aK[i * 4 + 3]]); }, get ucan() { return uc.length; },
     yeniRenk(L) { renkler = L; H.renkle(); },
