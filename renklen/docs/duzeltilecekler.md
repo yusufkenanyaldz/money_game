@@ -42,6 +42,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 16. **Yarım kalan hayvan için bildirim** (Android yerel bildirim, sunucu gerekmez). Kullanıcının örnekleri: "Fil hortumsuz kaldı, neredeyse susuzluktan ölecek", "Baykuşun kanatları olmadan ormanda tam bir hedef", "Bu gidişle tilki kürkçü dükkânına düşecek". Her hayvana kendi esprisi; metin gerçekten boyanmamış parçaya göre seçilsin. Günde en çok bir, gece yok, üst üste açılmayınca seyrekleşsin, ayardan kapanabilsin. Android 13+ bildirim izni ister: izin ilk yarım bırakışta, sebebi söylenerek istensin.
 
 18. **Fener kulesinde boyanacak küp öteki küplerin arasında kalmış** (kullanıcı, ekran resmiyle). Yapıldı, 1.3: gömülü küp istenmez, `parca.test.mjs` bütün hayvan, yapı ve köy parçalarında bakar.
+19. **Sürüyerek boyarken başka sayının üstünden geçilebiliyor**, rastgele karalamak işi kolaylaştırıyor (kullanıcı). Yapıldı, 1.4: başka sayıya girince küp kızarır, hata yazılır, fırça kalkar.
+20. **"Sorun bildir"** düğmesi (12 kişilik test için). Yapıldı, 1.4. Yayın sürümünde kalsın mı, sorulacak.
+21. **Koşuda parmağı kaldırmadan art arda hamle.** Yapıldı, 1.4.
+22. **Koşu yolunun ikinci paketi:** çamur, dikenli çalı, nehirde sal, mağara, buz. Sırada, 1.5.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.

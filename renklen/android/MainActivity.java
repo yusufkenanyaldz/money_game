@@ -149,6 +149,53 @@ public class MainActivity extends Activity {
             });
         }
 
+        /* sürüm ve telefon: "Sorun bildir" mesajına yazılır */
+        @JavascriptInterface
+        public String cihaz() {
+            String v = "";
+            try {
+                v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            } catch (Exception e) {
+                /* sürüm okunamadı, boş kalır */
+            }
+            return "Sürüm " + v + ", " + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE;
+        }
+
+        /* o anki ekranı küçültüp geçici dosyaya yazar (Android 8 ve sonrası) */
+        @JavascriptInterface
+        public void resimCek() {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    SorunResmi.dosya(MainActivity.this).delete();
+                    if (Build.VERSION.SDK_INT >= 26) ekraniYaz();
+                }
+            });
+        }
+
+        /* mesajı ve varsa resmi paylaşma penceresine verir; kime gideceğini oyuncu seçer */
+        @JavascriptInterface
+        public void sorun(final String metin) {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    try {
+                        android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_SEND);
+                        i.putExtra(android.content.Intent.EXTRA_TEXT, metin);
+                        i.putExtra(android.content.Intent.EXTRA_SUBJECT, "Voxanima sorun bildirimi");
+                        if (SorunResmi.dosya(MainActivity.this).length() > 0) {
+                            android.net.Uri u = android.net.Uri.parse("content://" + SorunResmi.YER + "/" + System.currentTimeMillis() + ".jpg");
+                            i.setType("image/jpeg");
+                            i.putExtra(android.content.Intent.EXTRA_STREAM, u);
+                            i.setClipData(android.content.ClipData.newRawUri("", u));
+                            i.addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        } else i.setType("text/plain");
+                        startActivity(android.content.Intent.createChooser(i, "Kime gönderelim?"));
+                    } catch (RuntimeException e) {
+                        /* paylaşacak uygulama yoksa bir şey olmaz */
+                    }
+                }
+            });
+        }
+
         /* Android 13 ve sonrası bildirim için izin ister */
         @JavascriptInterface
         public void izinIste() {
@@ -178,6 +225,27 @@ public class MainActivity extends Activity {
             } catch (RuntimeException e) {
                 /* bozuk desen: titreşim atlanır, oyun sürer */
             }
+        }
+    }
+
+    @android.annotation.TargetApi(26)
+    private void ekraniYaz() {
+        try {
+            View k = getWindow().getDecorView();
+            float o = Math.min(1f, 720f / Math.max(1, Math.min(k.getWidth(), k.getHeight())));
+            final Bitmap b = Bitmap.createBitmap(Math.max(1, Math.round(k.getWidth() * o)), Math.max(1, Math.round(k.getHeight() * o)), Bitmap.Config.ARGB_8888);
+            android.view.PixelCopy.request(getWindow(), b, new android.view.PixelCopy.OnPixelCopyFinishedListener() {
+                public void onPixelCopyFinished(int s) {
+                    if (s != android.view.PixelCopy.SUCCESS) return;
+                    try (java.io.FileOutputStream f = new java.io.FileOutputStream(SorunResmi.dosya(MainActivity.this))) {
+                        b.compress(Bitmap.CompressFormat.JPEG, 82, f);
+                    } catch (java.io.IOException e) {
+                        SorunResmi.dosya(MainActivity.this).delete();
+                    }
+                }
+            }, new android.os.Handler(getMainLooper()));
+        } catch (RuntimeException e) {
+            /* resimsiz gönderilir */
         }
     }
 

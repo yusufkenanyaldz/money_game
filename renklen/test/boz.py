@@ -20,7 +20,7 @@ B=[
 ('üç yıldız hedefi alınamaz','src/macera.js','return tb(K.boya * .95 / 5) * 5;','return 1e9;',['macera.test.mjs']),
 ('gece bildirim','src/hatir.js','t.setHours(18, 40, 0, 0);','t.setHours(3, 40, 0, 0);',['gunluk.test.mjs']),
 ('görev ödülü verilmez','src/oyun.js','q.al = 1; S.boya += gunOdul();','q.al = 1;',['kurallar.cjs']),
-('boyarken cisim döner','src/oyun.js',"if (t.is === 'boya' && mod === 'boya') { const n =","if (t.is === 'boya' && mod === 'boya' && Math.random() < .5) { const n =",['his.cjs','oyna.cjs 0']),
+('boyarken cisim döner','src/oyun.js',"if (t.is === 'boya' && mod === 'boya') { const px =","if (t.is === 'boya' && mod === 'boya' && Math.random() < .5) { const px =",['his.cjs','oyna.cjs 0']),
 ('trambolin zıplatmaz','src/kosu.js','p.al = 1; K.vy = TRV;','p.al = 1; K.vy = 1;',['macera.test.mjs']),
 ('reklamla sürünce iki kez sayar','src/oyun.js','K.sayd || [0, 0]','[0, 0]',['kurallar.cjs']),
 ('yıldız her seferinde öder','src/oyun.js','yilSay(m | once) - yilSay(once)','yilSay(m)',['kurallar.cjs']),
@@ -31,6 +31,11 @@ B=[
 ('sinema rengi kapanır','src/oyun.js','rd.toneMapping = T.NeutralToneMapping;','',['kurallar.cjs']),
 ('gömülü küp boyatılır','src/modeller.js','q.acik = n > 10 && [','q.acik = n > 10 || 0 && [',['parca.test.mjs']),
 ('gömülü küp aradan sızar','src/oyun.js','gomDol(yb, j => pop.set(j, -.08));','',['kurallar.cjs']),
+('sürerken başka sayı görmezden gelinir','src/oyun.js','t.dur = 1; yanlis(j);','',['dokun.cjs']),
+('sürerken kızarır ama fırça kalkmaz','src/oyun.js','t.dur = 1; yanlis(j);','yanlis(j);',['dokun.cjs']),
+('kavisli kaydırma iki hamle olur','src/kaydir.js','u > v * 2.2','u > v * .2',['kaydir.test.mjs']),
+('kaldırmadan ikinci hamle işlemez','src/kaydir.js',"  const iz = k.iz, s = iz.at(-1);","  return null; const iz = k.iz, s = iz.at(-1);",['kaydir.test.mjs']),
+('sorun mesajı hataları yazmaz','src/oyun.js','...L.slice(-3).map(','...[].map(',['dokun.cjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
