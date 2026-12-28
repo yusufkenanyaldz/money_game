@@ -1,0 +1,24 @@
+// Boya defteri kuralları: bekleyen küçük şeyler, yolda bulunanlar, günün boyaması, bitenler ve oyuncunun işareti. Çizim yok, testte koşar.
+import { NT, DESEN, RENKL } from './ufak.js';
+export const HEP = 5, DOLU = 36, BASTA = [0, 1, 3, 5], ISR = ['', '#2a1c1c', '#c22f2b', '#e8742c', '#ffc24a', '#4f9a3e', '#3f8fd0', '#7a4aa8', '#d2608e']; // HEP: sıradan boyama en az bu kadar bekler, DOLU: daha çok bekliyorsa yolda çıkmaz, BASTA: en baştan tanınan türler
+const NV = DESEN * RENKL, an = q => q.t + '/' + q.v, tam = v => Number.isFinite(+v) ? Math.max(0, Math.floor(+v)) : 0, hex = r => typeof r === 'string' && /^#[0-9a-f]{6}$/i.test(r), iyi = q => q && Number.isInteger(q.t) && q.t >= 0 && q.t < NT && Number.isInteger(q.v) && (q.v >= 0 && q.v < NV || q.v >= 100 && q.v < 121);
+// kayıttan okur. n: son verilen numara, L: bekleyen, B: biten, g: son günün boyaması, m: 5x5 işaret (25 rakam, 0 boş)
+export function ufOku(u) { u = u && typeof u === 'object' ? u : {}; const gor = new Set(), var1 = new Set(), L = (Array.isArray(u.L) ? u.L : []).filter(q => iyi(q) && Number.isInteger(q.id) && q.id > 0 && !gor.has(q.id) && !var1.has(an(q)) && (gor.add(q.id), var1.add(an(q)))).map(q => ({ id: q.id, t: q.t, v: q.v, c: tam(q.c) & 3, g: tam(q.g) })), bg = new Set(), B = (Array.isArray(u.B) ? u.B : []).filter(q => iyi(q) && Array.isArray(q.r) && q.r.every(hex) && !bg.has(an(q)) && bg.add(an(q))).map(q => ({ t: q.t, v: q.v, r: q.r, g: tam(q.g) }));
+  return { n: Math.max(tam(u.n), ...L.map(q => q.id), 0), L, B, g: tam(u.g), m: typeof u.m === 'string' && /^[0-8]{25}$/.test(u.m) && /[1-8]/.test(u.m) ? u.m : '' }; }
+const ekle = (u, t, v, c, g = 0) => { const q = { id: ++u.n, t, v, c, g }; u.L.push(q); return q; };
+export const taninan = u => { const s = new Set(BASTA); for (const q of [...u.L, ...u.B]) s.add(q.t); return [...s].sort((a, b) => a - b); };
+// turler içinden, en az görülmüş türün hiç alınmamış bir çeşidi. Hepsi bittiyse bekleyenlerde olmayan bir çeşit yeniden gelir
+export function sec(u, turler, r) { const L = new Set(u.L.map(an)), B = new Set(u.B.map(an)), bak = T => { const o = []; for (const t of T) { const V = []; for (let v = 0; v < NV; v++) if (!L.has(t + '/' + v) && !B.has(t + '/' + v)) V.push(v); { const R = new Set(u.L.filter(q => q.t === t).map(q => q.v % RENKL)), W = V.filter(v => !R.has(v % RENKL)); if (W.length) V.splice(0, V.length, ...W); } /* aynı renkte iki kardeş yan yana beklemesin */ if (V.length) o.push([t, V, u.L.reduce((n, q) => n + (q.t === t ? 4 : 0), 0) + u.B.reduce((n, q) => n + (q.t === t && q.v < 100 ? 1 : 0), 0) + r() * .9]); } return o.sort((a, b) => a[2] - b[2])[0]; };
+  const k = bak(turler) || bak([...Array(NT).keys()]); if (k) return { t: k[0], v: k[1][Math.floor(r() * k[1].length)] }; for (let i = 0; i < 400; i++) { const t = Math.floor(r() * NT), v = Math.floor(r() * NV); if (!L.has(t + '/' + v)) return { t, v }; } return null; }
+// gün numarası ardışık sayıdır (1970'ten beri); takvim gününün anahtarı g (yıl ay gün)
+export const gunNo = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5), gunG = d => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+export const gunun = n => ({ t: (n * 7 + 3) % NT, v: 100 + (n * 5) % 21 });
+// defteri tazeler: günün boyaması (girilmeyen son iki gün de gelir) ve hep beş bekleyen. Yeni bir şey geldiyse 1 döner
+export function yenile(u, simdi, r) { let y = 0; const bu = gunG(simdi); if (u.g < bu) { for (let i = u.g ? 2 : 0; i >= 0; i--) { const d = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() - i, 12), g = gunG(d); if (g <= u.g) continue; const q = gunun(gunNo(d)); if ([...u.L, ...u.B].some(e => an(e) === an(q))) continue; ekle(u, q.t, q.v, 3, g); y = 1; } u.g = bu; }
+  for (let i = 0; i < HEP && u.L.filter(q => q.c !== 3).length < HEP; i++) { const q = sec(u, taninan(u), r); if (!q) break; ekle(u, q.t, q.v, 0); y = 1; } return y; }
+// yolda donmuş duran: tanınmayan tür varsa önce o çıkar
+export function yolda(u, r) { const T = taninan(u), Y = [...Array(NT).keys()].filter(t => !T.includes(t)); return sec(u, Y.length && r() < .75 ? Y : [...Array(NT).keys()], r); }
+export function bulundu(u, t, v) { const e = u.L.find(q => q.t === t && q.v === v); return e || ekle(u, t, v, 1); }
+export function bitti(u, id, r, g) { const i = u.L.findIndex(q => q.id === id); if (i < 0) return null; const [q] = u.L.splice(i, 1), e = u.B.findIndex(w => an(w) === an(q)); if (e >= 0) u.B.splice(e, 1); const b = { t: q.t, v: q.v, r: [...r], g }; u.B.push(b); return b; }
+// yolda ve köyde görünecek n tanesi: yeniler önde, aynı türden en çok k tane
+export function sahne(u, n, k = 2) { const o = [], s = {}; for (let i = u.B.length - 1; i >= 0 && o.length < n; i--) { const q = u.B[i]; if ((s[q.t] = (s[q.t] || 0) + 1) <= k) o.push(q); } return o; }

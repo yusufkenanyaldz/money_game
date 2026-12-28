@@ -5,6 +5,7 @@ export const hizi = d => 13 + 14 * (1 - Math.exp(-d / 550)) + d / 450, aralik = 
 const mulb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 // engeller: 1 kütük (zıpla), 2 kaya (yana kaç), 3 dal (altından geç), dere: bütün yol (zıpla)
 export const BOY = { 1: [0, .75], 2: [0, 2.05], 3: [1.15, 3.2] }, DERIN = { 1: .5, 2: .85, 3: .4 };
+export const BULA = [620, 520]; // yolda donmuş duran küçük şeyler: arası bu kadar metre + rastgele
 export const KALP = 330; // iki kalp arası en az bu kadar metre
 // g: macera görevi (yoksa sonsuz koşu), f: bölge yapılarının faydaları { can, cubuk, patlama }
 // sonsuz koşunun başlangıç zorluğu oyuncuya göre: hedef, koşunun bir dakika kadar sürmesi
@@ -14,7 +15,7 @@ export const diyarSira = t => { if (!t) return [0, 1, 2, 3]; const r = mulb(t * 
 export const diyarNo = (K, d) => K.g ? K.g.bolge : K.sr[Math.floor(Math.max(0, d) / 420) % 4];
 export function yeniKosu(m, tohum = 1, g = null, f = {}, zk = 0) {
   const sy = (v, d) => v === true ? d : +v || 0, en = g?.tip === 'tek' ? 1 : (m.can || 3) + sy(f.can, 1), dv = g?.tip === 'dev';
-  return { m, g, zd: g ? g.zor : zk, bit: g && !dv ? g.hedef : 1e9, koru: f.koru || 1.5, pat0: dv ? g.pat || 26 + Math.min(40, g.i * 2) : (m.ozel === 'av' ? PAT / 2 : PAT), patE: m.ozel === 'av' ? 55 : 110, patSn: 5 + sy(f.patlama, 2) + (m.ozel === 'ejder' ? 3 : 0), gucT: 0, vurS: 0, gri: g?.tip === 'kac' ? -19 : null, dev: dv ? { can: g.canD || 3, en: g.canD || 3, d: 34, x: 0, hx: 0, vur: 0 } : null, kazandi: 0, r: mulb(tohum), d: 0, x: 0, s: 0, y: 0, vy: 0, kay: 0, bek: null, v: 9, can: en, enCan: en, boya: 0, dol: f.cubuk && !dv ? Math.floor((m.ozel === 'av' ? PAT / 2 : PAT) * sy(f.cubuk, .5)) : 0, pat: 0, dok: 0, sira: [], damla: [], kalp: [], kalpD: 130, f, uz: f.dyr?.[0] ? 1.5 : 1, tram: [], esya: [], esyD: 210, cat: [], yer: [], sr: diyarSira(g || zk < 700 ? 0 : tohum), bat: 0, batT: 0, ozN: 3, ozS: '', mik: 0, kan: 0, kalkan: f.dyr?.[3] && !dv ? 1 : 0, dost: 0, dostD: 260, seritT: -9, seritE: 0, son: 34, onceki: 1, ip: 0, t: 0, bitti: 0, kirik: 0, olay: [] };
+  return { m, g, zd: g ? g.zor : zk, bit: g && !dv ? g.hedef : 1e9, koru: f.koru || 1.5, pat0: dv ? g.pat || 26 + Math.min(40, g.i * 2) : (m.ozel === 'av' ? PAT / 2 : PAT), patE: m.ozel === 'av' ? 55 : 110, patSn: 5 + sy(f.patlama, 2) + (m.ozel === 'ejder' ? 3 : 0), gucT: 0, vurS: 0, gri: g?.tip === 'kac' ? -19 : null, dev: dv ? { can: g.canD || 3, en: g.canD || 3, d: 34, x: 0, hx: 0, vur: 0 } : null, kazandi: 0, r: mulb(tohum), d: 0, x: 0, s: 0, y: 0, vy: 0, kay: 0, bek: null, v: 9, can: en, enCan: en, boya: 0, dol: f.cubuk && !dv ? Math.floor((m.ozel === 'av' ? PAT / 2 : PAT) * sy(f.cubuk, .5)) : 0, pat: 0, dok: 0, sira: [], damla: [], kalp: [], kalpD: 130, bul: [], bulD: 0, r2: mulb((tohum ^ 0x2f6b1d) >>> 0), f, uz: f.dyr?.[0] ? 1.5 : 1, tram: [], esya: [], esyD: 210, cat: [], yer: [], sr: diyarSira(g || zk < 700 ? 0 : tohum), bat: 0, batT: 0, ozN: 3, ozS: '', mik: 0, kan: 0, kalkan: f.dyr?.[3] && !dv ? 1 : 0, dost: 0, dostD: 260, seritT: -9, seritE: 0, son: 34, onceki: 1, ip: 0, t: 0, bitti: 0, kirik: 0, olay: [] };
 }
 // ---- yolun özel yerleri. Her biri kusursuz oynayınca geçilir; ek boyalar p.ek ile işaretlidir, yol hedeflerine sayılmaz
 export const TRV = 15.5, KOPY = 6; // trambolin hızı, köprünün yarı boyu
@@ -75,6 +76,8 @@ export function planla(K, ufuk) {
     // piksel kalp: çarpmaya bağlı değildir, rastgele bir şeritte çıkar. Denk gelen alır
     if (K.enCan > 1 && !K.dev && d > K.kalpD && r() < .3) { const s = Math.floor(r() * 3) - 1, kf = KALP * (K.f.dyr?.[1] ? .75 : 1); K.kalp.push({ d: d + v * aralik(dz) * .5, s, x: s * SERIT, al: 0 }); K.kalpD = d + (kf + r() * kf) * (yn > 5000 ? 1.8 : 1); }
     else if (!K.dev && yn > 100 && n > 5 && d > K.esyD && r() < .4) { const s = Math.floor(r() * 3) - 1; K.esya.push({ d: d + v * aralik(dz) * .5, s, x: s * SERIT, tip: ['kut', 'mik', 'kut', 'kal', 'kan'][Math.floor(r() * 5)], al: 0 }); K.esyD = d + (230 + r() * 230) * (yn > 3000 ? 2 : 1); }
+    // donmuş küçük şey: yolun kenarında durur, o yandaki şeritten geçen alır. Kendi rastgelesi vardır, yolun geri kalanını değiştirmez
+    if (K.f.bul && !K.dev && n > 4 && d > (K.bulD ||= 150 + K.r2() * 190)) { const o = d + v * aralik(dz) * .5; if (K.kalp.at(-1)?.d !== o && K.esya.at(-1)?.d !== o) { K.bul.push({ d: o, y: K.r2() < .5 ? -1 : 1, al: 0 }); K.bulD = d + BULA[0] + K.r2() * BULA[1]; } }
     K.onceki = uy; K.son += v * aralik(dz) + (n < 4 && !(K.g ? K.g.no > 1 : K.zd > 250) ? 9 : 0) + r() * 3;
   }
 }
@@ -127,7 +130,8 @@ export function adim(K, dt) {
     if (dz < .9 && dz > -1.2 && Math.abs(p.x - K.x) < 1.05 && (p.y > K.y - .5 || K.mik > 0) && p.y < K.y + 1.9) { p.al = 1; K.boya += K.kay > 0 && K.m.ozel === 'kaygan' ? 2 : 1; if (K.gri !== null) K.gri -= .13; K.olay.push(['damla', p]); if (!K.pat && ++K.dol >= Math.round(K.pat0)) { K.dol = 0; if (K.dev) { K.dev.can--; K.dev.vur = .8; K.olay.push(['devvur']); if (K.dev.can <= 0) { K.bitti = K.kazandi = 1; K.olay.push(['kazandi'], ['bitti']); return; } } else { K.pat = K.patSn; K.pat0 = Math.min(K.patE, K.pat0 * 1.3); K.olay.push(['patla']); } } } }
   for (const p of K.esya) if (!p.al && !K.kan && p.d < K.d + 1.1 && p.d > once - 1.1 && Math.abs(p.x - K.x) < 1.35 && K.y < 2.2) { p.al = 1; esyaAl(K, p, p.tip); }
   for (const p of K.kalp) if (!p.al && p.d < K.d + 1.1 && p.d > once - 1.1 && Math.abs(p.x - K.x) < 1.35 && K.y < 2) { p.al = 1; if (K.can < K.enCan) { K.can++; K.olay.push(['kalp', p]); } else K.olay.push(['bosKalp', p]); } // can doluyken alınan kalp boşa gider
-  if (K.sira.length && K.sira[0].d < K.d - 40) K.sira.shift(); while (K.damla.length && K.damla[0].d < K.d - 14) K.damla.shift(); if (K.kalp.length && K.kalp[0].d < K.d - 10) K.kalp.shift(); for (const L of [K.tram, K.esya]) if (L.length && L[0].d < K.d - 10) L.shift(); if (K.cat.length && K.cat[0].d1 < K.d - 20) K.cat.shift(); if (K.yer.length && K.yer[0].d1 < K.d - 60) K.yer.shift();
+  for (const p of K.bul) if (!p.al && p.d < K.d + .7 && p.d > once - .7 && Math.abs(p.y * SERIT - K.x) < 1.35) { p.al = 1; K.olay.push(['bul', p]); }
+  if (K.sira.length && K.sira[0].d < K.d - 40) K.sira.shift(); if (K.bul.length && K.bul[0].d < K.d - 14) K.bul.shift(); while (K.damla.length && K.damla[0].d < K.d - 14) K.damla.shift(); if (K.kalp.length && K.kalp[0].d < K.d - 10) K.kalp.shift(); for (const L of [K.tram, K.esya]) if (L.length && L[0].d < K.d - 10) L.shift(); if (K.cat.length && K.cat[0].d1 < K.d - 20) K.cat.shift(); if (K.yer.length && K.yer[0].d1 < K.d - 60) K.yer.shift();
 }
 // reklam izleyip sürdürme: koşu başına bir kez
 export function sur(K) { if (K.devam || !K.bitti || K.kazandi) return false; K.devam = 1; K.bitti = 0; K.can = 1; K.dok = 2.5; K.v = 9; K.y = K.vy = 0; K.olay = []; if (K.gri !== null) K.gri = K.d - 19; return true; }

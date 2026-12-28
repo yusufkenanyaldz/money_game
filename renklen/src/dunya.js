@@ -110,7 +110,7 @@ export function dunyaKur(sahne) {
   const yapiKur = y => { const g = new T.Group(), m = y.m, dn = m.donen, L = p => m.kup.filter(q => (m.adlar[q.p] === dn) === p).map(q => [q.x, q.y, q.z, y.renk[q.c - 1]]), s = YBOY[y.i], ek = (l, o) => { const h = new T.Mesh(yigin(l, s), malT); h.castShadow = h.receiveShadow = true; o.add(h); return h; }; ek(L(false), g); if (dn) { const p = m.parca[dn].pivot, d = new T.Group(); d.position.set(p[0] * s, p[1] * s, p[2] * s); const h = ek(L(true), d); h.position.copy(d.position).negate(); g.add(d); g.userData.d = d; } return g; };
   const adE = (q, t) => t === 3 && q.mg ? 'e3m' : t === 2 && q.bz ? 'e2b' : 'e' + t;
   const enG = {}; // engel görüntüleri: anahtar -> [parça, sıra]
-  const D = { gok, dag, pre,
+  const D = { gok, dag, pre, yer: (x, d) => yuk(x, d) * G,
     // L: [{ i: bölge, m: model, renk }]
     yapiAyar(L) { for (const y of yapG) { sahne.remove(y.ev, y.yol); y.ev.traverse(o => o.geometry?.dispose()); } yapG.length = 0; YPL = L.map(y => y.i); for (const y of L) { const ev = yapiKur(y), yol = ev.clone(); yol.userData.d = yol.children[1]?.isGroup ? yol.children[1] : null; const [x, d] = EVY[y.i]; ev.position.set(x, G - .05, -d); ev.scale.setScalar(y.i === 2 ? .75 : .55); ev.rotation.y = -.62 + [.35, -.2, 0, -.35][y.i]; yol.rotation.y = y.i === 2 ? 0 : Math.PI - Math.sign(YOLX[y.i]) * .55; sahne.add(ev, yol); yapG.push({ i: y.i, ev, yol }); } },
     yapilar: yapG, gizli: 0, gizle(v) { D.gizli = v; kirli = 1; for (const p of par) { p.m.visible = !v; p.su?.forEach(s => { s.visible = !v; }); } for (const k in pre) if (k !== 'bulut') pre[k].visible = !v; },
