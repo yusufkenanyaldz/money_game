@@ -27,7 +27,7 @@ const tilki = () => ({
 
 const kurbaga = () => ({
   ad: 'Kurbağa', guc: 'Kayaların üstünden atlar, çamura batmaz', fiyat: 2000, fiyatE: 800, can: 3, zip: 11.4, ozel: 'zipla', yuru: 'hop',
-  renk: ['#4f9a3d', '#23582f', '#e6dfa8', '#211d18', '#e2912a'],
+  renk: ['#3e9a3d', '#23582f', '#e6dfa6', '#211d18', '#e2912a'],
   parca: {
     govde: { pivot: [0, 3, 2], vox: kutu(-3, 3, 1, 5, -3, 5, (x, y, z) => { const a = Math.abs(x); if (y === 1 && (a === 3 || z > 4)) return 0; if (y === 5 && (a === 3 || z > 2)) return 0; if (z === 5 && (a > 1 || y > 3)) return 0; if (y === 1) return 3; if (a === 3 && y < 3) return 3; return (a === 2 && y > 3) || (y > 3 && !a && z % 3 === 0) ? 2 : 1; }) },
     kafa: { ust: 'govde', pivot: [0, 3, -3], vox: [...kutu(-3, 3, 2, 5, -7, -4, (x, y, z) => { const a = Math.abs(x); if (z === -7 && (a === 3 || y === 5)) return 0; return y === 2 ? 3 : y === 3 && (z === -7 || (a === 3 && z < -4)) ? 2 : 1; }),
@@ -41,7 +41,7 @@ const kurbaga = () => ({
 
 const kaplumbaga = () => ({
   ad: 'Kaplumbağa', guc: 'Kabuğuna girince kütükleri kırar', fiyat: 4000, fiyatE: 1200, can: 4, zip: 8.6, ozel: 'kabuk', yuru: 'dort',
-  renk: ['#7d8f3f', '#4c5b2c', '#5d3b26', '#b98549', '#1f1a16'],
+  renk: ['#7c8f36', '#4c5b2c', '#5d3b26', '#b98549', '#1f1a16'],
   parca: {
     govde: { pivot: [0, 4, 0], vox: kutu(-5, 5, 2, 8, -6, 6, (x, y, z) => { const e = (x / 5.4) ** 2 + (z / 6.4) ** 2; if (y === 2) return e < .8 ? 4 : 0; if (y === 3) return e < 1.05 ? 2 : 0; if (e + ((y - 3) / 5.6) ** 2 > 1.02) return 0; const c = (((z + 9) % 4) === 0) || (((x + 10 + (Math.floor((z + 9) / 4) % 2 ? 2 : 0)) % 4) === 0); return c ? 3 : 4; }) },
     kafa: { ust: 'govde', pivot: [0, 4, -5], vox: [...kutu(-1, 1, 3, 4, -7, -6, 1), ...kutu(-1, 1, 3, 6, -10, -8, (x, y, z) => z === -10 && y === 5 && x ? 5 : z === -10 && y === 3 ? 0 : y === 6 && !x ? 2 : 1)] },
