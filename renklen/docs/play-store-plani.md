@@ -17,3 +17,12 @@ Durum (28 Aralık): kullanıcının geliştirici hesabı yok, kişisel hesap aç
 - Onaydan sonra telefon numarası doğrulaması açılacak, onu kullanıcı yapacak.
 - Tacir beyanı verildi ve kabul edildi. Reklam geliri düşünüldüğü için doğru taraf. Bireysel hesapta tacirin telefonu ve adresi mağazada görünür, 1 Mart 2027'den sonra her ülkede (Google yardım sayfası 17594752). Kullanıcı ev adresini göstermek istemezse yayından önce konuşulacak.
 - **Karar (kullanıcı):** mağaza işleri (kayıt taşıma, paket adı, mağaza paketi, görseller) geliştirici hesabı onaylanınca başlayacak. O zamana kadar başlanmaz. Reklam kararı da o zaman yeniden sorulacak.
+
+## Gelir planı (kullanıcı onayladı, 29 Aralık 2026)
+Sıra: reklamla çıkış → tek seferlik Destekçi → üç ay bedava yenilik → olursa aylık Kulüp.
+1. **12 kişilik test:** reklamsız.
+2. **Çıkış:** yalnız oyuncunun istediği ödüllü reklam. Önce iki yer: koşuda düşünce devam (koşu başına 1), koşu bitince boyayı ikiye katlama (günde 5). Tepkiye göre sonra: tarlada çiçek açtırma (günde 3), Kalanı göster (günde 3).
+   - Reklam yok: boyarken, koşarken, canlanma anında, açılışta, ekran altı şeridi olarak ve oyuncunun ilk gününde.
+3. **İlk güncelleme:** tek seferlik Destekçi paketi, Türkiye'de 100 lira civarı (kesin fiyat yayından önce benzer oyunlara bakılıp konur, öteki ülkelere ayrı fiyat). Aynı ödüller aynı sınırlarla, reklam izlemeden; bir kıyafet ve köyde küçük bayrak. Boya, can suyu, hayvan ya da güç satılmaz.
+4. **Çıkıştan sonra ilk üç ay:** yeni içerik herkese bedava, tempo tutuyor mu görülür.
+5. **Tutarsa:** aylık Kulüp, 50 lira civarı. Her ay 1 kıyafet, deftere 3-4 yeni şey, ara sıra büyük sürpriz. Açmadan önce üç aylık içerik deposu hazır olmalı; depo dolmuyorsa Kulüp açılmaz. Destekçi alanın hakkı aynen kalır.
