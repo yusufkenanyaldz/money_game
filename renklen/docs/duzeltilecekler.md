@@ -192,7 +192,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **Karar (kullanıcı): 50 lira, sonradan yükseltilmeyecek.** Hedefi 2000 oyuncu, "yeter benim için".
        - Yurt dışı fiyatı (kullanıcı): 2-3 dolar. Fikir: Amerika ve Avrupa'da 2,99 dolar, alım gücü düşük ülkelerde daha az; fiyat ülke ülke konur. Bunun için oyunun İngilizcesi yayından önce hazır olmalı.
        - Fikir: Aynı günlük sınırlar üyeye de geçerli, yalnız reklam yok; böylece güç satılmaz ve her ay yeni içerik üretme borcu doğmaz. Tek seferlik Destekçi paketiyle ilişkisi cumartesi konuşulacak (ikisi birden mi, yalnız biri mi). Bkz. `play-store-plani.md`.
-    10. **Dört dil:** Türkçe, İngilizce, İspanyolca, Korece (kullanıcı kararı; Çince vazgeçildi).
+    10. **Dört dil:** Türkçe, İngilizce, İspanyolca, Korece (kullanıcı kararı; Çince vazgeçildi). İleride en fazla Fransızca ve İtalyanca eklenir (kullanıcı). Öneri, sorulacak: İtalyancadan önce Portekizce (Brezilya) ya da Almanca; hangi ülkeden oyuncu geldiğine bakılarak seçilsin.
        - Fikir: yazılar tek dosyada toplanır, telefonun diline göre açılır, elle değiştirilir. Önce İngilizce, sonra ötekiler. Korece harfler şimdiki yazı tipinde yok, telefonun kendi yazı tipi kullanılır. Türkçe ekler (Tilki'nin) her dilde ayrı cümle ister. Çevirileri yayından önce dili bilen biri okumalı. Ormandan ve listeden sonra, yazılar oturunca.
 
 ## Oyunun hissi (her kararın ölçüsü)
