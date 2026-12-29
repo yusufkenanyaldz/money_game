@@ -185,6 +185,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     7. **Oyundan oyuna nazik davet** (kullanıcı taşlara çok daldı, "oyuncu burada sıkılırsa" diye): kaybedince ya da bitirince ana ekrana dönüş düğmesi ve sıradaki işe davet. Taş bitince "Biraz da boya yapmak ister misin?", boya bitince "Biraz da koşmak ister misin?", koşu bitince "Köyüne göz at".
        - Şu an: taşta kazanınca "Eve dön" düğmesi var, ama yalnız eve götürüyor.
        - Fikir: davet gerçek bir sebep söylesin (yarım kalan hayvan, koşuyu bekleyen yeni canlanan, köyde açan çiçek); sebep yoksa çıkmasın. Dokununca doğrudan oraya götürsün. Asıl düğme (Sıradaki seviye) büyük kalsın, davet küçük dursun. Her seferinde değil: üst üste 3-4 seviye oynanınca ya da iki kez kaybedince. Akan oyuncunun önünü kesmesin.
+    8. Taş oyunu bitince **reklam izleyip 2 can suyu** kazanma (kullanıcı istedi).
+       - Fikir: yalnız kazanınca, isteyene, küçük düğme "Reklam izle, +2 can suyu"; olağan seviye 1, zor ve boss 3 verdiği için 2 iyi bir ek. Günde en çok 5 (koşudaki boya ikiye katlama ile aynı sınır), yoksa can suyu değersizleşir. Canlanma anı bitmeden düğme çıkmaz. Yeniden oynanan eski seviyede çıkmaz. 6 ile aynı seviyede ikisi üst üste gelmesin: devam için reklam izleyene bitişte sunulmaz.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
