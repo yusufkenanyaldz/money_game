@@ -214,6 +214,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - **DOKUNMA (beğenildi):** 10. seviyedeki gri karga bossu. "Kargaya sövdüm içimden, sövüyorsam beni zorlamıştır ve oyun umurumdadır." Kuralı, canı (20) ve hamlesi (20) aynen kalsın; öbür bosslar için ölçü bu his.
        - Yalnız görünüş (fikir): dururken karga olduğu anlaşılmıyor, can çubuğu gövdesini kesiyor. Gagası ve başı belli olsun, çubuk altına insin.
     - Değirmen sorusu: bir oturuşta mı boyadı, hatırlamıyor; bütün ihtimaller denenecek.
+    15. **HATA: dev yolundan kazanılan yapı boyanınca köyün ortasında gri dev duruyor** (kullanıcı feneri boyadı; "Dev bize bir mesaj mı vermek istedi 😅").
+       - **Tekrarlandı, aynısı çıktı:** 10. yolu kazan, "yapı"ya bas, feneri bitir. Sebep: bitince `getir(S.sec)` → `hazirKos()`, `gorev` hâlâ dev yolu olduğu için devi (0,0,0)'da yeniden kuruyor; köy karesi (`koyKare`) devi gizlemiyor. Köyden çıkıp girince kalkar.
+       - Düzeltme: köye geçmeden `gorev = null`, `koyAc` DV ve YV'yi de gizlesin. Sınav: dört yapının her biri dev yolundan boyanıp köyde görünür model sayılsın.
+       - Fikir (kullanıcı anı "çok epik" buldu, **sorulacak**): bunu bilerek yapmak. İlk yapı kurulunca gri dev köyün ucunda belirir, bir süre bakar, yer titrer, sonra sise yürüyüp gider. Bir kez olsun, hikâyeye bağlansın. (Uyanan devlerin köyde durması reddedilmişti; bu ondan ayrı, yalnız bir anlık ziyaret.)
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
