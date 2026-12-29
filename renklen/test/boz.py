@@ -136,7 +136,9 @@ B=[
  ('zor taş bölümü bir can suyu verir','src/tas.js',"ODUL = [1, 3]","ODUL = [1, 1]",['tas.cjs','a']),
  ('birleşmeyen hamle de sayılır','src/tas.js',"if (T.hamle < 1 || !olur(T, a, b)) return null;","if (T.hamle < 1) return null; if (!olur(T, a, b)) { T.hamle--; return null; }",['tas.test.mjs']),
  ('boşalan yer dolmaz','src/tas.js',"if (q === 0 || tut(q)) Y.push","if (q === 0 && y || tut(q)) Y.push",['tas.test.mjs']),
- ('taşlardan çıkınca sahne açık kalır','src/oyun.js',"function tasCik() { document.body.classList.remove('tasm'); TS.kapat(); perde(); ev(); }","function tasCik() { perde(); mod = 'ev'; }",['tas.cjs','b'])
+ ('taşlardan çıkınca sahne açık kalır','src/oyun.js',"function tasCik() { document.body.classList.remove('tasm'); TS.kapat(); perde(); ev(); }","function tasCik() { perde(); mod = 'ev'; }",['tas.cjs','b']),
+ ('muz kabuğu zıplayanı da kaydırır','src/kosu.js',"K.y < .7 && Math.abs(K.x - p.x)","K.y < 99 && Math.abs(K.x - p.x)",['yay.test.mjs']),
+ ('maymun hiç çıkmaz','src/kosu.js',"!== (K.cnvK > 1) ? 4 : b","!== (K.cnvK > 1) ? b : b",['yay.test.mjs'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

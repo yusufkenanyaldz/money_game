@@ -27,12 +27,21 @@ const kavis = (K, d, s, v, r, tip, ek = 1) => { for (let i = 0; i < 5; i++) { co
 export const yerde = (K, tip, d = K.d) => K.yer.find(z => z.tip === tip && d > z.d0 && d < z.d1);
 const YERLI = [['bat', 'mgr'], ['nhr', 'bat'], ['dik', 'mgr'], ['buz', 'mgr']], ACIL = { bat: 230, nhr: 440, mgr: 800, dik: 820, buz: 1190 }, sirN = v => v > 24 ? 3 : 4; // hızlıyken bölüm kısalır
 const SURE = { bat: () => 2.2, nhr: (v, a) => 2.2 + (sirN(v) - 1) * Math.max(.9, a * 1.25), mgr: (v, a) => 2.2 + (sirN(v) - 1) * Math.max(.84, a * 1.2), dik: () => 2, buz: (v, a) => 1.5 + (sirN(v) - 1) * Math.max(.9, a * 1.2) };
+export const MUZ = { AT: [.2, .85], IN: 1.05, KAY: .75, DOK: 6 }; // maymun ne zaman atar (sn), kabuk kaç saniye öteye düşer, kayma süresi, yaydan dökülen boya
+// ormanda sincapla sırayla maymun çıkar; sonsuz koşuda su kıyısında da görünür
+const turSec = (K, b) => K.g ? !b && (K.g.no % 5 !== 2) !== (K.cnvK > 1) ? 4 : b : b < 2 && (K.mayN = (K.mayN || 0) + 1) % 2 ? 4 : b;
+function muzAdim(K, dt) { const L = K.muz ||= []; K.kyd = Math.max(0, (K.kyd || 0) - dt);
+  for (const q of K.sira) { const c = q.cnv; if (!c || c.t !== 4 || c.hal || q.gecti || K.d < c.d0) continue; const v = (q.d - c.d0) / 2.35, n = c.mz || 0; if (n < 2 && K.d > c.d0 + v * MUZ.AT[n]) { c.mz = n + 1; const p = { d: K.d + v * MUZ.IN, s: K.s, x: K.s * SERIT, t0: K.t, al: 0, q }; L.push(p); K.olay.push(['muzAt', p]); } }
+  for (const p of L) if (!p.al && Math.abs(K.d - p.d) < .9 && K.t - p.t0 > .5 && K.y < .7 && Math.abs(K.x - p.x) < 1.1 * GEN && !(K.kan > 0 || K.pat > 0 || K.mik > 0)) { p.al = 1; K.kyd = MUZ.KAY; const e = K.yay; K.yay = Math.max(0, K.yay - MUZ.DOK); K.olay.push(['muzKay', p, e - K.yay]); }
+  while (L.length && L[0].d < K.d - 8) L.shift();
+  // canlanan maymun yola arada bir avuç boya atar: yalnız boş şeride, dört kez
+  if (K.mayD && K.d > K.mayD && !K.dev && !K.uy && K.d + 70 < K.bit) { const a = K.d + 40, b = a + 8, s = [K.s, 0, -1, 1].find(s => !K.sira.some(q => q.d > a - 4 && q.d < b + 4 && (q.L[s + 1] || q.cnv)) && !K.yer.some(z => z.d1 > a - 4 && z.d0 < b + 4)); if (s !== undefined) { for (let i = 0; i < 5; i++) bo(K, a + i * 1.6, s, .55, () => (i * .37 + .1) % 1); K.damla.sort((x, y) => x.d - y.d); K.mayD = --K.mayK > 0 ? K.d + 150 : 0; K.olay.push(['mayAt']); } } }
 const bosYer = (K, a, b) => { const o = K.g ? 130 : 210, h = K.g ? 360 : 420, n = Math.max(0, Math.ceil((a - 18 - o) / h)); return o + n * h - 18 > b; }; // yol boyundaki yapının üstüne nehir ya da mağara gelmesin
 const sat = (d, L, ek = {}) => ({ d, L, dere: 0, yuv: null, gecti: 0, ...ek });
 const rs = (r, n) => Math.floor(r() * n), yan3 = (s, r) => s === 1 ? (r() < .5 ? 0 : 2) : r() < .7 ? 1 : 2 - s;
 const OZEL = {
   // gri canlı: yandan sıçrar, bir şeride iner. Önünde yayı dolduracak boya, ardında soluk vardır
-  cnv(K, d, v, a, r) { const o = d + v * 3.1, s = K.onceki, h = rs(r, 3), g = h === 1 ? 2 * rs(r, 2) : 1; for (let i = 0; i < 9; i++) bo(K, d + v * .1 + i * 1.6, s - 1, .55, r); const L = [0, 0, 0]; L[h] = 2; K.sira.push(sat(o, L, { cnv: { t: diyarNo(K, o), s: h - 1, x: (h - 1) * SERIT, y: h === 1 ? (r() < .5 ? -1 : 1) : h - 1, d0: o - v * 2.35, hal: 0 } })); for (let i = 0; i < 5; i++) bo(K, o + (i - 2) * 1.6, g - 1, .55, r); K.onceki = g; K.son = o + v * Math.max(a, .9); },
+  cnv(K, d, v, a, r) { const o = d + v * 3.1, s = K.onceki, h = rs(r, 3), g = h === 1 ? 2 * rs(r, 2) : 1; for (let i = 0; i < 9; i++) bo(K, d + v * .1 + i * 1.6, s - 1, .55, r); const L = [0, 0, 0]; L[h] = 2; K.sira.push(sat(o, L, { cnv: { t: turSec(K, diyarNo(K, o)), s: h - 1, x: (h - 1) * SERIT, y: h === 1 ? (r() < .5 ? -1 : 1) : h - 1, d0: o - v * 2.35, hal: 0 } })); for (let i = 0; i < 5; i++) bo(K, o + (i - 2) * 1.6, g - 1, .55, r); K.onceki = g; K.son = o + v * Math.max(a, .9); },
   // çamur: iki şerit batak, kuru şerit ortada yer değiştirir
   bat(K, d, v, a, r) { const s = rs(r, 3), q = s === 1 ? 2 * rs(r, 2) : 1, h = v * .85, m = d + h, pay = v * .3; K.yer.push({ tip: 'bat', d0: d, d1: d + 1.72 * h, m, pay, s: [s - 1, q - 1] }); K.sira.push(sat(d, [0, 0, 0], { git: s - 1 }), sat(m, [0, 0, 0], { git: q - 1, er: 1 })); for (let i = 0; i < 5; i++) { bo(K, d + 1 + i * 1.6, s - 1, .55, r, 0); bo(K, m + pay + i * 1.6, q - 1, .55, r, 0); } K.onceki = q; K.son = d + 2 * h + v * Math.max(a, .74); },
   // dikenli çalı: yaklaşınca dikenlenir, kapalı kalan şeritten geçilir
@@ -96,7 +105,7 @@ export function yap(K, is) { // 'sol' 'sag' 'yukari' 'asagi'
   else if (is === 'asagi') { if (K.y > .02) { K.vy = -17; K.bek = ['asagi', .5]; } else { K.kay = K.m.ozel === 'kabuk' ? .85 : K.m.ozel === 'kaygan' ? 1.25 : .62; K.olay.push(['kay']); } }
 }
 // gri canlı boyayla vurulunca canlanır: yolu açılır, dost olur ve önüne boya saçar
-export function canlandir(K, q, bed = 1, tam = 0) { if (!q.cnv || q.cnv.hal) return false; q.cnv.hal = 1; q.L = [0, 0, 0]; q.plan = null; K.dostC = q; if (bed) K.yay = 0; boyaSac(K, tam); K.olay.push(['canlandi', q, tam]); return true; }
+export function canlandir(K, q, bed = 1, tam = 0) { if (!q.cnv || q.cnv.hal) return false; q.cnv.hal = 1; q.L = [0, 0, 0]; q.plan = null; K.dostC = q; if (q.cnv.t === 4) { K.mayD = K.d + 60; K.mayK = 4; } if (bed) K.yay = 0; boyaSac(K, tam); K.olay.push(['canlandi', q, tam]); return true; }
 function boyaSac(K, tam) { const v = K.v; let s = K.s; for (let k = 0, d = K.d + v * 1.1; k < (tam ? 7 : 4); k++) { for (let i = 0; i < 4; i++) { const o = d + i * 1.7; if (o < K.bit - 6) bo(K, o, s, .55, K.r); } d += v * .9; const n = s ? 0 : K.r() < .5 ? -1 : 1; s = n; } K.damla.sort((a, b) => a.d - b.d); }
 // Gri devin kargası (görüntüsü karga.js). hal 0 dalıyor, 1 rengi kaptı önde kaçıyor, 2 vuruldu, 3 kaçırıldı. Yalnız yay doluyken ve başka gri canlı yokken gelir
 export function kargaVur(K, tam = 0) { const k = K.krg; if (!k || k.hal !== 1 && k.hal !== 3) return false; k.hal = 2; k.t = 0; K.krgR = 0; K.yay = 0; boyaSac(K, tam); K.olay.push(['kargaVur', tam]); return true; }
@@ -141,7 +150,7 @@ export function adim(K, dt) {
   if (K.y > 0 && !K.kan) { K.vy -= G * ((K.m.ozel === 'suz' || K.m.ozel === 'ejder') && !K.tr && K.vy < 1 && K.vy > -12 && !(K.bek && K.bek[0] === 'asagi') ? .36 : 1) * dt; K.y += K.vy * dt; if (K.y <= 0) { K.y = 0; K.vy = 0; K.tr = 0; K.olay.push(['in']); if (K.bek) { const b = K.bek[0]; K.bek = null; yap(K, b); } } }
   if (K.bek && (K.bek[1] -= dt) <= 0) K.bek = null;
   K.kay = Math.max(0, K.kay - dt); K.dok = Math.max(0, K.dok - dt); if (K.pat > 0 && (K.pat -= dt) <= 0) { K.pat = 0; K.dok = Math.max(K.dok, .9); }
-  K.gucT = Math.max(0, K.gucT - dt); kargaAdim(K, dt);
+  K.gucT = Math.max(0, K.gucT - dt); kargaAdim(K, dt); muzAdim(K, dt);
   if (K.gri !== null) { K.gri = Math.max(K.gri + hizi(K.d + K.zd) * (K.t < 2 ? .75 : 1.045) * dt, K.d - 21); if (K.gri > K.d - .8) { K.bitti = 1; K.olay.push(['yuttu'], ['bitti']); return; } }
   if (K.dev) { const D = K.dev; D.vur = Math.max(0, D.vur - dt); const q = K.sira.find(q => q.d > K.d + D.d - 2); if (q) { const i = q.L.indexOf(2) >= 0 ? q.L.indexOf(2) : q.L.findIndex(t => t); D.hx = i >= 0 ? (i - 1) * SERIT : 0; } D.x += (D.hx - D.x) * Math.min(1, dt * 3.5); }
   if (K.uy && uyAdim(K, dt)) return;

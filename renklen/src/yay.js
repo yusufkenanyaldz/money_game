@@ -21,7 +21,7 @@ const kolBoy = (H, ad) => { H.klB ||= {}; return H.klB[ad] ||= (() => { const m 
 const elV = new T.Vector3();
 // ön ayağın ucu, dünyadaki yeri (H.ciz'den sonra)
 export function el(H, y, v = elV) { const on = H.par.onL ? 'on' : 'kanat', ad = H.par[on + 'A' + y] ? on + 'A' + y : on + y, i = H.m.adlar.indexOf(ad), pv = H.m.parca[ad].pivot, k = H.m.kup; H.elB ||= {}; const b = H.elB[ad] ||= (() => { let en = 0; for (const q of k) if (q.p === i) en = Math.max(en, pv[1] - q.y); return Math.max(.5, en - .2); })(); return v.set(0, -b, 0).applyMatrix4(H.par[ad].matrixWorld); }
-const EN = 128, M = new T.Matrix4(), Q = new T.Quaternion(), S = new T.Vector3(), A = new T.Vector3(), B = new T.Vector3(), C = new T.Color(), X = new T.Vector3(1, 0, 0), Y = new T.Vector3(), Z = new T.Vector3(), R = new T.Matrix4();
+const EN = 260, M = new T.Matrix4(), Q = new T.Quaternion(), S = new T.Vector3(), A = new T.Vector3(), B = new T.Vector3(), C = new T.Color(), X = new T.Vector3(1, 0, 0), Y = new T.Vector3(), Z = new T.Vector3(), R = new T.Matrix4();
 export function yayKur(sc) {
   const im = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), egri(new T.MeshStandardMaterial({ roughness: .55 })), EN); im.frustumCulled = false; im.castShadow = true; im.count = 0; for (let i = 0; i < EN; i++) im.setColorAt(i, C.set('#fff')); sc.add(im); let n = 0;
   const G = { im, bas() { n = 0; }, son() { im.count = n; im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; im.visible = n > 0; },

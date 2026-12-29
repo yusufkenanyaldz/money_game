@@ -134,7 +134,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - **Canlılar hep gerçek hayvanlardan gelir (kullanıcı kararı):** "Allah'ın yarattıkları bize yeter". Uydurma yaratık, uydurma diyar yok. Kırk canlı bitince başa dönmesin diye gerçek türler çoğaltılacak.
     - Reklam gelince: hamle bitince isteyene "+5 hamle" (öneri, sorulmadı).
 
-50. **Koşuya maymun (kullanıcı fikri):** önerim: dallarda sallanarak önden gider, yola muz kabuğu atar, basan kayar. Okla vurulunca canlanır, yoldaş olur, boya atar.
+50. **Koşuya maymun (kullanıcı fikri) — 3.3'te yapıldı:** sarmaşıkta sallanır, oyuncunun şeridine iki muz kabuğu atar. Basan kayar, yaydan 6 boya dökülür, can gitmez. Vurulunca dost olur, dört kez yola boya atar. Ormanda sincapla sırayla, sonsuz koşuda su kıyısında da çıkar (`canavar.js`, `kosu.js muzAdim`).
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
