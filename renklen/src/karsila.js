@@ -4,9 +4,9 @@ export const acik = S => { const k = S.kosu || 0, g = S.gor || {}, b = S.uf?.B?.
   mac: k >= 1, renk: k >= 2, cs: !!g.cs || k >= 2,
   def: k >= 3 || !!S.mac?.ac || u > 0,
   koy: k >= 4 || b > 0 || t > 0 || !!S.koy?.gor,
-  gor: k >= 5 }; };
+  tas: k >= 4, gor: k >= 5 }; };
 // açılan düğmeyi bir kez tanıtan cümle. ad: sıradaki hayvanın iyelik hâli ("Geyiğin")
-const TANIT = { mac: ad => ad ? [`${ad} izi burada`, 'Donmuş hayvanları macerada bulursun'] : ['Macera', 'Donmuş hayvanları burada bulursun'], def: () => ['Küçük şeyler burada', 'Boya, canlansınlar, köyüne gelsinler'], koy: () => ['Burası senin köyün', 'Boyadıkların orada yaşıyor'], gor: () => ['Günün üç görevi', 'Oynarken kendiliğinden tamamlanır'] };
+const TANIT = { mac: ad => ad ? [`${ad} izi burada`, 'Donmuş hayvanları macerada bulursun'] : ['Macera', 'Donmuş hayvanları burada bulursun'], def: () => ['Küçük şeyler burada', 'Boya, canlansınlar, köyüne gelsinler'], koy: () => ['Burası senin köyün', 'Boyadıkların orada yaşıyor'], tas: () => ['Gri taşlar', 'Birleştir, renklensin, can suyu kazan'], gor: () => ['Günün üç görevi', 'Oynarken kendiliğinden tamamlanır'] };
 export const TANIS = Object.keys(TANIT), COK = 9; // bu kadar koşudan sonra tanıtma biter
 export function tanit(S, ad) { const k = S.kosu || 0; if (k >= COK) return null; const a = acik(S), g = S.gor || {}; for (const t of TANIS) if (a[t] && !g['k_' + t] && !(g['n_' + t] && k - g['n_' + t] >= 3)) return { k: t, yazi: TANIT[t](ad) }; return null; }
 // koşu dersi: ilk üç engel sabittir (ortada kaya, boydan kütük, boydan dal). Bit bit tutulur

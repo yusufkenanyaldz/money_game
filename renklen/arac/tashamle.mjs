@@ -1,0 +1,5 @@
+// Bölümlerin hamle sayısını ve hedef büyüklüğünü ölçer: orta oyuncu olağan bölümü yaklaşık yüzde 68, ekstra zoru yüzde 35 geçsin. Çıktı src/tashamle.js
+import { bolum, oyna, rasgele } from '../src/tas.js'; import { writeFileSync } from 'fs';
+const H = [], O = [], olc = (no, o, N, hf) => { const b = bolum(no, o), L = []; for (let i = 0; i < N; i++) { const s = oyna(b, rasgele(no * 1000 + i), .5, 90); L.push(s.ok ? s.n : 99); } return L.sort((x, y) => x - y)[Math.floor(N * hf)]; };
+for (let no = 1; no <= 60; no++) { const zor = no % 5 === 0, hf = no === 1 ? .97 : no < 4 ? .9 : no < 8 ? .8 : zor ? .35 : .68, is = no === 1 ? 10 : no < 4 ? 13 : no < 8 ? 16 : zor ? 23 : 18 + (no * 7) % 5; let a = .5, b = 4; for (let i = 0; i < 8; i++) { const o = (a + b) / 2; if (olc(no, o, 60, hf) > is) b = o; else a = o; } const o = +((a + b) / 2).toFixed(2); O.push(o); H.push(olc(no, o, 300, hf)); }
+writeFileSync(new URL('../src/tashamle.js', import.meta.url), '// arac/tashamle.mjs üretir, elle değiştirme\nexport const HAMLE = ' + JSON.stringify(H) + ', OLC = ' + JSON.stringify(O) + ';\n'); console.log(H.join(' ')); console.log(O.join(' '));

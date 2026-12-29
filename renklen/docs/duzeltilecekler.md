@@ -130,6 +130,11 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Yarasayla mağara fikri (kurtarılan canlı yolda işe yarar) seçilmedi, dursun.
 
 49. **Taş eşleştirme (kullanıcı fikri):** oyunun içinde Candy Crush gibi ayrı bir bölüm. Taşlar baştan gri, rengi belli değil; aynı tip taşlar bir araya gelince renklenir. Her bölümün sonunda 1 can suyu, ekstra zor bölümlerde 3 can suyu. Şeker görünüşü ve o oyunun adı kullanılmaz, kendi küp dilimizde olur.
+    **3.2'de yapıldı.** Her bölümün tepesinde gri bir küçük canlı var, birleşen taşlar onu boyar, bitince canlanır (kullanıcı çok beğendi). Halka: taş, can suyu, çiçek, yem, büyüyen hayvan, koşu.
+    - **Canlılar hep gerçek hayvanlardan gelir (kullanıcı kararı):** "Allah'ın yarattıkları bize yeter". Uydurma yaratık, uydurma diyar yok. Kırk canlı bitince başa dönmesin diye gerçek türler çoğaltılacak.
+    - Reklam gelince: hamle bitince isteyene "+5 hamle" (öneri, sorulmadı).
+
+50. **Koşuya maymun (kullanıcı fikri):** önerim: dallarda sallanarak önden gider, yola muz kabuğu atar, basan kayar. Okla vurulunca canlanır, yoldaş olur, boya atar.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.

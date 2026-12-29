@@ -132,7 +132,11 @@ B=[
  ('üçüncü yıldızın süresi sırtta da işler','src/kosu.js',"K.devT = K.t; K.uy","K.uy",['uyuyan.test.mjs']),
  ('yolun yanları eve dönünce de çökük kalır','src/uyuyan.js',"uz = 80; renkU.uDv.value = 0;","uz = 80;",['uyuyan.cjs']),
  ('dev gözünü açmaz','src/uyuyan.js',"oz = son && dn > .9 ? oz + dt : 0;","oz = 0;",['uyuyan.cjs']),
- ('uyanınca kamera devi göstermez','src/uyuyan.js',"w = a; sen.className","a = 0; w = a; sen.className".replace("a = 0; w = a","w = 0"),['uyuyan.cjs'])
+ ('uyanınca kamera devi göstermez','src/uyuyan.js',"w = a; sen.className","a = 0; w = a; sen.className".replace("a = 0; w = a","w = 0"),['uyuyan.cjs']),
+ ('zor taş bölümü bir can suyu verir','src/tas.js',"ODUL = [1, 3]","ODUL = [1, 1]",['tas.cjs','a']),
+ ('birleşmeyen hamle de sayılır','src/tas.js',"if (T.hamle < 1 || !olur(T, a, b)) return null;","if (T.hamle < 1) return null; if (!olur(T, a, b)) { T.hamle--; return null; }",['tas.test.mjs']),
+ ('boşalan yer dolmaz','src/tas.js',"if (q === 0 || tut(q)) Y.push","if (q === 0 && y || tut(q)) Y.push",['tas.test.mjs']),
+ ('taşlardan çıkınca sahne açık kalır','src/oyun.js',"function tasCik() { document.body.classList.remove('tasm'); TS.kapat(); perde(); ev(); }","function tasCik() { perde(); mod = 'ev'; }",['tas.cjs','b'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
