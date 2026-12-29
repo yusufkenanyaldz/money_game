@@ -116,6 +116,13 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 46. **5'i boyarken 15 de boyandı** (kullanıcının sorun bildirimi, 29 Aralık 2026, Ayı): yapıldı (2.7). Görünen birçok küp "gömülü" sayılıp çevresi boyanınca kendiliğinden doluyordu (Ayı'da 376). Artık dokunulabilen her küpü oyuncu boyar, kendiliğinden dolanlarda sayı yazmaz. Kural: **üstünde sayı varsa onu yalnız oyuncu boyar.** Sınav: `sayi.cjs`.
     - Aynı bildirimdeki üç gizli hata: defterdeki resim, kaydında rengi eksik olan şeyde takılıyordu. Eksik renk artık modelin renginden tamamlanır.
 
+47. **2.7 geri bildirimi** (kullanıcı, 29 Aralık 2026): vuruş zorluğu tam kıvamında, dokunma. Normal koşuda canlılar biraz sık, araları açılacak. Yanında gelenler güzel ama kalabalık olmasın (sınır şu an 3). En sevdiği yarasa.
+48. **Beğenilen üç fikir** (kullanıcı: "2,3,4 muazzam"):
+    - Renk hırsızı: gri karga hayvanın bir parçasının rengini kapar, okla vurulunca renk geri gelir, karga canlanıp dost olur.
+    - Dört karo kapısı (kullanıcının fikri): yol boyunca taşlarda renk sırası görünür, kapıda dört karo aynı sırayla okla vurulur.
+    - Uyuyan dev: dağ sanılan gri dev kıpırdar, sırtında koşulur, üç mühür okla boyanır, dev uyanıp oyuncuyu yolun sonuna bırakır. Diyar sonunun büyük anı.
+    - Yarasayla mağara fikri (kurtarılan canlı yolda işe yarar) seçilmedi, dursun.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
