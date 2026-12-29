@@ -141,6 +141,8 @@ B=[
  ('maymun hiç çıkmaz','src/kosu.js',"!== (K.cnvK > 1) ? 4 : b","!== (K.cnvK > 1) ? b : b",['yay.test.mjs']),
  ('eşya her girişte düşer','src/oyun.js',"if (S.gor['e_' + a]) return 0;","",['ev.cjs']),
  ('filmi geçen dokunuş KOŞ a geçer','src/film.js',"kutu.addEventListener('click'","kutu.addEventListener('pointerdown'",['gec.cjs']),
+ ('renk tahtada kalmaz','src/tassahne.js',"K.sek = 0; boya(","K.sek = 0; ((L, y) => 0)(",['tas.cjs']),
+ ('gözler baştan görünür','src/tassahne.js',"s = K.goz ? kis","s = 1 ? kis",['tas.cjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

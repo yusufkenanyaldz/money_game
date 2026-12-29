@@ -142,6 +142,12 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 52. **Girişte kendiliğinden koşu başlıyordu** (3.4.1'de düzeltildi). Açılış filmi basınca kapanıyor, aynı dokunuş arkadaki KOŞ'a geçiyordu. Film artık dokunuş tamamlanınca kapanır; `test/gec.cjs` gerçek dokunuşla sınar. Tam ekran bir şeyi kapatan dokunuş hep `click` ile dinlensin.
 
+53. **Taşlar yeniden** (kullanıcı: "taşlar çok klasik, o renklenmenin tadını heyecanını vermiyor"):
+    - Renk tahtada kalır: birleşmenin yeri boyanır, büyük birleşme ve zincir dalga gibi yayılır; gri başlar, rengârenk biter.
+    - Taşlar klasik şekil değil, oyma şeyler (tüy, pati, yaprak, kabuk, balık...); birleşince çatlar, içinden renklisi çıkar.
+    - Zeminsiz boyama (madde 30) buraya geldi: tepede sayı ve şeffaf küp yok, küpler havaya tek tek dizilir, ne olduğu sonda belli olur, gözler en son.
+    - Bölümler sıralı haritada (kullanıcının resmi: basamaklı küp yamaç, cam küp duraklar, geçilen yer renkli, ilerisi gri ve kilitli). Resimdeki yazılara takılma. Canlanan hayvan basamağında yaşar (öneri). İlk üçü beğenilince yapılacak.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
