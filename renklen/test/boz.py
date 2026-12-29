@@ -104,7 +104,12 @@ B=[
  ('zincir hiç sıçramaz','src/oyun.js',"seri += n; if (!BOS","seri = n; if (!BOS",['akis.cjs']),
  ('yenilgi sayılmaz','src/oyun.js',"n: yenSay(S.mac.k, g.i) + 1 }","n: 1 }",['akis.cjs']),
  ('iki kalkan birden kırılır','src/kosu.js',"K.kalkan--; K.dok","K.kalkan = 0; K.dok",['akis.test.mjs']),
- ('kalan mesafe uydurulur','src/akis.js',"Math.ceil(g.hedef - K.d)","Math.ceil((g.hedef - K.d) / 4)",['akis.test.mjs'])
+ ('kalan mesafe uydurulur','src/akis.js',"Math.ceil(g.hedef - K.d)","Math.ceil((g.hedef - K.d) / 4)",['akis.test.mjs']),
+ ('balık vurulunca yol açılmaz','src/kosu.js',"q.cnv.hal = 1; q.L = [0, 0, 0];","q.cnv.hal = 1;",['yay.test.mjs']),
+ ('ok boyasız da atılır','src/kosu.js',"if (bed) K.yay = 0;","",['yay.test.mjs','yay.cjs a']),
+ ('nişanda zaman yavaşlamaz','src/avci.js',"sn = YAVAS; return YAVAS;","sn = 1; return 1;",['yay.cjs a']),
+ ('kaçan ok da vurur','src/avci.js',"i = h.u < VUR; ok","i = true; ok",['yay.cjs b']),
+ ('balık evde de görünür','src/oyun.js',"if (KB && !KB.gz) {","if (0) {",['yay.cjs c'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

@@ -109,6 +109,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - **Boya yayı** (kullanıcının fikri): canavar çıkınca yaya basılır, oyun ağır çekime girer, boya oku canavara atılır, vurulan canavar canlanır. Canavarın öldürülmeyip canlanması böylece kullanıcının da isteği.
     - Yay önerisi (onay bekliyor): ok yolda toplanan boyayla dolar; parmak çekilip bırakılarak nişan alınır; ağır çekim kısa sürer; ıskalarsa canavar engel olarak gelir, kaçmak gerekir; canlanan canavar yolda yardım eder ve köye gelir. İlk deneme su kıyısındaki balıkla.
     - Var olan yirmi yolun geçilmiş yıldızları ve hayvan izleri bozulmasın.
+    - **İlk parça yapıldı (2.6):** Su kıyısının "Yol açık" ve "Boya avı" yollarında (6, 7, 26, 27…) gri balık sıçrar. Hayvan iki ayağı üstüne kalkıp yayı gerer (kullanıcının isteği, okçu duruşunu beğendi), zaman yavaşlar, sapan gibi çekip bırakınca boya oku gider. Vurulan balık canlanır, yolda eşlik eder, köy göletinde sıçrar. Vurulmayan balıktan kaçılır. Yay 20 boyayla dolar.
+    - Sırada (beğenilirse): Orman kütük devi, Kor akrep, dağ yeti, sonra diyar tuzakları ve dört karo bulmacası.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
