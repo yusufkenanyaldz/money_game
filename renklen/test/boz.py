@@ -143,6 +143,8 @@ B=[
  ('filmi geçen dokunuş KOŞ a geçer','src/film.js',"kutu.addEventListener('click'","kutu.addEventListener('pointerdown'",['gec.cjs']),
  ('renk tahtada kalmaz','src/tassahne.js',"K.sek = 0; boya(","K.sek = 0; ((L, y) => 0)(",['tas.cjs']),
  ('gözler baştan görünür','src/tassahne.js',"s = K.goz ? kis","s = 1 ? kis",['tas.cjs']),
+ ('kilitli bölüm açılır','src/tasharita.js',"else if (b.d === 1) sec(b.i); else {","else if (b.d < 2) sec(b.i); else {",['tasharita.cjs']),
+ ('yol açılmaz','src/tasharita.js',"if (o(2.26)) {","if (o(99)) {",['tasharita.cjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

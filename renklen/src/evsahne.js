@@ -16,8 +16,8 @@ const ESYA = {
 };
 const YAZI = { V: ['1...1', '1...1', '1...1', '.1.1.', '..1..'], O: ['.111.', '1...1', '1...1', '1...1', '.111.'], X: ['1...1', '.1.1.', '..1..', '.1.1.', '1...1'], A: ['.111.', '1...1', '11111', '1...1', '1...1'], N: ['1...1', '11..1', '1.1.1', '1..11', '1...1'], I: ['1', '1', '1', '1', '1'], M: ['1...1', '11.11', '1.1.1', '1...1', '1...1'] };
 // Cam kutu. uB: yarı ölçüler (piksel). Çizgi yok: kalın cam kenarında ışık toplanır, güneşe bakan kenar parlar, dibinde sıcak bir kırılma kalır. uY 1 ise içten yanan KOŞ kütlesi
-const BV = 'varying vec3 vP;varying vec3 vN;uniform vec3 uB;void main(){vP=position*uB*2.;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position*uB*2.,1.);}';
-const BF = `varying vec3 vP;varying vec3 vN;uniform vec3 uB;uniform float uT,uA,uY,uG,uW;
+export const BV = 'varying vec3 vP;varying vec3 vN;uniform vec3 uB;void main(){vP=position*uB*2.;vN=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position*uB*2.,1.);}';
+export const BF = `varying vec3 vP;varying vec3 vN;uniform vec3 uB;uniform float uT,uA,uY,uG,uW;
 void main(){vec3 a=abs(vN);bool us=a.y>.5;vec2 p=a.x>.5?vP.zy:us?vec2(vP.x,-vP.z):vP.xy,b=a.x>.5?uB.zy:us?uB.xz:uB.xy;vec2 d=b-abs(p);float e=min(d.x,d.y);
 vec2 u=p/b;float hi=clamp(dot(u,us?vec2(.45,.75):vec2(.4,.9))*.5+.5,0.,1.),bant=smoothstep(uW,0.,e),bant2=bant*bant,kn=smoothstep(1.8,.4,e)+smoothstep(1.3,.2,abs(e-uW*.62))*.45,s=p.x+p.y*1.2,pr=smoothstep(.93,1.,sin(s*.05+uT*.5))*.6+.3*smoothstep(.97,1.,sin(s*.05+uT*.5+.55)),dip=smoothstep(.1,-1.,u.y);
 if(uY>.5){vec3 r=us?mix(vec3(.96,.33,.07),vec3(1.,.50,.14),1.-smoothstep(.1,1.15,length(u))):mix(vec3(.93,.30,.06),vec3(1.,.80,.30),smoothstep(1.55,.1,length(vec2(u.x,u.y*.8+.9))))*(a.x>.5?.9:1.);r+=vec3(.05,.07,.03)*uG;r=mix(r,us?vec3(1.,.66,.34):vec3(.86,.26,.06),bant2*(us?.45:.35));r=mix(r,vec3(1.,.86,.62),kn*(.2+.42*hi)+pr*.18);gl_FragColor=vec4(r,1.);return;}

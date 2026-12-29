@@ -147,6 +147,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Taşlar klasik şekil değil, oyma şeyler (tüy, pati, yaprak, kabuk, balık...); birleşince çatlar, içinden renklisi çıkar.
     - Zeminsiz boyama (madde 30) buraya geldi: tepede sayı ve şeffaf küp yok, küpler havaya tek tek dizilir, ne olduğu sonda belli olur, gözler en son.
     - Bölümler sıralı haritada (kullanıcının resmi: basamaklı küp yamaç, cam küp duraklar, geçilen yer renkli, ilerisi gri ve kilitli). Resimdeki yazılara takılma. Canlanan hayvan basamağında yaşar (öneri). İlk üçü beğenilince yapılacak.
+    - 1-3 yapıldı (3.5). 4 yapıldı (3.6): `src/tasharita.js`, sınavı `test/tasharita.cjs`. Resimdeki yıldızlar yok, oyunda taş bölümü yıldızı tutulmuyor.
     - Tepede çıkanlar yalnız hayvan olmasın: ağaç, olta, şamandıra gibiler de kalsın (kullanıcı: "Yok yok orda farkta olsun").
 
 ## Oyunun hissi (her kararın ölçüsü)
