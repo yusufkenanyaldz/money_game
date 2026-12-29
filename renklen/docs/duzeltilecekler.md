@@ -162,6 +162,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Her ağacın, bitkinin yeri baştan kayda yazılsın (x, z): kullanıcı ileride taşımayı isterse yalnız sürükleme eklenir, eski ormanlar bozulmaz.
     - Durum değerlendirmesi (kullanıcı katıldı): zayıf yerler boyamanın kendisi ve uyanış anı, ilk beş dakika, ses. Abartılanlar taşların ağırlığı, koşudaki olay sayısı. Amacı az olanlar köy, taşlarda canlananlar, defter. Yeni bölüm (kaplan) bekliyor.
 
+55. **Sıfırdan oynama denemesi:** kullanıcı 3.9'u baştan 3-4 gün kendi oynayacak, nerede bırakmak istediğini görecek, listeyi cumartesi (2 Ocak 2027) verecek. O zamana kadar yeni sürüm gönderilmez ki deneme bozulmasın. Sonra sıra: orman, uyanış anı, ilk beş dakika.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
