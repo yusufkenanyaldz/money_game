@@ -182,6 +182,9 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Kullanıcı: bu baştan verilmesin, **sonradan açılan bir özellik** olabilir. Fikir: macerada bir yolun sonunda karga havadan kaçar, ilk hava atışı orada öğrenilir ve o yol geçilince her koşuda açılır. Öbür seçenek: baykuşu canlandırınca açılması. Yolu cumartesi seçilecek.
     6. Taş oyununda hamle bitince **reklam izleyip devam etme** (kullanıcı istedi; daha önce yazılan "+5 hamle" önerisi artık onaylı fikir).
        - Fikir: tahta aynen kalsın, 5 hamle gelsin; seviye başına 1 kez; isteyene. Reklam istemeyen can suyuyla da devam edebilsin. Hedefe az kalmışsa ("3 kök kaldı") bu yazsın. Reklam hesabı bağlanana kadar yalnız can suyu düğmesi görünür. Seviyeler reklamsız da geçilebilir kalsın, zorluk bunun için artırılmasın.
+    7. **Oyundan oyuna nazik davet** (kullanıcı taşlara çok daldı, "oyuncu burada sıkılırsa" diye): kaybedince ya da bitirince ana ekrana dönüş düğmesi ve sıradaki işe davet. Taş bitince "Biraz da boya yapmak ister misin?", boya bitince "Biraz da koşmak ister misin?", koşu bitince "Köyüne göz at".
+       - Şu an: taşta kazanınca "Eve dön" düğmesi var, ama yalnız eve götürüyor.
+       - Fikir: davet gerçek bir sebep söylesin (yarım kalan hayvan, koşuyu bekleyen yeni canlanan, köyde açan çiçek); sebep yoksa çıkmasın. Dokununca doğrudan oraya götürsün. Asıl düğme (Sıradaki seviye) büyük kalsın, davet küçük dursun. Her seferinde değil: üst üste 3-4 seviye oynanınca ya da iki kez kaybedince. Akan oyuncunun önünü kesmesin.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
