@@ -131,7 +131,8 @@ B=[
  ('ıskalayınca mühür kırılır','src/kosu.js',"if (i) { u.n++; K.olay.push(['muhurVur'","if (1) { u.n++; K.olay.push(['muhurVur'",['uyuyan.test.mjs']),
  ('üçüncü yıldızın süresi sırtta da işler','src/kosu.js',"K.devT = K.t; K.uy","K.uy",['uyuyan.test.mjs']),
  ('yolun yanları eve dönünce de çökük kalır','src/uyuyan.js',"uz = 80; renkU.uDv.value = 0;","uz = 80;",['uyuyan.cjs']),
- ('dev gözünü açmaz','src/uyuyan.js',"oz = son && dn > .9 ? oz + dt : 0;","oz = 0;",['uyuyan.cjs'])
+ ('dev gözünü açmaz','src/uyuyan.js',"oz = son && dn > .9 ? oz + dt : 0;","oz = 0;",['uyuyan.cjs']),
+ ('uyanınca kamera devi göstermez','src/uyuyan.js',"w = a; sen.className","a = 0; w = a; sen.className".replace("a = 0; w = a","w = 0"),['uyuyan.cjs'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

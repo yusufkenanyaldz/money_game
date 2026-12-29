@@ -124,9 +124,12 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
       **2.9'da yapıldı** (kapi.js, kosu.js kapAdim): 7, 11, 17, 21... yolların sonunda. İlk denemede 40, ikincide 15 boya; iki yanlışta ödülsüz açılır. Iskalamak yanlış sayılmaz, beklerken süre işlemez.
       **Reklam yeri (kullanıcı fikri):** sırayı unutan, isterse reklam izleyip dört taşı sırayla yeniden görür. Düğme yalnız ilk yanlıştan sonra çıkar, kapı başına 1. Reklam sistemi bağlanınca eklenecek; izlemeyen de kapıyı geçer.
     - **Uyuyan dev 3.0'da yapıldı** (uyuyan.js, kosu.js uyAdim): 5, 10, 15, 20... yollarda gri dev renklenince yer sarsılır, yol bir devin sırtı çıkar. Üç mühür okla vurulur, dev gözünü açar, 60 boya. Iskalayınca mühür geri gelir. Büyük karşılaşma eskisi gibi. Uyanan devlerin köyün arkasında durması **istenmedi** (kullanıcı), yapma.
+      **3.1:** kullanıcı "devin sırtında olduğumu hissetmedim" dedi. Uyanınca kamera uzaklaşıp bütün devi ve üstünde "Sen" yazısını gösterir; koşarken kürek kemikleri inip kalkar, dikenler akar, altta bulut var, yol adımla sallanır. Ders: hissi yazı değil görüntü anlatmalı.
     - 2.8 geri bildirimi: kargayı kaçırınca önünde uçarken yeniden boya toplayıp kovalamak çok sevildi, bozma. Gaklama duyulmuyordu, 2.9'da güçlendi. Gri canlılar ve karga daha da seyrekleşti (canlı 600-960, karga 1500-2400 metrede bir).
     - Uyuyan dev: dağ sanılan gri dev kıpırdar, sırtında koşulur, üç mühür okla boyanır, dev uyanıp oyuncuyu yolun sonuna bırakır. Diyar sonunun büyük anı.
     - Yarasayla mağara fikri (kurtarılan canlı yolda işe yarar) seçilmedi, dursun.
+
+49. **Taş eşleştirme (kullanıcı fikri):** oyunun içinde Candy Crush gibi ayrı bir bölüm. Taşlar baştan gri, rengi belli değil; aynı tip taşlar bir araya gelince renklenir. Her bölümün sonunda 1 can suyu, ekstra zor bölümlerde 3 can suyu. Şeker görünüşü ve o oyunun adı kullanılmaz, kendi küp dilimizde olur.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
