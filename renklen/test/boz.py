@@ -120,7 +120,13 @@ B=[
  ('karga yay boşken de gelir','src/kosu.js',"K.d < K.krgD || K.yay < YAYB ||","K.d < K.krgD ||",['karga.test.mjs']),
  ('karga hiç gitmez','src/kosu.js',"k.hal === 1 && k.t >= KRG.SURE","k.hal === 1 && k.t >= 1e9",['karga.test.mjs']),
  ('çalınan renk eve de gri döner','src/karga.js',"for (const i of sira) Hv.cal.delete(i); Hv.renkle();","",['karga.cjs']),
- ('vurulunca renk dönmez','src/karga.js',"vt = 0; ist = 0; top","vt = 0; top",['karga.cjs'])
+ ('vurulunca renk dönmez','src/karga.js',"vt = 0; ist = 0; top","vt = 0; top",['karga.cjs']),
+ ('kapı sırayı umursamaz','src/kosu.js',"if (r === k.renk[k.n]) {","if (1) {",['kapi.test.mjs']),
+ ('kapıda süre işler','src/kosu.js',"K.kap && kapAdim(K, dt)) return; K.t += dt;","(K.t += dt, K.kap && kapAdim(K, dt))) return;",['kapi.test.mjs']),
+ ('yanlışta ödül küçülmez','src/kosu.js',"K.ekB = KAP.ODUL[k.hata];","K.ekB = KAP.ODUL[0];",['kapi.test.mjs']),
+ ('kapı ödülü cebe girmez','src/oyun.js',"fayda().boya) + K.ekB, b","fayda().boya), b",['kapi.cjs']),
+ ('ıskalayan ok da sayılır','src/avci.js',"i: h.u < vr, tam","i: h.u < 99, tam",['kapi.cjs']),
+ ('kapıda nişan süresi biter','src/avci.js',"if (nis.s > SURE && !c.kap) {","if (nis.s > SURE) {",['kapi.cjs'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

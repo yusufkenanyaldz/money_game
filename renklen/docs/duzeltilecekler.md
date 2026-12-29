@@ -121,6 +121,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Renk hırsızı: gri karga hayvanın bir parçasının rengini kapar, okla vurulunca renk geri gelir. **Karga dost olmaz, gri devin yaveridir, hep gri kalır (kullanıcı kuralı).** Kaçırılırsa renk eve dönünce kendisi gelir, emek silinmez.
       **2.8'de yapıldı** (karga.js, kosu.js kargaAdim): yay doluyken dalar, arka yarının rengini kapar, 9 saniye önde kaçar; macerada 7. yoldan sonraki 'var' ve 'boya' yollarında, normal koşuda 460-720 metreden sonra. Devli yollarda devin başında döner. Gri canlıların arası da açıldı.
     - Dört karo kapısı (kullanıcının fikri): yol boyunca taşlarda renk sırası görünür, kapıda dört karo aynı sırayla okla vurulur.
+      **2.9'da yapıldı** (kapi.js, kosu.js kapAdim): 7, 11, 17, 21... yolların sonunda. İlk denemede 40, ikincide 15 boya; iki yanlışta ödülsüz açılır. Iskalamak yanlış sayılmaz, beklerken süre işlemez.
+    - 2.8 geri bildirimi: kargayı kaçırınca önünde uçarken yeniden boya toplayıp kovalamak çok sevildi, bozma. Gaklama duyulmuyordu, 2.9'da güçlendi. Gri canlılar ve karga daha da seyrekleşti (canlı 600-960, karga 1500-2400 metrede bir).
     - Uyuyan dev: dağ sanılan gri dev kıpırdar, sırtında koşulur, üç mühür okla boyanır, dev uyanıp oyuncuyu yolun sonuna bırakır. Diyar sonunun büyük anı.
     - Yarasayla mağara fikri (kurtarılan canlı yolda işe yarar) seçilmedi, dursun.
 
