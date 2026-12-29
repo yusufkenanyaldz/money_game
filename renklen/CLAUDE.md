@@ -42,3 +42,4 @@ Küp hayvanı numarasına göre boya → canlanır → onunla koş → boya topl
 - **Üstünde sayı olan küpü yalnız oyuncu boyar.** `q.acik` (modeller.js) parmakla ulaşılabilen küptür; ötekiler numarasız durur ve çevresiyle dolar (`gomDol`). Eşiği değiştirirsen `sayi.cjs`, `parca.test.mjs`, `ufak.test.mjs` birlikte geçmeli.
 - **Karga (karga.js) gri devin yaveridir: hiç boyanmaz, dost olmaz.** Çaldığı renk yalnız görüntüdedir (`H.cal`), kayda yazılmaz, eve dönünce yerindedir. Sınavları `karga.test.mjs`, `karga.cjs`.
 - **Dört karo kapısı (kapi.js):** kapı bekletir ama ceza vermez: süre, can, yol yemez; iki yanlışta ödülsüz açılır, yol hep bitirilebilir. Sınavları `kapi.test.mjs`, `kapi.cjs`.
+- **Uyuyan dev (uyuyan.js):** mühür önü hep boş (`K.uy.m.a-b` arasına planla engel koymaz), ıska ceza değil gecikmedir. Yolun yanlarını çökerten `renkU.uDv` koşudan çıkınca 0 olmalı. Sınavları `uyuyan.test.mjs`, `uyuyan.cjs`.

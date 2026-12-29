@@ -60,6 +60,7 @@ function esyaAl(K, p, tip) { const v = Math.max(K.v, 14);
   K.olay.push(['esya', p, tip]); }
 export function planla(K, ufuk) {
   while (K.son < Math.min(ufuk, K.bit - 20)) {
+    if (K.uy?.m && K.son > K.uy.m.a && K.son < K.uy.m.b) { K.son = K.uy.m.b; continue; } /* mührün önüne ve hemen ardına engel konmaz */
     { const cd = K.son, cv = hizi(cd + K.zd), o = K.cnvK || 0, si = K.g ? o < (K.g.cnv || 0) && cd > K.bit * CNVY[K.g.cnv][o] && cd + cv * 4.4 < K.bit - 20 : K.f.cnv && cd > (K.cnvD ||= CNVA[0]) && bosYer(K, cd, cd + cv * 3.6); if (si) { K.cnvK = o + 1; if (!K.g) K.cnvD = cd + CNVA[1] + K.r2() * CNVA[2]; OZEL.cnv(K, cd, cv, aralik(cd + K.zd), K.r); continue; } }
     const d = K.son, dz = d + K.zd, r = K.r, n = K.ip++; let L, dere = 0, yuv = null; const yn = K.g ? K.g.no * 75 : dz;
     const ilkY = K.g?.cnv === 1 && K.ozY !== 1 && n > 4 && d > K.bit * .28; /* tek canlılı kısa yolda diyarın yeri canlıdan önce gelir, yoksa ikisi sığmaz */ if (!K.dev && yn > 140 && (ilkY || n - K.ozN > 3) && d + 95 < K.bit && (ilkY || r() < (yn > 3000 ? .24 : .36))) { const v = hizi(dz), av = aralik(dz), pn = K.g ? 1 : 1 + Math.floor(d / 420), OY = YERLI[diyarNo(K, d)], Y = [...OY, ...(yn > 1600 && r() < .35 && !OY.includes('dik') ? ['dik'] : [])].filter(t => yn > ACIL[t] && t !== K.ozS && d + v * SURE[t](v, av) < K.bit - 20 && (t !== 'nhr' && t !== 'mgr' || bosYer(K, d, d + v * SURE[t](v, av)))), U = ['tr', yn > 330 && 'sal', yn > 480 && 'kop', yn > 600 && 'cat'].filter(t => t && (yn < 330 || t !== K.ozS)), tanit = K.ozY !== pn && Y[0] === OY[0], L = tanit ? [Y[0]] : Y.length && r() < .56 ? Y : U; /* her diyar önce kendi yerini gösterir */ if (tanit) K.ozY = pn; K.ozN = n; OZEL[K.ozS = L[rs(r, L.length)]](K, d, v, av, r); continue; }
@@ -68,7 +69,7 @@ export function planla(K, ufuk) {
       const z = r(), zor = Math.min(1, dz / 700);
       // yuvarlanan kaya: açık duran şeridi son anda kapatır, kendi yerini boşaltır
       if (dz > 320 && !K.dev && r() < .1 + zor * .16) { const b = Math.floor(r() * 3), a = b === 1 ? (r() < .5 ? 0 : 2) : 1; L = [2, 2, 2]; L[b] = 0; if (r() < .4) L[3 - a - b] = 1; yuv = [a, b]; }
-      else if (z < .13) L = [1, 1, 1]; else if (z < .24) { L = [0, 0, 0]; dere = 1; } else if (z < .36) L = [3, 3, 3];
+      else if (z < .13) L = [1, 1, 1]; else if (z < .24) { if (K.uy) L = [1, 1, 1]; else { L = [0, 0, 0]; dere = 1; } } else if (z < .36) L = [3, 3, 3];
       else if (z < .68) { const b = Math.floor(r() * 3); L = [2, 2, 2]; L[b] = 0; if (r() > .35 + zor * .5) L[(b + 1) % 3] = r() < .5 ? 0 : 1; }
       else { L = [0, 1, 2].map(() => [0, 1, 2, 3][Math.floor(r() * 4)]); if (L.every(q => q === 2)) L[Math.floor(r() * 3)] = 1; if (!L.some(q => q)) L[Math.floor(r() * 3)] = 2; }
     }
@@ -103,6 +104,7 @@ const cnvYakin = (K, on) => K.sira.some(q => q.cnv && !q.cnv.hal && q.d > K.d &&
 function kargaAdim(K, dt) { const k = K.krg; if (!k) { K.krgD ??= K.g ? K.g.krg ? K.bit * .3 : 1e9 : K.f.cnv ? KRG.ILK + Math.floor(K.r3 * 400) : 1e9; if (K.d < K.krgD || K.yay < YAYB || K.kan > 0 || K.pat > 0 || K.d + K.v * 9 > K.bit || cnvYakin(K, K.v * 6)) return; K.krgN = (K.krgN || 0) + 1; K.krg = { t: 0, hal: 0, no: K.krgN, y: K.krgN % 2 ? 1 : -1 }; K.olay.push(['kargaGel']); return; }
   if (k.hal === 1 && cnvYakin(K, 0)) return; /* yolda başka canlı varken bekler, oyuncu ikisi arasında kalmaz */ k.t += dt; if (!k.hal && k.t >= KRG.IN) { k.hal = 1; k.t = 0; K.olay.push(['kargaKap', K.krgR]); K.krgR = 1; } else if (k.hal === 1 && k.t >= KRG.SURE) { k.hal = 3; k.t = 0; K.olay.push(['kargaKac']); } else if (k.hal > 1 && k.t >= KRG.KAC) { K.krg = null; K.krgD = K.g ? 1e9 : K.d + KRG.ARA[0] + (K.krgN * 137 % 100) / 100 * KRG.ARA[1]; } }
 function carp(K, ne) {
+  if (K.uy?.guv > 0) return;
   if (K.kalkan) { K.kalkan--; K.dok = K.koru; K.olay.push(['kalkanKir']); return; } if (K.dost > 0) { K.dost = 0; K.dok = K.koru; K.olay.push(['dostKir']); return; }
   K.can--; K.vurS++; K.dok = K.koru; K.v *= .62; K.dol = Math.max(0, K.dol - 8); K.olay.push(['carp', ne]);
   if (K.gri !== null) K.gri += 4.5;
@@ -116,10 +118,20 @@ export function kapVur(K, p) { const k = K.kap; if (!k || k.hal !== 1) return fa
 function kapAdim(K, dt) { const k = K.kap; for (let i = 0; i < 4; i++) { const t = k.tas[i]; if (!t.al && K.d >= t.d - 3) { t.al = 1; K.olay.push(['kapTas', i, t.r]); } }
   if (!k.hal && K.d >= K.bit - KAP.DUR) { k.hal = 1; K.s = K.v = K.kay = K.kan = K.pat = K.vy = 0; K.bek = null; K.olay.push(['kapida']); } if (!k.hal || k.hal > 2) return false;
   K.d += (K.bit - KAP.DUR + 3 - K.d) * Math.min(1, dt * 5); K.x -= K.x * Math.min(1, dt * 7); K.y = Math.max(0, K.y - dt * 9); if (k.hal === 2 && (k.t += dt) >= KAP.AC) { k.hal = 3; K.v = 7; } return true; }
+// Uyuyan dev (görüntüsü uyuyan.js): gri dev renklenince uyanır. hal 0 yer sarsılıyor, 1 sırtında koşu, 2 mühre nişan, 3 gözünü açıyor. guv: bu sürede çarpma sayılmaz
+export const UY = { WAKE: 3.4, SON: 5, MES: 27, MUH: 3, ODUL: 60 };
+const uyTemiz = (K, a, b) => { const L = []; for (const q of K.sira) if (q.d > a && q.d < b && !q.dere && !q.gecti) { L.push([q.d, q.L]); q.gecti = 1; q.L = [0, 0, 0]; q.yuv = null; q.plan = null; } if (L.length) K.olay.push(['uyTemiz', L]); };
+const muhurKoy = (K, ile) => { const d = K.d + ile; const a = d - UY.MES - 5 - K.v * .7, b = d + K.v * 1.15; K.uy.m = { d, a, b }; uyTemiz(K, a, b); };
+function uyBas(K) { K.devT = K.t; K.uy = { hal: 0, t: 0, n: 0, iska: 0, m: null, guv: 1 }; K.can = Math.min(K.enCan, K.can + 1); K.dol = 0; uyTemiz(K, K.d - 2, K.d + K.v * (UY.WAKE + 1)); K.olay.push(['devUyan']); }
+export function muhurVur(K, i, tam = 0) { const u = K.uy; if (!u || u.hal !== 2) return false; u.t = 0; u.guv = 1.1; if (i) { u.n++; K.olay.push(['muhurVur', u.n, tam]); if (u.n >= UY.MUH) { u.hal = 3; u.m = null; u.guv = 99; K.ekB = UY.ODUL; uyTemiz(K, K.d - 2, 1e12); K.son = 1e12; K.s = 0; K.damla = K.damla.filter(p => p.d < K.d + 16); K.olay.push(['devGoz']); return true; } } else { u.iska++; K.olay.push(['muhurIska']); } u.hal = 1; muhurKoy(K, Math.max(16, K.v) * (i ? 4.6 : 3.4)); return true; }
+function uyAdim(K, dt) { const u = K.uy; u.t += dt; if (u.t > 1.2 || u.hal) K.dev.d = Math.min(126, K.dev.d + dt * 48); K.dol = K.pat0 * u.n / UY.MUH; if (u.hal === 1) u.guv = Math.max(0, u.guv - dt); else if (u.hal < 3) u.guv = 1;
+  if (u.hal === 1 && K.d > u.m.d - UY.MES - K.v * .55 && K.d < u.m.d) K.s = 0; /* mühre ortadan nişan alınır */
+  if (!u.hal && u.t >= UY.WAKE) { u.hal = 1; u.guv = .4; muhurKoy(K, Math.max(16, K.v) * 4); } else if (u.hal === 1 && K.d >= u.m.d - UY.MES && K.y <= .02) { u.hal = 2; u.t = 0; K.kay = K.s = 0; K.bek = null; K.damla = K.damla.filter(p => p.d < K.d + 1 || p.d > u.m.d + 3); K.olay.push(['muhur', u.n]); } else if (u.hal === 2 && K.d >= u.m.d - 4 || u.hal === 1 && K.d > u.m.d) { u.hal = 2; muhurVur(K, 0); }
+  if (u.hal === 3 && u.t >= UY.SON) { K.bitti = K.kazandi = 1; K.olay.push(['kazandi'], ['bitti']); return true; } return false; }
 export function adim(K, dt) {
   if (K.bitti || K.kap && kapAdim(K, dt)) return; K.t += dt;
   const bz = yerde(K, 'bat'), sx = Math.round(K.x / SERIT), bt = bz && K.y < .05 && !K.kan && !K.pat && K.m.ozel !== 'zipla' && !(sx === bz.s[0] && K.d < bz.m + bz.pay || sx === bz.s[1] && K.d > bz.m - bz.pay) ? 1 : 0; if (bt && !K.bat && !bz.g) { bz.g = 1; K.olay.push(['batak']); } K.bat = bt; if (bt && (K.batT += dt) > .22) { K.batT = 0; K.dol = Math.max(0, K.dol - 1); }
-  const hv = hizi(K.d + K.zd) * (K.pat > 0 ? 1.35 : 1) * (bt ? .55 : 1); K.v += (hv - K.v) * Math.min(1, dt * (bt ? 6 : 1.8)); const once = K.d; K.d += K.v * dt; planla(K, K.d + 130);
+  const hv = (K.uy?.hal === 3 ? .35 : 1) * hizi(K.d + K.zd) * (K.pat > 0 ? 1.35 : 1) * (bt ? .55 : 1); K.v += (hv - K.v) * Math.min(1, dt * (bt ? 6 : 1.8)); const once = K.d; K.d += K.v * dt; planla(K, K.d + 130);
   const hx = K.s * SERIT, dx = hx - K.x, ag = K.kan ? 1 : yerde(K, 'nhr') ? .6 : yerde(K, 'buz') ? .8 : 1, en = dt * (13 + K.v * .35) * 1.125 * ag * GEN; K.x += Math.max(-en, Math.min(en, dx * Math.min(1, dt * 16 * ag)));
   if (Math.abs(dx) < .01 * GEN) K.x = hx;
   K.mik = Math.max(0, K.mik - dt); if (K.kan > 0) { K.kan -= dt; K.y += (3.5 - K.y) * Math.min(1, dt * 7); K.vy = 0; K.kay = 0; if (K.kan <= 0) { K.kan = 0; K.dok = Math.max(K.dok, 1.3); } }
@@ -132,6 +144,7 @@ export function adim(K, dt) {
   K.gucT = Math.max(0, K.gucT - dt); kargaAdim(K, dt);
   if (K.gri !== null) { K.gri = Math.max(K.gri + hizi(K.d + K.zd) * (K.t < 2 ? .75 : 1.045) * dt, K.d - 21); if (K.gri > K.d - .8) { K.bitti = 1; K.olay.push(['yuttu'], ['bitti']); return; } }
   if (K.dev) { const D = K.dev; D.vur = Math.max(0, D.vur - dt); const q = K.sira.find(q => q.d > K.d + D.d - 2); if (q) { const i = q.L.indexOf(2) >= 0 ? q.L.indexOf(2) : q.L.findIndex(t => t); D.hx = i >= 0 ? (i - 1) * SERIT : 0; } D.x += (D.hx - D.x) * Math.min(1, dt * 3.5); }
+  if (K.uy && uyAdim(K, dt)) return;
   if (K.d >= K.bit) { K.bitti = 1; K.kazandi = K.g.tip !== 'boya' || K.boya >= K.g.boya ? 1 : 0; K.olay.push([K.kazandi ? 'kazandi' : 'azboya'], ['bitti']); return; }
   for (const q of K.sira) if (q.yuv && !q.yuvT && q.d - K.d < K.v * 1.15) { const [a, b] = q.yuv; q.yuvT = K.t; if (q.L[a] === 2) { q.L[a] = 0; q.L[b] = 2; q.plan = null; K.olay.push(['yuvar', q.d, a, b]); } }
   for (const q of K.sira) if ((q.dik || q.sark) && !q.acT && q.d - K.d < K.v * (q.dik ? 1 : 1.05)) { q.acT = K.t; q.L = (q.dik ? q.dik.ac : q.sark).map(a => a ? 2 : 0); q.plan = null; K.olay.push([q.dik ? 'diken' : 'sarkit', q]); }
@@ -149,7 +162,7 @@ export function adim(K, dt) {
   const cek = (K.mik > 0 ? 6.5 : K.pat > 0 || K.dost > 0 ? 3.4 : K.m.ozel === 'cek' ? 2.6 : 0) * GEN;
   for (const p of K.damla) { if (p.al || p.d > K.d + 5) continue; const dz = p.d - K.d;
     if (cek && dz < 4 && dz > -1 && Math.abs(p.x - K.x) < cek && Math.abs(p.x - K.x) > .05 * GEN) p.x += (K.x - p.x) * Math.min(1, dt * 9);
-    if (dz < .9 && dz > -1.2 && Math.abs(p.x - K.x) < 1.05 * GEN && (p.y > K.y - .5 || K.mik > 0) && p.y < K.y + 1.9) { p.al = 1; if ((K.g ? K.g.cnv : K.f.cnv) && K.yay < YAYB) K.yay++; K.boya += K.kay > 0 && K.m.ozel === 'kaygan' ? 2 : 1; if (K.gri !== null) K.gri -= .13; K.olay.push(['damla', p]); if (!K.pat && ++K.dol >= Math.round(K.pat0)) { K.dol = 0; if (K.dev) { K.dev.can--; K.dev.vur = .8; K.olay.push(['devvur']); if (K.dev.can <= 0) { K.bitti = K.kazandi = 1; K.olay.push(['kazandi'], ['bitti']); return; } } else { K.pat = K.patSn; K.pat0 = Math.min(K.patE, K.pat0 * 1.3); K.olay.push(['patla']); } } } }
+    if (dz < .9 && dz > -1.2 && Math.abs(p.x - K.x) < 1.05 * GEN && (p.y > K.y - .5 || K.mik > 0) && p.y < K.y + 1.9) { p.al = 1; if ((K.g ? K.g.cnv : K.f.cnv) && K.yay < YAYB) K.yay++; K.boya += K.kay > 0 && K.m.ozel === 'kaygan' ? 2 : 1; if (K.gri !== null) K.gri -= .13; K.olay.push(['damla', p]); if (!K.uy && !K.pat && ++K.dol >= Math.round(K.pat0)) { K.dol = 0; if (K.dev) { K.dev.can--; K.dev.vur = .8; K.olay.push(['devvur']); if (K.dev.can <= 0) { if (!K.g.buyuk) { uyBas(K); continue; } K.bitti = K.kazandi = 1; K.olay.push(['kazandi'], ['bitti']); return; } } else { K.pat = K.patSn; K.pat0 = Math.min(K.patE, K.pat0 * 1.3); K.olay.push(['patla']); } } } }
   for (const p of K.esya) if (!p.al && !K.kan && p.d < K.d + 1.1 && p.d > once - 1.1 && Math.abs(p.x - K.x) < 1.35 * GEN && K.y < 2.2) { p.al = 1; esyaAl(K, p, p.tip); }
   for (const p of K.kalp) if (!p.al && p.d < K.d + 1.1 && p.d > once - 1.1 && Math.abs(p.x - K.x) < 1.35 * GEN && K.y < 2) { p.al = 1; if (K.can < K.enCan) { K.can++; K.olay.push(['kalp', p]); } else K.olay.push(['bosKalp', p]); } // can doluyken alınan kalp boşa gider
   for (const p of K.bul) if (!p.al && p.d < K.d + .7 && p.d > once - .7 && Math.abs(p.y * SERIT - K.x) < 1.35 * GEN) { p.al = 1; K.olay.push(['bul', p]); } for (const p of K.toh) if (!p.al && p.d < K.d + .7 && p.d > once - .7 && Math.abs(p.y * SERIT - K.x) < 1.35 * GEN && K.y < 2.6) { p.al = 1; K.olay.push(['toh', p]); }
@@ -158,7 +171,7 @@ export function adim(K, dt) {
 // reklam izleyip sürdürme: koşu başına bir kez
 export function sur(K) { if (K.devam || !K.bitti || K.kazandi) return false; K.devam = 1; K.bitti = 0; K.can = 1; K.dok = 2.5; K.v = 9; K.y = K.vy = 0; K.olay = []; if (K.gri !== null) K.gri = K.d - 19; return true; }
 // deneme oyuncusu: tepki = gecikme (sn), hata = kaçırma olasılığı
-export function bot(K, h, rnd) { if (K.kap?.hal === 1) { kapVur(K, K.kap.yer.indexOf(K.kap.renk[K.kap.n])); return; }
+export function bot(K, h, rnd) { if (K.kap?.hal === 1) { kapVur(K, K.kap.yer.indexOf(K.kap.renk[K.kap.n])); return; } if (K.uy?.hal === 2) { muhurVur(K, 1); return; }
   if (K.kan > .4 || K.tr && K.vy > -4) return; const v = K.v, q = K.sira.find(q => q.d + (q.kop ? KOPY + .8 : 0) > K.d + .5 && !q.gecti); if (!q || q.gor === 2) return; const t = (q.d - (q.kop ? KOPY : 0) - K.d) / v; if (q.kop && !q.kopT) return; if (q.sal && t > .85) return;
   if ((q.dik || q.sark) && !q.acT) return; if (!q.plan) { q.plan = q.git !== undefined ? { s: q.git } : q.dere ? { s: K.s, i: 'yukari' } : q.kop ? { s: q.kop.s } : q.sal ? (x => ({ s: Math.abs(K.s * SERIT - x) > 1.9 * GEN ? K.s : x > 0 ? (x > 1.6 * GEN && K.s === 1 ? 0 : -1) : x < -1.6 * GEN && K.s === -1 ? 0 : 1 }))(salX(q, K.t + t)) : (() => { const s = [-1, 0, 1].filter(s => q.L[s + 1] !== 2 && !(q.orta && !s) && !(q.bz && !s && K.s && K.m.ozel !== 'kaygan')).sort((a, b) => Math.abs(a - K.s) + (q.L[a + 1] ? .5 : 0) - Math.abs(b - K.s) - (q.L[b + 1] ? .5 : 0))[0]; return { s, i: { 1: 'yukari', 3: 'asagi' }[q.L[s + 1]] }; })(); q.kac = rnd() < h.hata * (v / 20) ** 2 / Math.min(1, aralik(K.d + K.zd)) * (q.yuv || q.acT ? 1.6 : 1); q.ge = .06 * h.titrek * (rnd() - .5) * 2; }
   if (q.kac) return; if (t < (q.er ? .24 : .72) && K.s !== q.plan.s && !(K.bb > K.t) && !K.sira.some(w => w.d > K.d - 1.3 && w.d <= K.d + .5 && w.L[K.s + (q.plan.s < K.s ? 0 : 2)] === 2)) { yap(K, q.plan.s < K.s ? 'sol' : 'sag'); K.bb = K.t + .14; }

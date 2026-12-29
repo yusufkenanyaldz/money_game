@@ -123,6 +123,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Dört karo kapısı (kullanıcının fikri): yol boyunca taşlarda renk sırası görünür, kapıda dört karo aynı sırayla okla vurulur.
       **2.9'da yapıldı** (kapi.js, kosu.js kapAdim): 7, 11, 17, 21... yolların sonunda. İlk denemede 40, ikincide 15 boya; iki yanlışta ödülsüz açılır. Iskalamak yanlış sayılmaz, beklerken süre işlemez.
       **Reklam yeri (kullanıcı fikri):** sırayı unutan, isterse reklam izleyip dört taşı sırayla yeniden görür. Düğme yalnız ilk yanlıştan sonra çıkar, kapı başına 1. Reklam sistemi bağlanınca eklenecek; izlemeyen de kapıyı geçer.
+    - **Uyuyan dev 3.0'da yapıldı** (uyuyan.js, kosu.js uyAdim): 5, 10, 15, 20... yollarda gri dev renklenince yer sarsılır, yol bir devin sırtı çıkar. Üç mühür okla vurulur, dev gözünü açar, 60 boya. Iskalayınca mühür geri gelir. Büyük karşılaşma eskisi gibi. Sonra düşünülecek: uyanan devler köyün ufkunda görünsün mü, kargası ne olsun?
     - 2.8 geri bildirimi: kargayı kaçırınca önünde uçarken yeniden boya toplayıp kovalamak çok sevildi, bozma. Gaklama duyulmuyordu, 2.9'da güçlendi. Gri canlılar ve karga daha da seyrekleşti (canlı 600-960, karga 1500-2400 metrede bir).
     - Uyuyan dev: dağ sanılan gri dev kıpırdar, sırtında koşulur, üç mühür okla boyanır, dev uyanıp oyuncuyu yolun sonuna bırakır. Diyar sonunun büyük anı.
     - Yarasayla mağara fikri (kurtarılan canlı yolda işe yarar) seçilmedi, dursun.

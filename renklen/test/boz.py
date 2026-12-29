@@ -126,7 +126,12 @@ B=[
  ('yanlışta ödül küçülmez','src/kosu.js',"K.ekB = KAP.ODUL[k.hata];","K.ekB = KAP.ODUL[0];",['kapi.test.mjs']),
  ('kapı ödülü cebe girmez','src/oyun.js',"fayda().boya) + K.ekB, b","fayda().boya), b",['kapi.cjs']),
  ('ıskalayan ok da sayılır','src/avci.js',"i: h.u < vr, tam","i: h.u < 99, tam",['kapi.cjs']),
- ('kapıda nişan süresi biter','src/avci.js',"if (nis.s > SURE && !c.kap) {","if (nis.s > SURE) {",['kapi.cjs'])
+ ('kapıda nişan süresi biter','src/avci.js',"if (nis.s > SURE && !c.kap) {","if (nis.s > SURE) {",['kapi.cjs']),
+ ('devin sırtında mühür önü temizlenmez','src/kosu.js',"uyTemiz(K, a, b); };","};",['uyuyan.test.mjs']),
+ ('ıskalayınca mühür kırılır','src/kosu.js',"if (i) { u.n++; K.olay.push(['muhurVur'","if (1) { u.n++; K.olay.push(['muhurVur'",['uyuyan.test.mjs']),
+ ('üçüncü yıldızın süresi sırtta da işler','src/kosu.js',"K.devT = K.t; K.uy","K.uy",['uyuyan.test.mjs']),
+ ('yolun yanları eve dönünce de çökük kalır','src/uyuyan.js',"uz = 80; renkU.uDv.value = 0;","uz = 80;",['uyuyan.cjs']),
+ ('dev gözünü açmaz','src/uyuyan.js',"oz = son && dn > .9 ? oz + dt : 0;","oz = 0;",['uyuyan.cjs'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

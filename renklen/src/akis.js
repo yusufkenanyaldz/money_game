@@ -8,6 +8,7 @@ export function yardimVer(K, n) { const y = K.g && yardim(n); if (!y) return 0; 
 // koşunun sonunda gerçekte ne kadar kaldığı. Uydurma yakınlık yok: yakın değilse yalnız çubuk görünür
 export function yakinlik(K) {
   const g = K.g; if (!g || K.kazandi) return null;
+  if (K.uy) { const k = Math.max(1, 3 - K.uy.n); return { p: K.uy.n / 3 * .9 + .05, yazi: k === 1 ? 'Dev son mühürde uyanacaktı.' : `Devin uyanmasına ${k} mühür kalmıştı.` }; }
   if (K.dev) { const k = Math.max(1, K.dev.can), p = 1 - k / K.dev.en; return { p, yazi: k === 1 ? 'Devi bir kez daha boyasan gidecekti.' : `Devi ${k} kez daha boyaman gerekiyordu.` }; }
   if (K.d >= K.bit) { const e = Math.max(1, g.boya - K.boya); return { p: Math.min(.99, K.boya / g.boya), yazi: `${e} boya eksik kaldı.` }; }
   const kl = Math.max(1, Math.ceil(g.hedef - K.d)), p = Math.min(.99, Math.max(0, K.d / g.hedef)); return { p, yazi: p >= .7 ? `Kapıya yalnız ${kl} metre kalmıştı.` : `Kapıya ${kl} metre vardı.` };
