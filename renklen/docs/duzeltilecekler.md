@@ -206,6 +206,9 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Bakıldı: resimdeki koyu 6 küp **kapının tabanı**, modelde gerçekten 4 numara; çevresi 1 numara. Aynı görüntü temiz boyamada da çıkıyor, yanlış boyanan küp bulunamadı.
        - Asıl sorun görünüş: 1 numara çubukta gri (#8f8378), modelin altında gölgede **kahverengi** görünüyor, 4 ile karışıyor. Kullanıcıya soruldu: küpler boyanmadan önce üstünde 4 yazıyor muydu?
        - Fikir: boyarken alttan bakınca ışık renkleri bozmasın (alt yüze düz, renksiz dolgu ışığı); taban küpleri tek renk olsun, kapı tabana taşmasın. Bütün modellerin altı bu gözle taransın.
+    14. **HATA (hisse ters): değirmen boyandı, köyde hâlâ gri duruyor** (sorun bildirimi: 3.9, 2/12 uyanık).
+       - Sebep: köyde renk meydandan bir daire kadar yayılır; değirmen (YER[0], ortadan 14 uzak) dairenin dışında kalıyor, gölgelendirici (`kup.js`, uR) orayı gri çiziyor. Boya kayıtta duruyor, kaybolmadı.
+       - Fikir: her boyanan yapı **kendi çevresini de renklendirsin**: yapıdan küçük bir renk halkası yayılsın, komşu ot ve ağaçlar da canlansın. Boyanan hiçbir şey hiçbir yerde gri görünmesin (kural). Ormanın (54) büyüme biçimi de bu olsun: renk, oyuncunun can verdiği her yerden yayılır. Sınav: her yapı boyanınca ekrandaki rengi ölçülür.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
