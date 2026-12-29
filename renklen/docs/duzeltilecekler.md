@@ -174,6 +174,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Fikir: kalp seyrelsin; koruyucular (kalkan, dost, kanat) aynı anda en çok bir tane olsun, biri bitmeden öteki çıkmasın; ilk 500 metrede yardım gelmesin. Boya veren eşyalara dokunulmasın. Kıvam bot denemesiyle ölçülür.
     4. Bazı engellere çarpınca can gitmiyor.
        - Koddaki sebepler: çarptıktan sonra 1,5 saniye dokunulmazlık (içinden geçer), kalkan ve dost çarpmayı yutar, patlamadayken kırar, bazı hayvanlar kendi engelini kırar (ör. boynuzlu, güçlü, kabuklu). Hata mı kural mı, kullanıcıya hangi engel olduğu sorulacak.
+       - Kullanıcının örneği: tilkiyle **sallanan kütük**, içinden geçti, can gitmedi. Ölçüldü: ortadan çarpınca can hep gidiyor, ama kenarda **gerçek hata** var. Kütüğün görünen yarı eni 1,65, tilkininki 0,24, yani 1,89'a kadar değiyor; kural (`kosu.js`, `q.sal`) 1,59'dan sonrasını saymıyor. 1,6-1,9 arasında 20 değmenin 1'inde can gitti. Çarpma sonrası dokunulmazlık da aynı görüntüyü verebilir.
+         - Düzeltme: çarpma payı görünen kütük + hayvanın kendi enine göre hesaplansın (geniş hayvanlar da), öbür engeller de aynı ölçümden geçsin. Bot yolu ve zorluk yeniden denenir.
        - Fikir: kural bile olsa oyuncu anlamıyorsa hatadır. Dokunulmazken hayvan belirgin yanıp sönsün, süre 1 saniyeye insin; kalkan ve dost yuttuğunda kocaman görünsün ve sesi olsun; canı götürmeyen her çarpma "seni bu korudu" desin.
 
 ## Oyunun hissi (her kararın ölçüsü)
