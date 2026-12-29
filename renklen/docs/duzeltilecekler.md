@@ -234,7 +234,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Fikir: yazı çıkmaz, oyun hiçbir yerde açıklamaz; yalnız bakış, kısa bir duraksama ve düşen renk. Oran: şart zaten seyrek (çalma + ıska + çarpma), 100'de bir olursa çoğu oyuncu hiç görmez. Öneri: bu şart oluştuğunda 10'da bir, görülen ilk seferden sonra uzun ara. **Oran sorulacak.** Son canda çarpınca olmaz (koşu biter).
        - **Karar (kullanıcı, "bayıldım"):** ara sıra köyde bir çitin üstünde durup yalnız bakar, dokununca uçar; baskından önce gelen haberci de odur (16).
        - **Karar (kullanıcı): neden böyle yaptığı sır.** Oyunda, "?" sayfasında, mağaza yazısında açıklanmaz.
-       - Fikir: çite her konuşu baskın demek olmasın, bazen yalnız bakıp gider; oyuncu emin olamasın. Yanına yazı, işaret, ünlem konmaz.
+       - Kullanıcı "bunları da not al" dedi: çite her konuşu baskın demek olmasın, bazen yalnız bakıp gider; oyuncu emin olamasın. Yanına yazı, işaret, ünlem konmaz.
+       - His: rengi geri bırakan karga sonra çitte görününce oyuncu "tehdit etmeye mi geldi, uyarmaya mı?" diye kalsın. Devden mi korkuyor, bizi mi seviyor, hiç söylenmez.
        - Fikir (onaysız): ıskalayınca dönüp gaklar.
        - Sınav: renk geri gelince hayvanın rengi tam, bırakılan renk ulaşılabilir şeritte, kayda hiçbir şey yazılmaz.
 
