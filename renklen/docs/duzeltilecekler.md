@@ -229,6 +229,11 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     17. **Tarladan gelen boya: tilkiyi büyütmek mi, gözünü boyamak mı?** Kullanıcı arada kaldı, buna çok güldü ("oyun oturuyor").
        - **Gerçekte seçim yok:** açan çiçek hem bir şişe boya (`T.s`) hem yem (`S.yem`) verir, ikisi ayrı sayılır (`acti`, `ufBitir`). Çiçek açınca çıkan yazı yalnız şişeyi söylüyor, yemi söylemiyor; kullanıcı bu yüzden tek hak sandı.
        - İki yol, **sorulacak**: (a) olduğu gibi kalsın, yazı ikisini de söylesin; (b) seçim gerçek olsun: çiçek açınca "şişeye koy" ya da "yem yap". Benim önerim (b), çünkü keyif veren arada kalmaktı; büyüme yavaşlayacağı için denge yeniden ölçülür, eldeki yem ve şişelere dokunulmaz.
+    18. **Karganın kişiliği gri olsun** (kullanıcı): rengi çaldı, kovalıyorsun, okla vuramadın, üstüne bir engele çarptın. Karga bunu ve dökülen bloklarını görür, sağına soluna bakar, çaldığı rengi yoluna **geri bırakıp gider**. Hep değil, arada: "100'de bir gibi falan".
+       - Kuralla uyum: yine gri kalır, yine dost olmaz, bir sonraki koşuda yine çalar.
+       - Fikir: yazı çıkmaz, oyun hiçbir yerde açıklamaz; yalnız bakış, kısa bir duraksama ve düşen renk. Oran: şart zaten seyrek (çalma + ıska + çarpma), 100'de bir olursa çoğu oyuncu hiç görmez. Öneri: bu şart oluştuğunda 10'da bir, görülen ilk seferden sonra uzun ara. **Oran sorulacak.** Son canda çarpınca olmaz (koşu biter).
+       - Fikirler (onaysız): ıskalayınca dönüp gaklar; baskından önce köyde çitte durup bakar, dokununca uçar.
+       - Sınav: renk geri gelince hayvanın rengi tam, bırakılan renk ulaşılabilir şeritte, kayda hiçbir şey yazılmaz.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
