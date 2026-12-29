@@ -202,6 +202,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Henüz tekrarlanmadı. İlk şüphe: film ilk dokunuşta kapanmaya başlıyor, ikinci (hızlı) dokunuş solarken arkadaki KOŞ'a geçiyor. `test/gec.cjs` yalnız tek dokunuşu sınıyor.
        - Fikir: film tam kaybolana ve ev ekranı oturana kadar (yarım saniye kadar) hiçbir düğme dokunuş almasın; o sürede başlayan dokunuş sayılmasın. Sınava çift ve art arda dokunuş eklensin.
        - Aynı resimde: koşuda durdurunca **bayrak düğmesi renk çubuğunun üstüne biniyor** (384x832). Durdurma ekranında yeri değişsin.
+    13. **Değirmenin altında "zaten boyalı küp 4'ün rengine boyandı"** (sorun bildirimi: 3.9, boyama yüzde 60).
+       - Bakıldı: resimdeki koyu 6 küp **kapının tabanı**, modelde gerçekten 4 numara; çevresi 1 numara. Aynı görüntü temiz boyamada da çıkıyor, yanlış boyanan küp bulunamadı.
+       - Asıl sorun görünüş: 1 numara çubukta gri (#8f8378), modelin altında gölgede **kahverengi** görünüyor, 4 ile karışıyor. Kullanıcıya soruldu: küpler boyanmadan önce üstünde 4 yazıyor muydu?
+       - Fikir: boyarken alttan bakınca ışık renkleri bozmasın (alt yüze düz, renksiz dolgu ışığı); taban küpleri tek renk olsun, kapı tabana taşmasın. Bütün modellerin altı bu gözle taransın.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
