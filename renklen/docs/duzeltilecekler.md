@@ -180,6 +180,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     5. Havada uçarken (kanat) de yay kullanılabilsin.
        - Fikir: uçuş şu an yalnız boya toplanan rahat bir an; yay gelince heyecanı olur. Havada hedefler de havadan gelsin: karga, yarasa, uçan canlılar. Nişan kıvamı ("tam kıvamında") aynen kalsın, ağır çekim boyunca uçuş süresi eksilmesin. Uçuş başına en çok bir av olsun ki 3. maddedeki "yardım çok" yeniden büyümesin.
        - Kullanıcı: bu baştan verilmesin, **sonradan açılan bir özellik** olabilir. Fikir: macerada bir yolun sonunda karga havadan kaçar, ilk hava atışı orada öğrenilir ve o yol geçilince her koşuda açılır. Öbür seçenek: baykuşu canlandırınca açılması. Yolu cumartesi seçilecek.
+    6. Taş oyununda hamle bitince **reklam izleyip devam etme** (kullanıcı istedi; daha önce yazılan "+5 hamle" önerisi artık onaylı fikir).
+       - Fikir: tahta aynen kalsın, 5 hamle gelsin; seviye başına 1 kez; isteyene. Reklam istemeyen can suyuyla da devam edebilsin. Hedefe az kalmışsa ("3 kök kaldı") bu yazsın. Reklam hesabı bağlanana kadar yalnız can suyu düğmesi görünür. Seviyeler reklamsız da geçilebilir kalsın, zorluk bunun için artırılmasın.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
