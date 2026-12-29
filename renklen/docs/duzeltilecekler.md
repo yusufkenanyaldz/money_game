@@ -229,6 +229,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
+58. **Online (kullanıcı: "çok sonra için sordum").** Şimdi iş yapılmaz, cumartesi listesine girmez. Fikirler: kaydın buluta yedeklenmesi; arkadaşın köyünü gezmek, hediye bırakmak, baskında hayvan göndermek (aynı anda oyunda olmak gerekmez). Sohbet yok, sıralama tablosu yok ("rekabet yok"), oyun internetsiz de çalışır. Aynı anda birlikte oynamak en zoru, Voxanima 2'ye kalabilir.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
