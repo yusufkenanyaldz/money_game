@@ -145,6 +145,7 @@ B=[
  ('gözler baştan görünür','src/tassahne.js',"s = K.goz ? kis","s = 1 ? kis",['tas.cjs']),
  ('kilitli bölüm açılır','src/tasharita.js',"else if (b.d === 1) sec(b.i); else {","else if (b.d < 2) sec(b.i); else {",['tasharita.cjs']),
  ('yol açılmaz','src/tasharita.js',"if (o(2.26)) {","if (o(99)) {",['tasharita.cjs']),
+ ('taş düşerken hamle alınmaz','src/tassahne.js',"K.hal === 'dus' && K.acik;","K.hal === 'yok' && K.acik;",['tas.cjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
