@@ -1,5 +1,5 @@
 // Boya yayı: hayvan iki ayağı üstüne kalkar, ön ayağıyla yayı tutar, ötekiyle kirişi çeker. Duruş kosPoz'un üstüne biner.
-import * as T from 'three';
+import * as T from 'three'; import { egri } from './kup.js';
 export const yayBoy = m => 3.4 + m.kenar[4] * .2; // küp cinsinden yayın yarı boyu
 const kar = (a, b, k) => a + (b - a) * k;
 // a: ayağa kalkma 0-1, ger: kirişin çekilmesi 0-1
@@ -23,7 +23,7 @@ const elV = new T.Vector3();
 export function el(H, y, v = elV) { const on = H.par.onL ? 'on' : 'kanat', ad = H.par[on + 'A' + y] ? on + 'A' + y : on + y, i = H.m.adlar.indexOf(ad), pv = H.m.parca[ad].pivot, k = H.m.kup; H.elB ||= {}; const b = H.elB[ad] ||= (() => { let en = 0; for (const q of k) if (q.p === i) en = Math.max(en, pv[1] - q.y); return Math.max(.5, en - .2); })(); return v.set(0, -b, 0).applyMatrix4(H.par[ad].matrixWorld); }
 const EN = 128, M = new T.Matrix4(), Q = new T.Quaternion(), S = new T.Vector3(), A = new T.Vector3(), B = new T.Vector3(), C = new T.Color(), X = new T.Vector3(1, 0, 0), Y = new T.Vector3(), Z = new T.Vector3(), R = new T.Matrix4();
 export function yayKur(sc) {
-  const im = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ roughness: .55 }), EN); im.frustumCulled = false; im.castShadow = true; im.count = 0; for (let i = 0; i < EN; i++) im.setColorAt(i, C.set('#fff')); sc.add(im); let n = 0;
+  const im = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), egri(new T.MeshStandardMaterial({ roughness: .55 })), EN); im.frustumCulled = false; im.castShadow = true; im.count = 0; for (let i = 0; i < EN; i++) im.setColorAt(i, C.set('#fff')); sc.add(im); let n = 0;
   const G = { im, bas() { n = 0; }, son() { im.count = n; im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; im.visible = n > 0; },
     kup(p, b, r, q = Q.identity()) { if (n >= EN) return; im.setMatrixAt(n, M.compose(p, q, S.setScalar(b))); im.setColorAt(n++, C.set(r)); },
     cubuk(a, b, k, r) { if (n >= EN) return; A.subVectors(b, a); const u = A.length(); if (u < 1e-4) return; Q.setFromUnitVectors(X, A.divideScalar(u)); im.setMatrixAt(n, M.compose(B.addVectors(a, b).multiplyScalar(.5), Q, S.set(u, k, k))); im.setColorAt(n++, C.set(r)); },

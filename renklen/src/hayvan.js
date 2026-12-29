@@ -11,7 +11,7 @@ let PK = null; const pahliK = () => PK ||= pahli(.085), temizle = (...L) => setT
 export function hayvanKur(sahne, m, renkler, boyut = V, sade = 0) {
   const n = m.kup.length, ince = m.ol < 1, taban = sade || ince ? KB : pahliK(), geo = new T.InstancedBufferGeometry(), YED = 60, dur = new Float32Array(n * 4), rn = new Float32Array(n * 3), aK = new Float32Array(n * 4), aB = new Float32Array(n).fill(m.ol);
   if (m.adlar.length > EN_PARCA) throw new Error('parça çok: ' + m.ad); if (taban.index) geo.setIndex(taban.index.clone()); for (const a of ['position', 'normal', 'uv']) geo.setAttribute(a, taban.attributes[a].clone()); geo.instanceCount = n;
-  for (let i = 0; i < n; i++) { const q = m.kup[i], pv = m.parca[m.adlar[q.p]].pivot; dur[i * 4] = q.goz ? 0 : m.et[q.c]; dur[i * 4 + 3] = (i * 7919 % 97) / 100 + .012; aK.set([q.x - pv[0], q.y - pv[1], q.z - pv[2], q.p], i * 4); }
+  for (let i = 0; i < n; i++) { const q = m.kup[i], pv = m.parca[m.adlar[q.p]].pivot; dur[i * 4] = q.goz || !q.acik ? 0 : m.et[q.c]; /* kendiliğinden dolan küpte sayı yazmaz: sayı varsa onu oyuncu boyar */ dur[i * 4 + 3] = (i * 7919 % 97) / 100 + .012; aK.set([q.x - pv[0], q.y - pv[1], q.z - pv[2], q.p], i * 4); }
   for (const [a, d, k] of [['aD', dur, 4], ['aC', rn, 3], ['aK', aK, 4], ['aB', aB, 1]]) geo.setAttribute(a, new T.InstancedBufferAttribute(d, k)); // aD: numara, boya 0-1, vurgu, tohum. aK: parçaya göre yer, parça no. aB: küp boyu (0 = düşmüş)
   // boya değeri 1'i aşarsa küp o kadar parlar (boyama anı)
   const uPar = { value: Array.from({ length: EN_PARCA }, () => new T.Matrix4()) }, uS = { uNo: { value: numara() }, uSay: { value: 1 }, uZ: { value: 0 }, uKe: { value: ince ? 1 : 0 }, uKo: { value: 0 }, uT: { value: Math.random() * 20 }, ...BOS ? { uBos: { value: 0 } } : {} }, mal = egri(new T.MeshStandardMaterial({ roughness: .62, metalness: 0 })), eski = mal.onBeforeCompile;
@@ -45,6 +45,7 @@ ${BOS ? BOSK : ''}
     yeniRenk(L) { renkler = L; H.renkle(); },
     durum() { geo.attributes.aD.needsUpdate = true; },
     boya(i, v) { dur[i * 4 + 1] = v; }, vurgu(i, v) { dur[i * 4 + 2] = v; }, dur,
+    kapRenk(r) { goz.material.color.set(r); },
     renkAt(i, r) { rk.set(r); rk.toArray(rn, i * 3); geo.attributes.aC.needsUpdate = true; },
     sac(i, hiz) { H.yaz(i, M1); const p = new T.Vector3().setFromMatrixPosition(M1); uc.push({ i, p, v: hiz, r: new T.Vector3(Math.random() * 6, Math.random() * 6, 0), t: 0, k: kok.scale.x * boy[i] * ol }); },
     yaz(i, M) { const q = mod[i], pv = m.parca[m.adlar[q.p]].pivot; M.copy(pl[q.p].matrixWorld); const e = M.elements, x = q.x - pv[0], y = q.y - pv[1], z = q.z - pv[2], b = yok[i] ? 0 : boy[i] * ol; e[12] += e[0] * x + e[4] * y + e[8] * z; e[13] += e[1] * x + e[5] * y + e[9] * z; e[14] += e[2] * x + e[6] * y + e[10] * z; for (let j = 0; j < 12; j++) e[j] *= b; return M; },

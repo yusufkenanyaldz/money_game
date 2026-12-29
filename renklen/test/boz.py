@@ -108,8 +108,15 @@ B=[
  ('balık vurulunca yol açılmaz','src/kosu.js',"q.cnv.hal = 1; q.L = [0, 0, 0];","q.cnv.hal = 1;",['yay.test.mjs']),
  ('ok boyasız da atılır','src/kosu.js',"if (bed) K.yay = 0;","",['yay.test.mjs','yay.cjs a']),
  ('nişanda zaman yavaşlamaz','src/avci.js',"sn = YAVAS; return YAVAS;","sn = 1; return 1;",['yay.cjs a']),
- ('kaçan ok da vurur','src/avci.js',"i = h.u < VUR; ok","i = true; ok",['yay.cjs b']),
- ('balık evde de görünür','src/oyun.js',"if (KB && !KB.gz) {","if (0) {",['yay.cjs c'])
+ ('kaçan ok da vurur','src/avci.js',"i: h.u < vr,","i: true,",['yay.cjs b']),
+ ('balık evde de görünür','src/oyun.js',"if (b && !b.gz) { b.gizle(1);","if (0) { b.gizle(1);",['yay.cjs c']),
+ ('ilk macera yolunda da yay açılır','src/avci.js',"(k.g ? k.g.cnv : k.f.cnv)","(k.g?.cnv || k.f.cnv)",['yay.cjs b']),
+ ('her vuruş tam isabet','src/avci.js',"tam: h.u < vr * TAM","tam: true",['yay.cjs d']),
+ ('normal koşuda canlı çıkmaz','src/oyun.js',"cnv: uyanik(0) && S.kosu >= 3 ? 1 : 0","cnv: 0",['yay.cjs d']),
+ ('3B düğme çizici ayarını bozuk bırakır','src/dugme.js',"rd.setScissorTest(false);","",['yay.cjs d']),
+ ('kendi dolan küpte sayı yazar','src/hayvan.js',"q.goz || !q.acik ? 0","q.goz ? 0",['sayi.cjs']),
+ ('görünen küp gömülü sayılır','src/modeller.js',"q.acik = n > 1 &&","q.acik = n > 10 &&",['sayi.cjs']),
+ ('eksik renk defteri bozar','src/defterui.js'," || m.renk[q.c - 1] || '#b0a8a4')",")",['sayi.cjs'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

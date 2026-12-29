@@ -110,7 +110,11 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Yay önerisi (onay bekliyor): ok yolda toplanan boyayla dolar; parmak çekilip bırakılarak nişan alınır; ağır çekim kısa sürer; ıskalarsa canavar engel olarak gelir, kaçmak gerekir; canlanan canavar yolda yardım eder ve köye gelir. İlk deneme su kıyısındaki balıkla.
     - Var olan yirmi yolun geçilmiş yıldızları ve hayvan izleri bozulmasın.
     - **İlk parça yapıldı (2.6):** Su kıyısının "Yol açık" ve "Boya avı" yollarında (6, 7, 26, 27…) gri balık sıçrar. Hayvan iki ayağı üstüne kalkıp yayı gerer (kullanıcının isteği, okçu duruşunu beğendi), zaman yavaşlar, sapan gibi çekip bırakınca boya oku gider. Vurulan balık canlanır, yolda eşlik eder, köy göletinde sıçrar. Vurulmayan balıktan kaçılır. Yay 20 boyayla dolar.
+    - **2.7 (kullanıcı isteği):** yay düğmesi 3B küplerden oldu, boya topladıkça küp küp dolar. Balık küçüldü (çok büyüktü), nişan alınırken kaçar, kaçırılabilir. Her diyarın kendi gri canlısı var: Orman uçan sincap, Su balık, Kor yarasa, Kar fok yavrusu. Yolda 1-3 tane çıkar, normal koşuda da çıkar (ilk üç koşudan sonra). Ortadan vurmak "Tam isabet": daha çok boya. Kurtarılanlar yanında gelir (en çok 3) ve köyde yaşar. Yay 16 boyayla dolar.
     - Sırada (beğenilirse): Orman kütük devi, Kor akrep, dağ yeti, sonra diyar tuzakları ve dört karo bulmacası.
+
+46. **5'i boyarken 15 de boyandı** (kullanıcının sorun bildirimi, 29 Aralık 2026, Ayı): yapıldı (2.7). Görünen birçok küp "gömülü" sayılıp çevresi boyanınca kendiliğinden doluyordu (Ayı'da 376). Artık dokunulabilen her küpü oyuncu boyar, kendiliğinden dolanlarda sayı yazmaz. Kural: **üstünde sayı varsa onu yalnız oyuncu boyar.** Sınav: `sayi.cjs`.
+    - Aynı bildirimdeki üç gizli hata: defterdeki resim, kaydında rengi eksik olan şeyde takılıyordu. Eksik renk artık modelin renginden tamamlanır.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
