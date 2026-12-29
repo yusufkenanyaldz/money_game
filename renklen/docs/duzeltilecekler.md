@@ -106,6 +106,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 45. **Macera genişlesin** (kullanıcı, 29 Aralık 2026): dört bölümün her birinde farklı şeyler olsun: bazı yollarda şart, bazılarında canavar, bazılarında başka tuzaklar, bazılarında bulmaca (örnek: dört karo, "gizemini çöz").
     - Öneri (onay bekliyor): canavarlar öldürülmez, boyanınca renklenip dost olur. Karo bulmacasının ipucu yol boyunca görünür, kapıda dört karoya sırayla dokunulur. Her bölümün kendi canavarı, tuzağı, bulmacası ve şartı olur. Önce yalnız Orman yapılıp denenir.
+    - **Boya yayı** (kullanıcının fikri): canavar çıkınca yaya basılır, oyun ağır çekime girer, boya oku canavara atılır, vurulan canavar canlanır. Canavarın öldürülmeyip canlanması böylece kullanıcının da isteği.
+    - Yay önerisi (onay bekliyor): ok yolda toplanan boyayla dolar; parmak çekilip bırakılarak nişan alınır; ağır çekim kısa sürer; ıskalarsa canavar engel olarak gelir, kaçmak gerekir; canlanan canavar yolda yardım eder ve köye gelir. İlk deneme su kıyısındaki balıkla.
     - Var olan yirmi yolun geçilmiş yıldızları ve hayvan izleri bozulmasın.
 
 ## Oyunun hissi (her kararın ölçüsü)
