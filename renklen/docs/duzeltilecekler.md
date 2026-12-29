@@ -164,6 +164,18 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 55. **Sıfırdan oynama denemesi:** kullanıcı 3.9'u baştan 3-4 gün kendi oynayacak, nerede bırakmak istediğini görecek, listeyi cumartesi (2 Ocak 2027) verecek. O zamana kadar yeni sürüm gönderilmez ki deneme bozulmasın. Sonra sıra: orman, uyanış anı, ilk beş dakika.
 
+56. **Cumartesi listesi** (kullanıcı sıfırdan oynarken yazıyor, maddeler geldikçe eklenir; cumartesi konuşulacak, o zamana kadar **kod değişmez**):
+    1. Boyarken bir sayı bitince kendiliğinden sıradaki sayıya geçsin.
+       - Fikir: hemen değil, son küpün kutlaması görülünce (yarım saniye kadar) geçsin; yeni renk çubukta parlasın. Parmak hâlâ ekrandaysa kalkmasını beklesin, yoksa sürerken yanlış küp kırmızı olur.
+    2. Bulamadığı sayıyı yarım bırakıp sonra dönüp bitirince, yine en sondaki açık sayıya kendiliğinden dönsün.
+       - Fikir: oyun "kaldığım sayı"yı aklında tutsun (en ileride boyanmaya başlanmış, bitmemiş sayı). Eksiği kapatınca oraya döner; o da bittiyse sıradaki açık sayıya. Yarım kalan sayının düğmesinde kaç küp kaldığı küçük yazsın.
+    3. Koşuda çok fazla yardım ve can var.
+       - Koddaki kaynaklar: yolda kalp, kalkan, kanat, mıknatıs, sürpriz kutu, dost (420-680 metrede bir, bir çarpmayı yutar), kulübenin ek canı, renk patlaması, hayvanın kendi gücü. Hepsi üst üste biniyor.
+       - Fikir: kalp seyrelsin; koruyucular (kalkan, dost, kanat) aynı anda en çok bir tane olsun, biri bitmeden öteki çıkmasın; ilk 500 metrede yardım gelmesin. Boya veren eşyalara dokunulmasın. Kıvam bot denemesiyle ölçülür.
+    4. Bazı engellere çarpınca can gitmiyor.
+       - Koddaki sebepler: çarptıktan sonra 1,5 saniye dokunulmazlık (içinden geçer), kalkan ve dost çarpmayı yutar, patlamadayken kırar, bazı hayvanlar kendi engelini kırar (ör. boynuzlu, güçlü, kabuklu). Hata mı kural mı, kullanıcıya hangi engel olduğu sorulacak.
+       - Fikir: kural bile olsa oyuncu anlamıyorsa hatadır. Dokunulmazken hayvan belirgin yanıp sönsün, süre 1 saniyeye insin; kalkan ve dost yuttuğunda kocaman görünsün ve sesi olsun; canı götürmeyen her çarpma "seni bu korudu" desin.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
