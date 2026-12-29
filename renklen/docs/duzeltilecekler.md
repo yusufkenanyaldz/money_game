@@ -198,6 +198,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Ölçü: kullanıcı ilk gün 18 can suyu biriktirdi, **hiç harcama ihtiyacı duymadı**. Sebep yalnız yer azlığı değil, 3. madde de: koşuda yardım çok olunca kaldırmaya gerek kalmıyor.
        - Şu an yalnız üç yer (`BED`, `src/cansuyu.js`): koşuda kaldırma 3, çiçeği hemen açtırma 2, defterde gölgeyi açma 6. Üçü de kurtarma ya da kısayol, hiçbiri kalıcı bir şey bırakmıyor.
        - Fikir: asıl yeri **orman** olsun. Tohum can suyuyla filizlenir, tür kilidi can suyuyla açılır, ağaç can suyuyla bir boy büyür, kuruyan dere canlanır. Yanına: canlanan hayvana ikinci uyku/oyun hareketi, taşta devam (6). Boya = renk, can suyu = hayat diye ayrılsın; aynı işi ikisi yapmasın. Denge: günde kazanılan can suyunun bir büyük işe yetmesi, hiç birikip kalmaması; botla ölçülür.
+    12. **HATA: oyunu açar açmaz yine koşuya daldı** (sorun bildirimi: 3.9, S25+, Geyik, 256 m, 5. koşu). 52. maddenin düzeltmesi (3.4.1) yetmemiş; kullanıcı "not al, sonra düzelt" dedi.
+       - Henüz tekrarlanmadı. İlk şüphe: film ilk dokunuşta kapanmaya başlıyor, ikinci (hızlı) dokunuş solarken arkadaki KOŞ'a geçiyor. `test/gec.cjs` yalnız tek dokunuşu sınıyor.
+       - Fikir: film tam kaybolana ve ev ekranı oturana kadar (yarım saniye kadar) hiçbir düğme dokunuş almasın; o sürede başlayan dokunuş sayılmasın. Sınava çift ve art arda dokunuş eklensin.
+       - Aynı resimde: koşuda durdurunca **bayrak düğmesi renk çubuğunun üstüne biniyor** (384x832). Durdurma ekranında yeri değişsin.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
