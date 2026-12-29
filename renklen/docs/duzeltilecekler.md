@@ -232,7 +232,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     18. **Karganın kişiliği gri olsun** (kullanıcı): rengi çaldı, kovalıyorsun, okla vuramadın, üstüne bir engele çarptın. Karga bunu ve dökülen bloklarını görür, sağına soluna bakar, çaldığı rengi yoluna **geri bırakıp gider**. Hep değil, arada: "100'de bir gibi falan".
        - Kuralla uyum: yine gri kalır, yine dost olmaz, bir sonraki koşuda yine çalar.
        - Fikir: yazı çıkmaz, oyun hiçbir yerde açıklamaz; yalnız bakış, kısa bir duraksama ve düşen renk. Oran: şart zaten seyrek (çalma + ıska + çarpma), 100'de bir olursa çoğu oyuncu hiç görmez. Öneri: bu şart oluştuğunda 10'da bir, görülen ilk seferden sonra uzun ara. **Oran sorulacak.** Son canda çarpınca olmaz (koşu biter).
-       - Fikirler (onaysız): ıskalayınca dönüp gaklar; baskından önce köyde çitte durup bakar, dokununca uçar.
+       - **Karar (kullanıcı, "bayıldım"):** ara sıra köyde bir çitin üstünde durup yalnız bakar, dokununca uçar; baskından önce gelen haberci de odur (16).
+       - **Karar (kullanıcı): neden böyle yaptığı sır.** Oyunda, "?" sayfasında, mağaza yazısında açıklanmaz.
+       - Fikir: çite her konuşu baskın demek olmasın, bazen yalnız bakıp gider; oyuncu emin olamasın. Yanına yazı, işaret, ünlem konmaz.
+       - Fikir (onaysız): ıskalayınca dönüp gaklar.
        - Sınav: renk geri gelince hayvanın rengi tam, bırakılan renk ulaşılabilir şeritte, kayda hiçbir şey yazılmaz.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
