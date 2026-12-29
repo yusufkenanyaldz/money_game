@@ -157,6 +157,9 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Sırada engeller: sandık, bal, yayılan kök, kilit (dokuda hazır: 11, 23, 34, 35). Kullanılmayan güç görselleri: 8, 20, 32.
     - Tepede çıkanlar yalnız hayvan olmasın: ağaç, olta, şamandıra gibiler de kalsın (kullanıcı: "Yok yok orda farkta olsun").
 
+54. **Köy ormana dönüşsün** (kullanıcı fikri, konuşuluyor): taşlarda canlananların köye taşınması yetmez; köy gittikçe büyümeli, ileride Amazon ormanı gibi olmalı, ağaçlar, bitkiler, böcekler de boyanmalı.
+    - Durum değerlendirmesi (kullanıcı katıldı): zayıf yerler boyamanın kendisi ve uyanış anı, ilk beş dakika, ses. Abartılanlar taşların ağırlığı, koşudaki olay sayısı. Amacı az olanlar köy, taşlarda canlananlar, defter. Yeni bölüm (kaplan) bekliyor.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
