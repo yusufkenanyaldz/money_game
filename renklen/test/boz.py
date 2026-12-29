@@ -149,6 +149,9 @@ B=[
  ('hayvan dolmadan gelir','src/tas.js',"if ((T.guc || 0) < GUC ||","if (",['tas.test.mjs']),
  ('hayvan tahtada kalır','src/tassahne.js',"} else { khSil(); return; }","} else { return; }",['tas.cjs']),
  ('kare birleşmez','src/tas.js',"|| kareler(T, i).length > 0;",";",['tas.test.mjs']),
+ ('kök yayılmaz','src/tas.js',"if (!T.kokKir) { const U","if (T.kokKir === 9) { const U",['tas.test.mjs']),
+ ('çalınan renk ekranda görünmez','src/tassahne.js',"v.b = K.T.g[q.i]?.id === q.id ? K.T.g[q.i].b : v.b;","",['tasyeni.cjs']),
+ ('geçilmiş seviye yine ödül verir','src/oyun.js',"if (Q.no === S.tas.n) { S.tas = {","if (Q.no) { S.tas = {",['tasyeni.cjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
