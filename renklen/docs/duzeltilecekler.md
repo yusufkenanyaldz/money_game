@@ -177,6 +177,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Kullanıcının örneği: tilkiyle **sallanan kütük**, içinden geçti, can gitmedi. Ölçüldü: ortadan çarpınca can hep gidiyor, ama kenarda **gerçek hata** var. Kütüğün görünen yarı eni 1,65, tilkininki 0,24, yani 1,89'a kadar değiyor; kural (`kosu.js`, `q.sal`) 1,59'dan sonrasını saymıyor. 1,6-1,9 arasında 20 değmenin 1'inde can gitti. Çarpma sonrası dokunulmazlık da aynı görüntüyü verebilir.
          - Düzeltme: çarpma payı görünen kütük + hayvanın kendi enine göre hesaplansın (geniş hayvanlar da), öbür engeller de aynı ölçümden geçsin. Bot yolu ve zorluk yeniden denenir.
        - Fikir: kural bile olsa oyuncu anlamıyorsa hatadır. Dokunulmazken hayvan belirgin yanıp sönsün, süre 1 saniyeye insin; kalkan ve dost yuttuğunda kocaman görünsün ve sesi olsun; canı götürmeyen her çarpma "seni bu korudu" desin.
+    5. Havada uçarken (kanat) de yay kullanılabilsin.
+       - Fikir: uçuş şu an yalnız boya toplanan rahat bir an; yay gelince heyecanı olur. Havada hedefler de havadan gelsin: karga, yarasa, uçan canlılar. Nişan kıvamı ("tam kıvamında") aynen kalsın, ağır çekim boyunca uçuş süresi eksilmesin. Uçuş başına en çok bir av olsun ki 3. maddedeki "yardım çok" yeniden büyümesin.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
