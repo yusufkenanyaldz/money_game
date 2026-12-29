@@ -226,7 +226,9 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **Karar (kullanıcı):** hızlı düzeltmek isteyen can suyu verir, istemeyen ya da suyu olmayan elle düzeltir (köyde, bedava). Bedel önerisi: çalınan kadar, 2, 4 ya da 6; düğmede yazar. Suyu yetmeyene düğme sönük değil, "köyde elle düzeltirsin" der. Tam savunulduysa düğme sorulmaz, ödül verilir ve koşu sürer.
        - Eski kararla uyum: "yapılan hiçbir şey elinden alınmaz". Bozulan yer yıkılmaz, seviye düşmez, yalnız **bir parçası grileşir**; 10-20 küp boyayınca ya da can suyuyla düzelir (11. madde için yeni kullanım). Gücü o sürede yarıya iner.
        - Oyuncu yokken asla olmaz, geri dönünce ceza bulunmaz. Haftada bir iki kez, ilk günlerde hiç. Kovalayan ödül alır, köy koruyucusu hayvan seçilebilir (sonra). Adamları gerçek hayvan değil, taştan yaratık ve karga olur ("dost olmaz, gri kalır").
-    - **DOKUNMA: özel boyanın iki işe birden yetmemesi.** Kullanıcı tarladan gelen boyayla tilkiyi büyütmek mi, gözlerini renklendirmek mi diye arada kaldı ve buna çok güldü. Boyayı bollaştırma. Can suyuna yeni işler (11) eklerken ölçü bu olsun: iki güzel şey arasında seçtirmek.
+    17. **Tarladan gelen boya: tilkiyi büyütmek mi, gözünü boyamak mı?** Kullanıcı arada kaldı, buna çok güldü ("oyun oturuyor").
+       - **Gerçekte seçim yok:** açan çiçek hem bir şişe boya (`T.s`) hem yem (`S.yem`) verir, ikisi ayrı sayılır (`acti`, `ufBitir`). Çiçek açınca çıkan yazı yalnız şişeyi söylüyor, yemi söylemiyor; kullanıcı bu yüzden tek hak sandı.
+       - İki yol, **sorulacak**: (a) olduğu gibi kalsın, yazı ikisini de söylesin; (b) seçim gerçek olsun: çiçek açınca "şişeye koy" ya da "yem yap". Benim önerim (b), çünkü keyif veren arada kalmaktı; büyüme yavaşlayacağı için denge yeniden ölçülür, eldeki yem ve şişelere dokunulmaz.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
