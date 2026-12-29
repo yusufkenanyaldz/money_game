@@ -33,3 +33,5 @@ Güç yarıştıran medeniyet seçmeli oyun reklamlarına gönderme. Marka, oyun
 - Araya biri girer, elinde küçük gri bir tilki. "Senin kaç gücün var?" / "Bilmem, ben tilkimi boyuyorum"
 - Tilki renklenir, gözünü açar; ötekiler susup ona bakar. Kapanış: oyundan **gerçek** görüntü, ad, "Reklamda ne gördüysen, oyun o."
 - Dikey, 15-20 saniye. Oyun yayına yakınken çekilir ki son görüntü güncel olsun.
+- **Yeni kurgu (kullanıcı): yalnız iki kişi.** Birincisi: "Benim [BİP] oyununda 10 milyon gücüm var, ya senin?" İkincisi elindeki tilkiyi gösterir: "Bilmem, ben tilkimi boyuyorum. Voxanima'da rekabet yok; koşu var, taşlar var, blokları boyama var." Sayılan her şeyde ekrana o anın gerçek oyun görüntüsü gelir. Bip'lenen ad gerçek bir oyunun adı olmasın (dudaktan da anlaşılmasın).
+- Sesleri kullanıcı ve bir arkadaşı okur; sahneler Gemini, tilkinin renklenmesi ve oyun görüntüleri oyundan, birleştirme bizde.
