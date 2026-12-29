@@ -159,6 +159,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 54. **Köy ormana dönüşsün** (kullanıcı fikri, konuşuluyor): taşlarda canlananların köye taşınması yetmez; köy gittikçe büyümeli, ileride Amazon ormanı gibi olmalı, ağaçlar, bitkiler, böcekler de boyanmalı.
     - Kararlar (kullanıcı): orman **kendi büyür**, oyuncu yalnız **ne ekeceğini** seçer, yer seçmek yok ("Clash of Clans mı oynuyoruz"). Orman "şu türün kilidini aç" der (ör. bir böcek); oyuncu onu boyar, o da artık ormanda gezer. Aşamalar: köy, çayır, koru, orman, Amazon. İlk iş 1 ve 2, önce telefon yükü ölçülür.
+    - Her ağacın, bitkinin yeri baştan kayda yazılsın (x, z): kullanıcı ileride taşımayı isterse yalnız sürükleme eklenir, eski ormanlar bozulmaz.
     - Durum değerlendirmesi (kullanıcı katıldı): zayıf yerler boyamanın kendisi ve uyanış anı, ilk beş dakika, ses. Abartılanlar taşların ağırlığı, koşudaki olay sayısı. Amacı az olanlar köy, taşlarda canlananlar, defter. Yeni bölüm (kaplan) bekliyor.
 
 ## Oyunun hissi (her kararın ölçüsü)
