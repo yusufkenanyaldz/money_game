@@ -138,6 +138,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 51. **3B ev ekranı (kullanıcının çizdirdiği resim) — 3.4:** düğmelerin yazısı ve dokunması sayfada, eşyaları `evsahne.js` tek geçişte çizer. Yeni eşya ilk gelişinde yukarıdan düşer (`S.gor.e_*`). İsim Voxanima kalır (kullanıcı kararı).
 
+    - 3.4 ile teslim edildi (kullanıcı onayladı: "Sindi gülüm"). Yerleşim ve ışık kullanıcının resminden ölçüldü: gerçek cam, güneşle aynı yöne düşen gölge, içten yanan KOŞ. Beyaz tel çizgiye ve yuvarlak lekeli gölgeye dönülmesin. Köyde hayvanların 50 sn çakılıp kalması da düzeltildi.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
