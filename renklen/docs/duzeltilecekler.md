@@ -194,6 +194,9 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Fikir: Aynı günlük sınırlar üyeye de geçerli, yalnız reklam yok; böylece güç satılmaz ve her ay yeni içerik üretme borcu doğmaz. Tek seferlik Destekçi paketiyle ilişkisi cumartesi konuşulacak (ikisi birden mi, yalnız biri mi). Bkz. `play-store-plani.md`.
     10. **Dört dil:** Türkçe, İngilizce, İspanyolca, Korece (kullanıcı kararı; Çince vazgeçildi). İleride en fazla Fransızca ve İtalyanca eklenir (kullanıcı). Öneri, sorulacak: İtalyancadan önce Portekizce (Brezilya) ya da Almanca; hangi ülkeden oyuncu geldiğine bakılarak seçilsin.
        - Fikir: yazılar tek dosyada toplanır, telefonun diline göre açılır, elle değiştirilir. Önce İngilizce, sonra ötekiler. Korece harfler şimdiki yazı tipinde yok, telefonun kendi yazı tipi kullanılır. Türkçe ekler (Tilki'nin) her dilde ayrı cümle ister. Çevirileri yayından önce dili bilen biri okumalı. Ormandan ve listeden sonra, yazılar oturunca.
+    11. **Can suyunun kullanım yerleri çoğalsın**, yoksa taşların eğlenceden başka amacı olmaz (kullanıcı).
+       - Şu an yalnız üç yer (`BED`, `src/cansuyu.js`): koşuda kaldırma 3, çiçeği hemen açtırma 2, defterde gölgeyi açma 6. Üçü de kurtarma ya da kısayol, hiçbiri kalıcı bir şey bırakmıyor.
+       - Fikir: asıl yeri **orman** olsun. Tohum can suyuyla filizlenir, tür kilidi can suyuyla açılır, ağaç can suyuyla bir boy büyür, kuruyan dere canlanır. Yanına: canlanan hayvana ikinci uyku/oyun hareketi, taşta devam (6). Boya = renk, can suyu = hayat diye ayrılsın; aynı işi ikisi yapmasın. Denge: günde kazanılan can suyunun bir büyük işe yetmesi, hiç birikip kalmaması; botla ölçülür.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
