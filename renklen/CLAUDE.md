@@ -3,6 +3,8 @@
 Adı kullanıcı seçti. Klasör, kayıt anahtarı (`renklen-1`), köprü adları ve paket adı (`com.renklen.oyun`) eski kaldı: değişirse telefondaki kayıt kaybolur. Paket adı Play Store'a ilk yüklemeden önce bir kez değiştirilecek, sonra değişemez.
 Küp hayvanı numarasına göre boya → canlanır → onunla koş → boya topla → yeni hayvan aç. three.js + esbuild, tek dosya: `node derle.mjs` → `dist/index.html`.
 
+**Yeni sohbet: önce `docs/nerede-kaldik.md` oku.** Araçlar: `arac/sinav.sh` (sınav turu), `arac/paket.sh` (iki APK), `arac/dz.py` (güvenli değiştirme).
+
 - `src/modeller2.js` altı yeni hayvan, dört yapı, gri dev · `src/macera.js` yollar, yıldızlar (beşer yolluk bölge, sonu yok)
 - `src/modeller.js` hayvanlar (küp listesi, renk, güç, fiyat) · `src/kosu.js` koşunun saf kuralları ve deneme oyuncusu · `src/hayvan.js` küp ağı, hareketler, `gec()` yumuşak geçiş · `src/dunya.js` arazi, iklimler, gri→renk dalgası · `src/kup.js` küp geometrisi ve gölgelendirici · `src/oyun.js` akış, boyama, kamera, arayüz, kayıt (`renklen-1`) · `src/ses.js` sesler.
 - Kullanıcının istedikleri: çocuksu durmasın, hareketler arasında kesiklik olmasın, tıslama/çan/hışırtı sesi olmasın, yazılar kısa ve düz Türkçe.
