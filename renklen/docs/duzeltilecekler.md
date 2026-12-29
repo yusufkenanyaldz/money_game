@@ -104,6 +104,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Candy Crush'tan alınan: zincirleme sıçrama (`sicra`), kısa ve tek hedefli yol, kolay-zor dalgası (zaten vardı), "ne kadar kalmıştı" (gerçek değer, `yakinlik`), beceriye denk zorluk (`yardim`: aynı yolda 3 yenilgiden sonra kalkan, geçince sıfırlanır).
     - Alınmayan: can bitince bekletme, sahte yakınlık, paralı geçiş, seri bozulunca ceza. Kaynak: Larche, Musielak, Dixon 2016 (PMC5445157) az kalan yenilginin oynama isteğini en çok artırdığını, ama istenenden uzun oynatabileceğini de yazıyor.
 
+45. **Macera genişlesin** (kullanıcı, 29 Aralık 2026): dört bölümün her birinde farklı şeyler olsun: bazı yollarda şart, bazılarında canavar, bazılarında başka tuzaklar, bazılarında bulmaca (örnek: dört karo, "gizemini çöz").
+    - Öneri (onay bekliyor): canavarlar öldürülmez, boyanınca renklenip dost olur. Karo bulmacasının ipucu yol boyunca görünür, kapıda dört karoya sırayla dokunulur. Her bölümün kendi canavarı, tuzağı, bulmacası ve şartı olur. Önce yalnız Orman yapılıp denenir.
+    - Var olan yirmi yolun geçilmiş yıldızları ve hayvan izleri bozulmasın.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
