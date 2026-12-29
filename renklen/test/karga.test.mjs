@@ -1,0 +1,15 @@
+// Gri devin kargası: ne zaman gelir, ne kadar kalır, vurulunca ve kaçırılınca ne olur
+import { yeniKosu, planla, adim, bot, kargaVur, KRG, YAYB } from '../src/kosu.js'; import { yol } from '../src/macera.js';
+let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : ' ✗ HATA', a, JSON.stringify(e)); }, M = { zip: 9, can: 3, renk: [1, 2, 3] };
+// vur: karga rengi kapınca kaç saniye sonra vurulsun (null: hiç)
+const kos = (toh, g, f, son, vur) => { const K = yeniKosu(M, toh, g, f), O = { gel: [], kap: 0, vur: 0, kac: 0, cak: 0, can: 0, yay: [], sure: [] }; let t0 = 0; while (!K.bitti && K.d < son && K.t < 400) { K.can = 3; bot(K, { hata: 0, titrek: 0 }, () => .5); K.olay.length = 0; adim(K, 1 / 60); if (K.krg?.hal === 1 && vur !== null && K.krg.t > vur) kargaVur(K, 0); const c = K.sira.find(q => q.cnv && !q.cnv.hal && K.d > q.cnv.d0 && K.d < q.d); if (c && K.yay >= YAYB && K.d > c.d - 9 && vur !== null) K.yay = 0; if (c && K.krg && K.krg.hal === 0) O.cak++;
+  for (const [o] of K.olay) { if (o === 'kargaGel') { O.gel.push(K.d | 0); O.yay.push(K.yay); } if (o === 'kargaKap') { O.kap++; t0 = K.t; } if (o === 'kargaVur') O.vur++; if (o === 'kargaKac') { O.kac++; O.sure.push(K.t - t0); } if (o === 'carp') O.can++; } } O.d = K.d; O.boya = K.boya; return O; };
+const S = [...Array(24)].map((_, i) => kos(100 + i * 31, null, { cnv: 1 }, 3000, .8)), ort = S.reduce((a, q) => a + q.gel.length, 0) / S.length;
+T('sonsuz koşuda gelir ama sık değil', ort > 1.4 && ort < 4.5 && S.every(q => q.gel[0] >= KRG.ILK && q.gel.every((d, i) => !i || d - q.gel[i - 1] > 500)), { ort, ilk: S.map(q => q.gel[0]).slice(0, 8) });
+T('yay doluyken gelir, dalarken başka gri canlı olmaz', S.every(q => q.yay.every(y => y >= YAYB) && !q.cak)); T('vurulunca rengi bırakır', S.every(q => q.vur >= q.kap - 1 && q.vur > 0 && !q.kac));
+const Z = [...Array(8)].map((_, i) => kos(500 + i * 7, null, { cnv: 1 }, 1600, null)); T('vurulmazsa süresi dolunca kaçar', Z.every(q => q.vur === 0 && q.kac >= 1 && q.sure.every(s => s >= KRG.SURE - .1)), Z.map(q => q.sure.map(s => s.toFixed(1))));
+T('ilk koşularda gelmez', !kos(5, null, {}, 1500, .8).gel.length);
+const Y = [...Array(60)].map((_, i) => yol(i)), kr = Y.filter(g => g.krg), R = kr.map(g => ({ i: g.i, n: kos(g.tohum, g, {}, 1e9, .8).gel.length })); T('işaretli yolların çoğunda gelir, en çok bir kez', kr.length > 15 && R.filter(q => q.n === 1).length >= kr.length * .7 && R.every(q => q.n < 2), { yol: kr.length, gelen: R.filter(q => q.n).length, yok: R.filter(q => !q.n).map(q => q.i) });
+T('ilk yollarda, tek canlı yolda, kaçışta ve devde gelmez', Y.every(g => !g.krg || g.i > 5 && (g.tip === 'var' || g.tip === 'boya')));
+{ const K = yeniKosu(M, 131, null, { cnv: 1 }); while (K.krg?.hal !== 1 && K.t < 200) { K.can = 3; bot(K, { hata: 0, titrek: 0 }, () => .5); adim(K, 1 / 60); } const n = K.damla.length, c = K.can, a = kargaVur(K, 1); T('vurmak yola boya saçar, yayı boşaltır, can almaz', a && K.damla.length > n + 10 && K.yay === 0 && K.can === c && K.krg.hal === 2 && !kargaVur(K)); }
+console.log('kötü:', k); process.exitCode = k ? 1 : 0;

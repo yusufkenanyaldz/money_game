@@ -118,7 +118,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 47. **2.7 geri bildirimi** (kullanıcı, 29 Aralık 2026): vuruş zorluğu tam kıvamında, dokunma. Normal koşuda canlılar biraz sık, araları açılacak. Yanında gelenler güzel ama kalabalık olmasın (sınır şu an 3). En sevdiği yarasa.
 48. **Beğenilen üç fikir** (kullanıcı: "2,3,4 muazzam"):
-    - Renk hırsızı: gri karga hayvanın bir parçasının rengini kapar, okla vurulunca renk geri gelir, karga canlanıp dost olur.
+    - Renk hırsızı: gri karga hayvanın bir parçasının rengini kapar, okla vurulunca renk geri gelir. **Karga dost olmaz, gri devin yaveridir, hep gri kalır (kullanıcı kuralı).** Kaçırılırsa renk eve dönünce kendisi gelir, emek silinmez.
+      **2.8'de yapıldı** (karga.js, kosu.js kargaAdim): yay doluyken dalar, arka yarının rengini kapar, 9 saniye önde kaçar; macerada 7. yoldan sonraki 'var' ve 'boya' yollarında, normal koşuda 460-720 metreden sonra. Devli yollarda devin başında döner. Gri canlıların arası da açıldı.
     - Dört karo kapısı (kullanıcının fikri): yol boyunca taşlarda renk sırası görünür, kapıda dört karo aynı sırayla okla vurulur.
     - Uyuyan dev: dağ sanılan gri dev kıpırdar, sırtında koşulur, üç mühür okla boyanır, dev uyanıp oyuncuyu yolun sonuna bırakır. Diyar sonunun büyük anı.
     - Yarasayla mağara fikri (kurtarılan canlı yolda işe yarar) seçilmedi, dursun.

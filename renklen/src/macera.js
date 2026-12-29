@@ -10,7 +10,7 @@ export function yol(i) {
   if (bel.has(i)) return bel.get(i);
   const j = i % 5, tip = TIP[j], no = i + 1, g = { i, no, tip, ad: AD[tip], bolge: Math.floor(i / 5) % 4, tohum: 1000 + i * 77, zor: Math.min(1700, i * 48), hedef: Math.min(1100, 340 + i * 26) };
   if (tip === 'tek') g.hedef = Math.round(g.hedef * .8); if (tip === 'kac') g.hedef = Math.round(g.hedef * .95);
-  g.hedef = Math.round(g.hedef / 10) * 10; if (i && (tip === 'var' || tip === 'boya' || tip === 'tek')) g.cnv = g.hedef < 520 ? 1 : g.hedef < 900 ? 2 : 3; // bu yolda kaç gri canlı çıkar (canavar.js)
+  g.hedef = Math.round(g.hedef / 10) * 10; if (i && (tip === 'var' || tip === 'boya' || tip === 'tek')) { g.cnv = g.hedef < 520 ? 1 : g.hedef < 900 ? 2 : 3; g.krg = i > 5 && tip !== 'tek' ? 1 : 0; if (g.krg && g.cnv > 1) g.cnv--; } // krg: gri devin kargası da gelir. bu yolda kaç gri canlı çıkar (canavar.js)
   if (tip !== 'dev') { const K = yeniKosu({ zip: 9, can: 3, renk: [1, 2, 3] }, g.tohum, g); planla(K, 1e6); g.toplam = K.damla.filter(p => !p.ek).length; }
   g.boya = tip === 'dev' ? 0 : Math.round(g.toplam * (tip === 'boya' ? .6 : .75) / 5) * 5;
   g.anlat = { var: `${g.hedef} metre sonraki kapıya var.`, boya: `Kapıya varana kadar ${g.boya} boya topla.`, kac: `Arkandan gri geliyor. ${g.hedef} metre kaç, çarparsan yaklaşır.`, tek: `Tek canın var. ${g.hedef} metre hiç çarpma.`, dev: 'Dev önüne kaya atıyor. Boya topladıkça onu renklendir.' }[tip];

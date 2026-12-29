@@ -116,7 +116,11 @@ B=[
  ('3B düğme çizici ayarını bozuk bırakır','src/dugme.js',"rd.setScissorTest(false);","",['yay.cjs d']),
  ('kendi dolan küpte sayı yazar','src/hayvan.js',"q.goz || !q.acik ? 0","q.goz ? 0",['sayi.cjs']),
  ('görünen küp gömülü sayılır','src/modeller.js',"q.acik = n > 1 &&","q.acik = n > 10 &&",['sayi.cjs']),
- ('eksik renk defteri bozar','src/defterui.js'," || m.renk[q.c - 1] || '#b0a8a4')",")",['sayi.cjs'])
+ ('eksik renk defteri bozar','src/defterui.js'," || m.renk[q.c - 1] || '#b0a8a4')",")",['sayi.cjs']),
+ ('karga yay boşken de gelir','src/kosu.js',"K.d < K.krgD || K.yay < YAYB ||","K.d < K.krgD ||",['karga.test.mjs']),
+ ('karga hiç gitmez','src/kosu.js',"k.hal === 1 && k.t >= KRG.SURE","k.hal === 1 && k.t >= 1e9",['karga.test.mjs']),
+ ('çalınan renk eve de gri döner','src/karga.js',"for (const i of sira) Hv.cal.delete(i); Hv.renkle();","",['karga.cjs']),
+ ('vurulunca renk dönmez','src/karga.js',"vt = 0; ist = 0; top","vt = 0; top",['karga.cjs'])
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
