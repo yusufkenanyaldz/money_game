@@ -150,6 +150,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - 1-3 yapıldı (3.5). 4 yapıldı (3.6): `src/tasharita.js`, sınavı `test/tasharita.cjs`. Resimdeki yıldızlar yok, oyunda taş bölümü yıldızı tutulmuyor.
     - "Bu taş oyunu akmıyor": hamle başına bekleme ortalama 1,5 sn idi. Tahta kuralca durulunca taşlar düşerken de hamle alınır, erken çekilen hamle sıraya girer (3.7). Ortanca bekleme 0,28 sn.
     - "Oyunun kendisi de sıkıyor" (3.8): kullanıcının 36 taş görseli `src/doku/taslar.webp` (kesen `arac/taslar.py`). Her on bölümde yeni altılı takım ve hayvanı (`TAKIM`): tilki, arı, baykuş, kurbağa, kaplumbağa. Hayvan taşından 12 toplanınca düğmesi dolar, dokununca tahtaya atlar, hamle yemez. Kareden yıldırım, güç birleşimleri, taşlar ilk eşleşmede hep birlikte renklenir, kalan hamleler patlar. Denge `arac/tashamle.mjs` ile yeniden ölçüldü.
+    - **Bölümler birbirine benzemeyecek** (kullanıcı kuralı): ilk 20 elle tek tek kurulur, art arda iki bölüm aynı kural ve aynı amaçla gelmez. Diyar kuralları: tilki sandık, arı yayılan bal, baykuş karanlık, kurbağa akıntı, kaplumbağa kök ve kilit. Amaçlar: topla, yavruyu alta indir, zemini boya, buzdaki canlıyı kurtar, kökleri temizle, onuncu bölümde gri dev. Önce 1-20, beğenilince 21-50.
     - Sırada engeller: sandık, bal, yayılan kök, kilit (dokuda hazır: 11, 23, 34, 35). Kullanılmayan güç görselleri: 8, 20, 32.
     - Tepede çıkanlar yalnız hayvan olmasın: ağaç, olta, şamandıra gibiler de kalsın (kullanıcı: "Yok yok orda farkta olsun").
 
