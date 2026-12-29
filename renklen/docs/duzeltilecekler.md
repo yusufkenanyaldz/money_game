@@ -136,6 +136,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
 50. **Koşuya maymun (kullanıcı fikri) — 3.3'te yapıldı:** sarmaşıkta sallanır, oyuncunun şeridine iki muz kabuğu atar. Basan kayar, yaydan 6 boya dökülür, can gitmez. Vurulunca dost olur, dört kez yola boya atar. Ormanda sincapla sırayla, sonsuz koşuda su kıyısında da çıkar (`canavar.js`, `kosu.js muzAdim`).
 
+51. **3B ev ekranı (kullanıcının çizdirdiği resim) — 3.4:** düğmelerin yazısı ve dokunması sayfada, eşyaları `evsahne.js` tek geçişte çizer. Yeni eşya ilk gelişinde yukarıdan düşer (`S.gor.e_*`). İsim Voxanima kalır (kullanıcı kararı).
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
