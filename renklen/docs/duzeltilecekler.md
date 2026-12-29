@@ -239,6 +239,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - His: rengi geri bırakan karga sonra çitte görününce oyuncu "tehdit etmeye mi geldi, uyarmaya mı?" diye kalsın. Devden mi korkuyor, bizi mi seviyor, hiç söylenmez.
        - Fikir (onaysız): ıskalayınca dönüp gaklar.
        - Sınav: renk geri gelince hayvanın rengi tam, bırakılan renk ulaşılabilir şeritte, kayda hiçbir şey yazılmaz.
+    19. **Uyuyan devin sonu değişsin** (kullanıcı): "Dev artık dostun" kısmını sevmedi. **Devin sırtında olmak güzel, o kalır**; yalnız son değişecek.
+       - Karar (kullanıcı): devin bir kişiliği yok. Dost olması bununla çelişiyor. Fikir: dev kötü değil, kış gibidir; kızmaz, konuşmaz, sebep söylemez (16'daki baskında da böyle).
+       - Yeni son için fikir (onaysız): üç mühür kırılınca dev dost olmaz, **durur**. Yavaşça diz çöker, sırtı yeniden tepe olur; bu kez üstünde hayvanın geçtiği yerler renkli kalır, ot ve çiçek biter. Hayvan omzundan yere atlar, arkasına bakar, dev uyuyordur. Yazı kısa: "Dev yeniden uyudu".
+       - Aynı sözün geçtiği her yer birlikte değişir (yol sonu, macera haritası, ders yazıları).
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
