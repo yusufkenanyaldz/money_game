@@ -227,6 +227,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Eski kararla uyum: "yapılan hiçbir şey elinden alınmaz". Bozulan yer yıkılmaz, seviye düşmez, yalnız **bir parçası grileşir**; 10-20 küp boyayınca ya da can suyuyla düzelir (11. madde için yeni kullanım). Gücü o sürede yarıya iner.
        - Oyuncu yokken asla olmaz, geri dönünce ceza bulunmaz. Haftada bir iki kez, ilk günlerde hiç. Kovalayan ödül alır, köy koruyucusu hayvan seçilebilir (sonra). Adamları gerçek hayvan değil, taştan yaratık ve karga olur ("dost olmaz, gri kalır").
 
+57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
+
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
 **"Ona ben can verdim."** Emek, sahiplik, bağ (kullanıcı: "bunları not al").
