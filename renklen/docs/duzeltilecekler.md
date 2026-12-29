@@ -149,6 +149,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - Bölümler sıralı haritada (kullanıcının resmi: basamaklı küp yamaç, cam küp duraklar, geçilen yer renkli, ilerisi gri ve kilitli). Resimdeki yazılara takılma. Canlanan hayvan basamağında yaşar (öneri). İlk üçü beğenilince yapılacak.
     - 1-3 yapıldı (3.5). 4 yapıldı (3.6): `src/tasharita.js`, sınavı `test/tasharita.cjs`. Resimdeki yıldızlar yok, oyunda taş bölümü yıldızı tutulmuyor.
     - "Bu taş oyunu akmıyor": hamle başına bekleme ortalama 1,5 sn idi. Tahta kuralca durulunca taşlar düşerken de hamle alınır, erken çekilen hamle sıraya girer (3.7). Ortanca bekleme 0,28 sn.
+    - "Oyunun kendisi de sıkıyor" (3.8): kullanıcının 36 taş görseli `src/doku/taslar.webp` (kesen `arac/taslar.py`). Her on bölümde yeni altılı takım ve hayvanı (`TAKIM`): tilki, arı, baykuş, kurbağa, kaplumbağa. Hayvan taşından 12 toplanınca düğmesi dolar, dokununca tahtaya atlar, hamle yemez. Kareden yıldırım, güç birleşimleri, taşlar ilk eşleşmede hep birlikte renklenir, kalan hamleler patlar. Denge `arac/tashamle.mjs` ile yeniden ölçüldü.
+    - Sırada engeller: sandık, bal, yayılan kök, kilit (dokuda hazır: 11, 23, 34, 35). Kullanılmayan güç görselleri: 8, 20, 32.
     - Tepede çıkanlar yalnız hayvan olmasın: ağaç, olta, şamandıra gibiler de kalsın (kullanıcı: "Yok yok orda farkta olsun").
 
 ## Oyunun hissi (her kararın ölçüsü)

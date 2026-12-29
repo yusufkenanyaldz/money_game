@@ -141,11 +141,14 @@ B=[
  ('maymun hiç çıkmaz','src/kosu.js',"!== (K.cnvK > 1) ? 4 : b","!== (K.cnvK > 1) ? b : b",['yay.test.mjs']),
  ('eşya her girişte düşer','src/oyun.js',"if (S.gor['e_' + a]) return 0;","",['ev.cjs']),
  ('filmi geçen dokunuş KOŞ a geçer','src/film.js',"kutu.addEventListener('click'","kutu.addEventListener('pointerdown'",['gec.cjs']),
- ('renk tahtada kalmaz','src/tassahne.js',"K.sek = 0; boya(","K.sek = 0; ((L, y) => 0)(",['tas.cjs']),
+ ('renk tahtada kalmaz','src/tassahne.js',"function boya(L, y) {","function boya(L, y) { return;",['tas.cjs']),
  ('gözler baştan görünür','src/tassahne.js',"s = K.goz ? kis","s = 1 ? kis",['tas.cjs']),
  ('kilitli bölüm açılır','src/tasharita.js',"else if (b.d === 1) sec(b.i); else {","else if (b.d < 2) sec(b.i); else {",['tasharita.cjs']),
  ('yol açılmaz','src/tasharita.js',"if (o(2.26)) {","if (o(99)) {",['tasharita.cjs']),
- ('taş düşerken hamle alınmaz','src/tassahne.js',"K.hal === 'dus' && K.acik;","K.hal === 'yok' && K.acik;",['tas.cjs']),
+ ('taş düşerken hamle alınmaz','src/tassahne.js',"K.hal === 'dus' && K.acik && K.zm","K.hal === 'yok' && K.acik && K.zm",['tas.cjs']),
+ ('hayvan dolmadan gelir','src/tas.js',"if ((T.guc || 0) < GUC ||","if (",['tas.test.mjs']),
+ ('hayvan tahtada kalır','src/tassahne.js',"} else { khSil(); return; }","} else { return; }",['tas.cjs']),
+ ('kare birleşmez','src/tas.js',"|| kareler(T, i).length > 0;",";",['tas.test.mjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]
