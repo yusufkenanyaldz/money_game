@@ -179,6 +179,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Fikir: kural bile olsa oyuncu anlamıyorsa hatadır. Dokunulmazken hayvan belirgin yanıp sönsün, süre 1 saniyeye insin; kalkan ve dost yuttuğunda kocaman görünsün ve sesi olsun; canı götürmeyen her çarpma "seni bu korudu" desin.
     5. Havada uçarken (kanat) de yay kullanılabilsin.
        - Fikir: uçuş şu an yalnız boya toplanan rahat bir an; yay gelince heyecanı olur. Havada hedefler de havadan gelsin: karga, yarasa, uçan canlılar. Nişan kıvamı ("tam kıvamında") aynen kalsın, ağır çekim boyunca uçuş süresi eksilmesin. Uçuş başına en çok bir av olsun ki 3. maddedeki "yardım çok" yeniden büyümesin.
+       - Kullanıcı: bu baştan verilmesin, **sonradan açılan bir özellik** olabilir. Fikir: macerada bir yolun sonunda karga havadan kaçar, ilk hava atışı orada öğrenilir ve o yol geçilince her koşuda açılır. Öbür seçenek: baykuşu canlandırınca açılması. Yolu cumartesi seçilecek.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
