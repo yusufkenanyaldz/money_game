@@ -26,3 +26,10 @@ Sıra: reklamla çıkış → tek seferlik Destekçi → üç ay bedava yenilik 
 3. **İlk güncelleme:** tek seferlik Destekçi paketi, Türkiye'de 100 lira civarı (kesin fiyat yayından önce benzer oyunlara bakılıp konur, öteki ülkelere ayrı fiyat). Aynı ödüller aynı sınırlarla, reklam izlemeden; bir kıyafet ve köyde küçük bayrak. Boya, can suyu, hayvan ya da güç satılmaz.
 4. **Çıkıştan sonra ilk üç ay:** yeni içerik herkese bedava, tempo tutuyor mu görülür.
 5. **Tutarsa:** aylık Kulüp, 50 lira civarı. Her ay 1 kıyafet, deftere 3-4 yeni şey, ara sıra büyük sürpriz. Açmadan önce üç aylık içerik deposu hazır olmalı; depo dolmuyorsa Kulüp açılmaz. Destekçi alanın hakkı aynen kalır.
+
+## Tanıtım videosu 1 (kullanıcı onayladı: "Ohaa bu çok iyi olur")
+Güç yarıştıran medeniyet seçmeli oyun reklamlarına gönderme. Marka, oyun adı ya da tanınan bir oyunun görüntüsü kullanılmaz.
+- "Benim tam 1 milyon gücüm var" / "Benim 10 milyon gücüm var" / "Neee, bunu nasıl yaptın?" / "Önce Mısır'ı seçtim" (Mısır: ülke)
+- Araya biri girer, elinde küçük gri bir tilki. "Senin kaç gücün var?" / "Bilmem, ben tilkimi boyuyorum"
+- Tilki renklenir, gözünü açar; ötekiler susup ona bakar. Kapanış: oyundan **gerçek** görüntü, ad, "Reklamda ne gördüysen, oyun o."
+- Dikey, 15-20 saniye. Oyun yayına yakınken çekilir ki son görüntü güncel olsun.
