@@ -139,7 +139,8 @@ B=[
  ('taşlardan çıkınca sahne açık kalır','src/oyun.js',"function tasCik() { document.body.classList.remove('tasm'); TS.kapat(); perde(); ev(); }","function tasCik() { perde(); mod = 'ev'; }",['tas.cjs','b']),
  ('muz kabuğu zıplayanı da kaydırır','src/kosu.js',"K.y < .7 && Math.abs(K.x - p.x)","K.y < 99 && Math.abs(K.x - p.x)",['yay.test.mjs']),
  ('maymun hiç çıkmaz','src/kosu.js',"!== (K.cnvK > 1) ? 4 : b","!== (K.cnvK > 1) ? b : b",['yay.test.mjs']),
- ('eşya her girişte düşer','src/oyun.js',"if (S.gor['e_' + a]) return 0;","",['ev.cjs'])
+ ('eşya her girişte düşer','src/oyun.js',"if (S.gor['e_' + a]) return 0;","",['ev.cjs']),
+ ('filmi geçen dokunuş KOŞ a geçer','src/film.js',"kutu.addEventListener('click'","kutu.addEventListener('pointerdown'",['gec.cjs']),
 ]
 def bir(no):
     ad,f,a,b,T=B[no]

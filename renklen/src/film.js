@@ -7,7 +7,7 @@ export function filmKur(kutu, no, sesli, bitti) {
   v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.muted = !sesli; v.disablePictureInPicture = true; v.onended = v.onerror = kapat; v.onplaying = () => v.classList.add('oyn');
   const sayac = setInterval(() => { if (document.hidden) return; const t = v.currentTime; if (t !== son) { son = t; bek = 0; } else if (++bek > (t ? 8 : 14)) kapat(); }, 250);
   const yan = () => { if (!kutu.isConnected) return; if (kutu.clientWidth > kutu.clientHeight * .66 && v.currentTime > 0) { x.globalAlpha = .12; x.drawImage(v, 0, v.videoHeight * .2, v.videoWidth, v.videoHeight * .6, 0, 0, 20, 12); } requestAnimationFrame(yan); }; /* geniş ekranda yanlar siyah kalmasın: filmin kendi renkleri hafifçe yayılır */
-  document.addEventListener('visibilitychange', () => { if (!bit) document.hidden ? v.pause() : cal(); }); kutu.addEventListener('pointerdown', e => { e.stopPropagation(); kapat(); });
+  document.addEventListener('visibilitychange', () => { if (!bit) document.hidden ? v.pause() : cal(); }); kutu.addEventListener('pointerdown', e => e.stopPropagation()); kutu.addEventListener('click', e => { e.stopPropagation(); kapat(); }); /* basınca değil bırakınca kapanır: yoksa aynı dokunuş arkadaki KOŞ'a geçer */
   kutu.append(g, v); yan(); try { if (!VID) throw 0; const s = atob(VID), b = new Uint8Array(s.length); for (let i = 0; i < b.length; i++) b[i] = s.charCodeAt(i); v.src = url = URL.createObjectURL(new Blob([b], { type: 'video/webm' })); cal(); } catch { setTimeout(kapat, 0); }
   return { v, kapat, get bitti() { return bit; } };
 }
