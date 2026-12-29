@@ -190,6 +190,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     - 8. maddenin sınırları onaylandı (yalnız kazanınca, canlanmadan sonra, günde 5, davetle aynı anda çıkmaz).
     9. **Aylık reklamsız üyelik** (kullanıcı): reklamlar oturduktan bir süre sonra, aylık 50 ya da 100 lira. Aynı haklar reklam izlemeden: taşta +5 hamle, bitişte +2 can suyu, koşuda bir hak daha.
        - **Karar (kullanıcı): 50 lira, sonradan yükseltilmeyecek.** Hedefi 2000 oyuncu, "yeter benim için".
+       - Yurt dışı fiyatı (kullanıcı): 2-3 dolar. Fikir: Amerika ve Avrupa'da 2,99 dolar, alım gücü düşük ülkelerde daha az; fiyat ülke ülke konur. Bunun için oyunun İngilizcesi yayından önce hazır olmalı.
        - Fikir: Aynı günlük sınırlar üyeye de geçerli, yalnız reklam yok; böylece güç satılmaz ve her ay yeni içerik üretme borcu doğmaz. Tek seferlik Destekçi paketiyle ilişkisi cumartesi konuşulacak (ikisi birden mi, yalnız biri mi). Bkz. `play-store-plani.md`.
 
 ## Oyunun hissi (her kararın ölçüsü)
