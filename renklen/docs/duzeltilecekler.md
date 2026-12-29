@@ -218,6 +218,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **Tekrarlandı, aynısı çıktı:** 10. yolu kazan, "yapı"ya bas, feneri bitir. Sebep: bitince `getir(S.sec)` → `hazirKos()`, `gorev` hâlâ dev yolu olduğu için devi (0,0,0)'da yeniden kuruyor; köy karesi (`koyKare`) devi gizlemiyor. Köyden çıkıp girince kalkar.
        - Düzeltme: köye geçmeden `gorev = null`, `koyAc` DV ve YV'yi de gizlesin. Sınav: dört yapının her biri dev yolundan boyanıp köyde görünür model sayılsın.
        - Fikir (kullanıcı anı "çok epik" buldu, **sorulacak**): bunu bilerek yapmak. İlk yapı kurulunca gri dev köyün ucunda belirir, bir süre bakar, yer titrer, sonra sise yürüyüp gider. Bir kez olsun, hikâyeye bağlansın. (Uyanan devlerin köyde durması reddedilmişti; bu ondan ayrı, yalnız bir anlık ziyaret.)
+    16. **Gri devin tehditleri** (kullanıcı): dev ara sıra tehdit etsin, bir yerlerden adamları çıksın, kendisi bir şeyler yapsın, yapımızı bozsun. 15'teki "dev köyün ucunda belirir" sahnesi bunun başlangıcı olur.
+       - Fikir, üç basamak: **uyarı** (yer titrer, dev ufukta görünür) → **adamları** (gri karga ve küçük gri taş yaratıklar köye iner, okla ya da dokunarak kovalanır) → **bozma** (yetişilemezse bir yapının bir kısmı griye döner).
+       - Eski kararla uyum: "yapılan hiçbir şey elinden alınmaz". Bozulan yer yıkılmaz, seviye düşmez, yalnız **bir parçası grileşir**; 10-20 küp boyayınca ya da can suyuyla düzelir (11. madde için yeni kullanım). Gücü o sürede yarıya iner.
+       - Oyuncu yokken asla olmaz, geri dönünce ceza bulunmaz. Haftada bir iki kez, ilk günlerde hiç. Kovalayan ödül alır, köy koruyucusu hayvan seçilebilir (sonra). Adamları gerçek hayvan değil, taştan yaratık ve karga olur ("dost olmaz, gri kalır").
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
