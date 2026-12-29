@@ -211,6 +211,9 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     14. **HATA (hisse ters): değirmen boyandı, köyde hâlâ gri duruyor** (sorun bildirimi: 3.9, 2/12 uyanık).
        - Sebep: köyde renk meydandan bir daire kadar yayılır; değirmen (YER[0], ortadan 14 uzak) dairenin dışında kalıyor, gölgelendirici (`kup.js`, uR) orayı gri çiziyor. Boya kayıtta duruyor, kaybolmadı.
        - Fikir: her boyanan yapı **kendi çevresini de renklendirsin**: yapıdan küçük bir renk halkası yayılsın, komşu ot ve ağaçlar da canlansın. Boyanan hiçbir şey hiçbir yerde gri görünmesin (kural). Ormanın (54) büyüme biçimi de bu olsun: renk, oyuncunun can verdiği her yerden yayılır. Sınav: her yapı boyanınca ekrandaki rengi ölçülür.
+    - **DOKUNMA (beğenildi):** 10. seviyedeki gri karga bossu. "Kargaya sövdüm içimden, sövüyorsam beni zorlamıştır ve oyun umurumdadır." Kuralı, canı (20) ve hamlesi (20) aynen kalsın; öbür bosslar için ölçü bu his.
+       - Yalnız görünüş (fikir): dururken karga olduğu anlaşılmıyor, can çubuğu gövdesini kesiyor. Gagası ve başı belli olsun, çubuk altına insin.
+    - Değirmen sorusu: bir oturuşta mı boyadı, hatırlamıyor; bütün ihtimaller denenecek.
 
 ## Oyunun hissi (her kararın ölçüsü)
 Kullanıcı: "Bir oyunun en büyük kozu hislere hitap etmesidir", oyuncu her girişte o hissi yaşasın. Kış ve sıcak renk örneği **Pixel Art'ın hissi**, bizimki değil: "bizim oyunumuz daha başka hisleri inkişaf ettirmeli". Soğuk/sıcak önerisi reddedildi, ona dönme.
