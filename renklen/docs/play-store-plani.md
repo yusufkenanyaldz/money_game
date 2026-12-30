@@ -43,5 +43,7 @@ Güç yarıştıran medeniyet seçmeli oyun reklamlarına gönderme. Marka, oyun
 - `YUKLEME=… YUKLEMEPASS=… bash arac/paket.sh <kod> <ad> <klasör>` → `.aab`. Kimlik `com.voxanima.oyun`, hedef Android 16 (API 36, yeni uygulamalar için zorunlu: support.google.com/googleplay/android-developer/answer/11926878). 3.9 ile derlendi, bundletool denetiminden geçti; Play Console'a henüz yüklenmedi.
 - Yükleme anahtarı (`voxanima-yukleme.p12`) ve şifresi kullanıcıda.
 - API 36 hedefinde `onBackPressed` çağrılmaz; `geriDinle` ile çözüldü. **Gerçek telefonda denenmedi**: "Voxanima Deneme" uygulamasıyla geri tuşu, ekran kenarları ve bildirim bakılacak.
-- İsim araması: Voxanima adında oyun ya da şirket çıkmadı. Yakın yazılış: Play'de "Voxnima Technologies". Marka sicili (TÜRKPATENT, EUIPO) bakılmadı.
+- **Karar (kullanıcı): ad Voxanima kalıyor, yeniden sorma.** Bu adda oyun çıkmadı, ama voxanima.net'te VoxAnima adlı küçük, ücretli bir yapay zeka sohbet uygulaması var (Aralık 2026'da ilk üyeleri). Yayından önce marka sicillerine bakılacak; mağaza adı önerisi "Voxanima: Boya ve Canlandır". Alan adı alınmayacak, iletişim için ayrı bir Gmail.
+- Aynı aramadan: Yakın yazılış: Play'de "Voxnima Technologies". Marka sicili (TÜRKPATENT, EUIPO) bakılmadı.
 - Kalan: eski uygulamadan kayıt taşıma (cumartesi, oyunun içinde), gizlilik metni, mağaza görselleri ve yazıları, veri güvenliği ile yaş formları, yayında "Sorun bildir" kararı.
+- Play Console'da uygulama kaydı ekranı doğru dolduruldu (oyun, ücretsiz, Türkçe). Form cevapları önerisi: giriş yok, reklam şimdilik hayır, hedef kitle 13+, veri toplanmıyor, kategori Gündelik. Kullanıcı akşam birlikte dolduracak; gizlilik metni, mağaza yazısı ve görseller bizde.
