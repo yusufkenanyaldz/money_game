@@ -246,6 +246,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     20. **Sayılı (boyanmamış) küpler hafif renkli duruyor** (sorun bildirimi: 3.9, S25+, Kurbağa, yüzde 6, renk 1; "Görüntü bozuk").
        - Bozulma değil, kuraldan: seçili numaranın küplerine boyanacağı renkten pay karışıyor ve yanıp sönüyor (`hayvan.js` 20. satır, `vC,.72-.3*uKe`). Resimde 1'ler ölçüldü: (129,128,110), belirgin yeşilimsi. Seçili olmayanlar da sıcak ışıkta gri değil kahverengi görünüyor (91,78,70); 13'teki karışıklıkla aynı kök.
        - **Karar (kullanıcı): boyanmamış küpler düz gri olsun.** Yapılışı: boyanmamış küpte hiç renk olmaz. Hepsi nötr gri, seçili numaranınkiler yalnız daha açık ve parlak. Renk ilk kez dokununca gelsin: "can veren" an güçlenir. Işığın sarısı da bu küplerde dengelenir. Bütün hayvanlarda ve açık/koyu renklerde seçilinin ayırt edildiği ekranda ölçülür.
+       - Ek (fil boyanırken bulundu): küçük küplü hayvanlarda (kurt, fil, penguen, ejderha) seçili olmayan küpler `uKo` ile bilerek %36 karartılıyor (hayvan.js), sarı ışıkla çamur kahverengisi oluyor. Bu karartma da kalkacak; `arac/boyama.cjs` videoda `uKo = 0` ile çekiyor, istenen görünüş o.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
