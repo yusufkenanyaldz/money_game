@@ -47,3 +47,8 @@ Güç yarıştıran medeniyet seçmeli oyun reklamlarına gönderme. Marka, oyun
 - Aynı aramadan: Yakın yazılış: Play'de "Voxnima Technologies". Marka sicili (TÜRKPATENT, EUIPO) bakılmadı.
 - Kalan: eski uygulamadan kayıt taşıma (cumartesi, oyunun içinde), gizlilik metni, mağaza görselleri ve yazıları, veri güvenliği ile yaş formları, yayında "Sorun bildir" kararı.
 - Play Console'da uygulama kaydı ekranı doğru dolduruldu (oyun, ücretsiz, Türkçe). Form cevapları önerisi: giriş yok, reklam şimdilik hayır, hedef kitle 13+, veri toplanmıyor, kategori Gündelik. Kullanıcı akşam birlikte dolduracak; gizlilik metni, mağaza yazısı ve görseller bizde.
+
+## Ön tanıtım (kullanıcının fikri, 30 Aralık)
+- Kullanıcı Instagram'da "herkesten önce sen dene, şimdilik yalnız Android" diye paylaşacak; isteyen Play'de kullandığı Gmail'i DM'den gönderir, Console listesine eklenir, katılım bağlantısı DM'den verilir. Hedef 25-30 kişi. Adresler depoya, dosyaya yazılmaz.
+- 18 saniyelik dikey video oyunun kendisinden: `node arac/reklam.cjs <klasör> boya|kos|karga|koy|dev 2 1` (dördü yan yana), sonra `python3 -I arac/reklam.py <klasör> <çıktı.mp4>`. Oyun değişince yeniden çekilir. Müzik yok, yalnız oyun sesleri.
+- Mısır videosu büyük açılışa saklanıyor.
