@@ -243,6 +243,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Karar (kullanıcı): devin bir kişiliği yok. Dost olması bununla çelişiyor. Fikir: dev kötü değil, kış gibidir; kızmaz, konuşmaz, sebep söylemez (16'daki baskında da böyle).
        - Yeni son için fikir (onaysız): üç mühür kırılınca dev dost olmaz, **durur**. Yavaşça diz çöker, sırtı yeniden tepe olur; bu kez üstünde hayvanın geçtiği yerler renkli kalır, ot ve çiçek biter. Hayvan omzundan yere atlar, arkasına bakar, dev uyuyordur. Yazı kısa: "Dev yeniden uyudu".
        - Aynı sözün geçtiği her yer birlikte değişir (yol sonu, macera haritası, ders yazıları).
+    20. **Sayılı (boyanmamış) küpler hafif renkli duruyor** (sorun bildirimi: 3.9, S25+, Kurbağa, yüzde 6, renk 1; "Görüntü bozuk").
+       - Bozulma değil, kuraldan: seçili numaranın küplerine boyanacağı renkten pay karışıyor ve yanıp sönüyor (`hayvan.js` 20. satır, `vC,.72-.3*uKe`). Resimde 1'ler ölçüldü: (129,128,110), belirgin yeşilimsi. Seçili olmayanlar da sıcak ışıkta gri değil kahverengi görünüyor (91,78,70); 13'teki karışıklıkla aynı kök.
+       - Fikir: boyanmamış küpte **hiç renk olmasın**. Hepsi nötr gri, seçili numaranınkiler yalnız daha açık ve parlak. Renk ilk kez dokununca gelsin: "can veren" an güçlenir. Işığın sarısı da bu küplerde dengelenir. Bütün hayvanlarda ve açık/koyu renklerde seçilinin ayırt edildiği ekranda ölçülür.
+    - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
