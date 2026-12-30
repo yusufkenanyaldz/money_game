@@ -249,6 +249,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Ek (fil boyanırken bulundu): küçük küplü hayvanlarda (kurt, fil, penguen, ejderha) seçili olmayan küpler `uKo` ile bilerek %36 karartılıyor (hayvan.js), sarı ışıkla çamur kahverengisi oluyor. Bu karartma da kalkacak; `arac/boyama.cjs` videoda `uKo = 0` ile çekiyor, istenen görünüş o.
     21. **Filin kuytudaki sayılı küpleri** (`arac/insan.cjs` ile gerçek dokunuşla boyanırken bulundu): altı yandan bakıp boyadıktan sonra bacak araları ve kulak arkalarında yüzden çok sayılı küp kalıyor; en sondaki 11'i neredeyse hiçbir açıdan görünmüyor.
        - Fikir: dışarıdan yeterince görünmeyen küpte sayı olmasın, kendiliğinden dolsun (`detay.js` bölünce ortaya çıkan iç yüzler). Bütün küçük küplü hayvanlarda (fil, kurt, penguen, ejderha) ölçülecek. 2. ve 14. maddelerdeki "sayıyı bulamıyorum" derdinin bir parçası olabilir.
+    22. **Boyanan küp, boyanmamıştan koyu kalıyor** (fil videosunda görüldü): fil gölgedeyken 1 numara (düğmede gri mavi #8b8f9e) gövdede neredeyse siyah mor duruyor, boyanmamış küp ondan açık. Renk vermek yerine karartmak gibi hissettiriyor.
+       - Fikir: 20. madde (düz gri) yapılırken boyanmamış gri biraz koyulaşsın, boyanan küp düğmedeki rengine yakın aydınlansın. Bütün hayvanlarda yan yana resimle bakılacak.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
