@@ -11,7 +11,7 @@ Yeni sohbet buradan başlar. Son güncelleme: 29 Aralık 2026, sürüm 3.9 (sür
 1. Listeyi konuş, sonra düzelt. Hatalar önce: 4 (kütüğün kenarı), 12 (açılışta koşuya dalma), 14 (boyanan değirmen gri), 15 (köyde kalan dev), 13 (değirmenin altı, tekrarlanamadı).
 2. Orman (4.0) ve köy baskını (16): hangisi önce, kullanıcı seçecek.
 3. Uyanış anını büyütmek, ilk beş dakika, yazılar oturunca diller (Türkçe, İngilizce, İspanyolca, Korece).
-4. Mağaza işleri: kullanıcı "onaylandı" yazana kadar bekler.
+4. Mağaza işleri: **geliştirici hesabı onaylandı (30 Aralık)**, artık başlayabilir. Kalanlar `docs/play-store-plani.md`.
 
 Sorulmayı bekleyenler: dev köyün ucunda bir kez belirsin mi (15), taş haritasına yıldız, ikinci taş bölümünün hayvanı (örnek olarak kaplan demişti), havada yay nasıl açılsın (5), Destekçi paketi ile üyelik (9).
 
