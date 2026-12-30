@@ -51,4 +51,5 @@ Güç yarıştıran medeniyet seçmeli oyun reklamlarına gönderme. Marka, oyun
 ## Ön tanıtım (kullanıcının fikri, 30 Aralık)
 - Kullanıcı Instagram'da "herkesten önce sen dene, şimdilik yalnız Android" diye paylaşacak; isteyen Play'de kullandığı Gmail'den oyunun yeni adresine (yukeyaoyun, kullanıcı 30 Aralık'ta açtı; videonun sonunda yazıyor, mağaza iletişim adresi de bu olacak) "ben varım" yazar, Console listesine eklenir, katılım bağlantısı mail ile verilir. TikTok hesabı da açıldı. Hedef 25-30 kişi. **Önce nabız (kullanıcı kararı):** ilk paylaşımda mail yok, yalnız "Çok yakında Android'de"; ilgi görürse deneme çağrısı ikinci videoyla gelir (`reklam.cjs ... dev 2 1 mail`). Adresler depoya, dosyaya yazılmaz.
 - 18 saniyelik dikey video oyunun kendisinden: `node arac/reklam.cjs <klasör> boya|kos|karga|koy|dev 2 1` (dördü yan yana), sonra `python3 -I arac/reklam.py <klasör> <çıktı.mp4>`. Oyun değişince yeniden çekilir. Müzik yok, yalnız oyun sesleri.
+- Tanıtım resimleri (1080x1920): `node arac/resim.cjs <klasör> boya|ev|kos|avci|dev|koy|tas|on1..on4|sirt`. Mağaza ekran görüntüleri de buradan çıkar.
 - Mısır videosu büyük açılışa saklanıyor.
