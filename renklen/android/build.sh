@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Renklen APK derleyicisi. Android SDK gerektirmez; araçları Maven Central'dan indirir.
-# Kullanım: KEYSTORE=/yol/anahtar.p12 KEYPASS=sifre ./build.sh [cikti.apk]
+# Kullanım: KEYSTORE=/yol/anahtar.p12 KEYPASS=sifre ./build.sh [cikti.apk | cikti.aab]
+# PAKET: uygulama kimliği (telefondaki eski: com.renklen.oyun, mağaza: com.voxanima.oyun). HEDEF: hedef Android sürümü.
+# Uzantı .aab ise Play Store paketi yapar (bundletool gerekir).
 set -euo pipefail
 cd "$(dirname "$0")"; HERE=$PWD; T=${TOOLS:-$HERE/.tools}; W=$(mktemp -d); OUT=${1:-$HERE/Renklen.apk}
 mkdir -p "$T"
@@ -21,6 +23,11 @@ fi
 [ -f "$T/android-all.jar" ] || al org/robolectric/android-all/14-robolectric-10818077/android-all-14-robolectric-10818077.jar "$T/android-all.jar"
 [ -f "$T/dx.jar" ] || al com/jakewharton/android/repackaged/dalvik-dx/14.0.0_r21/dalvik-dx-14.0.0_r21.jar "$T/dx.jar"
 CP="$T/lib/*"
+P=${PAKET:-com.renklen.oyun}; HEDEF=${HEDEF:-34}; J=$W/kaynak; mkdir -p "$J"
+cp MainActivity.java Hatirlatici.java SorunResmi.java AndroidManifest.xml "$J/"; sed -i "s/com\.renklen\.oyun/$P/g" "$J"/*
+[ -n "${AD:-}" ] && sed -i "s/android:label=\"Voxanima\"/android:label=\"$AD\"/" "$J/AndroidManifest.xml"
+AAB=; [[ "$OUT" == *.aab ]] && AAB=1
+BT=1.18.3; if [ -n "$AAB" ] && [ ! -f "$T/bundletool.jar" ]; then curl -fsSL -o "$T/bundletool.jar" "https://github.com/google/bundletool/releases/download/$BT/bundletool-all-$BT.jar"; fi
 # 1) oyun dosyaları
 mkdir -p "$W/assets" && cp ../dist/index.html "$W/assets/"
 # 2) simge
@@ -28,11 +35,19 @@ python3 icon.py "$W/res"
 cp -r res/. "$W/res/"
 # 3) kaynaklar + manifest
 "$T/aapt2" compile --dir "$W/res" -o "$W/res.zip"
-"$T/aapt2" link -o "$W/base.apk" -I "$T/android-framework.jar" --manifest AndroidManifest.xml \
-  --min-sdk-version 24 --target-sdk-version 34 --version-code ${VCODE:-1} --version-name ${VNAME:-1.0} -A "$W/assets" "$W/res.zip"
+"$T/aapt2" link ${AAB:+--proto-format} -o "$W/base.apk" -I "$T/android-framework.jar" --manifest "$J/AndroidManifest.xml" \
+  --min-sdk-version 24 --target-sdk-version $HEDEF --version-code ${VCODE:-1} --version-name ${VNAME:-1.0} -A "$W/assets" "$W/res.zip"
 # 4) kod
-mkdir -p "$W/cls" && javac -nowarn -Xlint:-options --release 8 -cp "$T/android-all.jar" -d "$W/cls" MainActivity.java Hatirlatici.java SorunResmi.java
+mkdir -p "$W/cls" && javac -nowarn -Xlint:-options --release 8 -cp "$T/android-all.jar" -d "$W/cls" "$J"/*.java
 java -cp "$T/dx.jar" com.android.dx.command.Main --dex --min-sdk-version=24 --output="$W/classes.dex" "$W/cls"
+if [ -n "$AAB" ]; then
+  # Play paketi: modül klasörleri manifest/ dex/ res/ assets/, resources.pb; JAR imzası (yükleme anahtarı)
+  M=$W/modul; mkdir -p "$M/dex" "$M/manifest"; (cd "$M" && unzip -q "$W/base.apk" && mv AndroidManifest.xml manifest/); cp "$W/classes.dex" "$M/dex/"
+  (cd "$M" && zip -q -r "$W/base.zip" .)
+  java -jar "$T/bundletool.jar" build-bundle --modules="$W/base.zip" --output="$W/cikti.aab"
+  KP="${KEYPASS:?KEYPASS gerekli}" jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "${KEYSTORE:?KEYSTORE gerekli}" -storetype PKCS12 -storepass:env KP -signedjar "$OUT" "$W/cikti.aab" "${TAKMA:-voxanima}" >/dev/null
+  java -jar "$T/bundletool.jar" validate --bundle="$OUT" >/dev/null; rm -rf "$W"; echo "✓ $OUT ($(du -h "$OUT"|cut -f1))"; exit 0
+fi
 (cd "$W" && zip -q -j base.apk classes.dex)
 # 5) hizala + imzala
 python3 align.py "$W/base.apk" "$W/aligned.apk"

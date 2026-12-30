@@ -36,7 +36,19 @@ public class MainActivity extends Activity {
                 /* desteklemeyen telefonda eskisi gibi kalır */
             }
         }
+        if (Build.VERSION.SDK_INT >= 33) geriDinle();
         ac();
+    }
+
+    /* Android 13 ve sonrası: geri tuşu buradan gelir. Android 16 hedefinde onBackPressed hiç çağrılmaz. */
+    @android.annotation.TargetApi(33)
+    private void geriDinle() {
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+            new android.window.OnBackInvokedCallback() {
+                public void onBackInvoked() {
+                    geri();
+                }
+            });
     }
 
     /* telefonda dikey, tablette ve açılmış katlanır telefonda her yöne döner; döndürünce oyun baştan başlamaz (configChanges) */
@@ -251,6 +263,11 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        geri();
+    }
+
+    private void geri() {
+        if (web == null) return;
         web.evaluateJavascript("!!(window.RenklenGeri&&window.RenklenGeri())", new ValueCallback<String>() {
             public void onReceiveValue(String v) {
                 if (!"true".equals(v)) moveTaskToBack(true);

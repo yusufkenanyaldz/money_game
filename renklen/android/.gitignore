@@ -1,3 +1,5 @@
 .tools/
 *.apk
 *.p12
+*.aab
+*.apks

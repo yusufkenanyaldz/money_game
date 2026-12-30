@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# İki uygulamayı derler: asıl oyun ve ayrı kayıtlı "Baştan".
-# Kullanım: KEYSTORE=/yol/veyra.p12 KEYPASS=… bash arac/paket.sh <sürüm kodu> <sürüm adı> <çıktı klasörü>
-# Sürüm kodu her seferinde artmalı (3.9 = 40). Anahtar ve şifre depoya ASLA girmez; kullanıcıda durur, ondan istenir.
+# Telefon uygulamalarını ve istenirse Play Store paketini derler. Oyunun kendisi aynı dosyadır.
+# Telefon:  KEYSTORE=/yol/veyra.p12 KEYPASS=… bash arac/paket.sh <sürüm kodu> <sürüm adı> <çıktı klasörü>
+# Mağaza:   YUKLEME=/yol/voxanima-yukleme.p12 YUKLEMEPASS=… (birlikte ya da tek başına) aynı komut → .aab
+# Sürüm kodu her seferinde artmalı (3.9 = 40). Anahtarlar ve şifreler depoya ASLA girmez; kullanıcıda durur, ondan istenir.
 set -euo pipefail
-cd "$(dirname "$0")/.."; K=$PWD; mkdir -p "$3"; C=$(cd "$3" && pwd); export VCODE=$1 VNAME=$2 TOOLS=${TOOLS:-$K/android/.tools}
-: "${KEYSTORE:?KEYSTORE gerekli}" "${KEYPASS:?KEYPASS gerekli}"
+cd "$(dirname "$0")/.."; mkdir -p "$3"; C=$(cd "$3" && pwd); export VCODE=$1 VNAME=$2 TOOLS=${TOOLS:-$PWD/android/.tools}
+[ -n "${KEYSTORE:-}${YUKLEME:-}" ] || { echo "KEYSTORE ya da YUKLEME gerekli" >&2; exit 1; }
 node derle.mjs | tail -1
-bash android/build.sh "$C/Voxanima-$2.apk"
-W=$(mktemp -d); mkdir -p "$W/dist"; cp dist/index.html "$W/dist/"; mkdir "$W/android"; (cd android && tar --exclude=.tools --exclude='*.apk' -cf - .) | tar -xf - -C "$W/android"
-sed -i 's/com\.renklen\.oyun/com.renklen.yeni/g' "$W"/android/*.java "$W/android/AndroidManifest.xml"
-sed -i 's/android:label="Voxanima"/android:label="Voxanima Baştan"/' "$W/android/AndroidManifest.xml"
-bash "$W/android/build.sh" "$C/Voxanima-Bastan-$2.apk"; rm -rf "$W"
-for a in "Voxanima-$2" "Voxanima-Bastan-$2"; do unzip -p "$C/$a.apk" assets/index.html | cmp - dist/index.html && echo "$a: içi oyunla aynı"; done
+bak() { unzip -p "$1" "$2" | cmp - dist/index.html && echo "$(basename "$1"): içi oyunla aynı"; }
+if [ -n "${KEYSTORE:-}" ]; then
+  bash android/build.sh "$C/Voxanima-$2.apk"; bak "$C/Voxanima-$2.apk" assets/index.html
+  PAKET=com.renklen.yeni AD="Voxanima Baştan" bash android/build.sh "$C/Voxanima-Bastan-$2.apk"; bak "$C/Voxanima-Bastan-$2.apk" assets/index.html
+fi
+if [ -n "${YUKLEME:-}" ]; then
+  KEYSTORE=$YUKLEME KEYPASS=${YUKLEMEPASS:?YUKLEMEPASS gerekli} PAKET=com.voxanima.oyun HEDEF=36 bash android/build.sh "$C/Voxanima-Play-$2.aab"; bak "$C/Voxanima-Play-$2.aab" base/assets/index.html
+fi

@@ -27,7 +27,7 @@ Sorulmayı bekleyenler: dev köyün ucunda bir kez belirsin mi (15), taş harita
 1. `cd renklen && npm install && node derle.mjs`
 2. `export NODE_PATH=$(npm root -g)` ve `bash arac/sinav.sh` (bütün tur; tek sınav: `bash arac/sinav.sh "tas.cjs a"`). Rastgele deneyici: `node test/maymun.cjs <tohum> 45 1 0`.
 3. APK: `KEYSTORE=… KEYPASS=… bash arac/paket.sh 41 4.0 <çıktı klasörü>`. Derleme araçları ilk seferde kendiliğinden iner.
-   - **İmza dosyası (`veyra.p12`) ve şifresi kullanıcıdadır, ondan istenir.** Depoya, resme, yazıya konmaz. Yeni anahtar üretme: telefondaki oyunun üstüne kurulmaz, kaydı gider.
+   - **İmza dosyaları (telefon: `veyra.p12`, mağaza: `voxanima-yukleme.p12`) ve şifreleri kullanıcıdadır, ondan istenir.** Depoya, resme, yazıya konmaz. Yeni anahtar üretme: telefondaki oyunun üstüne kurulmaz, kaydı gider.
    - "Baştan" ayrı bir uygulamadır, kendi kaydı vardır.
 4. Tarayıcıdaki oyun kullanıcının özel sayfasıdır; bağlantısını kullanıcı verir, aynı sayfa güncellenir, yenisi açılmaz.
 

@@ -37,4 +37,11 @@ Güç yarıştıran medeniyet seçmeli oyun reklamlarına gönderme. Marka, oyun
 - Sesleri kullanıcı ve bir arkadaşı okur; sahneler Gemini, tilkinin renklenmesi ve oyun görüntüleri oyundan, birleştirme bizde.
 
 **30 Aralık 2026: geliştirici hesabı onaylandı.** Mağaza işlerini bekleten sebep kalktı.
-- Yeni sıra önerisi: 2 Ocak liste ve hatalar → 5-6 Ocak kapalı test (12 kişi, 14 gün) → orman ve baskın test sürerken güncelleme olarak → ay sonu başvuru. Paket kimliği önerisi `com.voxanima.oyun`, **onay bekliyor**.
+- Yeni sıra önerisi: 2 Ocak liste ve hatalar → 5-6 Ocak kapalı test (12 kişi, 14 gün) → orman ve baskın test sürerken güncelleme olarak → ay sonu başvuru. **Karar (kullanıcı): paket kimliği `com.voxanima.oyun`.**
+
+## Mağaza paketi (30 Aralık)
+- `YUKLEME=… YUKLEMEPASS=… bash arac/paket.sh <kod> <ad> <klasör>` → `.aab`. Kimlik `com.voxanima.oyun`, hedef Android 16 (API 36, yeni uygulamalar için zorunlu: support.google.com/googleplay/android-developer/answer/11926878). 3.9 ile derlendi, bundletool denetiminden geçti; Play Console'a henüz yüklenmedi.
+- Yükleme anahtarı (`voxanima-yukleme.p12`) ve şifresi kullanıcıda.
+- API 36 hedefinde `onBackPressed` çağrılmaz; `geriDinle` ile çözüldü. **Gerçek telefonda denenmedi**: "Voxanima Deneme" uygulamasıyla geri tuşu, ekran kenarları ve bildirim bakılacak.
+- İsim araması: Voxanima adında oyun ya da şirket çıkmadı. Yakın yazılış: Play'de "Voxnima Technologies". Marka sicili (TÜRKPATENT, EUIPO) bakılmadı.
+- Kalan: eski uygulamadan kayıt taşıma (cumartesi, oyunun içinde), gizlilik metni, mağaza görselleri ve yazıları, veri güvenliği ile yaş formları, yayında "Sorun bildir" kararı.
