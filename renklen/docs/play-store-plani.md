@@ -15,7 +15,7 @@ Durum (28 Aralık): kullanıcının geliştirici hesabı yok, kişisel hesap aç
 ## Geliştirici hesabı
 - Hesap açıldı, kimlik belgeleri yüklendi, Google inceliyor (birkaç gün sürebilir, sonuç e-postayla gelir).
 - Onaydan sonra telefon numarası doğrulaması açılacak, onu kullanıcı yapacak.
-- Tacir beyanı verildi ve kabul edildi. Reklam geliri düşünüldüğü için doğru taraf. Bireysel hesapta tacirin telefonu ve adresi mağazada görünür, 1 Mart 2027'den sonra her ülkede (Google yardım sayfası 17594752). Kullanıcı ev adresini göstermek istemezse yayından önce konuşulacak.
+- Tacir beyanı verildi ve kabul edildi. Reklam geliri düşünüldüğü için doğru taraf. Bireysel hesapta tacirin telefonu ve adresi mağazada görünür, 1 Mart 2027'den sonra her ülkede (Google yardım sayfası 17594752). **Karar (kullanıcı, 30 Aralık): adresin mağazada görünmesi sorun değil**, bir daha sorma. Adres hiçbir dosyaya yazılmaz.
 - **Karar (kullanıcı):** mağaza işleri (kayıt taşıma, paket adı, mağaza paketi, görseller) geliştirici hesabı onaylanınca başlayacak. O zamana kadar başlanmaz. Reklam kararı da o zaman yeniden sorulacak.
 
 ## Gelir planı (kullanıcı onayladı, 29 Aralık 2026)
@@ -37,3 +37,4 @@ Güç yarıştıran medeniyet seçmeli oyun reklamlarına gönderme. Marka, oyun
 - Sesleri kullanıcı ve bir arkadaşı okur; sahneler Gemini, tilkinin renklenmesi ve oyun görüntüleri oyundan, birleştirme bizde.
 
 **30 Aralık 2026: geliştirici hesabı onaylandı.** Mağaza işlerini bekleten sebep kalktı.
+- Yeni sıra önerisi: 2 Ocak liste ve hatalar → 5-6 Ocak kapalı test (12 kişi, 14 gün) → orman ve baskın test sürerken güncelleme olarak → ay sonu başvuru. Paket kimliği önerisi `com.voxanima.oyun`, **onay bekliyor**.
