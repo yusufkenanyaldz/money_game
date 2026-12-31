@@ -310,7 +310,12 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
          - Kurbağa ve kaya (23): pay 160 ms'den 500 ms'ye çıktı; kayanın üstüne basıp bir daha sıçrıyor.
          - Tilkinin çekimi (24): yan şeridi çekiyor, çekim şerit genişliğine bağlı. Yandan çekilen boya **renk çubuğunu doldurmaz**, yoksa koşu kolaylaşıyordu (ölçüldü: orta oyuncu 969 m'den 1272 m'ye çıkmıştı, şimdi 973).
          - Geri gelmesin diye `test/kosuhata.test.mjs`.
-       - Sıradaki parçalar: 2) gözler ve ilk uyanış, 3) boyama (1, 2, 20, 21, 22, el işareti), 4) köy, tarla, taşlar (14, 15, 27, 28), 5) açılışta koşuya dalma (12), 6) yardım çok (3). Macera ayrı konuşulacak.
+       - **2. parça, gözler ve uyanış, BİTTİ:**
+         - Göz bebeği ve parıltı: tilki, baykuş, geyik, kaplan, kurt, ejderha (`hayvan.js` `BEBEK`). Küp değil, göz boyanınca beliren ince parça; kayıt ve küp sayısı değişmez. Geyiğin gözü yüzün önüne alındı.
+         - Göz boyarken yüz kadrajda kalıyor (`gozBoya`).
+         - Uyanış: gözünü açarken kamera yüzüne sokulur, her kalp atışında renk biraz yayılır, patlamadan sonra kart en az 2 sn bekler (`uySon`). Esnerken patiler öne uzanır.
+         - Sınav `test/goz.test.mjs`, bakmak için `arac/elle/yuz.cjs` ve `gozadim.cjs`.
+       - Sıradaki parçalar: 3) boyama (1, 2, 20, 21, 22, el işareti), 4) köy, tarla, taşlar (14, 15, 27, 28), 5) açılışta koşuya dalma (12), 6) yardım çok (3). Macera ayrı konuşulacak.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
