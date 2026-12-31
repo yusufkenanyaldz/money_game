@@ -272,6 +272,18 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **Küçük ekranda can suyu listesi:** "Defterindeki gölgeyi getirir" yazısı damlaya yapışıyor, araya boşluk.
        - **Taşlar haritası:** üstteki "Parlayan küpe dokun" yazısı 5. küpün üstüne biniyor, 6. küp üst düğmelerin altında kalıyor.
        - Ders: sınavlar yalnız düşünülen şeyi yakalıyor (tilkinin çekimi, köydeki dev, gri kalan değirmen hepsinden geçmişti). Düzeltilen her madde için sınavı da yazılacak.
+    26. **Elle, an an oynama, 31 Aralık** (kullanıcı: "Kabaları bırak ve bir insan gibi oyna detayları gör"). Gezilen: ilk boyama, uyanış, ilk koşu, uzun koşu, dev yolu, köy, tarla penceresi, defter, büyüme, taşlar girişi. Gezilmeyen: diyarlar, dev sırtı, taşların ilerisi, tarlada ekim ve çiçek boyama, yayla elle nişan. Fikirler onaysız.
+       - **HATA, kafa kopuyor:** ikinci çarpmadan sonra tilkinin boyun küpleri dökülüyor, kafa gövdeden ayrı havada koşuyor (koşuda da macerada da; ölçen `arac/elle/kafa.cjs`). Yer: `oyun.js` `dusur`. Fikir: boyundan küp düşmesin, kuyruk, sırt ve kulaktan düşsün; kalan küpler gövdeye bağlı mı diye sınav. Öteki 11 hayvanda bakılmadı.
+       - **HATA, ders "Güzel" deyip çarptırıyor:** ilk koşuda kütük dersinde yazıdan 1,1-1,3 sn sonra zıplayan (53-56. m) "Güzel" görüyor, kütüğe (63. m) çarpıp can kaybediyor. 1,0 ve altı ile 1,4 ve üstü sağlam (`arac/elle/ders.cjs 1.2`). Fikir: "Güzel" engel geçilince çıksın; erken zıplayan derste can kaybetmesin.
+       - **Gözler canlı değil:** tilkinin gözü tek sarı küp, göz bebeği yok; kaplanınki yeşil leke gibi; geyiğin gözü önden görünmüyor. Kaplumbağa, ayı, fil iyi. "Gözünü açıp bana baktı" oyunun kalbi, o yüzden önemli. Fikir: üçüne koyu göz bebeği ve beyaz parıltı.
+       - **Göz boyama anı:** kamera iki gözü ortalamıyor, tilkinin kafası sola kayıyor; bir göz boyanınca öteki yana geçerken tilki kadrajın kenarında kesiliyor.
+       - **İlk uyanış:** göz boyandıktan sonra tilki üç saniye kadar yalnız kafasını çeviriyor, dünyanın renklenmesi en sona kalıyor ve kart hemen üstüne geliyor. Çömelmede ön ayaklar gövdenin içine giriyor. "Uyanış anı büyüsün" işiyle birlikte yapılır.
+       - **Boyama dersi:** 1 bitince "Sıradakini sen seç" yazısı hemen "Boş yerden çevir"e dönüyor, el de "Kalanı göster" düğmesinin üstünde duruyor; oyuncu düğmeye bas sanır. Çevirmezse yüzde 80'de bile aynı ders. Fikir: el önce sıradaki sayıyı göstersin (madde 1'deki kendiliğinden geçişle çoğu çözülür), çevirme eli boş alanda dursun.
+       - "Kalanı göster 10 boya" daha hiç boyası olmayan ilk oyuncuya sönük çıkıyor. Fikir: ilk hayvanda hiç görünmesin.
+       - **İşaret penceresi:** defterden ilk nesne bitince "Altına işaretini koy" gelip boyanan nesneyi kapatıyor, oyuncu emeğini göremiyor. Fikir: nesne önce bir iki saniye görünsün, pencere sonra gelsin.
+       - Tarla penceresi: boş yataklar boş gri kutu, ne oldukları belli değil. Fikir: toprak ya da tohum resmi.
+       - Yardım penceresi: son başlık ("Büyüt") düğmenin hemen üstünde kesiliyor, aşağısı olduğu belli değil.
+       - Yanlış alarm: "ders beklemiyor" sanılmıştı, ölçüm aracının hatasıydı; ders engelin önünde oyuncuyu bekliyor.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
