@@ -284,6 +284,16 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Tarla penceresi: boş yataklar boş gri kutu, ne oldukları belli değil. Fikir: toprak ya da tohum resmi.
        - Yardım penceresi: son başlık ("Büyüt") düğmenin hemen üstünde kesiliyor, aşağısı olduğu belli değil.
        - Yanlış alarm: "ders beklemiyor" sanılmıştı, ölçüm aracının hatasıydı; ders engelin önünde oyuncuyu bekliyor.
+    27. **Elle oynamanın devamı, 31 Aralık** (kullanıcı: "Detaylara devam et"). Gezilen: yay, tarla, diyarlar, dev sırtı, "Gri geliyor" yolu, taşların 2, 5, 9, 10, 14, 20, 30, 40, 49. seviyeleri. Fikirler onaysız. Araçlar `arac/elle/`.
+       - **Kafa kopması (26'nın eki):** on iki hayvan denendi; tilki, tavşan ve kurtta kafa gövdeden belirgin kopuk. Altı hayvanda kare yanıp sönmeye denk geldi, görülemedi. Düzeltince on ikisine birden bakılsın.
+       - **HATA, tarla sırası ters:** penceredeki sıra soldan sağa altın, kor, buz; tarlada aynı yataklar buz, kor, altın (kamera arkadan bakıyor; `tarlasahne.js` `yatakYeri`). Alt ve üst sıra da ters. Fikir: pencere ekrandaki yerine göre dizilsin.
+       - **HATA, taşlarda sağ kenardaki karga:** 10. ve 30. seviyede karga son sütuna konunca gövdesi ve can çubuğu ekrandan taşıyor. Fikir: son sütunda biraz sola çizilsin.
+       - Taşlarda devin (20 ve 40) başı ve gözleri sayaç kutusunun altında kalıyor, boss'un yüzü görünmüyor. Fikir: bu seviyelerde sayaç biraz yukarı.
+       - **"Gri geliyor" yolunda gri yetişince** iri gri küpler ekranın altını kaplıyor, hayvan tamamen görünmez oluyor; tam kaçılacak anda oyuncu kendini göremiyor. Fikir: küpler yanlardan sarsın, hayvanın çevresi açık kalsın.
+       - **Macera kendini tekrar ediyor:** 25 yolun hepsi aynı beşli, aynı adlarla: Yol açık, Boya avı, Gri geliyor, Tek can, Gri dev. Kullanıcının "hepsinde farklı farklı şeyler olsun" isteğine tam uymuyor; canlı, karga, karo ve dev sırtı eklendi ama ad ve iskelet aynı. Fikir: önce her yola kendi adı, sonra bölge başına bir yeni kural.
+       - Okla ıskalayınca "Kaçırdın, Halkadan uzaklaş" yazıyor. Yerdeki halkayı kastediyor ama az önce nişan halkasına bakan oyuncu şaşırır. Fikir: "Yoldan çekil, geliyor".
+       - Diyar sahnesi: oyuncunun o anki hayvanı o diyardan değilse iki hayvan iç içe duruyor (kaplumbağa filin, tavşan ejderhanın, penguen kurdun içinde). Olağan akışta olmaz; sahneyi görmeden kapatıp başka hayvanla girende olur. Yer: `oyun.js` `diyarAc`, üçüncüye ayrı yer.
+       - Sağlam bulunanlar: yay nişanı ve isabet anı, dev sırtına geçiş, ekim ve çiçek boyama, taş güçleri.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
