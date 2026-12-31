@@ -251,6 +251,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Fikir: dışarıdan yeterince görünmeyen küpte sayı olmasın, kendiliğinden dolsun (`detay.js` bölünce ortaya çıkan iç yüzler). Bütün küçük küplü hayvanlarda (fil, kurt, penguen, ejderha) ölçülecek. 2. ve 14. maddelerdeki "sayıyı bulamıyorum" derdinin bir parçası olabilir.
     22. **Boyanan küp, boyanmamıştan koyu kalıyor** (fil videosunda görüldü): fil gölgedeyken 1 numara (düğmede gri mavi #8b8f9e) gövdede neredeyse siyah mor duruyor, boyanmamış küp ondan açık. Renk vermek yerine karartmak gibi hissettiriyor.
        - Fikir: 20. madde (düz gri) yapılırken boyanmamış gri biraz koyulaşsın, boyanan küp düğmedeki rengine yakın aydınlansın. Bütün hayvanlarda yan yana resimle bakılacak.
+    23. **Kurbağa kayaların üstünden atlayamıyor** (kullanıcı): kartında "Kayaların üstünden atlar, çamura batmaz" yazıyor ama oynayınca olmuyor.
+       - Ölçüldü (`kosu.js` kurallarıyla): özellik çalışıyor ama pay çok dar. En yüksek 2,4 m zıplıyor, kaya 2,05 m. Tuşa basılabilecek süre başlangıç hızında yalnız 160 ms (hız 9), sonra 220-280 ms; erken basınca da çarpıyor. Oyuncunun gözünde "atlayamıyor" demek.
+       - Fikir: kurbağada kayanın çarpma boyu kısalsın (`BOY[2]` 2,05 yerine 1,5 kadar) ya da zıplaması yükselsin; hedef pay, tilkinin kütükten atlayışı kadar rahat olsun. Kayanın üstüne değerse çarpmasın, üstüne basıp bir daha sıçrasın: kurbağaya yakışır.
+       - İlk kayada bir kez "Kurbağa bunu atlar" ipucu ve kaya üstünde boya yayı olsun. Sınav: her hızda pay en az 350 ms, öteki hayvanlar kayayı atlayamaz.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
