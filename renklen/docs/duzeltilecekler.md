@@ -255,6 +255,17 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Ölçüldü (`kosu.js` kurallarıyla): özellik çalışıyor ama pay çok dar. En yüksek 2,4 m zıplıyor, kaya 2,05 m. Tuşa basılabilecek süre başlangıç hızında yalnız 160 ms (hız 9), sonra 220-280 ms; erken basınca da çarpıyor. Oyuncunun gözünde "atlayamıyor" demek.
        - Fikir: kurbağada kayanın çarpma boyu kısalsın (`BOY[2]` 2,05 yerine 1,5 kadar) ya da zıplaması yükselsin; hedef pay, tilkinin kütükten atlayışı kadar rahat olsun. Kayanın üstüne değerse çarpmasın, üstüne basıp bir daha sıçrasın: kurbağaya yakışır.
        - İlk kayada bir kez "Kurbağa bunu atlar" ipucu ve kaya üstünde boya yayı olsun. Sınav: her hızda pay en az 350 ms, öteki hayvanlar kayayı atlayamaz.
+    24. **Bütün hayvanların özellikleri ölçüldü** (kullanıcı istedi; `node arac/ozellik.mjs`). Kural: kartta ne yazıyorsa oyunda o olsun.
+       - **Tilki BOZUK:** "Kuyruğu boyaları kendine çeker" neredeyse hiç çalışmıyor. Çekim 3,17 m (`cek` 2.6 × GEN), yan şerit 3,29 m uzakta: yan şeritteki 40 boyadan 0 topluyor. Gerçek koşuda özelliksize göre yalnız %2 fazla. Düzeltme: 2.6 yerine 2.9; denendi, %14 fazla topluyor. Yol büyütülünce de bozulmasın diye çekim şerit genişliğine bağlansın.
+       - **Kurbağa BOZUK:** 23. madde. Üstelik tavşan çift zıplayıp kayayı kurbağadan rahat aşıyor (0,32 sn'ye karşı 0,16). Çamura batmaması çalışıyor.
+       - **Baykuş zayıf:** "Uzun süre havada kalır" doğru (0,95 sn, tilki 0,65) ama ejderha ondan uzun süzülüyor (0,98). Fikir: baykuş 1,2 sn dolayı olsun, uçmanın ustası o.
+       - **Ayı çalışıyor, belli olmuyor:** on saniyede bir kaya kırıyor ama ekranda gücünün hazır olup olmadığı yazmıyor. Kör şansa kalıyor. Fikir: hazırken pençesi/omuzları parlasın ya da küçük bir işaret dolsun.
+       - **Kurt çalışıyor, yazısı eksik:** kayaya 0,1-0,6 sn kala kaçınca +3 boya ve hız. Fikir: ilk seferinde "Kıl payı!" ile öğretilsin.
+       - **Penguen yazısı yanıltıyor:** boyası yalnız kayarken iki sayılıyor (40 yerine 80), koşarken 1. Yazı "Karnında uzun kayar, kayarken boya iki sayılır, buzda savrulmaz" olsun.
+       - **Fil:** kütük ezmesi tam. Kutudan 24 boya (ötekiler 12) doğru, ama kutuların yarısından boya değil eşya çıkıyor.
+       - **Sağlam:** kaplumbağa (kabukla kütük), tavşan (çift zıplama), geyik (dal), kaplan (çubuk 20 boyada, tilki 40), ejderha (süzülme, patlama 8 sn, ötekiler 5).
+       - **Yapılar ve diyarlar sağlam:** değirmen +%20 boya, fener yarı dolu çubuk, taş kapı +2 sn, kulübe +1 can, orman eşya süresi 1,5 kat, su kıyısında kalp %17 sık, karlı dağ kalkanla başlatıyor. Kor diyarının +%10'u koddan okundu, koşuda ölçülmedi.
+       - Yapılırken 3. maddeyle (yardım çok) birlikte dengelensin: tilki güçlenince boya artar.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
