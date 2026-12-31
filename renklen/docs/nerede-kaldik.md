@@ -3,8 +3,8 @@
 Yeni sohbet buradan başlar. Son güncelleme: 29 Aralık 2026, sürüm 3.9 (sürüm kodu 40). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
-- Kullanıcı 3.9'u sıfırdan oynuyor ve not yazdırıyor. **Cumartesiye kadar oyunun koduna dokunulmaz**, yalnız not alınır.
-- Liste: `docs/duzeltilecekler.md` madde **56** (altındaki 1-28 ve "DOKUNMA" satırı). Her maddede kullanıcının isteği, benim fikrim, varsa bulunan sebep yazar. Fikirler onay değildir; "Karar (kullanıcı)" yazanlar onaydır.
+- Kullanıcı 3.9'u sıfırdan oynuyor ve not yazdırıyor. Düzeltmeler 31 Aralık'ta parça parça başladı (kullanıcı kararı); durum madde 56'nın 29'unda.
+- Liste: `docs/duzeltilecekler.md` madde **56** (altındaki 1-29; **29 düzeltmelerin durumunu tutar** ve "DOKUNMA" satırı). Her maddede kullanıcının isteği, benim fikrim, varsa bulunan sebep yazar. Fikirler onay değildir; "Karar (kullanıcı)" yazanlar onaydır.
 - Orman kararları: madde **54**. Voxanima 2: madde 57 (yalnız not). Mağaza, üyelik, diller, reklam senaryosu: `docs/play-store-plani.md` ve 56'nın 6-10'u.
 
 ## Sıra (kullanıcıyla kararlaştırıldı)

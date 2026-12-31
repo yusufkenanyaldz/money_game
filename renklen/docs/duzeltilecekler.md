@@ -302,6 +302,15 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **25 yoldan sonrası:** altıncı bölge yine "Su kıyısı" adıyla ve aynı beş yolla başlıyor; oyuncu geri döndüğünü sanabilir. 27'deki macera işiyle birlikte.
        - Evde fil ve büyümüş kaplan, yan oklarının altına giriyor. Fikir: iri hayvanda kamera biraz geri.
        - Sağlam bulunanlar: her hayvanın kendine ait uyanış hareketi, taşta canlanan şeyin sahnesi, büyüme halleri, büyük sayılar ekrana sığıyor, ertesi günkü hediye karşılaması (koddan bakıldı).
+    29. **DÜZELTMELER BAŞLADI, 31 Aralık** (kullanıcı: "şimdiden düzeltmeye başlayalım mı? Parça parça olur daha sağlıklı olur"). Cumartesi beklenmedi; "yalnız not al" kuralı kalktı. Sürüm parçalar birikince çıkar.
+       - **1. parça, koşu hataları, BİTTİ:**
+         - Kafa kopması (26, 27, 28): `src/dokul.js`. Küpler gövdeden dışa bir ağacın ucundan düşer, kafa ve boyun en sona kalır. Sınav `test/dokul.test.mjs`: 12 hayvan, her yaş.
+         - Derste yalancı "Güzel" (26): erken zıplama ve eğilme derste uzar, "Güzel" engel geçilince çıkar (`karsila.js` `dersKolla`).
+         - Sallanan kütük (4): gözle değen artık çarpıyor (1,59 yerine 1,89).
+         - Kurbağa ve kaya (23): pay 160 ms'den 500 ms'ye çıktı; kayanın üstüne basıp bir daha sıçrıyor.
+         - Tilkinin çekimi (24): yan şeridi çekiyor, çekim şerit genişliğine bağlı. Yandan çekilen boya **renk çubuğunu doldurmaz**, yoksa koşu kolaylaşıyordu (ölçüldü: orta oyuncu 969 m'den 1272 m'ye çıkmıştı, şimdi 973).
+         - Geri gelmesin diye `test/kosuhata.test.mjs`.
+       - Sıradaki parçalar: 2) gözler ve ilk uyanış, 3) boyama (1, 2, 20, 21, 22, el işareti), 4) köy, tarla, taşlar (14, 15, 27, 28), 5) açılışta koşuya dalma (12), 6) yardım çok (3). Macera ayrı konuşulacak.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.

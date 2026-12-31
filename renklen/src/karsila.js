@@ -14,6 +14,8 @@ export const ders = L => L[1] === 2 && !L[0] && !L[2] ? 1 : L.every(t => t === 1
 export const DERS = { 1: ['Yana kaydır', 'Kayadan kaç'], 2: ['Yukarı kaydır', 'Üstünden atla'], 4: ['Aşağı kaydır', 'Altından geç'] };
 export const dersYap = (K, d) => d === 1 ? !!K.s : d === 2 ? K.y > .02 : K.kay > 0;
 export const dersYer = (K, d) => K.v * (d === 1 ? .46 : d === 2 ? K.m.zip / 27 + .05 : .3); // zaman burada yavaşlar: hareket tam yetişir
+// erken yapılan hareket derste cezasız kalır: engelin üstüne düşecek zıplama uzar, dibinde bitecek eğilme sürer. Çok erkense dokunmaz, ders yeniden ister
+export function dersKolla(K, d, q) { const v = Math.max(K.v, 1), u = q.d - K.d; if (d === 2 && K.y > .02) { const t = (K.vy + Math.sqrt(Math.max(0, K.vy ** 2 + 54 * K.y))) / 27, in_ = K.d + v * t, T = (u + .7) / v; if (T > .02 && in_ > q.d - .5 - v * .45) K.vy = Math.max(K.vy, 13.5 * T + (.8 - K.y) / T); } else if (d === 4 && K.kay > 0) { const T = (u + .7) / v; if (u > -.5 && K.kay < T && T < 1.1) K.kay = T; } }
 // "?" sayfası: yalnız açılmış olanlar
 export const NEDIR = [
   ['', 'Koşu', 'Yana, yukarı, aşağı kaydır. Boyaları topla.'],

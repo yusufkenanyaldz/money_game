@@ -6,6 +6,10 @@ export const hizi = d => 13 + 14 * (1 - Math.exp(-d / 550)) + d / 450, aralik = 
 const mulb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 // engeller: 1 kütük (zıpla), 2 kaya (yana kaç), 3 dal (altından geç), dere: bütün yol (zıpla)
 export const BOY = { 1: [0, .75], 2: [0, 2.05], 3: [1.15, 3.2] }, DERIN = { 1: .5, 2: .85, 3: .4 };
+// tilkinin çekimi yan şeride yetişsin, yol genişlerse o da genişler
+const CEK = SERIT / GEN * 1.06;
+// kurbağanın kayaya göre payı: bu yükseklikten yukarıda değerse çarpmaz, üstüne basıp bir daha sıçrar
+const KAYA_BAS = 1.5;
 export const BULA = [330, 240], TOHA = [700, 600]; // yolda donmuş duran küçük şeyler: arası bu kadar metre + rastgele
 export const KALP = 330; // iki kalp arası en az bu kadar metre
 // g: macera görevi (yoksa sonsuz koşu), f: bölge yapılarının faydaları { can, cubuk, patlama }
@@ -62,6 +66,8 @@ const OZEL = {
   cat(K, d, v, a, r) { const h = r() < .5 ? -1 : 1, ar = v * Math.max(.66, a), L = [[0, 2, 0]]; for (let i = 0; i < 3; i++) { const q = [0, 0, 0]; q[h + 1] = r() < .55 ? 1 : 3; L.push(q); } let o = d; L.forEach((q, i) => { o = i ? d + v * .8 + (i - 1) * ar : d; K.sira.push({ d: o, L: q, dere: 0, yuv: null, gecti: 0, orta: 1 }); if (i) { kavis(K, o, h, v, r, q[h + 1]); for (let j = 0; j < 3; j++) bo(K, o + ar * .5 + (j - 1) * 1.5, h, .55, r); } }); for (let i = 0; i < 5; i++) bo(K, d + v * .6 + i * 5, -h, .55, r, 0); const d1 = o + ar * .5 + 2; K.cat.push({ d0: d, d1, e: -h }); K.onceki = 1 - h; K.son = d1 + v * a * .8; } };
 const catta = K => K.y < 2.2 && K.cat.find(c => K.d > c.d0 - 1.5 && K.d < c.d1);
 export const salX = (q, t) => Math.sin(t * q.sal.w + q.sal.f) * SERIT;
+// sallanan kütüğün yarı eni ile hayvanınki: gözle değen gerçekten değsin
+const SALY = 1.55 * GEN;
 export const ESY = { mik: 8, kan: 4.5 };
 function esyaAl(K, p, tip) { const v = Math.max(K.v, 14);
   if (tip === 'kut') { if (K.r() < .5) return esyaAl(K, p, ['mik', 'kal', 'kan'][Math.floor(K.r() * 3)]); const n = K.m.ozel === 'ez' ? 24 : 12; K.boya += n; if (!K.pat) K.dol = Math.min(Math.round(K.pat0) - 1, K.dol + n); K.olay.push(['esya', p, 'boya', n]); return; }
@@ -161,17 +167,18 @@ export function adim(K, dt) {
   const ust = K.y + (K.kay > 0 ? .8 : 1.5);
   for (const q of K.sira) { if (q.d > K.d + 9) break; if (q.gecti || q.d - (q.kop ? KOPY : 0) > K.d + 3) continue;
     if (q.kop) { if (Math.abs(K.d - q.d) < KOPY - .3 && K.y < .05 && !K.pat && Math.abs(K.x - q.kop.s * SERIT) > 1.6 * GEN) { if (K.dok <= 0 && !q.dus) carp(K, 'dere'); q.dus = 1; K.vy = 6.5; K.y = .1; if (K.bitti) return; } if (K.d > q.d + KOPY + 1) q.gecti = 1; continue; }
-    if (q.sal) { if (Math.abs(K.d - q.d) < .7 && K.y < 1.9 && Math.abs(K.x - salX(q, K.t)) < 1.3 * GEN) { if (K.pat > 0) { q.sal = null; K.kirik++; K.olay.push(['salKir', q.d, K.x]); } else if (K.dok <= 0) { carp(K, 'sal'); if (K.bitti) return; } } if (K.d > q.d + 2) q.gecti = 1; continue; }
+    if (q.sal) { if (Math.abs(K.d - q.d) < .7 && K.y < 1.9 && Math.abs(K.x - salX(q, K.t)) < SALY) { if (K.pat > 0) { q.sal = null; K.kirik++; K.olay.push(['salKir', q.d, K.x]); } else if (K.dok <= 0) { carp(K, 'sal'); if (K.bitti) return; } } if (K.d > q.d + 2) q.gecti = 1; continue; }
     if (q.git !== undefined) { if (K.d > q.d) q.gecti = 1; continue; }
     if (q.dere) { if (K.d > q.d - .95 && K.d < q.d + .95 && K.y < .12 && !K.pat) { if (K.dok <= 0) carp(K, 'dere'); K.vy = 7; K.y = .15; q.gecti = 1; } }
     else for (let i = 0; i < 3; i++) { const t = q.L[i]; if (!t || Math.abs(K.x - (i - 1) * SERIT) > 1.4 * GEN) continue; if (K.d < q.d - DERIN[t] || once > q.d + DERIN[t]) continue; const [a, b] = BOY[t]; if (ust <= a || K.y >= b - .12) continue;
+      if (t === 2 && K.m.ozel === 'zipla' && !q.cnv && K.y > KAYA_BAS) { K.y = Math.max(K.y, b); if (K.vy < 4) { K.vy = K.m.zip * .62; K.olay.push(['bas', q.d]); } continue; }
       if (q.cnv && K.pat > 0) { canlandir(K, q, 0); break; } /* renk patlaması canlıyı kırmaz, boyar */ const gc = t === 2 && K.m.ozel === 'guc' && !K.gucT && !q.cnv; if (K.pat > 0 || gc || (t === 3 && K.m.ozel === 'boynuz') || (t === 1 && (K.m.ozel === 'ez' || K.kay > 0 && K.m.ozel === 'kabuk'))) { if (gc && !K.pat) K.gucT = 10; q.L[i] = 0; K.kirik++; K.olay.push(['kir', t, i, q.d]); continue; }
       if (K.dok > 0) continue; carp(K, t); q.L[i] = 0; K.olay.push(['kir', t, i, q.d]); if (K.bitti) return; break; }
     if (K.d > q.d + 2) { q.gecti = 1; if (K.m.ozel === 'suru' && K.t - K.seritT < .75 && q.L[K.seritE + 1] === 2 && !K.dok) { K.boya += 3; if (!K.pat) K.dol = Math.min(Math.round(K.pat0) - 1, K.dol + 3); K.v += 1; K.olay.push(['kilpayi']); } } }
-  const cek = (K.mik > 0 ? 6.5 : K.pat > 0 || K.dost > 0 ? 3.4 : K.m.ozel === 'cek' ? 2.6 : 0) * GEN;
+  const cek = (K.mik > 0 ? 6.5 : K.pat > 0 || K.dost > 0 ? 3.4 : K.m.ozel === 'cek' ? CEK : 0) * GEN;
   for (const p of K.damla) { if (p.al || p.d > K.d + 5) continue; const dz = p.d - K.d;
-    if (cek && dz < 4 && dz > -1 && Math.abs(p.x - K.x) < cek && Math.abs(p.x - K.x) > .05 * GEN) p.x += (K.x - p.x) * Math.min(1, dt * 9);
-    if (dz < .9 && dz > -1.2 && Math.abs(p.x - K.x) < 1.05 * GEN && (p.y > K.y - .5 || K.mik > 0) && p.y < K.y + 1.9) { p.al = 1; if ((K.g ? K.g.cnv : K.f.cnv) && K.yay < YAYB) K.yay++; K.boya += K.kay > 0 && K.m.ozel === 'kaygan' ? 2 : 1; if (K.gri !== null) K.gri -= .13; K.olay.push(['damla', p]); if (!K.uy && !K.pat && ++K.dol >= Math.round(K.pat0)) { K.dol = 0; if (K.dev) { K.dev.can--; K.dev.vur = .8; K.olay.push(['devvur']); if (K.dev.can <= 0) { if (!K.g.buyuk) { uyBas(K); continue; } K.bitti = K.kazandi = 1; K.olay.push(['kazandi'], ['bitti']); return; } } else { K.pat = K.patSn; K.pat0 = Math.min(K.patE, K.pat0 * 1.3); K.olay.push(['patla']); } } } }
+    if (cek && dz < 4 && dz > -1 && Math.abs(p.x - K.x) < cek && Math.abs(p.x - K.x) > .05 * GEN) { if (cek < 4 && K.m.ozel === 'cek' && !(K.pat > 0 || K.dost > 0) && Math.abs(p.x - K.x) > 1.05 * GEN) p.yan = 1; /* tilkinin yandan çektiği boya cebe girer, renk çubuğunu doldurmaz: koşu kolaylaşmaz */ p.x += (K.x - p.x) * Math.min(1, dt * 9); }
+    if (dz < .9 && dz > -1.2 && Math.abs(p.x - K.x) < 1.05 * GEN && (p.y > K.y - .5 || K.mik > 0) && p.y < K.y + 1.9) { p.al = 1; if ((K.g ? K.g.cnv : K.f.cnv) && K.yay < YAYB) K.yay++; K.boya += K.kay > 0 && K.m.ozel === 'kaygan' ? 2 : 1; if (K.gri !== null) K.gri -= .13; K.olay.push(['damla', p]); if (!K.uy && !K.pat && !p.yan && ++K.dol >= Math.round(K.pat0)) { K.dol = 0; if (K.dev) { K.dev.can--; K.dev.vur = .8; K.olay.push(['devvur']); if (K.dev.can <= 0) { if (!K.g.buyuk) { uyBas(K); continue; } K.bitti = K.kazandi = 1; K.olay.push(['kazandi'], ['bitti']); return; } } else { K.pat = K.patSn; K.pat0 = Math.min(K.patE, K.pat0 * 1.3); K.olay.push(['patla']); } } } }
   for (const p of K.esya) if (!p.al && !K.kan && p.d < K.d + 1.1 && p.d > once - 1.1 && Math.abs(p.x - K.x) < 1.35 * GEN && K.y < 2.2) { p.al = 1; esyaAl(K, p, p.tip); }
   for (const p of K.kalp) if (!p.al && p.d < K.d + 1.1 && p.d > once - 1.1 && Math.abs(p.x - K.x) < 1.35 * GEN && K.y < 2) { p.al = 1; if (K.can < K.enCan) { K.can++; K.olay.push(['kalp', p]); } else K.olay.push(['bosKalp', p]); } // can doluyken alınan kalp boşa gider
   for (const p of K.bul) if (!p.al && p.d < K.d + .7 && p.d > once - .7 && Math.abs(p.y * SERIT - K.x) < 1.35 * GEN) { p.al = 1; K.olay.push(['bul', p]); } for (const p of K.toh) if (!p.al && p.d < K.d + .7 && p.d > once - .7 && Math.abs(p.y * SERIT - K.x) < 1.35 * GEN && K.y < 2.6) { p.al = 1; K.olay.push(['toh', p]); }
