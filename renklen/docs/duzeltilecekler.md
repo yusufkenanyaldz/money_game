@@ -266,6 +266,12 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **Sağlam:** kaplumbağa (kabukla kütük), tavşan (çift zıplama), geyik (dal), kaplan (çubuk 20 boyada, tilki 40), ejderha (süzülme, patlama 8 sn, ötekiler 5).
        - **Yapılar ve diyarlar sağlam:** değirmen +%20 boya, fener yarı dolu çubuk, taş kapı +2 sn, kulübe +1 can, orman eşya süresi 1,5 kat, su kıyısında kalp %17 sık, karlı dağ kalkanla başlatıyor. Kor diyarının +%10'u koddan okundu, koşuda ölçülmedi.
        - Yapılırken 3. maddeyle (yardım çok) birlikte dengelensin: tilki güçlenince boya artar.
+    25. **Baştan sona kontrol, 31 Aralık** (kullanıcı istedi, 3.9). 79 sınav, 10 kural sınavı, 4 rastgele deneyici ve yeni oyuncu gezisi (`arac/yenigezi.cjs`, 390x844 ve 320x568): çökme, kilitlenme, bozuk yazı yok. Görülen kusurlar:
+       - **Evdeki tanıtma balonu hayvanın üstünü örtüyor** ("Küçük şeyler burada", "Geyiğin izi burada"). Dokunulmazsa üç koşu boyunca kalıyor; küçük ekranda oklarla birlikte tilki neredeyse hiç görünmüyor. Fikir: balon düğmenin hemen üstünde daha küçük dursun ya da birkaç saniye sonra çekilsin, düğme parlamaya devam etsin.
+       - **Küçük ekranda koşu sonucu:** sıradaki hayvanın ilerleme çubuğu bir çizgi kadar ezilmiş, dolusu boşu ayırt edilmiyor. Çubuk ezilmesin.
+       - **Küçük ekranda can suyu listesi:** "Defterindeki gölgeyi getirir" yazısı damlaya yapışıyor, araya boşluk.
+       - **Taşlar haritası:** üstteki "Parlayan küpe dokun" yazısı 5. küpün üstüne biniyor, 6. küp üst düğmelerin altında kalıyor.
+       - Ders: sınavlar yalnız düşünülen şeyi yakalıyor (tilkinin çekimi, köydeki dev, gri kalan değirmen hepsinden geçmişti). Düzeltilen her madde için sınavı da yazılacak.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
