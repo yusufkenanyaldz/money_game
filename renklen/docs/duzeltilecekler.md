@@ -294,6 +294,14 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Okla ıskalayınca "Kaçırdın, Halkadan uzaklaş" yazıyor. Yerdeki halkayı kastediyor ama az önce nişan halkasına bakan oyuncu şaşırır. Fikir: "Yoldan çekil, geliyor".
        - Diyar sahnesi: oyuncunun o anki hayvanı o diyardan değilse iki hayvan iç içe duruyor (kaplumbağa filin, tavşan ejderhanın, penguen kurdun içinde). Olağan akışta olmaz; sahneyi görmeden kapatıp başka hayvanla girende olur. Yer: `oyun.js` `diyarAc`, üçüncüye ayrı yer.
        - Sağlam bulunanlar: yay nişanı ve isabet anı, dev sırtına geçiş, ekim ve çiçek boyama, taş güçleri.
+    28. **Üçüncü elle geçiş, 31 Aralık** (kullanıcı: "Detaylara devam et"). Gezilen: on bir hayvanın uyanışı (`arac/elle/uyanis.cjs`), hasarlı hayvanlar yakından (`arac/elle/kafayakin.cjs`), taşta kazanma ve kaybetme, koşu sonucu, dört hayvanın büyüme halleri, 25 yolu bitmiş oyuncunun evi, köyü, defteri. Fikirler onaysız.
+       - **Kafa kopması, tam liste:** tilki, tavşan, kurt, geyik, ayı, ejderhada kopuyor. Kurbağa, kaplumbağa, baykuş, penguen ve fil derli toplu kalıyor; kaplan uzaktan sağlam göründü, yakından bakılmadı.
+       - **Hayvanların boyu:** köyde ve koşuda fil tilkiyle, kurtla neredeyse aynı boyda. Fikir: köyde fil ve ayı belirgin iri, kurbağa ufak dursun. Koşuda çarpma payı değişmesin diye yalnız köyde.
+       - **Koşu sonucu umut kırıyor:** 88 boya toplayana "Fil için 6012 boya kaldı" yazıyor. Fikir: uzak hedef yerine en yakın ulaşılabilir şey ("Defterindeki mantara 10 boya yeter") ya da ilerleme çubuğu.
+       - **Yapılar gri bekliyor:** 25 yolu bitirip hiç yapı boyamayanın köyünde beş gri yapı duruyor. Köyde o yapıya dokunmak yetiyor ama ekranda bunu söyleyen yok. Fikir: boyanmayı bekleyen yapının üstünde küçük fırça işareti.
+       - **25 yoldan sonrası:** altıncı bölge yine "Su kıyısı" adıyla ve aynı beş yolla başlıyor; oyuncu geri döndüğünü sanabilir. 27'deki macera işiyle birlikte.
+       - Evde fil ve büyümüş kaplan, yan oklarının altına giriyor. Fikir: iri hayvanda kamera biraz geri.
+       - Sağlam bulunanlar: her hayvanın kendine ait uyanış hareketi, taşta canlanan şeyin sahnesi, büyüme halleri, büyük sayılar ekrana sığıyor, ertesi günkü hediye karşılaması (koddan bakıldı).
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
