@@ -24,6 +24,7 @@ L=(
   "karga.test.mjs"
   "yay.cjs d"
   "ucyay.cjs"
+  "sari.cjs"
   "davet.cjs"
   "seslikos.cjs 0"
   "seslikos.cjs 1"
