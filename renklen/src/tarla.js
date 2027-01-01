@@ -11,8 +11,10 @@ export const cabuk = uf => Math.min(.5, uf.B.filter(q => q.t === 1 || q.t === 5)
 export const kalan = (q, an) => Math.max(0, Math.min(q.s, q.b + q.s - an)), olgun = (q, an) => !!q && kalan(q, an) <= 0;
 // eldeki tohumları boş yataklara eker, türler karışsın diye sırayla. Ekilen yatakların numaraları döner
 export function ekim(T, an, hiz) { const o = []; for (let i = 0; i < yatSay(T) && tohumlar(T); i++) { if (T.y[i]) continue; const say = k => T.y.filter(q => q?.k === k).length, k = [0, 1, 2, 3].filter(k => T.t[k]).sort((a, b) => say(a) - say(b) || T.t[b] - T.t[a])[0]; T.t[k]--; T.y[i] = { k, b: an, s: T.n ? Math.round(SURE * (1 - hiz)) : ILK }; T.n++; o.push(i); } return o; }
-// boyanan çiçek açar: şişe gelir, yatak boşalır
-export function acti(T, i) { const q = T.y[i]; if (!q) return -1; T.y[i] = null; T.a[q.k]++; T.s[q.k]++; return q.k; }
+// her tür bir kez boyanır (kullanıcı: aynısını tekrar boyamak sıkıyor), sonra renkli yetişir
+export const bilinen = (T, i) => !!T.y[i] && T.a[T.y[i].k] > 0;
+// çiçek toplanır, yatak boşalır. İlk boyanışta (ne: 2) şişe de yem de gelir, sonra oyuncu birini seçer: 0 şişe, 1 yem
+export function acti(T, i, ne = 2) { const q = T.y[i]; if (!q) return -1; T.y[i] = null; T.a[q.k]++; if (ne !== 1) T.s[q.k]++; return q.k; }
 // yolda çıkacak tohum: en az görülen tür öne geçer
 export function tohumSec(T, r) { const say = k => T.t[k] + T.a[k] + T.y.filter(q => q?.k === k).length; return [0, 1, 2, 3].map(k => [say(k) + r() * 1.6, k]).sort((a, b) => a[0] - b[0])[0][1]; }
 export const sureYaz = ms => { const d = Math.ceil(ms / 6e4); return d < 1 ? 'Az kaldı' : d < 60 ? d + ' dk' : `${Math.floor(d / 60)} sa${d % 60 ? ` ${d % 60} dk` : ''}`; };

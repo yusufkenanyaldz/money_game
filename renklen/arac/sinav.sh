@@ -41,6 +41,7 @@ L=(
   "tarla.cjs a"
   "tarla.cjs b"
   "tarla.cjs c"
+  "tarla.cjs d"
   "defter.cjs a"
   "defter.cjs b"
   "defter.cjs c"

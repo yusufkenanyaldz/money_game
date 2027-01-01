@@ -346,7 +346,9 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **Kalanlar:** 6-9 ve 11 (reklam, üyelik, can suyu yerleri), 10 (diller), 13 (değirmen sorusu tekrarlanamadı), 16 (baskın), 17 (tarla ikilemi), 18 (karganın kişiliği), 19 (devin sonu).
 
     30. **Tarla: aynı çiçeği tekrar tekrar boyamak sıkıyor** (kullanıcı, 1 Ocak, oynarken). İsteği: ya çiçek kalksın yerine başka şey gelsin (tarla kalsın) ya da tekrar boyamaya çözüm bulunsun. Sebep: yalnız dört tür var, her açılışta aynı model yeniden boyanıyor.
-       - Öneri (onaysız): her tür yalnız ilk kez boyanır, sonra renkli yetişir, tek dokunuşla toplanır. Yan yana ekilen iki farklı tür bazen yeni, hiç görülmemiş gri bir melez verir; o bir kez boyanır, deftere girer. Toplarken boya mı yem mi seçimi (17) buna bağlanır.
+       - **Karar (kullanıcı, 1 Ocak): olur.** Önce 1. parça (bir kez boyama ve boya/yem seçimi), melezler 2. parça. Kullanıcının haftalık hakkı bitmek üzere: büyük işe başlama.
+       - **1. parça yapıldı (3.9.9):** türün ilk çiçeği boyanır (şişe ve yem birlikte), sonrakiler renkli açar, toplarken boya ya da yem seçilir (`topla`, `toplaAc`, `bilinen`; sınav `tarla.cjs d`). Madde 17 de bununla kapandı. **2. parça bekliyor: melezler** (altı melez, birkaç nadir, kendi boyaları, deftere girer).
+       - Öneri: her tür yalnız ilk kez boyanır, sonra renkli yetişir, tek dokunuşla toplanır. Yan yana ekilen iki farklı tür bazen yeni, hiç görülmemiş gri bir melez verir; o bir kez boyanır, deftere girer. Toplarken boya mı yem mi seçimi (17) buna bağlanır.
        - Gizlilik sayfasının internete konması: kullanıcı "sonra ayarlayalım" dedi, o açmadan sorma.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.

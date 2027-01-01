@@ -1,10 +1,10 @@
 # Nerede kaldık
 
-Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.8 (sürüm kodu 44). Cumartesi (2 Ocak) devirden önce tazelenir.
+Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.9 (sürüm kodu 45). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
-- 3.9.8'den sonra (paketlenmedi): oyunun içinde gizlilik yazısı. Mağaza metinleri ve görselleri hazır, `docs/magaza/metinler.md`.
-- 3.9.8: uçarken yay, taşta can suyuyla devam ve davetler, karganın kişiliği, devin yeni sonu, 14. yoldaki donma düzeldi (3.9.7'de vardı). Bekleyen karar: açan çiçek boya mı yem mi (madde 56'nın 17'si).
+- 3.9.9: her çiçek türü bir kez boyanır, sonra toplarken boya ya da yem seçilir; oyunun içinde gizlilik yazısı. **Sıradaki küçük iş: çiçek melezleri** (madde 56'nın 30'u). Kullanıcının haftalık hakkı azaldı, büyük işe o söylemeden başlama. Mağaza metinleri ve görselleri hazır, `docs/magaza/metinler.md`.
+- 3.9.8: uçarken yay, taşta can suyuyla devam ve davetler, karganın kişiliği, devin yeni sonu, 14. yoldaki donma düzeldi (3.9.7'de vardı).
 - 3.9.7: maceranın dört bölgesine kendi yolları ve olayları geldi (92 sınav geçti). Ayrıntı madde 56'nın 29'unda, 8. parça. 3.9.7'den sonra uçarken yay da bitti (5). Sırada listenin kalanı.
 - Düzeltmelerin yedi parçası bitti, 3.9.6'da (87 sınav geçti). Durum ve kalanlar madde 56'nın 29'unda. Kullanıcı 3.9.6'yı deneyecek: özellikle koşunun zorluğu.
 - Liste: `docs/duzeltilecekler.md` madde **56** (altındaki 1-29; **29 düzeltmelerin durumunu tutar** ve "DOKUNMA" satırı). Her maddede kullanıcının isteği, benim fikrim, varsa bulunan sebep yazar. Fikirler onay değildir; "Karar (kullanıcı)" yazanlar onaydır.
