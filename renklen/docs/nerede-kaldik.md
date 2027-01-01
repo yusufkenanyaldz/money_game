@@ -1,9 +1,9 @@
 # Nerede kaldık
 
-Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.10 (sürüm kodu 46). Cumartesi (2 Ocak) devirden önce tazelenir.
+Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.11 (sürüm kodu 47). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
-- 3.9.10: taşlarda canlıyı sonda oyuncunun parmağı kurar.
+- 3.9.10 ve 3.9.11: taşlarda canlıyı sonda oyuncunun parmağı cam kabuğu kırarak kurar.
 - 3.9.9: her çiçek türü bir kez boyanır, sonra toplarken boya ya da yem seçilir; oyunun içinde gizlilik yazısı. **Sıradaki küçük iş: çiçek melezleri** (madde 56'nın 30'u). Kullanıcının haftalık hakkı azaldı, büyük işe o söylemeden başlama. Mağaza metinleri ve görselleri hazır, `docs/magaza/metinler.md`.
 - 3.9.8: uçarken yay, taşta can suyuyla devam ve davetler, karganın kişiliği, devin yeni sonu, 14. yoldaki donma düzeldi (3.9.7'de vardı).
 - 3.9.7: maceranın dört bölgesine kendi yolları ve olayları geldi (92 sınav geçti). Ayrıntı madde 56'nın 29'unda, 8. parça. 3.9.7'den sonra uçarken yay da bitti (5). Sırada listenin kalanı.
