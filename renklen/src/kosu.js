@@ -174,7 +174,7 @@ function kapAdim(K, dt) { const k = K.kap; for (let i = 0; i < 4; i++) { const t
   if (!k.hal && K.d >= K.bit - KAP.DUR) { k.hal = 1; K.s = K.v = K.kay = K.kan = K.pat = K.vy = 0; K.bek = null; K.olay.push(['kapida']); } if (!k.hal || k.hal > 2) return false;
   K.d += (K.bit - KAP.DUR + 3 - K.d) * Math.min(1, dt * 5); K.x -= K.x * Math.min(1, dt * 7); K.y = Math.max(0, K.y - dt * 9); if (k.hal === 2 && (k.t += dt) >= KAP.AC) { k.hal = 3; K.v = 7; } return true; }
 // Uyuyan dev (görüntüsü uyuyan.js): gri dev renklenince uyanır. hal 0 yer sarsılıyor, 1 sırtında koşu, 2 mühre nişan, 3 gözünü açıyor. guv: bu sürede çarpma sayılmaz
-export const UY = { WAKE: 5.4, SON: 5, MES: 27, MUH: 3, ODUL: 60 };
+export const UY = { WAKE: 5.4, SON: 6.4, MES: 27, MUH: 3, ODUL: 60 };
 const uyTemiz = (K, a, b) => { const L = []; for (const q of K.sira) if (q.d > a && q.d < b && !q.dere && !q.gecti) { L.push([q.d, q.L]); q.gecti = 1; q.L = [0, 0, 0]; q.yuv = null; q.plan = null; } if (L.length) K.olay.push(['uyTemiz', L]); };
 const muhurKoy = (K, ile) => { const hz = Math.max(16, hizi(K.d + K.zd)), d = K.d + hz * ile, a = d - UY.MES - 5 - hz * .7, b = d + hz * 1.15; K.uy.m = { d, a, b }; uyTemiz(K, a, b); };
 function uyBas(K) { K.devT = K.t; K.uy = { hal: 0, t: 0, n: 0, iska: 0, m: null, guv: 1 }; K.can = Math.min(K.enCan, K.can + 1); K.dol = 0; uyTemiz(K, K.d - 2, K.d + K.v * (UY.WAKE + 1)); K.olay.push(['devUyan']); }
