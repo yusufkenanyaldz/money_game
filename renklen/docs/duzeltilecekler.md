@@ -382,7 +382,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     38. İnce küpler iri küplerden farklı duruyordu (kullanıcı, çam ve fil resmi, BİTTİ 3.9.12): gölgelendiricide kenar pahı (`hayvan.js` uKe), köşe sayısı artmadı.
     39. Filde kendiliğinden sarı küpler (kullanıcı resmi, BİTTİ 3.9.13): numarasız küp seçili renkle işaretlenince göz sarısı alıyordu. Sınav `test/sari.cjs`.
     40. Filin 1 ve 2 numarası lavanta-mavi (kullanıcı onayı, BİTTİ 3.9.13); eski kayıt kendiliğinden geçer.
-    41. Kullanıcı fikri: küplerin üstünde sayı olmasın, boyanacak yer zaten beyaz. Üç hali resimle gösterildi (hepsi / yalnız beyazda / hiç), kararı bekleniyor.
+    41. Kullanıcı fikri: küplerin üstünde sayı olmasın, boyanacak yer zaten beyaz. Üç hali resimle gösterildi (hepsi / yalnız beyazda / hiç), karar: sayısız açılsın, "?" penceresinde "Sayıları göster" ayarı olsun, düğmede kalan küp yazsın. YAPILDI 3.9.13 (`S.sy`, `say1`, sınav `test/sayisiz.cjs`).
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
 58. **Online (kullanıcı: "çok sonra için sordum").** Şimdi iş yapılmaz, cumartesi listesine girmez. Fikirler: kaydın buluta yedeklenmesi; arkadaşın köyünü gezmek, hediye bırakmak, baskında hayvan göndermek (aynı anda oyunda olmak gerekmez). Sohbet yok, sıralama tablosu yok ("rekabet yok"), oyun internetsiz de çalışır. Aynı anda birlikte oynamak en zoru, Voxanima 2'ye kalabilir.

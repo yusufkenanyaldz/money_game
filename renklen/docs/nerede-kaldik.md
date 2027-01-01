@@ -3,7 +3,7 @@
 Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.13 (sürüm kodu 49). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
-- 3.9.13: boyarken kendiliğinden sarı görünen küpler düzeldi.
+- 3.9.13: küplerde sayı yok (ayardan açılır), düğmede kalan küp; fil lavanta; kendiliğinden sarı görünen küpler düzeldi.
 - 3.9.12: uçarken yay her hedefe açık, ince küplere kenar ışığı.
 - 3.9.10 ve 3.9.11: taşlarda canlıyı sonda oyuncunun parmağı cam kabuğu kırarak kurar.
 - 3.9.9: her çiçek türü bir kez boyanır, sonra toplarken boya ya da yem seçilir; oyunun içinde gizlilik yazısı. **Sıradaki küçük iş: çiçek melezleri** (madde 56'nın 30'u). Kullanıcının haftalık hakkı azaldı, büyük işe o söylemeden başlama. Mağaza metinleri ve görselleri hazır, `docs/magaza/metinler.md`.

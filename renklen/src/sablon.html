@@ -21,6 +21,15 @@ h1{pointer-events:auto;font-size:34px;line-height:1.1;font-weight:700;text-shado
 .cb{flex:1;height:14px;border-radius:7px;background:rgba(28,21,30,.62);overflow:hidden}.cb b{display:block;height:100%;width:0;background:#fff6ea;border-radius:7px;transition:width .15s}
 #renk{display:flex;gap:9px;justify-content:center}#renk button{width:60px;height:66px;border-radius:13px;font-size:22px;font-weight:700;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);transition:transform .15s;overflow:hidden}#renk button.sec{transform:translateY(-9px);box-shadow:inset 0 0 0 4px #fff6ea}
 #renk button span{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.35)}#renk button span b{display:block;height:100%;background:#fff6ea}#renk.cok{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:7px;width:100%;max-width:calc(170px + var(--n,4)*42px);align-self:center}#renk.cok button{width:auto;height:48px}#renk.cok button.sec{transform:none}#renk.kay{position:relative;display:grid;grid-template-rows:48px 48px;grid-auto-columns:clamp(50px,16.2%,60px);gap:7px;justify-content:start;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;pointer-events:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:16px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}#renk.kay::-webkit-scrollbar{display:none}#renk.kay button{width:auto;height:48px;touch-action:pan-x}#renk.kay button.sec{transform:none}#renk button small{position:absolute;right:6px;top:3px;font-size:12px;font-weight:700;opacity:.8}
+#renk .kl{font-style:normal;font-variant-numeric:tabular-nums;font-size:19px}
+#renk .kl.uz{font-size:15px}
+.syl{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer}
+.syl span{flex:1}
+.syl b{display:block}
+.syl input{appearance:none;-webkit-appearance:none;flex:none;width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.2);position:relative;margin:0;transition:background .2s}
+.syl input:checked{background:#e8742a}
+.syl input::after{content:'';position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff6ea;transition:transform .2s}
+.syl input:checked::after{transform:translateX(22px)}
 #renk button.yn{animation:yn .5s}@keyframes yn{0%{filter:brightness(1.9)}}
 #renk .tam svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 #pal{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;background:rgba(28,21,30,.82);padding:12px;border-radius:14px;pointer-events:auto}#pal button{aspect-ratio:1;border-radius:9px;min-height:36px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}#pal button.sec{box-shadow:inset 0 0 0 4px #fff6ea}

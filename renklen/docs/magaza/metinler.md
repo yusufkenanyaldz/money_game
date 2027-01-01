@@ -10,9 +10,9 @@ Sınırlar: ad 30, kısa açıklama 80, uzun açıklama 4000 karakter. Aynı kel
 
 **Uzun açıklama:**
 
-Bir gri dev dünyanın bütün rengini aldı. Karşında taş gibi duran bir tilki var. Üzerindeki küplerde sayılar yazıyor.
+Bir gri dev dünyanın bütün rengini aldı. Karşında taş gibi duran bir tilki var. Rengini geri verecek olan sensin.
 
-Sayısını bul, küpünü boya. Son küp de renklenince tilki gözünü açıyor, silkeleniyor ve sana bakıyor. Ona sen can verdin.
+Bir renk seç, beyaz yanan küplerini bul, boya. Son küp de renklenince tilki gözünü açıyor, silkeleniyor ve sana bakıyor. Ona sen can verdin.
 
 BOYA
 Her hayvan üç boyutlu. Parmağınla çevir, yaklaş, aradaki küpü bul. İlk hayvanlar kısa sürer, sonrakilerin küpleri küçülür, renkleri çoğalır. Yarım bırakırsan kaldığın yerden sürer.

@@ -25,6 +25,7 @@ L=(
   "yay.cjs d"
   "ucyay.cjs"
   "sari.cjs"
+  "sayisiz.cjs"
   "davet.cjs"
   "seslikos.cjs 0"
   "seslikos.cjs 1"
