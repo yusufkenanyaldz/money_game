@@ -136,3 +136,13 @@ Araştırmadan alınan: orada iş sırası sürmek, ekmek, beslemek, biçmek, ta
 - **Çizim:** parça başına tek toplu çizim; aynı anda yalnız takılı olan hareket eder.
 - Gerçek traktör markası, rengi ve logosu, o oyunun adı, resmi ve sesi kullanılmaz; tasarım bize özgü olur.
 - 1. parçanın ilk dört adımı değişmez, yalnız römork eklenir (hayvanlar ona atlar).
+
+## Hurdacı dükkânı (kullanıcı fikri, 1 Ocak akşamı)
+**Karar (kullanıcı):** köyde araçların satıldığı bir dükkân ve bir satıcı olsun. Hikâyesi: **dev geldikten sonra araçlar renksiz hurdalara döndü.**
+Fikirler (onaysız):
+- Satıcı gerçek bir hayvan, oyunda henüz olmayan biri: rakun (parlak şey toplar, hurdacılığa yakışır). Kendisi de gri bulunur, oyuncu boyayınca dükkânını açar.
+- Ödeme boyayla, gerçek parayla değil. Alınan şey gri hurda gelir, oyuncu boyar, sonra çalışır. Böylece boyanın harcanacağı yeni bir yer olur.
+- İlk traktör satılmaz, kulübenin yanında bedava bulunur: dükkân para istemeden önce sürüşün keyfi görülsün. Dükkânda römork, pulluk, ekici, su tankı, biçerdöver satılır.
+- Tezgâhta aynı anda en çok iki üç parça durur, sıradakinin yalnız gölgesi görünür. Alınacak şeyin işi bir cümleyle yazar.
+- Satıcı kısa ve komik konuşur, ısrar etmez, geri sayım ya da "kaçırma" baskısı yok.
+- Dükkân 1. parçadan sonra, ilk parça takılırken gelir.
