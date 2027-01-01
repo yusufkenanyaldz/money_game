@@ -21,7 +21,7 @@ export const kurt = () => ({
 
 // 1 gri, 2 koyu, 3 açık karın, 4 siyah, 5 fildişi, 6 kulak içi, 7 tozlu sırt, 8 tırnak
 export const fil = () => ({
-  ad: 'Fil', guc: 'Kütükleri ezip geçer, kutudan iki kat boya çıkarır', fiyat: 7000, fiyatE: 1800, can: 4, zip: 8.5, ozel: 'ez', yuru: 'dort', renk: ['#9097c8', '#595f9a', '#b8b5be', '#25242c', '#f5edd3', '#d19e9b', '#a08f84', '#dcc9a6'],
+  ad: 'Fil', guc: 'Kütükleri ezip geçer, kutudan iki kat boya çıkarır', fiyat: 7000, fiyatE: 1800, can: 4, zip: 8.5, ozel: 'ez', yuru: 'dort', renk: ['#8c91cc', '#595f9a', '#b8b5be', '#25242c', '#f5edd3', '#d19e9b', '#a08f84', '#dcc9a6'],
   parca: {
     govde: { pivot: [0, 9, 1], vox: kutu(-4, 4, 5, 14, -5, 7, (x, y, z) => (x / 4.7) ** 2 + ((y - 9) / 5.4) ** 2 + ((z - 1) / 7) ** 4 > 1.02 ? 0 : y > 12 ? 7 : y < 7 ? 3 : r(x, y, z) < 3 ? 2 : 1) },
     kafa: { ust: 'govde', pivot: [0, 12, -5], vox: [...kutu(-3, 3, 9, 15, -10, -6, (x, y, z) => { const a = A(x); if (a === 3 && (y === 9 || y === 15 || z === -10) || (y === 15 && z === -10)) return 0; return z === -10 && a === 2 && y === 12 ? 4 : y > 13 ? 7 : r(x, y, z) < 3 ? 2 : 1; }), ...[-1, 1].flatMap(s => [[2 * s, 9, -11, 5], [2 * s, 8, -11, 5], [2 * s, 8, -12, 5], [2 * s, 8, -13, 5], [2 * s, 9, -14, 5]])] },
