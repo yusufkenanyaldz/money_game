@@ -382,7 +382,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     38. İnce küpler iri küplerden farklı duruyordu (kullanıcı, çam ve fil resmi, BİTTİ 3.9.12): gölgelendiricide kenar pahı (`hayvan.js` uKe), köşe sayısı artmadı.
     39. Filde kendiliğinden sarı küpler (kullanıcı resmi, BİTTİ 3.9.13): numarasız küp seçili renkle işaretlenince göz sarısı alıyordu. Sınav `test/sari.cjs`.
     40. Filin 1 ve 2 numarası lavanta-mavi (kullanıcı onayı, BİTTİ 3.9.13); eski kayıt kendiliğinden geçer.
-    41. Kullanıcı fikri: küplerin üstünde sayı olmasın, boyanacak yer zaten beyaz. Üç hali resimle gösterildi (hepsi / yalnız beyazda / hiç), karar: sayısız açılsın, "?" penceresinde "Sayıları göster" ayarı olsun, düğmede kalan küp yazsın. YAPILDI 3.9.13 (`S.sy`, `say1`, sınav `test/sayisiz.cjs`).
+    41. Kullanıcı fikri: küplerin üstünde sayı olmasın, boyanacak yer zaten beyaz. Üç hali resimle gösterildi (hepsi / yalnız beyazda / hiç), karar: sayısız açılsın, "?" penceresinde "Sayıları göster" ayarı olsun, düğmede kalan küp yazsın. YAPILDI 3.9.13 (`S.sy`, `say1`, sınav `test/sayisiz.cjs`). Kullanıcı oynayınca: "iyi fikir ama destekleyen başka şeyler lazım"; sonra "kalsın böyle" dedi, varsayılan sayısız kalır.
+       - Destek fikirleri (onaysız): boyanmamış küpün grisi kendi renginin koyuluğuna göre olsun (siyah beyaz fotoğraf gibi; "düz gri" kararına dokunur, önce sor); renk seçilince beyazlık dalga gibi yayılsın; beyazlar seçilen renkten hafif pay alsın. Gri küpe dokununca rengini seçmek olmaz (kullanıcı kuralı).
     42. **Aslan** (kullanıcı sordu, YouTube'da bir izleyici de "aslan boyar mısın" diye istedi): oyunda aslan yok. Zamanı kullanıcıya soruldu; öneri: kapalı test açıldıktan sonraki ilk güncelleme, ardından boyama videosu.
        - Fikirler (onaysız): uyanınca yelesini silkeler, kükrer, gri dünya halka halka renklenir; koşuda kükreyip önündeki engeli devirir; yavrunun yelesi yok, büyüdükçe çıkar.
 
