@@ -1,8 +1,9 @@
 # Nerede kaldık
 
-Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.11 (sürüm kodu 47). Cumartesi (2 Ocak) devirden önce tazelenir.
+Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.12 (sürüm kodu 48). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
+- 3.9.12: uçarken yay her hedefe açık, ince küplere kenar ışığı.
 - 3.9.10 ve 3.9.11: taşlarda canlıyı sonda oyuncunun parmağı cam kabuğu kırarak kurar.
 - 3.9.9: her çiçek türü bir kez boyanır, sonra toplarken boya ya da yem seçilir; oyunun içinde gizlilik yazısı. **Sıradaki küçük iş: çiçek melezleri** (madde 56'nın 30'u). Kullanıcının haftalık hakkı azaldı, büyük işe o söylemeden başlama. Mağaza metinleri ve görselleri hazır, `docs/magaza/metinler.md`.
 - 3.9.8: uçarken yay, taşta can suyuyla devam ve davetler, karganın kişiliği, devin yeni sonu, 14. yoldaki donma düzeldi (3.9.7'de vardı).
@@ -17,7 +18,7 @@ Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.11 (sür�
 3. Uyanış anını büyütmek, ilk beş dakika, yazılar oturunca diller (Türkçe, İngilizce, İspanyolca, Korece).
 4. Mağaza işleri: **geliştirici hesabı onaylandı (30 Aralık)**, artık başlayabilir. Kalanlar `docs/play-store-plani.md`.
 
-Sorulmayı bekleyenler: dev köyün ucunda bir kez belirsin mi (15), taş haritasına yıldız, ikinci taş bölümünün hayvanı (örnek olarak kaplan demişti), havada yay nasıl açılsın (5), Destekçi paketi ile üyelik (9).
+Sorulmayı bekleyenler: dev köyün ucunda bir kez belirsin mi (15), taş haritasına yıldız, ikinci taş bölümünün hayvanı (örnek olarak kaplan demişti), Destekçi paketi ile üyelik (9).
 
 ## Kullanıcıyla çalışma
 - Türkçe, sıcak, kısa, düz cümle; şakalaşır, emoji sever. Teknik terim yok. Gemini için komut istenirse kopyalanacak İngilizce metin, açıklaması Türkçe.
