@@ -356,6 +356,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - "Kalanı göster" 1 can suyu olsun (bugün boyayla, 10 boya).
        - Yapmadan önce bakılacak: can suyu henüz açılmamış yeni oyuncu ne görecek, ilk hayvanda sıçrama bir kez bedava tanıtılsın mı (fikir, onaysız).
 
+    32. **Koşunun zorluğu oturdu** (kullanıcı, 3.9.9: "zorluğu da güzel olmuş", ölünce eli kendiliğinden can suyuyla kaldırmaya gitti). **DOKUNMA:** koşu zorluğu, düşünce can suyuyla devam ve bedeli.
+
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
 58. **Online (kullanıcı: "çok sonra için sordum").** Şimdi iş yapılmaz, cumartesi listesine girmez. Fikirler: kaydın buluta yedeklenmesi; arkadaşın köyünü gezmek, hediye bırakmak, baskında hayvan göndermek (aynı anda oyunda olmak gerekmez). Sohbet yok, sıralama tablosu yok ("rekabet yok"), oyun internetsiz de çalışır. Aynı anda birlikte oynamak en zoru, Voxanima 2'ye kalabilir.
