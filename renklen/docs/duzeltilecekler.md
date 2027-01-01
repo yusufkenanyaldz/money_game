@@ -358,6 +358,9 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
     32. **Koşunun zorluğu oturdu** (kullanıcı, 3.9.9: "zorluğu da güzel olmuş", ölünce eli kendiliğinden can suyuyla kaldırmaya gitti). **DOKUNMA:** koşu zorluğu, düşünce can suyuyla devam ve bedeli.
 
+    33. **Köyde küp traktör ve biçerdöver** (kullanıcı, 1 Ocak; **büyük iş, yalnız not**). Sözü: "Köy boş duruyor, işlevsiz. Küp bir traktörümüz, eker biçerimiz olsa, tohumlarımızı onlarla eksek, biçsek, toplasak, sulasak." Köy ve orman (54) ile birlikte düşünülecek.
+       - Fikirler (onaysız): makineler hurda ve gri bulunur, oyuncu boyayınca motoru çalışır. Traktörü oyuncu parmağıyla sürer; geçtiği yer sürülür, ekilir, sulanır. Biçerdöver açan çiçekleri toplar. Her tur kısa olsun (yarım dakika), yoksa çiçek boyama gibi sıkar. İlk adım: yalnız traktör, bugünkü tarlada.
+
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
 58. **Online (kullanıcı: "çok sonra için sordum").** Şimdi iş yapılmaz, cumartesi listesine girmez. Fikirler: kaydın buluta yedeklenmesi; arkadaşın köyünü gezmek, hediye bırakmak, baskında hayvan göndermek (aynı anda oyunda olmak gerekmez). Sohbet yok, sıralama tablosu yok ("rekabet yok"), oyun internetsiz de çalışır. Aynı anda birlikte oynamak en zoru, Voxanima 2'ye kalabilir.
