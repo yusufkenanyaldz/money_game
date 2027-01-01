@@ -369,6 +369,13 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **Karar (kullanıcı): üyeye her gün kendi seçtiği bir araç otomatik.** Öteki araçlar herkeste can suyuyla, kısa sürelerle otomatik olur: 3 saat, 7 saat, 1 gün (33'teki hafta ve ay seçeneğinin yerine). Sebebi: "3 saatlik otomatiğim var, kullanayım der, aklı oyunda kalır".
        - Ayrıntı (onaysız): örnek bedel 1 / 2 / 5 can suyu, yapılırken ölçülür. Süre bitince ürün tarlada bekler, kaybolmaz. Fiyat tek, 100 lira; üyelik araçlar hazır olunca açılır. Günlük haklar ertesi güne birikmez.
 
+    35. **Köyün bir amacı olsun** (kullanıcı, 1 Ocak: "amaç olmadan köy kendi içinde kopuk duruyor"; büyük iş, yalnız not). 33 ve 54 ile birlikte.
+       - Onaylanan yön: binalar birbirine bağlansın. Zincir önerisi: tarla → değirmen → fırın (yeni gri bina) → hayvanların akşam sofrası; karnı tok hayvan koşuya küçük bir iyilikle çıkar. Hayvanların köyde işi olur. Gri devin baskını (16) ambara göz diker.
+       - **Karar (kullanıcı):** köyün hissi ikisi birden: hem seyretmek ("tavşan nasıl da sürüyor aracı") hem yapmak ("bir araca ben atlayıp gezmeliyim, en azından kontrol etmeliyim").
+       - Fikirler (onaysız): araç tarlayla sınırlı değil, köyün yollarında da sürülür; hayvanlar kasaya atlar. Köy işi günde iki üç dakikayı geçmez.
+    36. **Taşlarda şekil sonda oyuncunun eliyle kurulsun** (kullanıcı, 1 Ocak; yalnız not). Sebep: oyuncu taşları eşlerken yukarıya bakmıyor, canlının dolduğunu kaçırıyor. İstediği: yukarıda şeffaf küpler dizili durur, kazanılan boyalar üstte yığılır. Seviye bitince oyuncu parmağını şeffaf küplerin üstünde gezdirir, boyalar uçup küplere yapışır, asıl şekil ortaya çıkar ve canlanır.
+       - Fikirler (onaysız): oynarken şekil belli olmasın, ne çıkacağı sürpriz kalsın. Süpürme birkaç saniye sürsün, sayı aratmasın; parmağı kaldırıp bekleyen için kendiliğinden tamamlansın. Kaybedince yığın görünür ama şekil açılmaz.
+
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
 58. **Online (kullanıcı: "çok sonra için sordum").** Şimdi iş yapılmaz, cumartesi listesine girmez. Fikirler: kaydın buluta yedeklenmesi; arkadaşın köyünü gezmek, hediye bırakmak, baskında hayvan göndermek (aynı anda oyunda olmak gerekmez). Sohbet yok, sıralama tablosu yok ("rekabet yok"), oyun internetsiz de çalışır. Aynı anda birlikte oynamak en zoru, Voxanima 2'ye kalabilir.
