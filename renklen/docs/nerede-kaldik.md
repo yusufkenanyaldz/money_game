@@ -17,7 +17,7 @@ Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.14 (sür�
 ## Sıra (1 Ocak akşamı önerildi, kullanıcı itiraz etmedi; köyü yeni sohbet yapacak)
 1. **Mağaza, kapalı test:** gizlilik sayfasını internete koymak (`docs/magaza/gizlilik.html`, boşlukları kullanıcı doldurur, depoda doldurulmaz), Play Console soruları (`docs/magaza/metinler.md`), 3.9.14 `.aab` yüklemek. Kullanıcının adımlarını tek tek yazdır. Mağaza resimlerinden `boya-2-yarim-tilki` hâlâ sayılı, yeniden çekilecek. Geri tuşu sorunu 3.9.14'te düzeldi, kullanıcı telefonda deneyecek.
 2. **Aslan:** madde 56'nın 42'si. Bir izleyici istedi; bitince boyama videosu (`arac/boyama.sh`).
-3. **Köy:** madde 56'nın 33 (traktör, geçici otomatiği de altında) ve 35'i (köyün amacı), orman için madde 54. Büyük iş: önce kullanıcıyla konuş, sonra parça parça yap. İlk parça yalnız traktör. Köydeki işin koşuya ya da hayvanlara bir faydası olsun; kullanıcı hem hayvanın aracı sürüşünü izlemek hem kendi sürmek istiyor.
+3. **Köy:** planı `docs/koy-plani.md` (1 Ocak, dört parça; kullanıcıya dört soru soruldu, cevap bekliyor). Maddeler: 56'nın 33 (traktör, geçici otomatiği de altında), 34 (üyelik) ve 35'i (köyün amacı), orman için madde 54. Büyük iş: önce kullanıcıyla konuş, sonra parça parça yap. İlk parça yalnız traktör. Köydeki işin koşuya ya da hayvanlara bir faydası olsun; kullanıcı hem hayvanın aracı sürüşünü izlemek hem kendi sürmek istiyor.
 4. Sonra: köy baskını (16), üyelik ve reklam (9, 34 ve `docs/play-store-plani.md`), diller (Türkçe, İngilizce, İspanyolca, Korece).
 
 Haftalık kullanım hakkı cumartesi 05:00'te yenilenir; büyük işten önce haber ver.

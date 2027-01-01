@@ -369,6 +369,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - **Karar (kullanıcı): üyeye her gün kendi seçtiği bir araç otomatik.** Öteki araçlar herkeste can suyuyla, kısa sürelerle otomatik olur: 3 saat, 7 saat, 1 gün (33'teki hafta ve ay seçeneğinin yerine). Sebebi: "3 saatlik otomatiğim var, kullanayım der, aklı oyunda kalır".
        - Ayrıntı (onaysız): örnek bedel 1 / 2 / 5 can suyu, yapılırken ölçülür. Süre bitince ürün tarlada bekler, kaybolmaz. Fiyat tek, 100 lira; üyelik araçlar hazır olunca açılır. Günlük haklar ertesi güne birikmez.
 
+    - **Köyün planı `docs/koy-plani.md` dosyasına yazıldı (1 Ocak):** amaç zinciri, dört parça (traktör, biçerdöver ve süreli otomatik, fırın-ambar-sofra, orman), dokunulmayacaklar ve kullanıcıya sorulacak dört soru. 33, 34, 35 ve 54 oradan yürür.
+
     35. **Köyün bir amacı olsun** (kullanıcı, 1 Ocak: "amaç olmadan köy kendi içinde kopuk duruyor"; büyük iş, yalnız not). 33 ve 54 ile birlikte.
        - Onaylanan yön: binalar birbirine bağlansın. Zincir önerisi: tarla → değirmen → fırın (yeni gri bina) → hayvanların akşam sofrası; karnı tok hayvan koşuya küçük bir iyilikle çıkar. Hayvanların köyde işi olur. Gri devin baskını (16) ambara göz diker.
        - **Karar (kullanıcı):** köyün hissi ikisi birden: hem seyretmek ("tavşan nasıl da sürüyor aracı") hem yapmak ("bir araca ben atlayıp gezmeliyim, en azından kontrol etmeliyim").
