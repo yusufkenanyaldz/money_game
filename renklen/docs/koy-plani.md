@@ -10,7 +10,7 @@ Bugün köyde yapılabilen tek şey var: yapıyı boyayıp seviyesini artırmak,
 ## Amaç: zincir (madde 35)
 **Karar (kullanıcı):** binalar birbirine bağlansın, hayvanların köyde işi olsun.
 **Karar (kullanıcı):** köyün hissi ikisi birden: hem seyretmek ("tavşan nasıl da sürüyor aracı") hem yapmak ("bir araca ben atlayıp gezmeliyim").
-**Karar (kullanıcı):** köy işi günde iki üç dakikayı geçmesin.
+**Karar (kullanıcı, 1 Ocak akşamı; eski "iki üç dakika" fikrinin yerine):** "Köy işi 2-3 dakika az olur. Belli başlı yapılacak şeyler olsun ama çok vakit almasın." Ölçü önerisi: günde 5-7 dakika, her iş 1-2 dakika, istenen yerde bırakılır (aşağıda "Günün köy işleri").
 
 Zincir: **tarla → değirmen → fırın → akşam sofrası → koşu.**
 Değirmen zaten var (yapı 0). Fırın ve sofra yeni. Sofrada karnı doyan hayvan koşuya küçük bir iyilikle çıkar.
@@ -27,7 +27,7 @@ Her parça kendi başına oynanır ve denenir. Sıradaki parçaya kullanıcı be
 - Boyanınca motoru çalışır, köyde traktöre dokununca sürüş başlar. Kamera arkadan, parmak yön verir.
 - **İş 1 — taşımak:** zincirde ürün kendi kendine gitmez. Traktör kasasına yüklenir, değirmene götürülür; un fırına, ekmek sofraya. Taşıma köyün amacının kendisidir, süsü değil. "Tavşan nasıl da sürüyor aracı" hissi de burada doğar (2. parçadaki otomatikle).
 - **İş 2 — toprak açmak:** traktörün geçtiği ham toprak sürülür, orada yeni yatak açılır. Tarla boyayla değil **oyuncunun emeğiyle** büyür. Açılan yerin x, z'si kayda yazılır (madde 54'teki kuralın aynısı), sonradan taşıma istenirse eski tarlalar bozulmaz.
-- Tarladan çıkıp köyün yollarında da gezilir (madde 35'teki "araç tarlayla sınırlı değil"). Sınır `koyKap`.
+- **Karar (kullanıcı):** traktör hurda durur, boyanınca çalışır; tarladan çıkıp **köyün yollarında da gezilir**. Sınır `koyKap`.
 - **Eski yol kapanmaz:** tohum bugünkü gibi tek dokunuşla da ekilir. Traktör onun yerine geçmez, yanına yeni bir iş koyar.
 - Kayıt: `S.koy.tr` (boyandı mı, renkleri), açılan yataklar ve kasadaki yük.
 - Açık soru: bugünkü boya bedeliyle tarla büyütme (`TAR_BED` 900/2600/6000) kalsın mı, yoksa büyüme tamamen sürmeye mi geçsin? İkisi birden çift iş olur.
@@ -63,7 +63,49 @@ Her parça kendi başına oynanır ve denenir. Sıradaki parçaya kullanıcı be
 ## Konuşulacaklar (kullanıcıya soruldu, cevap bekliyor)
 1. Traktörün iki işinden **hangisi ilk parçada olsun**: taşımak mı, toprak açmak mı? Taşımak zinciri de gerektiriyor (fırın, sofra), toprak açmak tek başına denenebilir.
 2. Tarla büyümesi boya bedeliyle mi kalsın, yoksa **sürmeye** mi geçsin?
-3. Sürüş **köyün yollarına da açılsın mı** ilk parçada, yoksa önce yalnız tarlada mı kalsın?
+3. ~~Sürüş köyün yollarına da açılsın mı~~ **Karar (kullanıcı): açılsın.**
 4. Orman (54) köyden **önce mi sonra mı**? Bugünkü sıra: traktör → biçerdöver → zincir → orman.
 
 (1. soru "kısaltma" üstüneydi, kullanıcı onu eledi; yerine bu geldi.)
+
+## Ayrıntılı öneri (eski sohbetin katkısı, 1 Ocak akşamı)
+Buradaki her şey **fikirdir**, kullanıcı onaylamadı. Yukarıdaki kararlarla çelişirse karar geçerlidir.
+
+### Açık sorulara önerilen cevaplar
+- **1. soru (ilk iş hangisi):** ikisi birden ama küçük: **buğday**. Traktör kendi tarlasını sürer ve eker, biçilen ürünü değirmene taşır. Fırını beklemeden baştan sona bir iş olur.
+- **2. soru (tarla büyümesi):** çiçek tarlası bugünkü gibi boyayla büyür, dokunulmaz; oyuncunun ödediği boşa gitmez. Traktörün **ayrı buğday tarlası** olur, o yalnız sürerek açılır. Çift iş çıkmaz.
+- **4. soru (orman):** köyden sonra. Önce döngü otursun.
+
+### Neden buğday
+Çiçek zaten boya ya da yem veriyor. Aynı çiçeği bir de traktöre verirsek iki düzen karışır. Buğday yeni ve yalnız traktörün işidir. 1. parçada değirmen buğdayı **yeme** çevirir; yem zaten hayvanları büyütüyor, yani iş ilk günden işe yarar. 3. parçada aynı buğday una, fırında ekmeğe döner, yem yolu da açık kalır.
+
+### 1. parçanın adımları (her adım denenir, sonra öbürüne geçilir)
+1. **Hurda:** kulübenin yanında yan yatmış, tek tekerleği çıkmış gri traktör. Dokununca boyama açılır. 300-500 küp, 6-8 renk. Numara ve boyama kuralları öteki modellerle aynı.
+2. **Uyanış:** son küpte tekerleği yerine oturur, öksürür, iki kez teklere düşer, sonra çalışır. Bacasından renkli küçük küpler çıkar. Ölçü: "ona ben can verdim". Hayvanlar başını çevirip bakar.
+3. **Sürüş:** dokununca binilir. Direksiyona oyuncunun seçili hayvanı oturur, oyuncu parmağıyla yön verir; parmak kalkınca yumuşakça durur. Hız sakin. Binaya çarpınca hafifçe sekip durur, ceza yok. "İn" düğmesi ve geri tuşu sürüşten çıkarır.
+4. **Gezmek:** yollarda sürerken yakındaki hayvan kasaya atlar (en çok iki), biraz gezip iner. Kornaya basınca hayvanlar döner bakar. Ödül vermez, yalnız keyif.
+5. **Sürmek ve ekmek:** buğday tarlası küçük bir kareler alanı. Traktörün geçtiği kare sürülür ve ekilir, yol ardında belli olur. Hepsini örtmek 30-40 saniye sürer; tek tek kaçan kare aratılmaz, yüzde 90'ı geçince kendiliğinden tamamlanır.
+6. **Biçmek:** buğday büyüyünce aynı yoldan geçip biçer, balyalar kasaya uçar. (2. parçada bu işi biçerdöver alır.) Büyüme süresi çiçeğinkinden farklı olsun ki köye günde iki uğrama sebebi doğsun; süre ölçülerek konur.
+7. **Taşımak:** kasadaki yük değirmene götürülür, değirmen hızlanıp döner, yem çuvalı çıkar.
+
+### Günün köy işleri
+Köyde küçük bir liste, **günde üç iş**, her biri 1-2 dakika. Aynı üçlü art arda gelmez. Örnekler:
+- Tarlayı sür ve ek. / Buğdayı biç, değirmene götür.
+- Bir hayvanın isteği: "Tavşan kasada gezmek istiyor", "Ayı ekmek bekliyor" (3. parçadan sonra).
+- Yapılardan birinde solmuş on küpü yeniden boya.
+- Karga çitte bekliyor, kovala (bugünkü haberci karga).
+Üçü bitince küçük bir can suyu ya da boya. Yapılmayan iş ertesi güne yığılmaz, ceza ve sitem yok. Var olan günlük görevlerle (`GOREV`) **birleşsin**, ikinci bir liste açılmasın.
+
+### Sıkmasın diye
+- Aynı hareket günde bir kez yeter; ikinci kez yapmak serbest ama gerekli değil.
+- Otomatik sürelidir (karar). Otomatik çalışırken hayvanın sürüşü izlenebilir, üstüne atlayıp direksiyonu almak serbesttir.
+- Büyümüş ürün bekler, bozulmaz.
+
+### Bitti demenin ölçüsü
+- Traktöre binip tarlayı ekmek, ilk kez gören birine yazı okutmadan anlaşılır olmalı.
+- Köy sahnesinin çizim yükü bugünkünden belirgin artmamalı (`yuk.cjs`, önce bugünkü değer yazılır); traktör tek çizim, buğday tek toplu çizim.
+- Eski kayıt sorunsuz açılır; yarım sürülmüş tarla ve kasadaki yük kapatıp açınca durur.
+- Sınavlar: kurallar için saf bir dosya ve `.test.mjs`, dokunarak sürme için ayrı bir `.cjs`, ikisi de `arac/sinav.sh` listesine girer. Sonunda oynayıp eksik arama turu.
+
+### Sırası
+Önce mağaza ve kapalı test. Sonra 1. parça 1-4. adımlar ve kullanıcı dener; beğenirse 5-7. 2, 3 ve 4. parçalar ayrı ayrı sürümlerle gelir.
