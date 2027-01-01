@@ -351,6 +351,11 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Öneri: her tür yalnız ilk kez boyanır, sonra renkli yetişir, tek dokunuşla toplanır. Yan yana ekilen iki farklı tür bazen yeni, hiç görülmemiş gri bir melez verir; o bir kez boyanır, deftere girer. Toplarken boya mı yem mi seçimi (17) buna bağlanır.
        - Gizlilik sayfasının internete konması: kullanıcı "sonra ayarlayalım" dedi, o açmadan sorma.
 
+    31. **Boyama yardımları can suyuyla** (kullanıcı, 1 Ocak; **yalnız not, o söyleyince yapılır**). 11. maddenin (can suyuna iş) cevabı olur.
+       - Kusursuz boyayınca gelen renk sıçraması kendiliğinden olmasın; oyuncu o boyama için 2 can suyuna açsın, geçici olsun: yalnız o boyamada geçerli.
+       - "Kalanı göster" 1 can suyu olsun (bugün boyayla, 10 boya).
+       - Yapmadan önce bakılacak: can suyu henüz açılmamış yeni oyuncu ne görecek, ilk hayvanda sıçrama bir kez bedava tanıtılsın mı (fikir, onaysız).
+
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
 58. **Online (kullanıcı: "çok sonra için sordum").** Şimdi iş yapılmaz, cumartesi listesine girmez. Fikirler: kaydın buluta yedeklenmesi; arkadaşın köyünü gezmek, hediye bırakmak, baskında hayvan göndermek (aynı anda oyunda olmak gerekmez). Sohbet yok, sıralama tablosu yok ("rekabet yok"), oyun internetsiz de çalışır. Aynı anda birlikte oynamak en zoru, Voxanima 2'ye kalabilir.
