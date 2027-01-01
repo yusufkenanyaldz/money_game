@@ -23,6 +23,8 @@ L=(
   "karga.test.mjs"
   "yay.cjs d"
   "ucyay.cjs"
+  "davet.cjs"
+  "haberci.cjs"
   "yay.cjs a"
   "yay.cjs b"
   "yay.cjs c"

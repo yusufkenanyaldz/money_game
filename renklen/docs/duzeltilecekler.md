@@ -186,6 +186,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     7. **Oyundan oyuna nazik davet** (kullanıcı taşlara çok daldı, "oyuncu burada sıkılırsa" diye): kaybedince ya da bitirince ana ekrana dönüş düğmesi ve sıradaki işe davet. Taş bitince "Biraz da boya yapmak ister misin?", boya bitince "Biraz da koşmak ister misin?", koşu bitince "Köyüne göz at".
        - Şu an: taşta kazanınca "Eve dön" düğmesi var, ama yalnız eve götürüyor.
        - Fikir: davet gerçek bir sebep söylesin (yarım kalan hayvan, koşuyu bekleyen yeni canlanan, köyde açan çiçek); sebep yoksa çıkmasın. Dokununca doğrudan oraya götürsün. Asıl düğme (Sıradaki seviye) büyük kalsın, davet küçük dursun. Her seferinde değil: üst üste 3-4 seviye oynanınca ya da iki kez kaybedince. Akan oyuncunun önünü kesmesin.
+       - **YAPILDI (1 Ocak), reklamsız kısmı:** 6: hamle bitince 3 can suyuna 5 hamle daha, aynı tahta, seviyede bir kez (`BED.tas`, `TASH`). 7: `davet()`, üç kazanmada ya da iki yenilgide bir, yalnız sebep varsa: yarım kalan hayvan, açan çiçek, sıradaki hayvana eksik boya. Koşu sonunda çiçek açtıysa "Köyde çiçek açtı". Reklam düğmeleri reklam hesabı bağlanınca. Sınav `davet.cjs`.
     8. Taş oyunu bitince **reklam izleyip 2 can suyu** kazanma (kullanıcı istedi).
        - Fikir: yalnız kazanınca, isteyene, küçük düğme "Reklam izle, +2 can suyu"; olağan seviye 1, zor ve boss 3 verdiği için 2 iyi bir ek. Günde en çok 5 (koşudaki boya ikiye katlama ile aynı sınır), yoksa can suyu değersizleşir. Canlanma anı bitmeden düğme çıkmaz. Yeniden oynanan eski seviyede çıkmaz. 6 ile aynı seviyede ikisi üst üste gelmesin: devam için reklam izleyene bitişte sunulmaz.
     - 8. maddenin sınırları onaylandı (yalnız kazanınca, canlanmadan sonra, günde 5, davetle aynı anda çıkmaz).
@@ -240,6 +241,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - His: rengi geri bırakan karga sonra çitte görününce oyuncu "tehdit etmeye mi geldi, uyarmaya mı?" diye kalsın. Devden mi korkuyor, bizi mi seviyor, hiç söylenmez.
        - Fikir (onaysız): ıskalayınca dönüp gaklar.
        - Sınav: renk geri gelince hayvanın rengi tam, bırakılan renk ulaşılabilir şeritte, kayda hiçbir şey yazılmaz.
+       - **YAPILDI (1 Ocak):** ıska + aynı ziyarette çarpma olunca 10'da bir durur, sağına soluna bakar, rengi boş bir şeride bırakır (`kosu.js` hal 4, `KRG.ACI` .1). Köye girişlerin beşte birinde çitte durur, yazısız (`src/haberci.js`). Baskın gelince haberci olacak. Oranı Claude seçti. Sınav `haberci.cjs`, `karga.test.mjs`.
     19. **Uyuyan devin sonu değişsin** (kullanıcı): "Dev artık dostun" kısmını sevmedi. **Devin sırtında olmak güzel, o kalır**; yalnız son değişecek.
        - Karar (kullanıcı): devin bir kişiliği yok. Dost olması bununla çelişiyor. Fikir: dev kötü değil, kış gibidir; kızmaz, konuşmaz, sebep söylemez (16'daki baskında da böyle).
        - Yeni son için fikir (onaysız): üç mühür kırılınca dev dost olmaz, **durur**. Yavaşça diz çöker, sırtı yeniden tepe olur; bu kez üstünde hayvanın geçtiği yerler renkli kalır, ot ve çiçek biter. Hayvan omzundan yere atlar, arkasına bakar, dev uyuyordur. Yazı kısa: "Dev yeniden uyudu".

@@ -1,6 +1,6 @@
 // Gri devin yaveri. Yay doluyken üstünden dalar, hayvanın arka yarısının rengini kapar ve önünde kaçar; okla vurulursa rengi düşürür. Hiç boyanmaz, dost olmaz (kullanıcı kuralı).
 // Kaçırılırsa renk o koşuda geri gelmez, eve dönünce yerindedir: kayda hiçbir şey yazılmaz. Kuralları kosu.js kargaAdim'da.
-import { hazirla, kutu } from './modeller.js'; import { hayvanKur } from './hayvan.js'; import { KRG } from './kosu.js';
+import * as T from 'three'; import { hazirla, kutu } from './modeller.js'; import { hayvanKur } from './hayvan.js'; import { KRG } from './kosu.js';
 const A = Math.abs, kis = (v, a, b) => Math.max(a, Math.min(b, v)), yum = u => { u = kis(u, 0, 1); return u * u * (3 - 2 * u); }, kar = (a, b, u) => a + (b - a) * u;
 export const RENK = ['#7d7a86', '#56535f', '#b9b4bd', '#918d9a', '#fff3cf'], BB = .15, TASI = .45; // TASI: hayvanın bu kadarının rengi gider
 const kanat = s => ({ ust: 'govde', pivot: [s * 3, 6, 0], vox: kutu(s < 0 ? -13 : 4, s < 0 ? -4 : 13, 6, 6, -4, 5, (x, y, z) => { const k = A(x) - 4, uc = k > 5 && (A(x) + 1) % 2; if (z < -4 + k * .35 || z > 4 - (k > 6 ? 2 : 0) || uc && z > 1) return 0; return z > 1 ? 2 : k % 3 ? 1 : 4; }) });
@@ -15,14 +15,15 @@ export function kargaPoz(H, t, hiz = 1, don = 0) { const P = H.par, k = Math.sin
 export function kargaKur(sc) { const m = kargaModel(), H = hayvanKur(sc, m, RENK, BB, 1); m.kup.forEach((_, i) => H.boya(i, 1)); H.uS.uSay.value = 0; H.durum(); H.kok.rotation.order = 'YXZ'; H.gizle(1); H.kapak.visible = false; return H; }
 // koşudaki hırsız. x: avci.js'in hedef saydığı şey
 export function hirsizKur(sc, { ses, tozAt, titre }) {
-  let x = null, tm = 0, Hv = null, sira = [], n = 0, ist = 0, renk = ['#ef7d2d'], hal = -1, vt = 0, top = null, gak = 0;
+  const P0 = new T.Vector3(); let x = null, tm = 0, Hv = null, sira = [], n = 0, ist = 0, renk = ['#ef7d2d'], hal = -1, vt = 0, top = null, gak = 0;
   const bitir = () => { if (Hv) { for (const i of sira) Hv.cal.delete(i); Hv.renkle(); } sira = []; n = ist = 0; Hv = null; top = null; };
   const X = { get x() { return x; }, get calinan() { return n; }, get renk() { return renk; },
     sil() { bitir(); if (x) x.H.yokEt(); x = null; hal = -1; }, gizle() { if (x) { x.H.gizle(1); x.H.kapak.visible = false; } },
     // hayvanın arka yarısı griye döner; aynı koşuda rengi zaten çalınmışsa yenisini almaz
     kap(H) { if (!sira.length) { Hv = H; const K = H.m.kup, L = [...K.keys()].sort((a, b) => K[b].z - K[a].z + (a * 37 % 11 - b * 37 % 11) * .12); sira = L.slice(0, Math.round(L.length * TASI)); const say = new Map(); for (const i of sira) { const r = H.renkOf(i); say.set(r, (say.get(r) || 0) + 1); } renk = [...say].sort((a, b) => b[1] - a[1]).slice(0, 4).map(q => q[0]); n = 0; } ist = 1; },
     vuruldu() { vt = 0; ist = 0; top = x.H.kok.position.clone(); for (let i = 0; i < 16; i++) tozAt(top.x, top.y, top.z, RENK[i % 3], 1, 4, .2); },
-    kare(K, H, dt, g, nis, Y) { const k = K.krg; tm += g; vt += dt;
+    geri(x, d) { ist = 0; vt = .95; top = P0.clone().set(x, 1, -d); },
+    kare(K, H, dt, g, nis, Y) { const k = K.krg, B0 = K.brk; /* bıraktığı renk yolda bekler */ if (B0) { const u = yum(B0.t / .45), y = kar(top0.y - .95, .95, u * u); for (let i = 0; i < 9; i++) { const w = tm * 3 + i * .7; Y.kup(P0.clone().set(kar(top0.x, B0.x, u) + Math.cos(w) * .5, y + Math.sin(w * 1.7) * .3, -B0.d + Math.sin(w) * .5), .3, renk[i % renk.length]); } } tm += g; vt += dt;
       // renk dalgası: çalınırken arkadan öne söner, dönerken önden arkaya yayılır
       if (Hv && sira.length) { const h = ist ? sira.length : 0, ad = Math.max(1, Math.ceil(sira.length * dt / .55)); let dg = 0; if (ist && n < h) { for (let j = 0; j < ad && n < h; j++) { const i = sira[n++]; Hv.cal.add(i); Hv.renk(i); } dg = 1; } else if (!ist && n > 0 && !top) { for (let j = 0; j < ad && n > 0; j++) { const i = sira[--n]; Hv.cal.delete(i); Hv.renk(i); } dg = 1; } if (dg) Hv.renkYenile(); if (!ist && !n && !top) bitir(); }
       // düşen renk hayvana döner
@@ -32,8 +33,9 @@ export function hirsizKur(sc, { ses, tozAt, titre }) {
       if (k.hal === 0) { const u = t / KRG.IN, a = yum(u); P.set(kar(K.x + k.y * 7, K.x, a), kar(9, K.y + 1.5, u * u), -(K.d + kar(26, .3, u))); ry = Math.PI - k.y * .3 * (1 - u); rx = .5 * (1 - a); hz = .6; }
       else if (k.hal === 1) { const u = yum(t / 1.1), s = x.sw; P.set(kar(K.x, onx(t), u) + Math.sin(x.st * 2.3) * 1.2 * s, kar(K.y + 1.5, ony(t), u) + Math.cos(x.st * 1.7) * .6 * s, -(K.d + kar(.3, 13.5, u))); rz = -Math.cos(t * 1.25 + k.no) * .35; if (tm - gak > 2.6) { gak = tm; ses.gak(); } /* arada dönüp güler */ don = 2.5 * Math.sin(kis((tm - gak) / .9, 0, 1) * Math.PI); }
       else if (k.hal === 2) { const u = kis(t / KRG.KAC, 0, 1); P.set(top0.x + k.y * u * u * 16, top0.y + (u < .12 ? -u * 3 : -.36 + (u - .12) ** 2 * 20), -(K.d + top0.z + u * 14)); rz = vt < 1.3 ? Math.sin(vt * 15) * .8 * (1 - vt / 1.3) : -k.y * .5 * yum((vt - 1.3) / .4); /* vurulunca bize döner, sersemler, sonra arkasını dönüp kaçar */ const yz = yum(vt / .22) * (1 - yum((vt - 1.7) / .45)); ry = kar(-k.y * .7 * u, Math.PI, yz); rx = -.12 * yz; hz = 1.8; if (Math.random() < .35) tozAt(P.x, P.y, P.z, RENK[(Math.random() * 3) | 0], 1, 1.4, .16); }
-      else { const u = kis(t / KRG.KAC, 0, 1); P.set(onx(KRG.SURE) + k.y * u * 5, ony(KRG.SURE) + u * u * 15, -(K.d + 13.5 + u * 26)); rx = .4 * u; hz = 1.4; }
+      else if (k.hal === 4) { /* çırpışı ağırlaşır, bir sağına bir soluna bakar, sana döner, pençesini açar */ const u = yum(t / .6); P.set(top0.x, top0.y + Math.sin(t * 3) * .15 * (1 - yum((t - 1.8) / .5)), -(K.d + kar(top0.z, 13.5, u))); hz = .55; don = 1.3 * (yum((t - .35) / .2) - yum((t - .75) / .2)) - 1.3 * (yum((t - .85) / .2) - yum((t - 1.25) / .2)) + 2.6 * (yum((t - 1.35) / .25) - yum((t - 2.1) / .25)); }
+      else { const u = kis(t / KRG.KAC, 0, 1); P.set((k.brk ? top0.x : onx(KRG.SURE)) + k.y * u * 5, (k.brk ? top0.y : ony(KRG.SURE)) + u * u * 15, -(K.d + 13.5 + u * 26)); rx = .4 * u; hz = 1.4; }
       if (k.hal === 1) top0 = { x: P.x, y: P.y, z: -P.z - K.d }; kargaPoz(B, tm + (nis ? x.st * .25 : 0), hz, don); B.kok.rotation.set(rx, ry, rz); B.kok.scale.setScalar(BB); B.goz = k.hal === 2 && vt < .5 ? 0 : k.hal === 2 && vt < 1.25 ? .4 : 1; B.gizle(0); B.kapak.visible = true; B.ciz(g);
       // çaldığı renk pençesinde parlar
-      if (k.hal === 1 || k.hal === 3) for (let i = 0; i < 9; i++) { const w = tm * 3 + i * .7; Y.kup(P.clone().add({ x: Math.cos(w) * .34, y: -.95 + Math.sin(w * 1.7) * .26, z: Math.sin(w) * .34 }), .27, renk[i % renk.length]); } if (k.hal === 1 && g && Math.random() < .3) tozAt(P.x, P.y - .9, P.z, renk[0], 1, .6, .15); } };
+      if (k.hal === 1 || (k.hal === 3 || k.hal === 4) && !k.brk) for (let i = 0; i < 9; i++) { const w = tm * 3 + i * .7; Y.kup(P.clone().add({ x: Math.cos(w) * .34, y: -.95 + Math.sin(w * 1.7) * .26, z: Math.sin(w) * .34 }), .27, renk[i % renk.length]); } if (k.hal === 1 && g && Math.random() < .3) tozAt(P.x, P.y - .9, P.z, renk[0], 1, .6, .15); } };
   let top0 = { x: 0, y: 3, z: 13 }; return X; }
