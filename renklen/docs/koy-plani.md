@@ -2,6 +2,7 @@
 
 1 Ocak 2027'de yazıldı. Dayandığı kararlar: `duzeltilecekler.md` madde **33** (traktör, biçerdöver, süreli otomatik), **34** (üyelik), **35** (köyün amacı), **54** (köy ormana dönüşsün), **16** (köy baskını).
 "Karar" yazan satırlar kullanıcının onayıdır. "Fikir" yazanlar onaysızdır, konuşulacak.
+Farming Simulator incelemesi: `farming-simulator-notu.md` (neyi sevilmiş, neye kızılmış, bize uyan ve uymayan kısımlar).
 
 ## Sorun
 Kullanıcının sözü: "Köy boş duruyor, işlevsiz", "amaç olmadan köy kendi içinde kopuk duruyor".
@@ -28,6 +29,9 @@ Her parça kendi başına oynanır ve denenir. Sıradaki parçaya kullanıcı be
 - **İş 1 — taşımak:** zincirde ürün kendi kendine gitmez. Traktör kasasına yüklenir, değirmene götürülür; un fırına, ekmek sofraya. Taşıma köyün amacının kendisidir, süsü değil. "Tavşan nasıl da sürüyor aracı" hissi de burada doğar (2. parçadaki otomatikle).
 - **İş 2 — toprak açmak:** traktörün geçtiği ham toprak sürülür, orada yeni yatak açılır. Tarla boyayla değil **oyuncunun emeğiyle** büyür. Açılan yerin x, z'si kayda yazılır (madde 54'teki kuralın aynısı), sonradan taşıma istenirse eski tarlalar bozulmaz.
 - **Karar (kullanıcı):** traktör hurda durur, boyanınca çalışır; tarladan çıkıp **köyün yollarında da gezilir**. Sınır `koyKap`.
+- **Kasa dolunca tur biter** (Farming Simulator'dan alındı): turun yarım dakikada bitmesi için yapay sınır koymaya gerek yok, kasa dolunca boşaltmaya gidilir. Sebep oyunun içinden gelir.
+- **Toprak satın alınmaz, sürülerek açılır** (Farming Simulator'ın pahalı toprak ekonomisi alınmadı).
+- Sürüş tek parmakla, ama **yönlendirilebilir** olmalı; kendi giden bir şerit değil (mobil Farming Simulator'da en çok kızılan şey sürüş denetimi). Ders ayrı bir yazı penceresi açmaz, karşılamaya bağlanır (`karsila.js`).
 - **Eski yol kapanmaz:** tohum bugünkü gibi tek dokunuşla da ekilir. Traktör onun yerine geçmez, yanına yeni bir iş koyar.
 - Kayıt: `S.koy.tr` (boyandı mı, renkleri), açılan yataklar ve kasadaki yük.
 - Açık soru: bugünkü boya bedeliyle tarla büyütme (`TAR_BED` 900/2600/6000) kalsın mı, yoksa büyüme tamamen sürmeye mi geçsin? İkisi birden çift iş olur.
@@ -40,11 +44,14 @@ Her parça kendi başına oynanır ve denenir. Sıradaki parçaya kullanıcı be
 - Otomatik kiralanınca şoför koltuğuna oyuncunun seçtiği hayvan oturur ve iş kendi yürür. **Seyretme hissi buradan gelir.**
 - Fiyat fikri (onaysız): 1 / 2 / 5 can suyu. Kullanıcı bir günde 18 can suyu biriktirmişti, bu aralık tutuyor; yapılırken ölçülecek.
 - Üyelik (madde 34): üyeye her gün kendi seçtiği bir araç otomatik.
+- **Otomatik yalnız tekrarı alır** (Farming Simulator'ın yardımcı işçisinden alınan ders): oyuncunun sevdiği anı değil, sıkıcı olanı devralır.
 
 ### 3. parça — Fırın, ambar, akşam sofrası (köyün amacı)
 - Tarladan çıkan ürün **değirmende** una, **fırında** ekmeğe döner. Fırın yeni gri binadır, öteki yapılar gibi elle boyanır.
 - Akşam sofrasında hayvanlar yer. **Karnı tok hayvan koşuya küçük bir iyilikle çıkar** (tek koşuluk, küçük; koşunun zorluğuna dokunulmaz — madde 32 "DOKUNMA").
 - **Ambar** ürünü saklar. Gri devin baskını (madde 16) ambara göz diker.
+- **Günde iki üç köy işi**, fazlası değil (Farming Simulator 26'nın "yirmi dört saatte üç sözleşme"sinden alındı; kullanıcının "köy işi günde iki üç dakikayı geçmesin" kuralıyla da aynı yerde). Günlük görevlere bağlanır (`gorev.js`, `S.gun`).
+- Gübreleme gibi **bakacak bir şey vermeyen ara adımlar eklenmez.**
 - Açlık cezası yok (büyüme maddesindeki kuralın aynısı): karnı aç hayvan hiçbir şey kaybetmez, tok olan küçük bir şey kazanır.
 
 ### 4. parça — Orman (madde 54)
