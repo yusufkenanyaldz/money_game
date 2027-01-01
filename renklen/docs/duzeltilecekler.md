@@ -385,6 +385,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     41. Kullanıcı fikri: küplerin üstünde sayı olmasın, boyanacak yer zaten beyaz. Üç hali resimle gösterildi (hepsi / yalnız beyazda / hiç), karar: sayısız açılsın, "?" penceresinde "Sayıları göster" ayarı olsun, düğmede kalan küp yazsın. YAPILDI 3.9.13 (`S.sy`, `say1`, sınav `test/sayisiz.cjs`).
     42. **Aslan** (kullanıcı sordu, YouTube'da bir izleyici de "aslan boyar mısın" diye istedi): oyunda aslan yok. Zamanı kullanıcıya soruldu; öneri: kapalı test açıldıktan sonraki ilk güncelleme, ardından boyama videosu.
        - Fikirler (onaysız): uyanınca yelesini silkeler, kükrer, gri dünya halka halka renklenir; koşuda kükreyip önündeki engeli devirir; yavrunun yelesi yok, büyüdükçe çıkar.
+    43. **Geri tuşu ana ekranda anında çıkarıyor** (kullanıcı, deneme uygulamasını denedi, 1 Ocak): "eli değse anında gider". İsteği: ya iki kez basılsın ya da emin misiniz diye sorulsun.
+       - **YAPILDI (3.9.14):** ana ekranda ilk basış çıkarmaz, "Çıkmak için bir daha bas" yazar; ikinci basış iki saniye içinde gelirse çıkar, gelmezse uyarı baştan başlar. Öteki ekranlarda geri eskisi gibi bir adım geri götürür. Pencere yerine iki basış seçildi: oyunun akışını kesmiyor, dokunulacak düğme yok. Kullanıcı pencere isterse değişir. `oyun.js` `RenklenGeri` (`cikT`), sınav `test/geri.cjs`.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 

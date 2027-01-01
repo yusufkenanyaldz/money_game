@@ -1,0 +1,21 @@
+// Geri tuşu: node test/geri.cjs — ana ekranda tek basışta çıkılmaz, ikinci basış iki saniye içinde gelmeli
+const { chromium } = require('playwright'); (async () => { let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : ' ✗ HATA', a, JSON.stringify(e).slice(0, 200)); };
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const cx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true }), p = await cx.newPage();
+  p.on('pageerror', e => { k++; console.log('HATA', e.stack.slice(0, 300)); });
+  await p.goto('file://' + __dirname + '/../dist/index.html#test'); await p.waitForFunction(() => window.__r);
+  const M = (f, a) => p.evaluate(f, a);
+  await M(() => { const R = __r; R.el = 1; R.rd.render = () => {}; window.il = (sn, ad = .034) => { for (let t = 0; t < sn; t += ad) R.kare(ad); }; window.sozK = () => { const s = document.querySelector('#soz'); return s?.classList.contains('ac1') ? s.innerText.replace(/\s+/g, ' ') : ''; }; });
+  const eve = () => M(() => { const R = __r; R.hay(0).bitti = 1; R.S.kosu = 6; R.getir(0); R.ev(); il(1.5); return R.mod; });
+  T('ev ekranındayız', await eve() === 'ev');
+  const a = await M(() => { const o = [RenklenGeri(), sozK()]; il(.4); o.push(RenklenGeri()); return o; });
+  T('ilk basış çıkarmaz, uyarır', a[0] === true && /bir daha bas/i.test(a[1]), a);
+  T('ikinci basış çıkarır', a[2] === false, a);
+  await eve();
+  const c0 = await M(() => RenklenGeri()); await p.waitForTimeout(2400); const c = await M(() => [RenklenGeri(), sozK()]);
+  T('süre geçince yeniden uyarır, çıkmaz', c0 === true && c[0] === true && /bir daha bas/i.test(c[1]), [c0, ...c]);
+  const d = await M(() => { const R = __r; R.hay(0).bitti = 0; R.getir(0); R.IS.boya?.(); il(.6); const m0 = R.mod, g = RenklenGeri(); il(.6); return [m0, g, R.mod]; });
+  T('boyarken geri eve götürür, çıkarmaz', d[0] === 'boya' && d[1] === true && d[2] === 'ev', d);
+  const e = await M(() => { const R = __r; R.ev(); il(.5); const o = [RenklenGeri()]; R.IS.har?.() ?? R.IS.macera?.(); il(.6); o.push(R.mod, RenklenGeri(), R.mod); return o; });
+  T('uyarı sonrası başka ekrana gidilince oradan çıkılmaz', e[2] === true, e);
+  await cx.close(); await b.close(); console.log(k ? k + ' HATA' : 'hepsi geçti'); process.exit(k ? 1 : 0); })();

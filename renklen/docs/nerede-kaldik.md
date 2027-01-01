@@ -1,8 +1,9 @@
 # Nerede kaldık
 
-Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.13 (sürüm kodu 49). Cumartesi (2 Ocak) devirden önce tazelenir.
+Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.14 (sürüm kodu 50). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
+- 3.9.14: geri tuşu ana ekranda tek basışta çıkarmıyor (madde 56'nın 43'ü). **Mağazaya 3.9.13 değil bunu yükle.**
 - 3.9.13: küplerde sayı yok (ayardan açılır), düğmede kalan küp; fil lavanta; kendiliğinden sarı görünen küpler düzeldi.
 - 3.9.12: uçarken yay her hedefe açık, ince küplere kenar ışığı.
 - 3.9.10 ve 3.9.11: taşlarda canlıyı sonda oyuncunun parmağı cam kabuğu kırarak kurar.
@@ -14,7 +15,7 @@ Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.13 (sür�
 - Orman kararları: madde **54**. Voxanima 2: madde 57 (yalnız not). Mağaza, üyelik, diller, reklam senaryosu: `docs/play-store-plani.md` ve 56'nın 6-10'u.
 
 ## Sıra (1 Ocak akşamı önerildi, kullanıcı itiraz etmedi; köyü yeni sohbet yapacak)
-1. **Mağaza, kapalı test:** gizlilik sayfasını internete koymak (`docs/magaza/gizlilik.html`, boşlukları kullanıcı doldurur, depoda doldurulmaz), Play Console soruları (`docs/magaza/metinler.md`), 3.9.13 `.aab` yüklemek. Kullanıcının adımlarını tek tek yazdır. Mağaza resimlerinden `boya-2-yarim-tilki` hâlâ sayılı, yeniden çekilecek. Deneme uygulamasında geri tuşunu denemesi istendi, sonucu sor.
+1. **Mağaza, kapalı test:** gizlilik sayfasını internete koymak (`docs/magaza/gizlilik.html`, boşlukları kullanıcı doldurur, depoda doldurulmaz), Play Console soruları (`docs/magaza/metinler.md`), 3.9.14 `.aab` yüklemek. Kullanıcının adımlarını tek tek yazdır. Mağaza resimlerinden `boya-2-yarim-tilki` hâlâ sayılı, yeniden çekilecek. Geri tuşu sorunu 3.9.14'te düzeldi, kullanıcı telefonda deneyecek.
 2. **Aslan:** madde 56'nın 42'si. Bir izleyici istedi; bitince boyama videosu (`arac/boyama.sh`).
 3. **Köy:** madde 56'nın 33 (traktör, geçici otomatiği de altında) ve 35'i (köyün amacı), orman için madde 54. Büyük iş: önce kullanıcıyla konuş, sonra parça parça yap. İlk parça yalnız traktör. Köydeki işin koşuya ya da hayvanlara bir faydası olsun; kullanıcı hem hayvanın aracı sürüşünü izlemek hem kendi sürmek istiyor.
 4. Sonra: köy baskını (16), üyelik ve reklam (9, 34 ve `docs/play-store-plani.md`), diller (Türkçe, İngilizce, İspanyolca, Korece).
