@@ -45,6 +45,7 @@ Güç yarıştıran medeniyet seçmeli oyun reklamlarına gönderme. Marka, oyun
 - API 36 hedefinde `onBackPressed` çağrılmaz; `geriDinle` ile çözüldü. **Gerçek telefonda denenmedi**: "Voxanima Deneme" uygulamasıyla geri tuşu, ekran kenarları ve bildirim bakılacak.
 - **Karar (kullanıcı): ad Voxanima kalıyor, yeniden sorma.** Bu adda oyun çıkmadı, ama voxanima.net'te VoxAnima adlı küçük, ücretli bir yapay zeka sohbet uygulaması var (Aralık 2026'da ilk üyeleri). Yayından önce marka sicillerine bakılacak; mağaza adı önerisi "Voxanima: Boya ve Canlandır". Alan adı alınmayacak, iletişim için ayrı bir Gmail.
 - Aynı aramadan: Yakın yazılış: Play'de "Voxnima Technologies". Marka sicili (TÜRKPATENT, EUIPO) bakılmadı.
+- **1 Ocak: mağaza metinleri, form cevapları ve gizlilik yazısı hazır** (`docs/magaza/`), görseller kullanıcıya gönderildi, gizlilik yazısı oyunun "?" penceresine de girdi (3.9.8'den sonraki sürümde). Bekleyen: kullanıcının metinlere bakması, gizlilik sayfasının konacağı herkese açık adres, sayfadaki {TARIH}, {GELISTIRICI}, {EPOSTA} yerlerinin yayınlarken doldurulması (depoya yazılmaz).
 - Kalan: eski uygulamadan kayıt taşıma (cumartesi, oyunun içinde), gizlilik metni, mağaza görselleri ve yazıları, veri güvenliği ile yaş formları, yayında "Sorun bildir" kararı.
 - Play Console'da uygulama kaydı ekranı doğru dolduruldu (oyun, ücretsiz, Türkçe). Form cevapları önerisi: giriş yok, reklam şimdilik hayır, hedef kitle 13+, veri toplanmıyor, kategori Gündelik. Kullanıcı akşam birlikte dolduracak; gizlilik metni, mağaza yazısı ve görseller bizde.
 
