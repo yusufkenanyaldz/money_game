@@ -3,7 +3,7 @@
 Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.7 (sürüm kodu 43). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
-- 3.9.7: maceranın dört bölgesine kendi yolları ve olayları geldi (92 sınav geçti). Ayrıntı madde 56'nın 29'unda, 8. parça. Sırada 5 (uçarken yay), sonra listenin kalanı.
+- 3.9.7: maceranın dört bölgesine kendi yolları ve olayları geldi (92 sınav geçti). Ayrıntı madde 56'nın 29'unda, 8. parça. 3.9.7'den sonra uçarken yay da bitti (5). Sırada listenin kalanı.
 - Düzeltmelerin yedi parçası bitti, 3.9.6'da (87 sınav geçti). Durum ve kalanlar madde 56'nın 29'unda. Kullanıcı 3.9.6'yı deneyecek: özellikle koşunun zorluğu.
 - Liste: `docs/duzeltilecekler.md` madde **56** (altındaki 1-29; **29 düzeltmelerin durumunu tutar** ve "DOKUNMA" satırı). Her maddede kullanıcının isteği, benim fikrim, varsa bulunan sebep yazar. Fikirler onay değildir; "Karar (kullanıcı)" yazanlar onaydır.
 - Orman kararları: madde **54**. Voxanima 2: madde 57 (yalnız not). Mağaza, üyelik, diller, reklam senaryosu: `docs/play-store-plani.md` ve 56'nın 6-10'u.

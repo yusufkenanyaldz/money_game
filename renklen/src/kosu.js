@@ -87,7 +87,9 @@ const korunur = K => K.kalkan > 0 || K.dost > 0 || K.kan > 0;
 function esyaAl(K, p, tip) { const v = Math.max(K.v, 14);
   if (tip === 'kut') { if (K.r() < .5) { const t = ['mik', 'kal', 'kan'][Math.floor(K.r() * 3)]; if (t === 'mik' || !korunur(K) && (K.g || K.d > 500)) return esyaAl(K, p, t); } const n = K.m.ozel === 'ez' ? 24 : 12; K.boya += n; if (!K.pat) K.dol = Math.min(Math.round(K.pat0) - 1, K.dol + n); K.olay.push(['esya', p, 'boya', n]); return; }
   if (tip === 'mik') K.mik = ESY.mik * K.uz; else if (tip === 'kal') { K.kalkan = Math.max(1, K.kalkan || 0); K.dost = 0; } else { const sn = ESY.kan * K.uz; K.kan = sn; K.kay = 0; K.bek = null; let s = K.s, n = 0; for (let q = v * .55; q < v * sn - 3; q += 1.7) { if (++n % 7 === 0) s = Math.max(-1, Math.min(1, s + (s ? -s : K.r() < .5 ? -1 : 1))); bo(K, K.d + q, s, 4, K.r); } K.damla.sort((a, b) => a.d - b.d); }
-  K.olay.push(['esya', p, tip]); }
+  K.olay.push(['esya', p, tip]); if (tip === 'kan' && K.f.ucy && (K.g ? K.g.cnv : K.f.cnv)) K.ucB = 1; }
+// uçarken av (baykuş canlanınca açılır): uçuş başına bir gri canlı, yay dolunca gelir, oyuncunun yüksekliğinde süzülür. Yere inmez, çarpmaz
+function havaAvi(K, v) { const d = K.d + v * 2.5; if (cnvYakin(K, v * 5) || K.krg || d + v * 2 > K.bit) return; const h = Math.floor(K.r2() * 3), q = sat(d, [0, 0, 0], { cnv: { t: (K.ucN = (K.ucN || 0) + 1) % 2 ? 2 : 0, s: h - 1, x: (h - 1) * SERIT, y: h === 1 ? (K.r2() < .5 ? -1 : 1) : h - 1, d0: d - v * 2.35, hal: 0, hv: 1 } }), i = K.sira.findIndex(w => w.d > d); K.sira.splice(i < 0 ? K.sira.length : i, 0, q); K.olay.push(['havaAvi', q]); }
 export function planla(K, ufuk) {
   while (K.son < Math.min(ufuk, K.bit - 20)) {
     if (K.uy?.m && K.son > K.uy.m.a && K.son < K.uy.m.b) { K.son = K.uy.m.b; continue; } /* mührün önüne ve hemen ardına engel konmaz */
@@ -134,7 +136,7 @@ export function yap(K, is) { // 'sol' 'sag' 'yukari' 'asagi'
 }
 // gri canlı boyayla vurulunca canlanır: yolu açılır, dost olur ve önüne boya saçar
 export function canlandir(K, q, bed = 1, tam = 0) { if (!q.cnv || q.cnv.hal) return false; q.cnv.hal = 1; q.L = [0, 0, 0]; q.plan = null; K.dostC = q; if (q.cnv.t === 4) { K.mayD = K.d + 60; K.mayK = 4; } if (bed) K.yay = 0; boyaSac(K, tam); K.olay.push(['canlandi', q, tam]); return true; }
-function boyaSac(K, tam) { const v = K.v; let s = K.s; for (let k = 0, d = K.d + v * 1.1; k < (tam ? 7 : 4); k++) { for (let i = 0; i < 4; i++) { const o = d + i * 1.7; if (o < K.bit - 6) bo(K, o, s, .55, K.r); } d += v * .9; const n = s ? 0 : K.r() < .5 ? -1 : 1; s = n; } K.damla.sort((a, b) => a.d - b.d); }
+function boyaSac(K, tam) { const v = K.v; let s = K.s; for (let k = 0, d = K.d + v * 1.1; k < (tam ? 7 : 4); k++) { for (let i = 0; i < 4; i++) { const o = d + i * 1.7; if (o < K.bit - 6) bo(K, o, s, K.kan > 0 && o < K.d + v * (K.kan - .3) ? 4 : .55, K.r); } d += v * .9; const n = s ? 0 : K.r() < .5 ? -1 : 1; s = n; } K.damla.sort((a, b) => a.d - b.d); }
 // Gri devin kargası (görüntüsü karga.js). hal 0 dalıyor, 1 rengi kaptı önde kaçıyor, 2 vuruldu, 3 kaçırıldı. Yalnız yay doluyken ve başka gri canlı yokken gelir
 export function kargaVur(K, tam = 0) { const k = K.krg; if (!k || k.hal !== 1 && k.hal !== 3) return false; k.hal = 2; k.t = 0; K.krgR = 0; K.yay = 0; boyaSac(K, tam); K.olay.push(['kargaVur', tam]); return true; }
 const cnvYakin = (K, on) => K.sira.some(q => q.cnv && !q.cnv.hal && q.d > K.d && q.cnv.d0 < K.d + on);
@@ -193,6 +195,7 @@ export function adim(K, dt) {
   if (K.y > 0 && !K.kan) { K.vy -= G * ((K.m.ozel === 'suz' || K.m.ozel === 'ejder') && !K.tr && !K.nl && K.vy < 1 && K.vy > -12 && !(K.bek && K.bek[0] === 'asagi') ? K.m.ozel === 'suz' ? .2 : .36 : 1) * dt; K.y += K.vy * dt; if (K.y <= 0) { K.y = 0; K.vy = 0; K.tr = 0; K.olay.push(['in']); if (K.bek) { const b = K.bek[0]; K.bek = null; yap(K, b); } } }
   if (K.bek && (K.bek[1] -= dt) <= 0) K.bek = null;
   K.kay = Math.max(0, K.kay - dt); K.dok = Math.max(0, K.dok - dt); if (K.pat > 0 && (K.pat -= dt) <= 0) { K.pat = 0; K.dok = Math.max(K.dok, .9); }
+  if (K.ucB && K.kan > 0 && K.yay >= YAYB) { K.ucB = 0; if (K.kan > 2) havaAvi(K, K.v); } else if (!(K.kan > 0)) K.ucB = 0;
   K.gucT = Math.max(0, K.gucT - dt); kargaAdim(K, dt); muzAdim(K, dt);
   if (K.gri !== null) { K.gri = Math.max(K.gri + hizi(K.d + K.zd) * (K.t < 2 ? .75 : 1.045) * dt, K.d - 21); if (K.gri > K.d - .8) { K.bitti = 1; K.olay.push(['yuttu'], ['bitti']); return; } }
   if (K.dev) { const D = K.dev; D.vur = Math.max(0, D.vur - dt); const q = K.sira.find(q => q.d > K.d + D.d - 2); if (q) { const i = q.L.indexOf(2) >= 0 ? q.L.indexOf(2) : q.L.findIndex(t => t); D.hx = i >= 0 ? (i - 1) * SERIT : 0; } D.x += (D.hx - D.x) * Math.min(1, dt * 3.5); }

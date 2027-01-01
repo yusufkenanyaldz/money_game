@@ -22,6 +22,7 @@ L=(
   "karga.cjs"
   "karga.test.mjs"
   "yay.cjs d"
+  "ucyay.cjs"
   "yay.cjs a"
   "yay.cjs b"
   "yay.cjs c"
