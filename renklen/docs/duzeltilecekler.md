@@ -365,7 +365,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
        - Ayrıntı: 500 bugünkü kazançla (seviye başına 1, zorlarda 3) ulaşılmaz; gün, hafta, ay seçeneği olsun (5 / 25 / 80 gibi), fiyat kazanç ölçülüp konsun. Otomatikte makineyi oyuncunun bir hayvanı sürsün. Süre bitince makine oyuncuda kalır, yalnız şoför iner.
 
     34. **Üyelik paketinin içi** (kullanıcı, 1 Ocak; 9. maddenin devamı, yalnız not). Aylık **100 lira** dedi (önceki kararı 50 liraydı, hangisi olacağı netleşmedi): reklamsız ödüller, her gün 3 renk sıçraması, her gün 5 Kalanı göster, bütün araçlar otomatik.
-       - Fikirler (onaysız): araçlar hep otomatik olursa kendi kuralına (33: otomatik kalıcı olmaz, sıkar) ters düşer; üyeye her gün istediği bir araca bedava şoför verilebilir. Fiyat: araçlar gelene kadar 50, araçlarla birlikte yeni üyeye 100, eski üye 50'de kalır. Kullanılmayan günlük haklar ertesi güne birikmez.
+       - Fikirler (onaysız): araçlar hep otomatik olursa kendi kuralına (33: otomatik kalıcı olmaz, sıkar) ters düşer; üyeye her gün istediği bir araca bedava şoför verilebilir. Fiyat: kullanıcı haklı, oyun yayında değil, eski üye yeni üye ayrımı olmaz. Tek fiyat 100 lira; üyelik araçlar hazır olunca, paketin tamamıyla açılır. Kullanılmayan günlük haklar ertesi güne birikmez.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
