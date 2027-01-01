@@ -1,4 +1,4 @@
-// 1.5'e kadarki renkler: kayıtta duran eski renk oyuncunun seçimi değilse yeni tona geçer (tonlar.js renkTam)
+// 1.5'e kadarki renkler: kayıtta duran eski renk oyuncunun seçimi değilse yeni tona geçer; iki eski sürüm | ile ayrılır (tonlar.js renkTam)
 export const ESKI = {
   Tilki: '#e0702a #a4522a #f3e6d0 #35261f #e8b23c #f2a05f #c4571f #dba08a'.split(' '),
   Kurbağa: '#4f9a3d #23582f #e6dfa8 #211d18 #e2912a #8cc152 #c9582a #f4efc9 #6db04b #357a3f #cdbf84'.split(' '),
@@ -13,6 +13,6 @@ export const ESKI = {
   'Taş kapı': '#9a9384 #6f6a60 #5f8a3c #c9b98f #d8a63a #87ad55 #b7ae9d #857e72'.split(' '),
   'Dağ kulübesi': '#7b5236 #4e3427 #e9eef4 #8a8684 #ffc65a #94694a #cddae8 #a7a29f'.split(' '),
   Kurt: '#7b8494 #474d5c #e6e8ec #23242c #e0b23c #aab2bf #8f7a68 #c79a92 #5d6474 #959eac #343946 #cfd4da #c3cad4 #6f7887 #a58d79 #75604f #f6f7f8 #52596a #8a92a1 #e0b8b0'.split(' '),
-  Fil: '#8b8f9e #666a7a #b4b4be #25242c #f5ecd2 #d1a09c #a08f84 #e3d3b8 #747888 #a2a6b4 #e4bcb4 #bfaea0'.split(' '),
+  Fil: '#8b8f9e #666a7a|#656a7a #b4b4be #25242c #f5ecd2 #d1a09c #a08f84 #e3d3b8 #747888 #a2a6b4 #e4bcb4 #bfaea0'.split(' '),
   Penguen: '#2b3040 #191c27 #f4f3ee #101116 #e58a2c #f2c04a #4a5a78 #e9dcc0 #222735 #374056 #445069 #5b6e91 #10131b #242938 #ffffff #e2e6ea #cdd3dc #f7d67c #eda63a #f8e6b4 #c96f1d #f3a24a #d6c39c #f3e7cf'.split(' '),
 };
