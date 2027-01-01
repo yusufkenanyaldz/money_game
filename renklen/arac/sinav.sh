@@ -75,6 +75,7 @@ L=(
   "diyar.cjs c"
   "diyar.cjs d"
   "bosluk.cjs"
+  "sayigec.cjs"
   "goz.test.mjs"
   "dokul.test.mjs"
   "kosuhata.test.mjs"

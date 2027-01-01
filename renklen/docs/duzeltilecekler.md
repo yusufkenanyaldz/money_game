@@ -315,7 +315,13 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
          - Göz boyarken yüz kadrajda kalıyor (`gozBoya`).
          - Uyanış: gözünü açarken kamera yüzüne sokulur, her kalp atışında renk biraz yayılır, patlamadan sonra kart en az 2 sn bekler (`uySon`). Esnerken patiler öne uzanır.
          - Sınav `test/goz.test.mjs`, bakmak için `arac/elle/yuz.cjs` ve `gozadim.cjs`.
-       - Sıradaki parçalar: 3) boyama (1, 2, 20, 21, 22, el işareti), 4) köy, tarla, taşlar (14, 15, 27, 28), 5) açılışta koşuya dalma (12), 6) yardım çok (3). Macera ayrı konuşulacak.
+       - **Kullanıcı kararı:** "Benden komut bekleme sırayla hepsini yap", "Ama hepsini bir yapma sağlıklı bir şekilde ilerle". Parçalar sormadan, tek tek: bitir, sına, kaydet, sonrakine geç.
+       - **3. parça, boyama, BİTTİ:**
+         - Sayı bitince yarım saniye sonra sıradakine geçer, parmak kalkmadan geçmez (1). Geride kalan sayı kapanınca en ileride kalınan sayıya döner (2). Yarım kalan sayının düğmesinde kaç küp kaldığı yazar. Kapatıp açınca kaldığı sayıda açılır. `sonrakiSayi`, `gecT`, sınav `test/sayigec.cjs`.
+         - Boyanmamış küp düz gri, renkten pay almaz (20); küçük küpteki karartma kalktı; boyalı küp gölgede düğmedeki rengine yakın (22, 13'ün görünüş kısmı). `uKo` artık "boyama ışığı": yalnız boyarken 1.
+         - Küçük küplü hayvanlarda en zor görünen küplere sayı yazılmaz (21): `EY`. Hepsi değil: eşik daha yükselirse görünen küpler de numarasız kalıyor. Kalanlar için "Kalanı göster" var.
+         - İlk boyamada "Kalanı göster" yok, çevirme eli düğmeden uzak. İlk işaret penceresi iki saniye kadar bekler.
+       - Sıradaki parçalar: 4) köy, tarla, taşlar (14, 15, 27, 28), 5) açılışta koşuya dalma (12), 6) yardım çok (3). Macera ayrı konuşulacak.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
