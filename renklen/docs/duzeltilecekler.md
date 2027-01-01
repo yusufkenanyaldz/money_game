@@ -361,7 +361,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     33. **Köyde küp traktör ve biçerdöver** (kullanıcı, 1 Ocak; **büyük iş, yalnız not**). Sözü: "Köy boş duruyor, işlevsiz. Küp bir traktörümüz, eker biçerimiz olsa, tohumlarımızı onlarla eksek, biçsek, toplasak, sulasak." Köy ve orman (54) ile birlikte düşünülecek.
        - Fikirler (onaysız): makineler hurda ve gri bulunur, oyuncu boyayınca motoru çalışır. Traktörü oyuncu parmağıyla sürer; geçtiği yer sürülür, ekilir, sulanır. Biçerdöver açan çiçekleri toplar. Her tur kısa olsun (yarım dakika), yoksa çiçek boyama gibi sıkar. İlk adım: yalnız traktör, bugünkü tarlada.
        - **Otomatik çalışma can suyuyla kiralanır** (kullanıcı): makine başına 50 ya da 500 can suyu, örneğin 1 aylığına 500; "oyuncu gerçek para veriyormuş gibi" hissetsin.
-       - Fikirler (onaysız): 500 bugünkü kazançla (seviye başına 1, zorlarda 3) ulaşılmaz; gün, hafta, ay seçeneği olsun (5 / 25 / 80 gibi), fiyat kazanç ölçülüp konsun. Otomatikte makineyi oyuncunun bir hayvanı sürsün. Süre bitince makine oyuncuda kalır, yalnız şoför iner.
+       - **Karar (kullanıcı):** otomatik hiçbir zaman kalıcı olmaz, hep sürelidir ("oyuncu sıkılır, yaptım otomatik işte der"). Gün/hafta/ay kirası, şoförün hayvan olması ve süre bitince makinenin kalması onaylandı; rakamlar yapılırken ölçülür.
+       - Ayrıntı: 500 bugünkü kazançla (seviye başına 1, zorlarda 3) ulaşılmaz; gün, hafta, ay seçeneği olsun (5 / 25 / 80 gibi), fiyat kazanç ölçülüp konsun. Otomatikte makineyi oyuncunun bir hayvanı sürsün. Süre bitince makine oyuncuda kalır, yalnız şoför iner.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
