@@ -109,3 +109,23 @@ Köyde küçük bir liste, **günde üç iş**, her biri 1-2 dakika. Aynı üçl
 
 ### Sırası
 Önce mağaza ve kapalı test. Sonra 1. parça 1-4. adımlar ve kullanıcı dener; beğenirse 5-7. 2, 3 ve 4. parçalar ayrı ayrı sürümlerle gelir.
+
+## Traktörün arkasına takılan parçalar (1 Ocak akşamı)
+**Karar (kullanıcı):** traktörün arkasına parça takılsın; Farming Simulator bizim oyuna göre uyarlansın.
+Araç sayısı iki: traktör ve biçerdöver. Sulama ayrı araç değil, traktöre takılan tank. Aşağısı **fikirdir**, onay bekler.
+
+Araştırmadan alınan: orada iş sırası sürmek, ekmek, beslemek, biçmek, taşımak; her işin ayrı parçası var, parça sökülüp takılıyor, indirilip çalıştırılıyor. Sevilen yanı sakinliği. Alınmayacaklar: çok tuş, yakıt, para hesabı, mevsim, uzun tarla turu. Oyuncular her şeyi en iyi yapmaya uğraşınca rahatlığın kaçtığını, asıl gerginliğin ne yapacağını anlamamaktan geldiğini yazıyor.
+
+| Parça | İşi | Görünen sonuç |
+|---|---|---|
+| Pulluk | toprağı sürer | arkasında koyu kabarık izler |
+| Ekici | buğday eker | izlere tohum küpleri düşer |
+| Su tankı | sular | toprak koyulaşır, filiz dikleşir |
+| Römork | balya, hayvan, yem taşır | kasadaki yük küp küp görünür |
+
+- Her parça hurda ve gri bulunur, oyuncu boyayınca çalışır. Hepsi birden verilmez: önce traktör ve römork (gezmek için), sonra pulluk ile ekici, en son su tankı. Her biri yeni bir boyama ve yeni bir iş.
+- **Takmak:** parçalar kulübenin yanında dizili durur; traktör geri geri değil, yanına gelince "Tak" düğmesi çıkar, parça küp sesiyle yerine oturur. Takılı parça varsa kendiliğinden yerine döner. Parçanın işe başlaması için ayrı tuş yok: tarlaya girince iner, çıkınca kalkar.
+- **Aynı tarlayı üst üste turlatma:** bir uğramada en çok iki geçiş. Uğrama 1: sür ve ek. Uğrama 2: sula. Uğrama 3: biç ve taşı. Her geçiş 20-30 saniye. Sulamak şart değildir: sulanan tarla biraz fazla ürün verir, sulanmayan da büyür.
+- **Çizim:** parça başına tek toplu çizim; aynı anda yalnız takılı olan hareket eder.
+- Gerçek traktör markası, rengi ve logosu, o oyunun adı, resmi ve sesi kullanılmaz; tasarım bize özgü olur.
+- 1. parçanın ilk dört adımı değişmez, yalnız römork eklenir (hayvanlar ona atlar).
