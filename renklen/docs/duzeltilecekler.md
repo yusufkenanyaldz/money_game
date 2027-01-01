@@ -323,6 +323,11 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
          - İlk boyamada "Kalanı göster" yok, çevirme eli düğmeden uzak. İlk işaret penceresi iki saniye kadar bekler.
        - Sıradaki parçalar: 4) köy, tarla, taşlar (14, 15, 27, 28), 5) açılışta koşuya dalma (12), 6) yardım çok (3). Macera ayrı konuşulacak.
     - Bildirimden ölçü (3 için): 15 koşuda **rekor 7503 m**. Hedef bir koşunun bir dakika kadar sürmesiydi; koşunun kolay olduğunu sayı da doğruluyor.
+       - **4. parça, köy, tarla, taşlar, BİTTİ:**
+         - Gri kalan değirmen (14): boyanan her yapı kendi çevresine renk yayar (`kup.js` `uYp`, `koy.js` `kare`). Dev köyde durmaz (15). Boyanmayı bekleyen yapının üstünde dönen fırça (28). Köyde fil, ayı iri; kurbağa, baykuş ufak (`KOYBOY`, koşuda ölçü aynı).
+         - Tarla penceresi ekrandaki sırada (`TARSIRA`), boş yatakta "Boş" yazar. Taşlarda devin yüzü sayacın altında kalmaz, kenardaki karga taşmaz. Gri yetişince küpler hayvanın yanlarını sarar, üstünü örtmez. Okla ıskalayınca "Yoldan çekil, geliyor". Diyar sahnesinde hayvanlar iç içe geçmez.
+         - Sınav `test/koyrenk.cjs`. 84 sınav geçti.
+       - **5. parça, kendiliğinden koşuya dalma (12), BİTTİ:** sebep bulundu ve sınavda tekrarlandı: film solarken dokunuşlar arkadaki KOŞ'a geçiyordu (çift dokunuş ya da film biterken basılı parmak). `film.js` `bekci`: filmden 0,45 saniye sonrasına kadar başlayan hiçbir dokunuş oyuna geçmez. Sınav `test/gec2.cjs`. Durdurunca bayrak düğmesi renk çubuğunun altına indi.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 

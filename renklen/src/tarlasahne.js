@@ -1,5 +1,6 @@
 // Boya tarlasının köydeki görüntüsü: altı yatak, büyüyen filiz, gri bekleyen çiçek ve köye dikilen açmış çiçekler. Kurallar tarla.js'te
 import * as T from 'three'; import { yigin, egri } from './kup.js'; import { ufakModel } from './ufak.js'; import { YATAK, yatSay, kalan, olgun } from './tarla.js'; import { OZEL } from './cicek.js'; import { SERIT } from './kosu.js'; import { NT } from './ufak.js'; import { TARLA, BAHCE, CICEKLIK, CSAY, cicekYeri, cit } from './koyplan.js';
+export const TARSIRA = [9, 7, 5, 4, 3, 8, 6, 2, 1, 0]; // pencerede yatakların sırası: kamera arkadan bakar, soldaki ekranda da solda
 export const AX = 1.62, AZ = 2.05, yatakYeri = i => i < 6 ? [TARLA[0] + (i % 3 - 1) * AX, TARLA[1] + (i < 3 ? -.5 : .5) * AZ] : [TARLA[0] + (2 + (i - 6 >> 1)) * AX, TARLA[1] + (i % 2 ? .5 : -.5) * AZ], tarEn = n => (n - 6) / 2 * AX / 2; // tarEn: genişleyen tarlanın ortası ne kadar kayar
 const hs = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
 export function tarlaKur(sc, CN) {
