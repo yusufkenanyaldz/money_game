@@ -345,6 +345,10 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
          - **Karlı dağ, çizildi ve kuralları sınandı** (yol 16-20 ve 36-40): Donmuş göl (`buz`); Tipi (rüzgâr önce uğuldar sonra bir şerit iter, engel yakınken itmez, oyuncunun kaydırması hiç yutulmaz, `tipi`); Çığ (`kab: 3`, kartopu `ktp`); Ocaktan ocağa (13 sn'de donar, ocak ısıtır, `usu`); Karın devi. Dönüşte Gölde fırtına, Kartopu savaşı, Dağ uyandı, Son ocak, Karın devi döndü. Sınav `kar.test.mjs`. İlk kırk yolun adı ayrı, 41'den sonra zor haller tekrar döner.
        - **Kalanlar:** 6-9 ve 11 (reklam, üyelik, can suyu yerleri), 10 (diller), 13 (değirmen sorusu tekrarlanamadı), 16 (baskın), 17 (tarla ikilemi), 18 (karganın kişiliği), 19 (devin sonu).
 
+    30. **Tarla: aynı çiçeği tekrar tekrar boyamak sıkıyor** (kullanıcı, 1 Ocak, oynarken). İsteği: ya çiçek kalksın yerine başka şey gelsin (tarla kalsın) ya da tekrar boyamaya çözüm bulunsun. Sebep: yalnız dört tür var, her açılışta aynı model yeniden boyanıyor.
+       - Öneri (onaysız): her tür yalnız ilk kez boyanır, sonra renkli yetişir, tek dokunuşla toplanır. Yan yana ekilen iki farklı tür bazen yeni, hiç görülmemiş gri bir melez verir; o bir kez boyanır, deftere girer. Toplarken boya mı yem mi seçimi (17) buna bağlanır.
+       - Gizlilik sayfasının internete konması: kullanıcı "sonra ayarlayalım" dedi, o açmadan sorma.
+
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
 58. **Online (kullanıcı: "çok sonra için sordum").** Şimdi iş yapılmaz, cumartesi listesine girmez. Fikirler: kaydın buluta yedeklenmesi; arkadaşın köyünü gezmek, hediye bırakmak, baskında hayvan göndermek (aynı anda oyunda olmak gerekmez). Sohbet yok, sıralama tablosu yok ("rekabet yok"), oyun internetsiz de çalışır. Aynı anda birlikte oynamak en zoru, Voxanima 2'ye kalabilir.
