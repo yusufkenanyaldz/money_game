@@ -30,11 +30,11 @@ Her parça kendi başına oynanır ve denenir. Sıradaki parçaya kullanıcı be
 - **İş 2 — toprak açmak:** traktörün geçtiği ham toprak sürülür, orada yeni yatak açılır. Tarla boyayla değil **oyuncunun emeğiyle** büyür. Açılan yerin x, z'si kayda yazılır (madde 54'teki kuralın aynısı), sonradan taşıma istenirse eski tarlalar bozulmaz.
 - **Karar (kullanıcı):** traktör hurda durur, boyanınca çalışır; tarladan çıkıp **köyün yollarında da gezilir**. Sınır `koyKap`.
 - **Kasa dolunca tur biter** (Farming Simulator'dan alındı): turun yarım dakikada bitmesi için yapay sınır koymaya gerek yok, kasa dolunca boşaltmaya gidilir. Sebep oyunun içinden gelir.
-- **Toprak satın alınmaz, sürülerek açılır** (Farming Simulator'ın pahalı toprak ekonomisi alınmadı).
+- **Toprak satın alınmaz, sürülerek açılır** (Farming Simulator'ın pahalı toprak ekonomisi alınmadı). Aşağıdaki öneriye göre bu yalnız **buğday tarlası** için geçerli; çiçek tarlası bugünkü boya bedeliyle büyümeye devam eder.
 - Sürüş tek parmakla, ama **yönlendirilebilir** olmalı; kendi giden bir şerit değil (mobil Farming Simulator'da en çok kızılan şey sürüş denetimi). Ders ayrı bir yazı penceresi açmaz, karşılamaya bağlanır (`karsila.js`).
 - **Eski yol kapanmaz:** tohum bugünkü gibi tek dokunuşla da ekilir. Traktör onun yerine geçmez, yanına yeni bir iş koyar.
 - Kayıt: `S.koy.tr` (boyandı mı, renkleri), açılan yataklar ve kasadaki yük.
-- Açık soru: bugünkü boya bedeliyle tarla büyütme (`TAR_BED` 900/2600/6000) kalsın mı, yoksa büyüme tamamen sürmeye mi geçsin? İkisi birden çift iş olur.
+- Açık soru: bugünkü boya bedeliyle tarla büyütme (`TAR_BED` 900/2600/6000) kalsın mı, yoksa büyüme tamamen sürmeye mi geçsin? İkisi birden çift iş olur. (Aşağıdaki "Açık sorulara önerilen cevaplar" bunu ayrı buğday tarlasıyla çözüyor; kullanıcının onayı bekleniyor.)
 
 ### 2. parça — Biçerdöver ve süreli otomatik
 **Karar (kullanıcı):** otomatik hiçbir zaman kalıcı olmaz, hep sürelidir. Süre bitince makine oyuncuda kalır, yalnız şoför iner. Ürün tarlada bekler, kaybolmaz.
