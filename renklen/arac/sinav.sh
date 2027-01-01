@@ -89,6 +89,7 @@ L=(
   "yazi.test.mjs"
   "orman.test.mjs"
   "kiyi.test.mjs"
+  "kor.test.mjs"
   "ufak.test.mjs"
   "buyu.test.mjs 0 3"
   "buyu.test.mjs 4 7"
