@@ -3,7 +3,7 @@
 Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.14 (sürüm kodu 50). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
-- **Köy 1. parça, 1. adım yapıldı:** hurda gri traktör köyde duruyor, dokununca boyanıyor, boyanınca çalışıyor. Ayrıntı `docs/koy-plani.md`. Kullanıcı resmini gördü, görüşü alınacak. Sıradaki: uyanış, sürüş, gezmek (aynı parçanın 2-4. adımları).
+- **Köy 1. parçanın 1-3. adımları yapıldı:** hurda gri traktör köyde duruyor, dokununca boyanıyor, hurdadan doğrulup çalışıyor, sonra binilip köyde sürülüyor (tek parmak: bas-git, yana kaydır-dön). Ayrıntı `docs/koy-plani.md`. **4. adım (gezmek) römorka bağlı, römork hurdacı dükkânından gelecek.** Kullanıcı 3.9.15'i denedi mi, sürüşü nasıl buldu: sor.
 - 3.9.14: geri tuşu ana ekranda tek basışta çıkarmıyor (madde 56'nın 43'ü). **Mağazaya 3.9.13 değil bunu yükle.** Paketler kullanıcıya gönderildi (telefon, Baştan, Play .aab), imzalar doğrulandı.
 - 3.9.13: küplerde sayı yok (ayardan açılır), düğmede kalan küp; fil lavanta; kendiliğinden sarı görünen küpler düzeldi.
 - 3.9.12: uçarken yay her hedefe açık, ince küplere kenar ışığı.

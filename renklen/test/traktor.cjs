@@ -1,5 +1,5 @@
-// Traktör: köyde hurda durur, dokununca boyanır, bitince çalışır. node test/traktor.cjs [a|b]
-// a: dokunma ve boyama akışı (gerçek dokunuşlarla), b: ekran görüntüsü ve çizim yükü
+// Traktör: köyde hurda durur, dokununca boyanır, bitince çalışır, sürülür. node test/traktor.cjs [a|b|c]
+// a: dokunma ve boyama akışı (gerçek dokunuşlarla), b: ekran görüntüsü ve çizim yükü, c: sürüş
 const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
 (async () => { let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : ' ✗ HATA', a, typeof e === 'string' ? e : JSON.stringify(e)); };
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -42,13 +42,15 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
     T('kaydedilen renkler duruyor', /#/.test(kt), kt.slice(0, 60));
     // ikinci dokunuş boyamaya girmez
     await p.evaluate(() => il(1)); await p.touchscreen.tap(...await trNok(p)); await p.evaluate(() => il(.8));
-    T('boyalı traktöre dokunmak boyamayı açmaz', await p.evaluate(() => __r.mod === 'koy'));
+    T('boyalı traktöre dokunmak boyamayı açmaz, binilir', await p.evaluate(() => __r.mod === 'koy' && !!__r.trS));
+    await p.evaluate(() => { __r.trIn(); il(.6); });
+    T('inince köy ekranı geri gelir', await p.evaluate(() => !__r.trS) && !!await p.$('[data-i=koyCik]'));
     // köyden çıkınca gizlenir
     await bas(p, 'koyCik'); await p.evaluate(() => il(1));
     T('köyden çıkınca traktör gizlenir', await p.evaluate(() => __r.mod === 'ev' && !!__r.TRM.gz));
     await p.close(); }
 
-  else { const p = await ac(); await p.evaluate(() => kur(6, [3, 3, 3, 3], 2, { 4: 1, 9: 1, 14: 1 }));
+  else if (g === 'b') { const p = await ac(); await p.evaluate(() => kur(6, [3, 3, 3, 3], 2, { 4: 1, 9: 1, 14: 1 }));
     await bas(p, 'koy'); await p.evaluate(() => il(4)); await p.waitForTimeout(500);
     const h = await p.evaluate(() => { __r.kare(1e-4); const r = { ucgen: __r.rd.info.render.triangles, cizim: __r.rd.info.render.calls }, M = [__r.TRM.mesh, __r.TRM.kapak].filter(m => m && m.visible);
       r.traktor = M.reduce((t, m) => t + (m.geometry.instanceCount || m.count || 1) * Math.round((m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3), 0); r.cizimT = M.length; return r; });
@@ -59,6 +61,41 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
     await p.evaluate(() => { __r.S.koy.tr.b = 1; __r.trKur(); il(2); }); await p.waitForTimeout(400);
     await p.screenshot({ path: __dirname + '/traktor_boyali.png' });
     T('boyalı traktör de çizilir', await p.evaluate(() => !!__r.TRM && !__r.TRM.gz));
+    await p.close(); }
+
+
+  else if (g === 'c') { const p = await ac();
+  await p.evaluate(() => { const R = __r; R.S.kosu = 20; for (let i = 0; i < 4; i++) R.hay(i).bitti = 1;
+    [2,2,2,2].forEach((s,i)=>{ R.S.hay['y'+i]={b:'',renk:[...R.YAPI[i].renk],bitti:1,hata:0}; R.S.koy.s[i]=s; });
+    R.S.koy.s[4]=1; R.S.boya=5000; R.S.koy.tr.b = 1; R.getir(0); R.ev(); il(1); R.IS.koy(); il(3); R.trKur(); il(.3); });
+  // traktöre dokun: binilir
+  const q = await p.evaluate(() => nok(__r.TRAKTOR[0], .6, __r.TRAKTOR[1]));
+  await p.touchscreen.tap(...q); await p.evaluate(() => il(.6));
+  T('dokununca binilir', await p.evaluate(() => !!__r.trS));
+  T('direksiyona hayvan oturur', await p.evaluate(() => !!__r.KO.surucu && !!__r.KO.surPoz));
+  T('İn düğmesi çıkar', !!await p.$('[data-i=trIn]'));
+  const bas = await p.evaluate(() => ({ x: +__r.trS.x.toFixed(2), z: +__r.trS.z.toFixed(2) }));
+  // parmağı basılı tut: ilerler
+  await p.touchscreen.tap(195, 600); // yeni dokunuş
+  await p.evaluate(() => { __r.trS.bas = 1; il(2); });
+  const ileri = await p.evaluate(() => ({ x: +__r.trS.x.toFixed(2), z: +__r.trS.z.toFixed(2), v: +__r.trS.v.toFixed(2) }));
+  T('basılı tutunca ilerler', Math.hypot(ileri.x - bas.x, ileri.z - bas.z) > 2, [bas, ileri]);
+  // parmağı kaldır: yumuşakça durur
+  await p.evaluate(() => { __r.trS.bas = 0; il(2); });
+  T('bırakınca durur', await p.evaluate(() => __r.trS.v === 0), await p.evaluate(() => +__r.trS.v.toFixed(2)));
+  // yön ver
+  await p.evaluate(() => { const y0 = __r.trS.ya; __r.trS.g = 1; __r.trS.bas = 1; il(1.5); window.__d = Math.abs(__r.trS.ya - y0); });
+  T('yana kaydırınca döner', await p.evaluate(() => __d > .4), await p.evaluate(() => +__d.toFixed(2)));
+  // köyün dışına çıkamaz
+  await p.evaluate(() => { __r.trS.g = 0; for (let i = 0; i < 520; i++) { __r.trS.bas = 1; __r.trS.g = i % 110 < 36 ? 1 : 0; __r.kare(.033); } });
+  const son = await p.evaluate(() => ({ x: +__r.trS.x.toFixed(2), z: +__r.trS.z.toFixed(2), ic: __r.surulur(__r.trS.x, __r.trS.z) }));
+  T('uzun sürüşte köyün dışına çıkmaz', son.ic, son);
+  await p.evaluate(() => { __r.trS.bas = 0; il(1); });
+  await p.screenshot({ path: __dirname + '/traktor_surus.png' });
+  // geri tuşu indirir
+  await p.evaluate(() => { RenklenGeri(); il(.6); });
+  T('geri tuşu indirir', await p.evaluate(() => !__r.trS && !__r.KO.surucu && __r.mod === 'koy'));
+  T('indiği yer kaydedilir', await p.evaluate(() => Number.isFinite(__r.S.koy.tr.x) && Number.isFinite(__r.S.koy.tr.z)), await p.evaluate(() => [__r.S.koy.tr.x, __r.S.koy.tr.z].map(v => +v.toFixed(1))));
     await p.close(); }
 
   await b.close(); console.log(k ? k + ' HATA' : 'hepsi geçti'); process.exit(k ? 1 : 0); })();

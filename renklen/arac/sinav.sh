@@ -31,6 +31,7 @@ L=(
   "arac.test.mjs"
   "traktor.cjs a"
   "traktor.cjs b"
+  "traktor.cjs c"
   "boyanmaz.cjs 23"
   "seslikos.cjs 0"
   "seslikos.cjs 1"

@@ -98,7 +98,13 @@ Buradaki her şey **fikirdir**, kullanıcı onaylamadı. Yukarıdaki kararlarla 
    - `hayvan.js` `uyan()` artık gözü olmayan modelin kendi canlanmasını da taşıyor (eskiden hepsi yapı canlanmasıydı). `bitir()` traktörde yumuşak geçişi atlar, yoksa hurda duruşu görünmezdi.
    - **Eksik:** hayvanların başını çevirip bakması yok; köydeki hayvanlar ayrı sahnede, boyama ekranında yoklar. Sürüş adımında köye dönünce yapılabilir.
 3. **Sürüş:** dokununca binilir. Direksiyona oyuncunun seçili hayvanı oturur, oyuncu parmağıyla yön verir; parmak kalkınca yumuşakça durur. Hız sakin. Binaya çarpınca hafifçe sekip durur, ceza yok. "İn" düğmesi ve geri tuşu sürüşten çıkarır.
+   - **YAPILDI (1 Ocak).** Boyalı traktöre dokununca binilir. **Tek parmak:** basılı tutmak gaz, parmağı yana kaydırmak direksiyon (ekran eninin %18'i tam kırış). Parmak kalkınca yumuşakça durur, geri gitmez. Kamera arkadan izler. Direksiyona köydeki lider hayvan oturur (`koy.js` `O.surucu` ve `O.surPoz`; baykuşun geyiğin başında durmasıyla aynı yol).
+   - Nereye girilebileceği `koyplan.js` `surulur`: köyün içi, yapıların ve göletin üstü değil. Çarpmak **ceza değil**, hafif sekme (`arac.js` `SUR.sek`); can, süre, yol yemez.
+   - "İn" düğmesi ve geri tuşu indirir. İnilen yer kayda yazılır (`S.koy.tr` x, z, ya), traktör bıraktığın yerde bekler.
+   - Sınav `test/traktor.cjs c`: binme, ilerleme, durma, dönme, köyün dışına çıkmama, geri tuşu, inilen yerin kaydı.
+   - **Eksik:** korna yok (uygun ses yok), traktöre binince hayvanların dönüp bakması yok.
 4. **Gezmek:** yollarda sürerken yakındaki hayvan kasaya atlar (en çok iki), biraz gezip iner. Kornaya basınca hayvanlar döner bakar. Ödül vermez, yalnız keyif.
+   - **Bekliyor:** hayvanların atlayacağı kasa römorkla geliyor, römork da hurdacı dükkânından alınıyor. Sıra: önce kullanıcı sürüşü denesin, sonra römork.
 5. **Sürmek ve ekmek:** buğday tarlası küçük bir kareler alanı. Traktörün geçtiği kare sürülür ve ekilir, yol ardında belli olur. Hepsini örtmek 30-40 saniye sürer; tek tek kaçan kare aratılmaz, yüzde 90'ı geçince kendiliğinden tamamlanır.
 6. **Biçmek:** buğday büyüyünce aynı yoldan geçip biçer, balyalar kasaya uçar. (2. parçada bu işi biçerdöver alır.) Büyüme süresi çiçeğinkinden farklı olsun ki köye günde iki uğrama sebebi doğsun; süre ölçülerek konur.
 7. **Taşımak:** kasadaki yük değirmene götürülür, değirmen hızlanıp döner, yem çuvalı çıkar.
