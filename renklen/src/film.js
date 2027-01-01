@@ -4,8 +4,8 @@ export const filmSec = n => n <= 1 ? 1 : 2; /* n: kaçıncı giriş */
 const SONRA = 450, OLAY = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'click', 'touchstart', 'touchend', 'mousedown', 'mouseup'];
 function bekci(kutu) {
   const tut = new Set(); let son = 0, kotu = 0; const kapali = () => !son || performance.now() - son < SONRA;
-  const f = e => { const t = e.type, ic = kutu.contains(e.target); if (t === 'pointerdown') { if (kapali()) { tut.add(e.pointerId); kotu = 1; } else { tut.delete(e.pointerId); kotu = 0; } } const en = t === 'click' ? kotu || kapali() : t.startsWith('pointer') ? tut.has(e.pointerId) : kapali();
-    if (en && !ic) { e.stopImmediatePropagation(); if (e.cancelable && t !== 'pointermove') e.preventDefault(); } if (t === 'pointerup' || t === 'pointercancel') tut.delete(e.pointerId); if (son && !kapali() && !tut.size && !kotu) for (const o of OLAY) removeEventListener(o, f, true); };
+  const f = e => { const t = e.type, ic = kutu.contains(e.target); if (t === 'pointerdown') { if (kapali()) { tut.add(e.pointerId); kotu = 1; if (son) son = Math.max(son, performance.now() - SONRA + 300); /* peş peşe dokunan parmak durana kadar */ } else { tut.delete(e.pointerId); kotu = 0; } } const en = t === 'click' ? kotu || kapali() : t.startsWith('pointer') ? tut.has(e.pointerId) : kapali();
+    if (en && !ic) { e.stopImmediatePropagation(); if (e.cancelable && t !== 'pointermove') e.preventDefault(); } if (t === 'pointerup' || t === 'pointercancel') { tut.delete(e.pointerId); setTimeout(() => { if (!tut.size) kotu = 0; }, 90); } /* parmağın ardından gelen tek tıklama da yutulur, sonrası serbest */ if (son && !kapali() && !tut.size && !kotu) for (const o of OLAY) removeEventListener(o, f, true); };
   for (const o of OLAY) addEventListener(o, f, { capture: true, passive: false }); return () => { son = performance.now(); };
 }
 export function filmKur(kutu, no, sesli, bitti) {

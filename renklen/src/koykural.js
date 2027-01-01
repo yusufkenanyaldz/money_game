@@ -7,7 +7,7 @@ export const YF = { // seviyeye göre fayda
  
   patlama: s => 2 + .25 * (s - 1), can: s => 1 + Math.min(2, Math.floor((s - 1) / 4)), koru: s => 1.5 + 2 * (1 - Math.exp(-.06 * (s - 1))) };
 // L: yapı seviyeleri (0 = yok)
-export const faydalar = L => ({ boya: Math.round(((L[0] ? YF.boya(L[0]) : 0) + YF.art(L[1]) + YF.art(L[3])) * 100) / 100, cubuk: L[1] ? YF.cubuk(L[1]) : 0, patlama: L[2] ? YF.patlama(L[2]) : 0, can: L[3] ? YF.can(L[3]) : 0, koru: L[3] ? YF.koru(L[3]) : 1.5 });
+export const faydalar = L => ({ boya: Math.round(((L[0] ? YF.boya(L[0]) : 0) + YF.art(L[1]) + YF.art(L[3])) * 100) / 100, cubuk: L[1] ? YF.cubuk(L[1]) : 0, patlama: L[2] ? YF.patlama(L[2]) : 0, can: L[3] ? YF.can(L[3]) : 0, koru: L[3] ? YF.koru(L[3]) : 1 });
 const on = v => String(Math.round(v * 100) / 100).replace('.', ',');
 export const uret = (s, hy) => s ? Math.round(20 * 1.25 ** (s - 1) * (1 + .1 * hy)) : 0, SAAT = 5, tavan = (s, hy) => uret(s, hy) * SAAT;
 const ekB = s => s > 8 ? `, yüzde ${yuz(YF.art(s))} fazla boya` : '';
