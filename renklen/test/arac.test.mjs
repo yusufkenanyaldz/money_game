@@ -1,5 +1,5 @@
 // Traktörün saf kuralları: kasa, sürüş, çarpma. Çizim yok.
-import { traktor, TRAKTOR_RENK, KASA, kasaOku, dolu, yukle, surAdim, SUR, aracOku } from '../src/arac.js';
+import { traktor, TRAKTOR_RENK, KASA, kasaOku, dolu, yukle, surAdim, SUR, aracOku, TR_UYAN, TR_HURDA } from '../src/arac.js';
 import { hazirla } from '../src/modeller.js';
 let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : ' ✗ HATA', a, typeof e === 'string' ? e : JSON.stringify(e)); };
 
@@ -14,6 +14,21 @@ T('gövde ve iki teker ayrı parça', tk.join() === 'govde,arka,on', tk);
 // tekerler yere değer, gövde değmez
 const P = traktor().parca, alt = p => Math.min(...P[p].vox.map(q => q[1]));
 T('tekerlerin altı yerde, gövde havada', alt('arka') === 0 && alt('on') === 0 && alt('govde') > 0, [alt('arka'), alt('on'), alt('govde')]);
+
+// ---- canlanma
+const sahte = () => { const y = () => ({ position: { x: 0, y: 0, z: 0, set(a, b, c) { this.x = a; this.y = b; this.z = c; } }, rotation: { x: 0, y: 0, z: 0 } }); return { govde: y(), arka: y(), on: y() }; };
+const an = TR_UYAN.an.map(q => q[0]);
+T('canlanma anları sırayla gelir ve 4,1 saniyeye sığar', an.every((t, i) => t >= 0 && t <= 4.1 && (!i || t >= an[i - 1])), an);
+T('iki tekleme ve bir tutma var', TR_UYAN.an.filter(q => q[1] === 'kayis').length === 2 && TR_UYAN.an.some(q => q[1] === 'renk'), TR_UYAN.an.map(q => q[1]));
+{ const P = sahte(); TR_UYAN.f(P, 0);
+  T('başta hurda: tekerlek düşmüş, gövde yatık', Math.abs(P.on.position.x - TR_HURDA.x) < 1e-9 && Math.abs(P.govde.rotation.z - TR_HURDA.egim) < 1e-9, [P.on.position.x, P.govde.rotation.z]); }
+{ const P = sahte(); TR_UYAN.f(P, 1.1);
+  T('tekerlek yerine oturur, gövde doğrulur', Math.abs(P.on.position.x) < 1e-9 && Math.abs(P.govde.rotation.z) < 1e-9, [P.on.position.x, P.govde.rotation.z]); }
+{ const P = sahte(), o = []; for (let t = 0; t <= 4.1; t += 1 / 60) { TR_UYAN.f(P, t); o.push(TR_UYAN.f(P, t)); }
+  T('hiçbir anda sayı bozulmaz', o.every(Number.isFinite), o.filter(v => !Number.isFinite(v)).length);
+  T('yerden yükseklik küçük kalır', Math.max(...o) < .4 && Math.min(...o) >= 0, [+Math.max(...o).toFixed(3), +Math.min(...o).toFixed(3)]); }
+{ const P = sahte(); TR_UYAN.f(P, 4); T('tuttuktan sonra tekerlekler döner', P.arka.rotation.x < -.5 && P.on.rotation.x < -1, [+P.arka.rotation.x.toFixed(2), +P.on.rotation.x.toFixed(2)]); }
+{ const P = sahte(); TR_UYAN.f(P, 2.9); T('teklerken gövde sarsılır ama devrilmez', Math.abs(P.govde.rotation.x) > 0 && Math.abs(P.govde.rotation.x) < .1, +P.govde.rotation.x.toFixed(3)); }
 
 // ---- kasa
 T('kasa sınırı aşılmaz', kasaOku(99) === KASA && kasaOku(-3) === 0 && kasaOku('x') === 0);

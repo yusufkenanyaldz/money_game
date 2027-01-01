@@ -17,7 +17,7 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
     await bas(p, 'koy'); await p.evaluate(() => il(3));
     T('köye girildi', await p.evaluate(() => __r.mod === 'koy'));
     T('traktör hurda ve gri durur', await p.evaluate(() => !__r.S.koy.tr.b && !!__r.TRM && !__r.TRM.gz));
-    T('hurda yana yatar', await p.evaluate(() => Math.abs(__r.TRM.kok.rotation.z) > .05), await p.evaluate(() => +__r.TRM.kok.rotation.z.toFixed(3)));
+    T('hurda yana yatar ve ön tekerleği çıkmıştır', await p.evaluate(() => { il(.3); return Math.abs(__r.TRM.par.govde.rotation.z) > .05 && Math.abs(__r.TRM.par.on.position.x) > 1; }), await p.evaluate(() => [+__r.TRM.par.govde.rotation.z.toFixed(3), +__r.TRM.par.on.position.x.toFixed(2)]));
     // traktörün yeri köyün yolunda değil, kapalı alanın içinde
     const yer = await p.evaluate(() => { const [x, z] = __r.TRAKTOR; return { yol: __r.yolKoy ? __r.yolKoy(x, z) : 0, x, z }; });
     T('traktör köyün içinde duruyor', Math.abs(yer.x) < 10.4 && yer.z > -15 && yer.z < 15.6, yer);
@@ -36,7 +36,7 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
     await p.evaluate(() => il(8));
     T('boyanınca köye dönülür', await p.evaluate(() => __r.mod === 'koy'), await p.evaluate(() => __r.mod));
     T('traktör artık boyalı', await p.evaluate(() => !!__r.S.koy.tr.b && __r.S.koy.tr.r.length === 7));
-    T('boyanınca doğrulur', await p.evaluate(() => { il(1); return Math.abs(__r.TRM.kok.rotation.z) < .01; }));
+    T('boyanınca doğrulur, tekerleği yerine oturur', await p.evaluate(() => { il(1); return Math.abs(__r.TRM.par.govde.rotation.z) < .01 && Math.abs(__r.TRM.par.on.position.x) < .01; }), await p.evaluate(() => [+__r.TRM.par.govde.rotation.z.toFixed(3), +__r.TRM.par.on.position.x.toFixed(2)]));
     // kayıt: kapatıp açınca boyalı kalır
     const kt = await p.evaluate(() => { const v = JSON.stringify(__r.S.koy.tr); __r.kaydet(); return v; });
     T('kaydedilen renkler duruyor', /#/.test(kt), kt.slice(0, 60));

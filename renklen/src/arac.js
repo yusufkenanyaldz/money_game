@@ -7,11 +7,31 @@ const kutu = (x0, x1, y0, y1, z0, z1, f) => { const L = []; for (let x = x0; x <
 // teker: x ekseni çevresinde halka, yere oturur (alt ucu y=0). cy: merkez yüksekliği = yarıçap. g: içeri doğru kalınlık
 const teker = (x, zm, r, g) => kutu(Math.min(x, x + g), Math.max(x, x + g), 0, 2 * r, zm - r, zm + r, (px, y, z) => { const h = Math.hypot(y - r, z - zm); if (h > r + .4) return 0; return h < r - 1.1 ? (px === x ? 0 : h < 1.45 ? 3 : 1) : 2; }); // göbek sarı, gerisi gövde rengi
 
+// ---- canlanma: çıkmış ön tekerlek yerine oturur, motor iki kez tekler, üçüncüde tutar.
+// Ölçü "ona ben can verdim": düğmeye basılıp çalışmaz, zorlanarak canlanır
+const kis = (v, a, b) => v < a ? a : v > b ? b : v, yum = (a, b, t) => { const j = kis((t - a) / (b - a), 0, 1); return j * j * (3 - 2 * j); };
+const zp = (t, a, s, h) => { const j = kis((t - a) / s, 0, 1); return 4 * j * (1 - j) * h; };
+export const TR_HURDA = { x: 7.2, y: 1.3, z: 2.4, yat: 1.57, egim: .16 }; // çıkmış tekerleğin yattığı yer (küp birimi) ve gövdenin yana yatışı
+export const TR_UYAN = {
+  an: [[.3, 'kir'], [.95, 'in', .3], [1.65, 'kayis'], [2.2, 'kayis'], [2.75, 'carp'], [3.1, 'renk'], [3.1, 'baca']],
+  f: (P, t) => {
+    const d = 1 - yum(.5, .95, t); // 1: hurda duruşu, 0: toparlanmış
+    if (P.govde) P.govde.rotation.z = d * TR_HURDA.egim;
+    if (P.on) { P.on.position.set(d * TR_HURDA.x, -d * TR_HURDA.y, d * TR_HURDA.z); P.on.rotation.z = d * TR_HURDA.yat; }
+    const tek = zp(t, 1.65, .2, 1) + zp(t, 2.2, .2, 1) + zp(t, 2.75, .26, 1.3); // teklemeler
+    if (P.govde) { P.govde.rotation.x = tek * .045; P.govde.position.y += tek * .12; }
+    const c = Math.max(0, t - 3.1); // tutunca tekerlekler dönmeye başlar
+    if (P.arka) P.arka.rotation.x = -c * c * 1.6;
+    if (P.on) P.on.rotation.x = -c * c * 3.2;
+    return zp(t, .95, .34, .1) + tek * .07;
+  },
+};
+
 export const TRAKTOR_RENK = ['#c2402f', '#2e2a2b', '#e7b43c', '#8f3326', '#9fc6d8', '#5b4030', '#7f7a80'];
 // 1 gövde, 2 lastik, 3 jant, 4 kaput, 5 cam, 6 koltuk, 7 baca ve direkler
 // Silüet traktörü anlatır: arkada iri teker, önde küçük, aralarında alçak ve ince kaput, arkada açık koltuk ve tavan
 export const traktor = () => ({
-  ad: 'Traktör', yapi: 1, ya: 'Traktörü', guc: 'Köyde iş görür: sürer, eker, taşır', renk: TRAKTOR_RENK, goz: [],
+  ad: 'Traktör', yapi: 1, ya: 'Traktörü', guc: 'Köyde iş görür: sürer, eker, taşır', renk: TRAKTOR_RENK, goz: [], uyan: TR_UYAN,
   parca: {
     govde: { pivot: [0, 0, 0], vox: [
       // şasi: arka teker göbeğinden ön teker göbeğine uzanan alçak kiriş
