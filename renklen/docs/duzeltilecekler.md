@@ -366,7 +366,8 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
 
     34. **Üyelik paketinin içi** (kullanıcı, 1 Ocak; 9. maddenin devamı, yalnız not). Aylık **100 lira** dedi (önceki kararı 50 liraydı, hangisi olacağı netleşmedi): reklamsız ödüller, her gün 3 renk sıçraması, her gün 5 Kalanı göster, bütün araçlar otomatik.
        - **Karar (kullanıcı): reklamsız ödüller günde 3 koşuda kalkma, günde 3 taşlarda +5 hamle.** Ayrıntı (önerim, itiraz etmedi): koşu ve deneme başına en çok 1; üye olmayan aynı sayıda hakkı reklam izleyerek alır; hak bitince can suyuyla sürer.
-       - Fikirler (onaysız): araçlar hep otomatik olursa kendi kuralına (33: otomatik kalıcı olmaz, sıkar) ters düşer; üyeye her gün istediği bir araca bedava şoför verilebilir. Fiyat: kullanıcı haklı, oyun yayında değil, eski üye yeni üye ayrımı olmaz. Tek fiyat 100 lira; üyelik araçlar hazır olunca, paketin tamamıyla açılır. Kullanılmayan günlük haklar ertesi güne birikmez.
+       - **Karar (kullanıcı): üyeye her gün kendi seçtiği bir araç otomatik.** Öteki araçlar herkeste can suyuyla, kısa sürelerle otomatik olur: 3 saat, 7 saat, 1 gün (33'teki hafta ve ay seçeneğinin yerine). Sebebi: "3 saatlik otomatiğim var, kullanayım der, aklı oyunda kalır".
+       - Ayrıntı (onaysız): örnek bedel 1 / 2 / 5 can suyu, yapılırken ölçülür. Süre bitince ürün tarlada bekler, kaybolmaz. Fiyat tek, 100 lira; üyelik araçlar hazır olunca açılır. Günlük haklar ertesi güne birikmez.
 
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
