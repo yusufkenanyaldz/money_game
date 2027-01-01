@@ -1,0 +1,67 @@
+// Traktör: küp modeli ve saf kuralları (çizim yok, node'da da çalışır).
+// Kullanıcı kuralı: traktör hiçbir şeyi kısaltmaz, iş yapar. Hurda ve gri bulunur, oyuncu boyayınca çalışır.
+// İleri yön +z. Ölçüler kaba küp birimindedir, köy yapılarıyla aynı.
+import { hazirla } from './modeller.js';
+const A = Math.abs;
+const kutu = (x0, x1, y0, y1, z0, z1, f) => { const L = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) { const c = typeof f === 'function' ? f(x, y, z) : f; if (c) L.push([x, y, z, c]); } return L; };
+// teker: x ekseni çevresinde halka, yere oturur (alt ucu y=0). cy: merkez yüksekliği = yarıçap. g: içeri doğru kalınlık
+const teker = (x, zm, r, g) => kutu(Math.min(x, x + g), Math.max(x, x + g), 0, 2 * r, zm - r, zm + r, (px, y, z) => { const h = Math.hypot(y - r, z - zm); if (h > r + .4) return 0; return h < r - 1.1 ? (px === x ? 0 : h < 1.45 ? 3 : 1) : 2; }); // göbek sarı, gerisi gövde rengi
+
+export const TRAKTOR_RENK = ['#c2402f', '#2e2a2b', '#e7b43c', '#8f3326', '#9fc6d8', '#5b4030', '#7f7a80'];
+// 1 gövde, 2 lastik, 3 jant, 4 kaput, 5 cam, 6 koltuk, 7 baca ve direkler
+// Silüet traktörü anlatır: arkada iri teker, önde küçük, aralarında alçak ve ince kaput, arkada açık koltuk ve tavan
+export const traktor = () => ({
+  ad: 'Traktör', yapi: 1, ya: 'Traktörü', guc: 'Köyde iş görür: sürer, eker, taşır', renk: TRAKTOR_RENK, goz: [],
+  parca: {
+    govde: { pivot: [0, 0, 0], vox: [
+      // şasi: arka teker göbeğinden ön teker göbeğine uzanan alçak kiriş
+      ...kutu(-2, 2, 3, 4, -5, 6, (x, y) => y === 3 ? 4 : 1),
+      // kaput: önde, ince ve alçak
+      ...kutu(-2, 2, 5, 7, 2, 6, (x, y, z) => { if (y === 7 && A(x) === 2) return 0; if (z === 6) return y === 6 ? 3 : 4; return A(x) === 2 && y < 7 ? 4 : 1; }),
+      // egzoz bacası: kaputun yanından yukarı
+      ...kutu(2, 2, 8, 12, 3, 3, 7), [2, 13, 3, 2],
+      // oturma yeri ve arkalığı, arka teker arasında açıkta
+      ...kutu(-1, 1, 5, 5, -3, 0, 6), ...kutu(-1, 1, 6, 8, -3, -3, 6),
+      // direksiyon
+      [0, 6, 1, 7], [0, 7, 1, 7], ...kutu(-1, 1, 8, 8, 1, 1, 3),
+      // ön cam, tavanın altında
+      ...kutu(-1, 1, 9, 11, 1, 1, 5),
+      // tavan dört direk üstünde
+      ...[[-2, -3], [2, -3], [-2, 1], [2, 1]].flatMap(([x, z]) => kutu(x, x, 6, 11, z, z, 7)),
+      ...kutu(-3, 3, 12, 12, -4, 2, (x, y, z) => A(x) === 3 || z === -4 || z === 2 ? 1 : 4),
+      // çamurluklar arka tekerin üstünü örter
+      ...[-4, 4].flatMap(x => kutu(x, x, 8, 9, -7, -1, (p, y, z) => y === 9 || z === -7 || z === -1 ? 4 : 1)),
+      ...kutu(-4, 4, 10, 10, -6, -2, (x) => A(x) === 4 ? 4 : 0),
+      // farlar
+      [-1, 6, 6, 3], [1, 6, 6, 3],
+      // arkada bağlantı demiri (ileride pulluk buraya takılır)
+      ...kutu(-1, 1, 3, 3, -7, -6, 7),
+    ] },
+    arka: { pivot: [0, 4, -4], vox: [...teker(-4, -4, 4, 1), ...teker(4, -4, 4, -1)] },
+    on: { pivot: [0, 2, 5], vox: [...teker(-3, 5, 2, 1), ...teker(3, 5, 2, -1)] },
+  },
+});
+
+// boyanacak model (bir kez hazırlanır)
+let trB = null; export const traktorModel = () => trB ||= hazirla(traktor());
+
+// ---- kasa: taşınan yük
+export const KASA = 12; // en çok bu kadar küp yük taşır; dolunca tur biter (Farming Simulator'dan alınan kural)
+export const kasaOku = v => Math.min(KASA, Math.max(0, Math.floor(+v) || 0));
+export const dolu = y => kasaOku(y) >= KASA;
+export const yukle = (y, n) => { const v = kasaOku(y); return Math.min(KASA - v, Math.max(0, Math.floor(n) || 0)); }; // eklenebilen miktar
+
+// ---- sürüş (saf): parmak yön verir, parmak kalkınca yumuşakça durur. Ceza yok, çarpınca hafifçe seker
+export const SUR = { hiz: 4.6, ivme: 5.2, fren: 6.4, don: 2.1, sek: .45 }; // birim/sn
+// a: { x, z, ya (yön, radyan), v (hız) }. g: parmağın verdiği yön (-1 sol, 1 sağ) ya da null; ileri: parmak ekranda mı
+// gec(x, z): o noktaya girilebilir mi. Girilemezse araç girmez, hızının bir kısmıyla geri seker
+export function surAdim(a, g, ileri, dt, gec) {
+  const h = Math.min(.05, Math.max(0, dt));
+  a.v = ileri ? Math.min(SUR.hiz, a.v + SUR.ivme * h) : Math.max(0, a.v - SUR.fren * h);
+  if (g) a.ya += g * SUR.don * h * Math.min(1, a.v / SUR.hiz + .25); // dururken de biraz döner, ama yavaş
+  const nx = a.x + Math.sin(a.ya) * a.v * h, nz = a.z + Math.cos(a.ya) * a.v * h;
+  if (gec(nx, nz)) { a.x = nx; a.z = nz; } else { a.v = -a.v * SUR.sek; a.carp = (a.carp || 0) + 1; } // ceza yok: yalnız seker
+  if (a.v < 0 && !ileri) a.v = Math.min(0, a.v + SUR.fren * h);
+  return a;
+}
+export const aracOku = u => { u = u && typeof u === 'object' ? u : {}; return { b: u.b ? 1 : 0, y: kasaOku(u.y), r: Array.isArray(u.r) ? u.r.slice(0, TRAKTOR_RENK.length) : [] }; }; // b: boyandı mı, y: kasadaki yük, r: renkleri

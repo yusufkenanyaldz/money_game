@@ -3,7 +3,8 @@
 Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.14 (sürüm kodu 50). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
-- 3.9.14: geri tuşu ana ekranda tek basışta çıkarmıyor (madde 56'nın 43'ü). **Mağazaya 3.9.13 değil bunu yükle.**
+- **Köy 1. parça, 1. adım yapıldı:** hurda gri traktör köyde duruyor, dokununca boyanıyor, boyanınca çalışıyor. Ayrıntı `docs/koy-plani.md`. Kullanıcı resmini gördü, görüşü alınacak. Sıradaki: uyanış, sürüş, gezmek (aynı parçanın 2-4. adımları).
+- 3.9.14: geri tuşu ana ekranda tek basışta çıkarmıyor (madde 56'nın 43'ü). **Mağazaya 3.9.13 değil bunu yükle.** Paketler kullanıcıya gönderildi (telefon, Baştan, Play .aab), imzalar doğrulandı.
 - 3.9.13: küplerde sayı yok (ayardan açılır), düğmede kalan küp; fil lavanta; kendiliğinden sarı görünen küpler düzeldi.
 - 3.9.12: uçarken yay her hedefe açık, ince küplere kenar ışığı.
 - 3.9.10 ve 3.9.11: taşlarda canlıyı sonda oyuncunun parmağı cam kabuğu kırarak kurar.

@@ -88,6 +88,11 @@ Buradaki her şey **fikirdir**, kullanıcı onaylamadı. Yukarıdaki kararlarla 
 
 ### 1. parçanın adımları (her adım denenir, sonra öbürüne geçilir)
 1. **Hurda:** kulübenin yanında yan yatmış, tek tekerleği çıkmış gri traktör. Dokununca boyama açılır. 300-500 küp, 6-8 renk. Numara ve boyama kuralları öteki modellerle aynı.
+   - **YAPILDI (1 Ocak).** `src/arac.js`: traktörün küp modeli (599 küp, 519'u boyanır, 7 renk; gövde, lastik, jant, kaput, cam, koltuk, baca) ve saf kuralları (kasa sınırı 12, sürüş, çarpma). Üç parça: gövde, arka tekerler, ön tekerler (ileride dönecekler). Silüet traktörü anlatır: arkada iri teker (yarıçap 4), önde küçük (2), aralarında alçak kaput, arkada açık koltuk ve dört direkli tavan, yanda egzoz bacası, arkada bağlantı demiri (pulluk oraya takılacak).
+   - Köydeki yeri `koyplan.js` `TRAKTOR` (kulübenin cadde tarafı, meydanın ve yolların dışında). Boyanmadan önce gri ve yana yatık durur; dokununca boyama açılır; son küpte boyanır, doğrulur ve köye dönülür. Model numarası `oyun.js` `NTR`, kaydı `S.koy.tr` {b boyandı mı, y kasadaki yük, r renkleri}, yarım boyaması `S.hay.t`.
+   - **Yük:** köy sahnesi 355.234 üçgen / 47 çizim; traktörün payı 6.684 üçgen (%1,9) ve **tek çizim çağrısı**. Ölçü `test/traktor.cjs b` içinde, her değişiklikte yeniden bakılır.
+   - Sınavlar: `test/arac.test.mjs` (kurallar), `test/traktor.cjs a` (gerçek dokunuşlarla boyama akışı) ve `b` (ekran, yük), `test/boyanmaz.cjs 23` (görünen her küp boyanır). Üçü de `arac/sinav.sh` listesinde.
+   - **Eksik:** "tek tekerleği çıkmış" hurda duruşu henüz yok, traktör bütün ve yana yatık duruyor. Parça parça gizleme gerektiriyor, 2. adımda (uyanış) tekerleğin yerine oturmasıyla birlikte yapılacak.
 2. **Uyanış:** son küpte tekerleği yerine oturur, öksürür, iki kez teklere düşer, sonra çalışır. Bacasından renkli küçük küpler çıkar. Ölçü: "ona ben can verdim". Hayvanlar başını çevirip bakar.
 3. **Sürüş:** dokununca binilir. Direksiyona oyuncunun seçili hayvanı oturur, oyuncu parmağıyla yön verir; parmak kalkınca yumuşakça durur. Hız sakin. Binaya çarpınca hafifçe sekip durur, ceza yok. "İn" düğmesi ve geri tuşu sürüşten çıkarır.
 4. **Gezmek:** yollarda sürerken yakındaki hayvan kasaya atlar (en çok iki), biraz gezip iner. Kornaya basınca hayvanlar döner bakar. Ödül vermez, yalnız keyif.
