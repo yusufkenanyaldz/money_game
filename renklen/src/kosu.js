@@ -137,7 +137,7 @@ function citla(K, q) { if (K.kalkan) { K.kalkan--; K.olay.push(['kalkanKir']); r
 function carp(K, ne) {
   if (K.uy?.guv > 0) return;
   if (K.kalkan) { K.kalkan--; K.dok = K.koru; K.olay.push(['kalkanKir']); return; } if (K.dost > 0) { K.dost = 0; K.dok = K.koru; K.olay.push(['dostKir']); return; }
-  dok(K, .22); if (K.bitti) return; K.can--; K.vurS++; K.dok = K.koru; K.v *= .62; K.dol = Math.max(0, K.dol - 8); K.olay.push(['carp', ne]);
+  dok(K, .4); if (K.bitti) return; K.can--; K.vurS++; K.dok = K.koru; K.v *= .62; K.dol = Math.max(0, K.dol - 8); K.olay.push(['carp', ne]);
   if (K.gri !== null) K.gri += 4.5;
   if (K.can <= 0) { K.bitti = 1; K.olay.push(['bitti']); return; }
 }
