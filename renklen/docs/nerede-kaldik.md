@@ -13,11 +13,13 @@ Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.13 (sür�
 - Liste: `docs/duzeltilecekler.md` madde **56** (altındaki 1-29; **29 düzeltmelerin durumunu tutar** ve "DOKUNMA" satırı). Her maddede kullanıcının isteği, benim fikrim, varsa bulunan sebep yazar. Fikirler onay değildir; "Karar (kullanıcı)" yazanlar onaydır.
 - Orman kararları: madde **54**. Voxanima 2: madde 57 (yalnız not). Mağaza, üyelik, diller, reklam senaryosu: `docs/play-store-plani.md` ve 56'nın 6-10'u.
 
-## Sıra (kullanıcıyla kararlaştırıldı)
-1. Macera yollarının çeşitlenmesini konuş (26, 27, 28). Hatalar bitti; 13 (değirmenin altı) tekrarlanamadı.
-2. Orman (4.0) ve köy baskını (16): hangisi önce, kullanıcı seçecek.
-3. Uyanış anını büyütmek, ilk beş dakika, yazılar oturunca diller (Türkçe, İngilizce, İspanyolca, Korece).
-4. Mağaza işleri: **geliştirici hesabı onaylandı (30 Aralık)**, artık başlayabilir. Kalanlar `docs/play-store-plani.md`.
+## Sıra (1 Ocak akşamı önerildi, kullanıcı itiraz etmedi; köyü yeni sohbet yapacak)
+1. **Mağaza, kapalı test:** gizlilik sayfasını internete koymak (`docs/magaza/gizlilik.html`, boşlukları kullanıcı doldurur, depoda doldurulmaz), Play Console soruları (`docs/magaza/metinler.md`), 3.9.13 `.aab` yüklemek. Kullanıcının adımlarını tek tek yazdır. Mağaza resimlerinden `boya-2-yarim-tilki` hâlâ sayılı, yeniden çekilecek. Deneme uygulamasında geri tuşunu denemesi istendi, sonucu sor.
+2. **Aslan:** madde 56'nın 42'si. Bir izleyici istedi; bitince boyama videosu (`arac/boyama.sh`).
+3. **Köy:** madde 56'nın 33 (traktör), 34 (makinelerin geçici otomatiği) ve 35'i (köyün amacı), orman için madde 54. Büyük iş: önce kullanıcıyla konuş, sonra parça parça yap. İlk parça yalnız traktör. Köydeki işin koşuya ya da hayvanlara bir faydası olsun; kullanıcı hem hayvanın aracı sürüşünü izlemek hem kendi sürmek istiyor.
+4. Sonra: köy baskını (16), üyelik ve reklam (9, 36 ve `docs/play-store-plani.md`), diller (Türkçe, İngilizce, İspanyolca, Korece).
+
+Haftalık kullanım hakkı cumartesi 05:00'te yenilenir; büyük işten önce haber ver.
 
 Sorulmayı bekleyenler: dev köyün ucunda bir kez belirsin mi (15), taş haritasına yıldız, ikinci taş bölümünün hayvanı (örnek olarak kaplan demişti), Destekçi paketi ile üyelik (9).
 
@@ -32,7 +34,7 @@ Sorulmayı bekleyenler: dev köyün ucunda bir kez belirsin mi (15), taş harita
 ## Yeni makinede kurulum
 1. `cd renklen && npm install && node derle.mjs`
 2. `export NODE_PATH=$(npm root -g)` ve `bash arac/sinav.sh` (bütün tur; tek sınav: `bash arac/sinav.sh "tas.cjs a"`). Rastgele deneyici: `node test/maymun.cjs <tohum> 45 1 0`.
-3. APK: `KEYSTORE=… KEYPASS=… bash arac/paket.sh 43 4.0 <çıktı klasörü>`. Derleme araçları ilk seferde kendiliğinden iner.
+3. APK: `KEYSTORE=… KEYPASS=… bash arac/paket.sh 50 3.9.14 <çıktı klasörü>`. Derleme araçları ilk seferde kendiliğinden iner.
    - **İmza dosyaları (telefon: `veyra.p12`, mağaza: `voxanima-yukleme.p12`) ve şifreleri kullanıcıdadır, ondan istenir.** Depoya, resme, yazıya konmaz. Yeni anahtar üretme: telefondaki oyunun üstüne kurulmaz, kaydı gider.
    - "Baştan" ayrı bir uygulamadır, kendi kaydı vardır.
 4. Tarayıcıdaki oyun kullanıcının özel sayfasıdır; bağlantısını kullanıcı verir, aynı sayfa güncellenir, yenisi açılmaz.
