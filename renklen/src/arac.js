@@ -73,15 +73,15 @@ export const yukle = (y, n) => { const v = kasaOku(y); return Math.min(KASA - v,
 
 // ---- sürüş (saf): parmak yön verir, parmak kalkınca yumuşakça durur. Ceza yok, çarpınca hafifçe seker
 export const SUR = { hiz: 4.6, ivme: 5.2, fren: 6.4, don: 2.1, sek: .45 }; // birim/sn
-// a: { x, z, ya (yön, radyan), v (hız) }. g: parmağın verdiği yön (-1 sol, 1 sağ) ya da null; ileri: parmak ekranda mı
+// a: { x, z, ya (yön, radyan), v (hız) }. g: kolun yanı (-1 sol, 1 sağ); ileri: kolun ne kadar ileri itildiği (0-1)
 // gec(x, z): o noktaya girilebilir mi. Girilemezse araç girmez, hızının bir kısmıyla geri seker
 export function surAdim(a, g, ileri, dt, gec) {
-  const h = Math.min(.05, Math.max(0, dt));
-  a.v = ileri ? Math.min(SUR.hiz, a.v + SUR.ivme * h) : Math.max(0, a.v - SUR.fren * h);
-  if (g) a.ya += g * SUR.don * h * Math.min(1, a.v / SUR.hiz + .25); // dururken de biraz döner, ama yavaş
+  const h = Math.min(.05, Math.max(0, dt)), hedef = SUR.hiz * kis(+ileri || 0, 0, 1);
+  if (a.v < hedef) a.v = Math.min(hedef, a.v + SUR.ivme * h); else if (a.v > hedef) a.v = Math.max(hedef, a.v - SUR.fren * h);
+  if (g) a.ya += g * SUR.don * h * Math.min(1, Math.abs(a.v) / SUR.hiz + .25); // dururken de biraz döner, ama yavaş
   const nx = a.x + Math.sin(a.ya) * a.v * h, nz = a.z + Math.cos(a.ya) * a.v * h;
-  if (gec(nx, nz)) { a.x = nx; a.z = nz; } else { a.v = -a.v * SUR.sek; a.carp = (a.carp || 0) + 1; } // ceza yok: yalnız seker
-  if (a.v < 0 && !ileri) a.v = Math.min(0, a.v + SUR.fren * h);
+  if (gec(nx, nz)) { a.x = nx; a.z = nz; } else { a.v = -Math.abs(a.v) * SUR.sek; a.carp = (a.carp || 0) + 1; } // ceza yok: yalnız seker
   return a;
 }
+export const KOL_OLU = .14; // kolun ölü bölgesi: hafif titreme araca işlemez
 export const aracOku = u => { u = u && typeof u === 'object' ? u : {}; return { b: u.b ? 1 : 0, y: kasaOku(u.y), r: Array.isArray(u.r) ? u.r.slice(0, TRAKTOR_RENK.length) : [] }; }; // b: boyandı mı, y: kasadaki yük, r: renkleri

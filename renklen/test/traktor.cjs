@@ -73,19 +73,27 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
   await p.touchscreen.tap(...q); await p.evaluate(() => il(.6));
   T('dokununca binilir', await p.evaluate(() => !!__r.trS));
   T('direksiyona hayvan oturur', await p.evaluate(() => !!__r.KO.surucu && !!__r.KO.surPoz));
-  T('İn düğmesi çıkar', !!await p.$('[data-i=trIn]'));
+  T('İn düğmesi ve sürüş kolu çıkar', !!await p.$('[data-i=trIn]') && !!await p.$('#kol'));
   const bas = await p.evaluate(() => ({ x: +__r.trS.x.toFixed(2), z: +__r.trS.z.toFixed(2) }));
-  // parmağı basılı tut: ilerler
-  await p.touchscreen.tap(195, 600); // yeni dokunuş
-  await p.evaluate(() => { __r.trS.bas = 1; il(2); });
+  // kolu gerçek parmakla ileri it: ilerler
+  const kol = await p.evaluate(() => { const r = document.querySelector('#kol').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width / 2 - 14]; });
+  const cd = await p.context().newCDPSession(p), D = async (type, x, y) => { await cd.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] }); await p.waitForTimeout(60); }; // dokunuş olayı sayfada işlensin, sonra kare döndürülsün
+  await D('touchStart', kol[0], kol[1]); await D('touchMove', kol[0], kol[1] - kol[2]); await p.evaluate(() => il(.1));
+  T('kol ileri itilince gaz açılır', await p.evaluate(() => __r.trS.bas > .8), await p.evaluate(() => +__r.trS.bas.toFixed(2)));
+  await p.evaluate(() => il(2));
   const ileri = await p.evaluate(() => ({ x: +__r.trS.x.toFixed(2), z: +__r.trS.z.toFixed(2), v: +__r.trS.v.toFixed(2) }));
   T('basılı tutunca ilerler', Math.hypot(ileri.x - bas.x, ileri.z - bas.z) > 2, [bas, ileri]);
-  // parmağı kaldır: yumuşakça durur
-  await p.evaluate(() => { __r.trS.bas = 0; il(2); });
+  // kolu yana yatır: döner
+  await p.evaluate(() => { window.__y0 = __r.trS.ya; });
+  await D('touchMove', kol[0] + kol[2], kol[1] - kol[2] * .5); await p.evaluate(() => il(1.5));
+  T('kol yana yatınca döner', await p.evaluate(() => Math.abs(__r.trS.ya - __y0) > .4), await p.evaluate(() => +Math.abs(__r.trS.ya - __y0).toFixed(2)));
+  // parmak kalkınca kol ortalanır, araç yumuşakça durur
+  await D('touchEnd'); await p.evaluate(() => il(2));
+  T('parmak kalkınca kol ortalanır', await p.evaluate(() => __r.trS.g === 0 && __r.trS.bas === 0 && !document.querySelector('#kol').classList.contains('bas')));
   T('bırakınca durur', await p.evaluate(() => __r.trS.v === 0), await p.evaluate(() => +__r.trS.v.toFixed(2)));
-  // yön ver
-  await p.evaluate(() => { const y0 = __r.trS.ya; __r.trS.g = 1; __r.trS.bas = 1; il(1.5); window.__d = Math.abs(__r.trS.ya - y0); });
-  T('yana kaydırınca döner', await p.evaluate(() => __d > .4), await p.evaluate(() => +__d.toFixed(2)));
+  await D('touchStart', kol[0] + 4, kol[1] + 3); await p.evaluate(() => il(.1));
+  T('ölü bölge: kolun ortası araca işlemez', await p.evaluate(() => __r.trS.g === 0 && __r.trS.bas === 0));
+  await D('touchEnd'); await p.evaluate(() => { __r.trS.bas = 1; il(.5); });
   // köyün dışına çıkamaz
   await p.evaluate(() => { __r.trS.g = 0; for (let i = 0; i < 520; i++) { __r.trS.bas = 1; __r.trS.g = i % 110 < 36 ? 1 : 0; __r.kare(.033); } });
   const son = await p.evaluate(() => ({ x: +__r.trS.x.toFixed(2), z: +__r.trS.z.toFixed(2), ic: __r.surulur(__r.trS.x, __r.trS.z) }));
