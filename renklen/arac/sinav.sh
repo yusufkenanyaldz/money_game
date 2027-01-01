@@ -14,6 +14,7 @@ L=(
   "tasharita.cjs"
   "tas.cjs a"
   "tas.cjs b"
+  "tassur.cjs"
   "tas.test.mjs"
   "uyuyan.cjs"
   "uyuyan.test.mjs"

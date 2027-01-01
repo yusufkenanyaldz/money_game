@@ -376,6 +376,7 @@ Kullanıcı oynarken söylüyor, "düzelt" diyene kadar yalnız not al.
     36. **Taşlarda şekil sonda oyuncunun eliyle kurulsun** (kullanıcı, 1 Ocak; yalnız not). Sebep: oyuncu taşları eşlerken yukarıya bakmıyor, canlının dolduğunu kaçırıyor. İstediği: yukarıda şeffaf küpler dizili durur, kazanılan boyalar üstte yığılır. Seviye bitince oyuncu parmağını şeffaf küplerin üstünde gezdirir, boyalar uçup küplere yapışır, asıl şekil ortaya çıkar ve canlanır.
        - Fikirler (onaysız): oynarken şekil belli olmasın, ne çıkacağı sürpriz kalsın. Süpürme birkaç saniye sürsün, sayı aratmasın; parmağı kaldırıp bekleyen için kendiliğinden tamamlansın. Kaybedince yığın görünür ama şekil açılmaz.
 
+       - 36 YAPILDI (3.9.10): cam küme + iki yanda yığın (`tassahne.js` camKur, yigYer, surBas, surVur, surKare). Ödül boyamadan önce yazılır; 4 sn dokunulmazsa kendi tamamlar. Sınav: `test/tassur.cjs`.
 57. **Voxanima 2: Diğer Diyar** (kullanıcı): bu oyun tutarsa ikinci oyun olarak kurulacak. Hayali canlılar oraya kalır; birinci oyunda yalnız gerçek hayvanlar kararı değişmez. Şimdi iş yapılmaz.
 
 58. **Online (kullanıcı: "çok sonra için sordum").** Şimdi iş yapılmaz, cumartesi listesine girmez. Fikirler: kaydın buluta yedeklenmesi; arkadaşın köyünü gezmek, hediye bırakmak, baskında hayvan göndermek (aynı anda oyunda olmak gerekmez). Sohbet yok, sıralama tablosu yok ("rekabet yok"), oyun internetsiz de çalışır. Aynı anda birlikte oynamak en zoru, Voxanima 2'ye kalabilir.
