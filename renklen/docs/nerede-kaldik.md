@@ -1,14 +1,14 @@
 # Nerede kaldık
 
-Yeni sohbet buradan başlar. Son güncelleme: 29 Aralık 2026, sürüm 3.9 (sürüm kodu 40). Cumartesi (2 Ocak) devirden önce tazelenir.
+Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.5 (sürüm kodu 41). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
-- Kullanıcı 3.9'u sıfırdan oynuyor ve not yazdırıyor. Düzeltmeler 31 Aralık'ta parça parça başladı (kullanıcı kararı); durum madde 56'nın 29'unda.
+- Düzeltmelerin yedi parçası bitti, 3.9.5'te (87 sınav geçti). Durum ve kalanlar madde 56'nın 29'unda. Kullanıcı 3.9.5'i deneyecek: özellikle koşunun zorluğu.
 - Liste: `docs/duzeltilecekler.md` madde **56** (altındaki 1-29; **29 düzeltmelerin durumunu tutar** ve "DOKUNMA" satırı). Her maddede kullanıcının isteği, benim fikrim, varsa bulunan sebep yazar. Fikirler onay değildir; "Karar (kullanıcı)" yazanlar onaydır.
 - Orman kararları: madde **54**. Voxanima 2: madde 57 (yalnız not). Mağaza, üyelik, diller, reklam senaryosu: `docs/play-store-plani.md` ve 56'nın 6-10'u.
 
 ## Sıra (kullanıcıyla kararlaştırıldı)
-1. Listeyi konuş, sonra düzelt. Hatalar önce: 4 (kütüğün kenarı), 12 (açılışta koşuya dalma), 14 (boyanan değirmen gri), 15 (köyde kalan dev), 13 (değirmenin altı, tekrarlanamadı).
+1. Macera yollarının çeşitlenmesini konuş (26, 27, 28). Hatalar bitti; 13 (değirmenin altı) tekrarlanamadı.
 2. Orman (4.0) ve köy baskını (16): hangisi önce, kullanıcı seçecek.
 3. Uyanış anını büyütmek, ilk beş dakika, yazılar oturunca diller (Türkçe, İngilizce, İspanyolca, Korece).
 4. Mağaza işleri: **geliştirici hesabı onaylandı (30 Aralık)**, artık başlayabilir. Kalanlar `docs/play-store-plani.md`.
@@ -26,7 +26,7 @@ Sorulmayı bekleyenler: dev köyün ucunda bir kez belirsin mi (15), taş harita
 ## Yeni makinede kurulum
 1. `cd renklen && npm install && node derle.mjs`
 2. `export NODE_PATH=$(npm root -g)` ve `bash arac/sinav.sh` (bütün tur; tek sınav: `bash arac/sinav.sh "tas.cjs a"`). Rastgele deneyici: `node test/maymun.cjs <tohum> 45 1 0`.
-3. APK: `KEYSTORE=… KEYPASS=… bash arac/paket.sh 41 4.0 <çıktı klasörü>`. Derleme araçları ilk seferde kendiliğinden iner.
+3. APK: `KEYSTORE=… KEYPASS=… bash arac/paket.sh 42 4.0 <çıktı klasörü>`. Derleme araçları ilk seferde kendiliğinden iner.
    - **İmza dosyaları (telefon: `veyra.p12`, mağaza: `voxanima-yukleme.p12`) ve şifreleri kullanıcıdadır, ondan istenir.** Depoya, resme, yazıya konmaz. Yeni anahtar üretme: telefondaki oyunun üstüne kurulmaz, kaydı gider.
    - "Baştan" ayrı bir uygulamadır, kendi kaydı vardır.
 4. Tarayıcıdaki oyun kullanıcının özel sayfasıdır; bağlantısını kullanıcı verir, aynı sayfa güncellenir, yenisi açılmaz.
