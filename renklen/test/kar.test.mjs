@@ -1,0 +1,10 @@
+// Karlı dağın yolları: donmuş göl, tipi, çığ, ocaklar. node test/kar.test.mjs
+import { yol } from '../src/macera.js'; import { yeniKosu, adim, bot, yap, SOG, RUZ } from '../src/kosu.js'; import { HAYVAN } from '../src/modeller.js';
+let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : ' ✗ HATA', a, JSON.stringify(e)); };
+const kos = (g, m, hz = 60) => { const K = yeniKosu(m, g.tohum, g, {}), s = {}, c = []; for (let j = 0; j < 200 * hz && !K.bitti; j++) { bot(K, { hata: 0, titrek: 0 }, () => .5); for (const o of K.olay) { s[o[0]] = (s[o[0]] || 0) + 1; if (o[0] === 'carp') c.push(o[1]); } K.olay.length = 0; adim(K, 1 / hz); } s.buz = K.suK; return [K, s, c]; };
+T('kırk yolun adı ayrı', new Set([...Array(40).keys()].map(i => yol(i).ad)).size === 40);
+for (const i of [15, 16, 17, 18, 35, 36, 37, 38, 56, 58]) { let w = 0, c = []; const n = {}; for (const m of HAYVAN) { const [K, s, L] = kos(yol(i), m); w += K.kazandi; c.push(...L); for (const a of ['ruzgar', 'itti', 'ocak', 'yuvar', 'usudu']) n[a] = +((n[a] || 0) + (s[a] || 0) / 12).toFixed(2); } const g = yol(i); T(`${i + 1}. ${g.ad}: kusursuz oyuncu geçer`, w === 12 && c.length < 5 && (!g.tipi || n.ruzgar >= 2) && (!g.usu || n.ocak >= 2) && (!g.ktp || n.yuvar >= 2), { w, c: c.join(), ...n }); }
+const bos = g => { const K = yeniKosu({ zip: 9, can: 3, renk: [1, 2, 3] }, 1, g, {}); K.sira = []; K.son = 1e9; K.ocak = []; return K; };
+{ const K = bos(yol(18)); let t = 0; while (!K.vurS && t < 30) { adim(K, 1 / 60); t += 1 / 60; } T('ocağa uğramayan donar', Math.abs(t - SOG) < .2, +t.toFixed(1)); }
+{ const d = kars => { const K = bos({ ...yol(16), cnv: 0, krg: 0, kapi: 0 }); K.krgD = 1e9; let it = 0; for (let j = 0; j < 600 && !it; j++) { adim(K, 1 / 60); for (const o of K.olay) { if (o[0] === 'ruzgar' && kars) yap(K, o[1] > 0 ? 'sol' : 'sag'); if (o[0] === 'itti') it = 1; } K.olay.length = 0; } return [it, K.s]; }, a = d(0), b = d(1); T('rüzgâr bir şerit iter, karşıya kaçan ortada kalır', a[0] && a[1] !== 0 && b[0] && b[1] === 0, [a, b]); }
+console.log('kötü:', k); process.exitCode = k ? 1 : 0;

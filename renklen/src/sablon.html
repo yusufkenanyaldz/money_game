@@ -4,6 +4,7 @@
 <style>/*FONT*/
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#2a2430;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;font-family:Rubik,system-ui,sans-serif;font-weight:500;color:#fff6ea}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#kirag{position:fixed;inset:0;opacity:0;pointer-events:none;box-shadow:inset 0 0 70px 26px #dcecf8,inset 0 0 160px 50px rgba(190,218,240,.55)}
 #perde{position:fixed;inset:0;background:#2a2430;opacity:0;pointer-events:none}
 #ui{position:fixed;inset:0;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 18px);pointer-events:none;display:flex;flex-direction:column}
 #ui button{pointer-events:auto;font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -82,4 +83,4 @@ svg path{vector-effect:none}.yol svg,.hdf svg,.yl svg{fill:none;stroke:#cbbfc0;s
 @media(max-width:350px){.adt h1{font-size:21px}.adt .ac{font-size:15px}}
 @media(max-height:480px) and (orientation:landscape){.adt{top:12px!important;max-width:300px}.adt h1{font-size:20px;padding:3px 14px 4px}#ui>.ok{top:62%}#ui>.ok.sag{right:auto;left:76px}#ui .evs{height:214px;margin:0}#ui .es3{height:70px}#ui .ana3{height:78px}}
 @media(min-height:481px) and (orientation:landscape){.logo{width:260px;height:28px}}
-</style></head><body><canvas id="c" aria-label="Oyun alanı"></canvas><div id="perde"></div><div id="ui"></div><div id="film"><i></i><i></i><i></i></div><!--FILM--><script type="module">/*KOD*/</script></body></html>
+</style></head><body><canvas id="c" aria-label="Oyun alanı"></canvas><div id="kirag"></div><div id="perde"></div><div id="ui"></div><div id="film"><i></i><i></i><i></i></div><!--FILM--><script type="module">/*KOD*/</script></body></html>
