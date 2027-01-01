@@ -2,7 +2,7 @@
 # Telefon uygulamalarını ve istenirse Play Store paketini derler. Oyunun kendisi aynı dosyadır.
 # Telefon:  KEYSTORE=/yol/veyra.p12 KEYPASS=… bash arac/paket.sh <sürüm kodu> <sürüm adı> <çıktı klasörü>
 # Mağaza:   YUKLEME=/yol/voxanima-yukleme.p12 YUKLEMEPASS=… (birlikte ya da tek başına) aynı komut → .aab
-# Sürüm kodu her seferinde artmalı (3.9 = 40, 3.9.5 = 41, 3.9.6 = 42, 3.9.7 = 43, 3.9.8 = 44, 3.9.9 = 45, 3.9.10 = 46, 3.9.11 = 47, 3.9.12 = 48, 3.9.13 = 49, 3.9.14 = 50, 3.9.15 = 51). Anahtarlar ve şifreler depoya ASLA girmez; kullanıcıda durur, ondan istenir.
+# Sürüm kodu her seferinde artmalı (3.9 = 40, 3.9.5 = 41, 3.9.6 = 42, 3.9.7 = 43, 3.9.8 = 44, 3.9.9 = 45, 3.9.10 = 46, 3.9.11 = 47, 3.9.12 = 48, 3.9.13 = 49, 3.9.14 = 50, 3.9.15 = 51, 3.9.16 = 52). Anahtarlar ve şifreler depoya ASLA girmez; kullanıcıda durur, ondan istenir.
 set -euo pipefail
 cd "$(dirname "$0")/.."; mkdir -p "$3"; C=$(cd "$3" && pwd); export VCODE=$1 VNAME=$2 TOOLS=${TOOLS:-$PWD/android/.tools}
 [ -n "${KEYSTORE:-}${YUKLEME:-}" ] || { echo "KEYSTORE ya da YUKLEME gerekli" >&2; exit 1; }
