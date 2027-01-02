@@ -196,3 +196,5 @@ Kullanıcının sözü: "Köy değil, şehir olacak. Ekincilik yaparak ürünler
 - Ekin tarlası KALIYOR, şehrin başlangıcı oldu. Yukarıdaki "kaldırılabilir" notu geçersiz.
 - Toprak derdini çözer: şehir yana değil YUKARI büyür, siparişin sonu yoktur.
 - Korunacak eski kurallar: yapı düğmeyle yükselmez, yeni katı oyuncu elle boyar; yalnız gerçek hayvanlar; karga gri kalır; oyuncunun yaptığı geri alınmaz; iki şey birbirine benzemez.
+- **Kullanıcı düzeltmesi (2 Ocak):** (1) binalar EKİNLE dikilir, ekin yapı malzemesidir; (2) dikilen giysiler bizim hayvanlar için değildir, siparişler DIŞARIDAN, başka yerlerin hayvanlarından gelir. Bizim hayvanlar müşteri değil, şehrin çalışanı ve sakinidir.
+- Öneriler (onaysız): traktör ekini inşaata boşaltır, bina küp küp yükselir, sonra gri gelir ve oyuncu boyar. Siparişler mektupla gelir (kırkayak, ahtapot, zürafa, flamingo, deve, kirpi); müşterinin modeli gerekmez, mektup ve pul yeter. Sipariş boya ve yeni tohum getirir, yeni para birimi yok, süre ve ceza yok. Memnun kalan müşteri şehir büyüyünce taşınır, boyanır, büyür, koşuya çıkar (ilki aslan).
