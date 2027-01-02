@@ -190,3 +190,9 @@ Alınmayacaklar: tek parmakla sürükleyerek sürüş (kullanıcı joystick iste
 2-4 için öneriler (onaysız): 2) azık: değirmen ekmeği koşudan önce verilir, o koşuda güç olur. 3) tohum koşuda bulunur: her diyarın ekini ayrı (mısır, ayçiçeği, pancar), ekini de yemi de başka. 4) uyanan hayvanların çiftlikte işi olur: fil sular, tavşan sürer, baykuş kargayı kovar.
 Yedek: can suyu buğdayı hemen büyütür; devin baskınında ekin griye döner.
 - **Sonuç (2 Ocak): enerji, toprak kurtarma ve azık fikirlerinin üçü de kullanıcının içine sinmedi, yapılmayacak.** Bağ kendiliğinden aklına gelmezse ekin tarlası tamamen kaldırılacak, köye başka bir şey bulunacak. Kararı kullanıcı verecek; o zamana kadar tarlaya yeni bir şey eklenmez, kaldırılmaz da. Gözlem: sevdiği şeyler sistem değil an (fenerde dev, kargayla rengin geri gelmesi, boyayı nereye vereceğine karar verememek).
+
+## KARAR (2 Ocak, kullanıcının fikri): köy değil ŞEHİR
+Kullanıcının sözü: "Köy değil, şehir olacak. Ekincilik yaparak ürünler üretilecek ve siparişler olacak, o siparişlere göre elmalı tart, ekmek, kurabiye, hatta giyim: kazak, çorap, ama bu mesela geyiğin boynuzları için çorap gibi daha hayvansal satışlar yapılacak ve binalar yükselecek. Şehir büyüdükçe yeni hayvanlar gelecek, o hayvanlar büyüyecek ve koşuya çıkacak, onlar da gri dünyayı renklendirmeye çalışacak."
+- Ekin tarlası KALIYOR, şehrin başlangıcı oldu. Yukarıdaki "kaldırılabilir" notu geçersiz.
+- Toprak derdini çözer: şehir yana değil YUKARI büyür, siparişin sonu yoktur.
+- Korunacak eski kurallar: yapı düğmeyle yükselmez, yeni katı oyuncu elle boyar; yalnız gerçek hayvanlar; karga gri kalır; oyuncunun yaptığı geri alınmaz; iki şey birbirine benzemez.
