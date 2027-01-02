@@ -19,7 +19,7 @@ export const aslan = () => {
   };
   const dolu = new Set(Object.values(G).flatMap(p => p.vox.map(q => q.slice(0, 3).join())));
   G.yele = { ust: 'kafa', pivot: [0, 11.5, -6], vox: kutu(-7, 7, 5, 18, -7, -3, (x, y, z) => { if (dolu.has([x, y, z].join())) return 0; const u = yeleU(x, y, z); if (u > 1 || y < 6 && A(x) > 2) return 0; /* içi boş kalmasın ama yüzün önünü kapatmasın */ return u > .87 ? 2 : u > .72 || z > -5 && u > .6 ? 6 : 8; }) };
-  return { ad: 'Aslan', guc: 'Çarpınca kükrer, önündeki engeller devrilir', fiyat: 0, sehir: 1, can: 3, zip: 8.9, ozel: 'kukre', yuru: 'dort', renk: ['#d9a552', '#6e3617', '#f5e4c0', '#2b1a14', '#f4c812', '#a3561f', '#ecc47c', '#cf7a2c'], parca: G, goz: [[-2, 12, -10], [2, 12, -10]] };
+  return { ad: 'Aslan', guc: 'Çarpınca kükrer, önündeki engeller devrilir', fiyat: 0, sehir: 1, can: 3, zip: 8.9, ozel: 'kukre', yuru: 'dort', renk: ['#d9a552', '#6a3416', '#f5e4c0', '#2b1a14', '#f4c812', '#a3561f', '#ecc47c', '#d0792a'], parca: G, goz: [[-2, 12, -10], [2, 12, -10]] };
 };
 // yaşına göre yele: yavruda hiç yok, gençte yalnız yüzün çevresinde kısa bir tutam (buyu.js sorar)
 export const aslanYas = (y, a, x, yy, z) => a !== 'yele' || y > 2 || y === 2 && z < -4 && yeleU(x, yy, z) < .78;
