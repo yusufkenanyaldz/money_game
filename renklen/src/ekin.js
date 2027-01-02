@@ -1,13 +1,13 @@
 // Ekin tarlası: sür, ek, biç, değirmene boşalt. Kurallar burada, çizim yok, testte koşar. Kullanıcı beğenmezse ekin.js, ekinsahne.js ve oyun.js'teki ek* satırları çıkar.
-import { EKIN, SOKAK } from './koyplan.js';
+import { EKIN, SOKAK, SAMANY } from './koyplan.js';
 export const EN = 12, BOY = 20, HX = EKIN[2] * 2 / EN, HZ = EKIN[3] * 2 / BOY, N = EN * BOY;
 // hücre: 0 çorak, 1 sürülmüş, 2 ekili, 3 filiz, 4 büyüyor, 5 olgun, 6 biçilmiş. Kayıtta yalnız 0, 1, 2, 6 durur; büyüme ekildiği andan hesaplanır
 export const BUYU = [12, 26, 40], KAP = 130, YEMLIK = 80; // BUYU: filiz, boy, olgun (sn). KAP: bir seferde taşınan. YEMLIK: bir yem için buğday
-export const AP = [null, { ad: 'Pulluk', bas: [0, 6], son: 1, yer: -1.15, pk: [-3.9, -25.4] }, { ad: 'Ekici', bas: [1], son: 2, yer: -1.15, pk: [-7.4, -22] }, { ad: 'Biçici', bas: [5], son: 6, yer: 1.35, pk: [-3.9, -18.9] }]; // yer: aracın önünde mi arkasında mı, pk: avludaki yeri
+export const AP = [null, { ad: 'Pulluk', bas: [0, 6], son: 1, yer: -1.15, pk: [-3.9, -31.4] }, { ad: 'Ekici', bas: [1], son: 2, yer: -1.15, pk: [-7.4, -28] }, { ad: 'Biçici', bas: [5], son: 6, yer: 1.35, pk: [-3.9, -25] }]; // yer: aracın önünde mi arkasında mı, pk: avludaki yeri
 export const BOSALT = [6.1, 8.3], SERITLER = [0, 1, 2, 3].map(k => EKIN[0] - EKIN[2] + HX * 3 * (k + .5));
 const say = (v, a, b) => Math.max(a, Math.min(b, Math.floor(Number(v) || 0)));
-export function ekOku(u) { u = u && typeof u === 'object' ? u : {}; const h = typeof u.h === 'string' && u.h.length === N ? [...u.h].map(c => '0126'.includes(c) ? +c : 0) : Array(N).fill(0); return { h, e: Number(u.e) || 0, ap: say(u.ap, 0, 3), y: say(u.y, 0, KAP), d: say(u.d, 0, YEMLIK - 1), k: say(u.k, 0, 3), n: say(u.n, 0, 1e6) }; } // e: son ekimin anı, d: değirmende yarım kalan, k: sıradaki yem türü, n: kaç hasat
-export const ekYaz = E => ({ h: E.h.join(''), e: E.e, ap: E.ap, y: E.y, d: E.d, k: E.k, n: E.n });
+export function ekOku(u) { u = u && typeof u === 'object' ? u : {}; const h = typeof u.h === 'string' && u.h.length === N ? [...u.h].map(c => '0126'.includes(c) ? +c : 0) : Array(N).fill(0); return { h, e: Number(u.e) || 0, ap: say(u.ap, 0, 3), y: say(u.y, 0, KAP), s: say(u.s, 0, KAP), d: say(u.d, 0, YEMLIK - 1), k: say(u.k, 0, 3), n: say(u.n, 0, 1e6) }; } // e: son ekimin anı, d: değirmende yarım kalan, k: sıradaki yem türü, s: kasadaki saman (biçilen sapı; yalnız saman isteyen bir ev varken birikir, E.sap), n: kaç hasat
+export const ekYaz = E => ({ h: E.h.join(''), e: E.e, ap: E.ap, y: E.y, s: E.s, d: E.d, k: E.k, n: E.n });
 export const ekKur = (u, simdi) => { const E = ekOku(u); E.t = E.h.map(v => v === 2 ? Math.min(E.e, simdi) : 0); return E; }; // t: hücrenin ekildiği an (sn)
 export const evre = (E, i, simdi) => { const v = E.h[i]; if (v !== 2) return v; const g = simdi - E.t[i]; return g >= BUYU[2] ? 5 : g >= BUYU[1] ? 4 : g >= BUYU[0] ? 3 : 2; };
 export const hucre = (x, z) => { const a = Math.floor((x - EKIN[0] + EKIN[2]) / HX), b = Math.floor((z - EKIN[1] + EKIN[3]) / HZ); return a < 0 || b < 0 || a >= EN || b >= BOY ? -1 : b * EN + a; };
@@ -16,21 +16,22 @@ export const tarlada = (x, z, p = 0) => Math.abs(x - EKIN[0]) < EKIN[2] + p && M
 // aparatın altındaki hücreler değişir. Değişenleri döndürür; biçici dolunca durur
 export function isle(E, x, z, ya, simdi) {
   const A = AP[E.ap]; if (!A) return []; const s = Math.sin(ya), c = Math.cos(ya), L = [];
-  for (const d of [-.22, .1]) for (let u = -.85; u <= .86; u += .34) { const i = hucre(x + s * (A.yer + d) + c * u, z + c * (A.yer + d) - s * u); if (i < 0 || L.includes(i) || !A.bas.includes(evre(E, i, simdi))) continue; if (E.ap === 3) { if (E.y >= KAP) break; E.y++; } E.h[i] = A.son; E.t[i] = E.ap === 2 ? simdi : 0; if (E.ap === 2) E.e = simdi; L.push(i); }
+  for (const d of [-.22, .1]) for (let u = -.85; u <= .86; u += .34) { const i = hucre(x + s * (A.yer + d) + c * u, z + c * (A.yer + d) - s * u); if (i < 0 || L.includes(i) || !A.bas.includes(evre(E, i, simdi))) continue; if (E.ap === 3) { if (E.y >= KAP) break; E.y++; if (E.sap && E.s < KAP) E.s++; } E.h[i] = A.son; E.t[i] = E.ap === 2 ? simdi : 0; if (E.ap === 2) E.e = simdi; L.push(i); }
   return L; }
 export const sayim = (E, simdi) => { const q = [0, 0, 0, 0, 0, 0, 0]; for (let i = 0; i < N; i++) q[evre(E, i, simdi)]++; return q; };
 // sıradaki iş: { is, k (kalan), t (kaç saniye) }. Birkaç hücre kaçırmak ilerlemeyi durdurmaz
 const AZ = Math.round(N * .08);
 export function siradaki(E, simdi) {
   const q = sayim(E, simdi), c = q[0] + q[6], b = q[2] + q[3] + q[4];
-  if (E.y >= KAP) return { is: 'bosalt', k: E.y }; if (q[5] && (q[5] > N / 4 || !b || (E.ap === 3 && E.y)) && !(E.ap === 2 && q[1] > AZ)) return { is: 'bic', ap: 3, k: q[5] };
+  const yuk = () => E.s && E.sap ? { is: 'ev', k: E.s } : { is: 'bosalt', k: E.y }; // önce eve saman, sonra değirmene tane
+  if (E.y >= KAP || E.sap && E.s >= KAP) return yuk(); if (q[5] && (q[5] > N / 4 || !b || (E.ap === 3 && E.y)) && !(E.ap === 2 && q[1] > AZ)) return { is: 'bic', ap: 3, k: q[5] };
   if (q[1] > (b ? AZ : 0) && (c <= AZ || b)) return { is: 'ek', ap: 2, k: q[1] };
   if (b) { const L = E.t.filter((_, i) => E.h[i] === 2).sort((x, y) => x - y); return { is: 'bekle', k: b, t: Math.max(1, Math.ceil(BUYU[2] - simdi + L[Math.min(L.length - 1, N / 4)])) }; } // dörtte biri olunca biçmeye değer
-  if (E.y) return { is: 'bosalt', k: E.y }; return { is: 'sur', ap: 1, k: c }; }
+  if (E.y || E.s && E.sap) return yuk(); return { is: 'sur', ap: 1, k: c }; }
 export function bosalt(E) { const n = E.y; if (!n) return { n: 0, yem: [] }; E.y = 0; E.d += n; E.n++; const yem = []; while (E.d >= YEMLIK) { E.d -= YEMLIK; yem.push(E.k); E.k = (E.k + 1) % 4; } return { n, yem }; }
 export const takYeri = (E, x, z) => { for (let k = 1; k < 4; k++) if (k !== E.ap && Math.hypot(x - AP[k].pk[0], z - AP[k].pk[1]) < .95) return k; return 0; };
 // yol oku: köyden çiftliğe cadde üstünden gidilir, yapıların arasından değil. Gidilecek ilk noktayı verir
-export const hedefYer = (E, s, x, z) => s.is === 'bosalt' ? BOSALT : s.is === 'bekle' ? null : s.ap && E.ap !== s.ap ? AP[s.ap].pk : tarlada(x, z, 1.5) ? null : [EKIN[0], EKIN[1] + 3];
+export const hedefYer = (E, s, x, z) => s.is === 'bosalt' ? BOSALT : s.is === 'ev' ? SAMANY : s.is === 'bekle' ? null : s.ap && E.ap !== s.ap ? AP[s.ap].pk : tarlada(x, z, 1.5) ? null : [EKIN[0], EKIN[1] + 3];
 export function yolNokta(x, z, h) { const ov = z < -14.5, ho = h[1] < -14.5; if (ov && ho) return h; if (ov) return Math.abs(x) > 1.6 && z > -16.5 ? [0, -17] : [0, z < -15 ? -13 : 8.2];
   const sk = SOKAK.reduce((a, s) => Math.abs(z - s) < Math.abs(z - a) ? s : a); if (Math.abs(x) < 1.7) return ho ? [0, -17] : Math.abs(z - h[1]) < 1.2 ? h : [0, h[1]]; if (!ho && Math.abs(z - h[1]) < 1.2 && x * h[0] > 0) return h; return Math.abs(z - sk) < 1.2 ? [0, sk] : [x, sk]; }
 // tarlada düz giderken araç şeridin ortasını kendi tutar: direksiyona eklenecek pay

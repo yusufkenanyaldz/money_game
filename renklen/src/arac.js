@@ -101,4 +101,4 @@ export function kolCoz(dx, dy, R = KOL_YOL, geri = false) { const m = Math.min(1
 export function kolSur(a, q, bak) { if (!q || !q.guc) return { g: 0, bas: 0 }; const f = acR(bak - q.ac + (q.geri ? Math.PI : 0) - a.ya); return { g: kis(f * 3, -1, 1) * (q.geri ? -1 : 1), bas: (q.geri ? -1 : 1) * q.guc * (1 - .4 * Math.min(1, Math.abs(f) / 1.3)) }; }
 // kameranın baktığı yön aracın arkasına yumuşakça gelir
 export const kamIzle = (bak, ya, dt) => bak + kis(acR(ya - bak) * (1 - Math.exp(-dt * KAM_HIZ)), -KAM_EN * dt, KAM_EN * dt); // dünya bir anda savrulmaz
-export const aracOku = u => { u = u && typeof u === 'object' ? u : {}; return { b: u.b ? 1 : 0, y: kasaOku(u.y), r: Array.isArray(u.r) ? u.r.slice(0, TRAKTOR_RENK.length) : [] }; }; // b: boyandı mı, y: kasadaki yük, r: renkleri
+export const aracOku = u => { u = u && typeof u === 'object' ? u : {}; const yr = Number.isFinite(u.x) && Number.isFinite(u.z) && Number.isFinite(u.ya) ? { x: u.x, z: u.z, ya: u.ya } : {}; /* bırakıldığı yer */ return { ...yr, b: u.b ? 1 : 0, y: kasaOku(u.y), r: Array.isArray(u.r) ? u.r.slice(0, TRAKTOR_RENK.length) : [] }; }; // b: boyandı mı, y: kasadaki yük, r: renkleri
