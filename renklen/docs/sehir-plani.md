@@ -92,7 +92,7 @@ Müşteri değil, çalışan: ayı fırıncı, tavşan bahçıvan, geyik postac�
 Postanede gri bir dünya haritası. Paket giden yer ve oralı hayvanla koşulan yer biraz renklenir. Oyunun uzun hedefi: haritada gri yer kalmasın.
 
 ## Beklemek
-Ekin 40 saniye, fırın 20-40 saniye. Üç ürün sıraya konur, oyuncu o sırada başka iş yapar. Saatlerce bekleme yok, çıkınca bozulan yok.
+Ekin 2 dakika (ilk hasattan önce 42 saniye), fırın 20-40 saniye. Üç ürün sıraya konur, oyuncu o sırada başka iş yapar. Saatlerce bekleme yok, çıkınca bozulan yok.
 Yeni bir ürün **ilk kez** yapılınca örneği elle boyanır, sonra hep o renkte çıkar (kullanıcı: aynı şeyi tekrar boyamak sıkıyor).
 
 ## İlk sayılar
@@ -117,3 +117,6 @@ Enerji, süreli sipariş, ekin çürümesi, parayla hızlandırma, aynı şeyi t
 - **3.9.29, apartman ve aslan (kod 65):** tart öğrenilince aslan üç mektup yollar (aralarında en az iki başka paket gider, geri yollanamaz, yeri `posta.js` `ASL/ASM`). Üçüncü pakette oda ister, fırının yanında apartmanın arsası açılır (`ister`), 200 samanla küp küp yükselir, oyuncu boyar. Boyanınca aslan gri topraklardan yürüyerek gelir, tepesinde fırçayla kapıda bekler (`src/konuk.js`), dokununca boyanır. Uyanınca dairesinin pencereleri yanar, köyde gezer, yavru başlar, beslendikçe yelesi çıkar. Koşudaki gücü: çarpınca kükrer, önündeki engeller devrilir. Damdaki dört dikme bir sonraki kat için.
   - Yeni daire eklemek: `evmodel.js` `EVLER`'e kat modeli, `posta.js` `MUS`'a `s` alanlı müşteri, `hikaye.js` `SEHIR`'e hayvanın sırası.
 - **Sırada:** hurdacı (rakun satıcı, gri araç ve aparatlar), şekerleme evi, apartmanın ikinci dairesi (koyun ya da zürafa), renklenen dünya haritası.
+- **3.9.30, dönüş ve buğday (kod 66):** kullanıcı "sağa dönerken, sola dönerken yalpalıyor" dedi. Ölçüm: dönerken kamera gecikiyor, araç ekranda 20 piksel yana kayıp geri geliyor, burnu kameradan 70 derece ayrılıyordu. Artık sürerken kamera araca kilitli (`oyun.js` `koyKare`, `trS.kk`), dönüş hızı sabit ivmeyle artıp azalıyor (`arac.js` `DON_EN`, `DON_IV`, `direk`), keskin dönüşte araç yavaşlıyor (`YAVAS`), kol düzelince önce dönüş sönüyor sonra yön tutuluyor. Kayma 0 piksel, açı 37-41 derece. Sınavı: `arac.test.mjs` "dönerken yalpalamaz", `traktor.cjs c` "ekranda yana kaymaz".
+  - Buğday 40 saniye yerine 120 saniyede olgunlaşır (`ekin.js` `BUYU`), sulama kaldı (kullanıcı: "ben sulayana kadar buğday çıkıyor … sulama kalsın"). İlk hasattan önce ekilen 42 saniyede olur (`TEZ`, hücrede `tz`, kayıtta 8 ve 9), yeni oyuncu boş beklemesin diye.
+  - Sularken "Dön" düğmesi sulanmış şeride de geri gönderiyordu, sulama iki kat uzuyordu; artık yalnız kuru şeride götürür (`donHedef`).
