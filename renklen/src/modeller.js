@@ -79,6 +79,6 @@ export function hazirla(m, yeni = null, hz = null) { // yeni: boyanacak küpleri
 }
 const dB = new Map(); export const detayli = i => { if (!DET[HAYVAN[i].ad]) return HAYVAN[i]; if (!dB.has(i)) dB.set(i, hazirla(HAYVAN[i], null, detayla(HAYVAN[i]))); return dB.get(i); }; // ilk görüldüğünde kurulur
 // sıra kayıtta kullanılır: yeni hayvan yalnız sona eklenir
-import { kurt, fil, penguen } from './modeller3.js'; import { tonla } from './tonlar.js'; import { DET, detayla } from './detay.js';
-export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder, kurt, fil, penguen].map(f => hazirla(tonla(f())));
+import { kurt, fil, penguen } from './modeller3.js'; import { aslan } from './modeller4.js'; import { tonla } from './tonlar.js'; import { DET, detayla } from './detay.js';
+export const HAYVAN = [tilki, kurbaga, kaplumbaga, tavsan, geyik, baykus, kaplan, ayi, ejder, kurt, fil, penguen, aslan].map(f => hazirla(tonla(f())));
 export const YAPI = [degirmen, kule, kapi, kulube].map(f => hazirla(tonla(f()))), TUM = [...HAYVAN, ...YAPI], DEV = hazirla(dev());

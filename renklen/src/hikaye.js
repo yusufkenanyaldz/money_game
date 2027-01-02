@@ -5,7 +5,7 @@ export const DIYAR = [
   { ad: 'Kor diyarı', h: [6, 3, 8], guc: 'Koşularda yüzde 10 fazla boya' },
   { ad: 'Karlı dağ', h: [7, 9, 11], guc: 'Her koşuya kalkanla başlarsın' }];
 export const SIRA = DIYAR.flatMap(d => d.h), YOLU = { 4: 2, 5: 4, 1: 6, 2: 8, 10: 10, 6: 11, 3: 13, 8: 15, 7: 16, 9: 18, 11: 20 }; // hayvan -> izinin bulunduğu yol
-export const IYE = ['Tilkinin', 'Kurbağanın', 'Kaplumbağanın', 'Tavşanın', 'Geyiğin', 'Baykuşun', 'Kaplanın', 'Ayının', 'Ejderhanın', 'Kurdun', 'Filin', 'Penguenin'];
+export const IYE = ['Tilkinin', 'Kurbağanın', 'Kaplumbağanın', 'Tavşanın', 'Geyiğin', 'Baykuşun', 'Kaplanın', 'Ayının', 'Ejderhanın', 'Kurdun', 'Filin', 'Penguenin', 'Aslanın'];
 export const HIK = {
   0: 'Gri devden sonra dünyada hiç renk kalmadı. Uyanan tek kişi o.',
   4: 'Geyik, devin ormandan geçtiği geceyi hatırlıyor. Boynuzuna konan dostu hâlâ kayıp.',
@@ -18,5 +18,8 @@ export const HIK = {
   8: 'Ejderhanın ateşi bir zamanlar devi de ısıtırmış. Dev şimdi dağda, kışın içinde.',
   7: 'Ayı kış uykusunda donmuş. Geceleri uzaktan bir uluma duyarmış.',
   9: 'Kurt sürüsünü arıyordu, artık bir sürüsü var. Son iz buzun üstünde.',
-  11: 'On iki hayvan yeniden bir arada. Gri dev bunu duydu, seni bekliyor.' };
+  11: 'On iki hayvan yeniden bir arada. Gri dev bunu duydu, seni bekliyor.',
+  12: 'Mektuplarını leylek taşımıştı, kendisi yürüyerek geldi. Artık şehrin penceresi bir fazla yanıyor.' };
+// şehre dışarıdan taşınanlar: izleri yolda değildir, mektuplaşarak gelirler (sehir.js). Devin uyanması bunları beklemez
+export const SEHIR = [12], HEPSI = [...SIRA, ...SEHIR];
 export const onceki = i => SIRA[SIRA.indexOf(i) - 1] ?? -1, sonraki = i => SIRA[SIRA.indexOf(i) + 1] ?? -1, diyarNo = i => DIYAR.findIndex(d => d.h.includes(i));

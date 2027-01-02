@@ -17,5 +17,5 @@ let tx = 11; const rnd = () => (tx = (tx * 16807) % 2147483647) / 2147483647;
 // yere düşen yem olur: kepekle aynı yerde birikir
 { const K = EK.ekKur(null, 0); let y = 0; for (let i = 0; i < 16; i++) y += EK.yemKat(K, E.YERYEM).length; T('on altı elma bir yem', y === 1, y); K.y = 130; const r = EK.bosalt(K); T('kepek hâlâ yem olur', r.n === 130 && r.yem.length === 1); }
 // yer
-{ T('ağaçlar tarlaya ve avluya değmez', ELMAY.every(([x, z]) => z < AVLU[1] - AVLU[3] - 1 && Math.abs(x - EKIN[0]) > EKIN[2] + 1.5 && z > OVA[1] + 1)); VARMI.el = 0; const a = surulur(...ELMAY[0]); VARMI.el = 1; T('araç ağaca girmez', a && !surulur(...ELMAY[0]) && surulur(...ELMAY[1])); VARMI.el = 0; T('her hayvan oynayabilir', HAYVAN.length === 12); }
+{ T('ağaçlar tarlaya ve avluya değmez', ELMAY.every(([x, z]) => z < AVLU[1] - AVLU[3] - 1 && Math.abs(x - EKIN[0]) > EKIN[2] + 1.5 && z > OVA[1] + 1)); VARMI.el = 0; const a = surulur(...ELMAY[0]); VARMI.el = 1; T('araç ağaca girmez', a && !surulur(...ELMAY[0]) && surulur(...ELMAY[1])); VARMI.el = 0; T('her hayvan oynayabilir', HAYVAN.length === 13); }
 console.log(k ? k + ' HATA' : 'hepsi geçti'); process.exitCode = k ? 1 : 0;

@@ -158,11 +158,15 @@ function soguk(K, dt) { const e = K.sic; if (K.pat <= 0) K.sic -= dt / SOG; if (
 // kızgın zemin: aynı şeritte durdukça ayak ısınır, şerit değişince serinler, havada yavaş soğur
 export const KZG = 2.6;
 function isin(K, dt) { const e = K.isi; if (K.y > .05 || K.kan > 0 || K.pat > 0 || K.dok > 0) { K.isi = Math.max(0, e - dt * .5); return; } K.isi = e + dt / KZG; if (e < .55 && K.isi >= .55) K.olay.push(['isindi']); if (K.isi >= 1) { K.isi = 0; carp(K, 'koz'); } }
+// aslan: canı yanınca kükrer, önündeki KUKRE metrede duran engeller devrilir. Canlılara ve yolun kendi tuzaklarına (buz dikeni, dere, köprü) işlemez
+export const KUKRE = 46;
+function kukre(K) { let n = 0; for (const q of K.sira) { if (q.d <= K.d || q.gecti || q.cnv || !q.L || q.dik || q.sark || q.agc || q.kyg || q.dal || q.sal || q.nil || q.dere || q.kop) continue; if (q.d > K.d + KUKRE) break; for (let i = 0; i < 3; i++) if (q.L[i]) { q.L[i] = 0; n++; K.olay.push(['devril', q.d, i]); } } K.olay.push(['kukre', n]); }
 function carp(K, ne) {
   if (K.uy?.guv > 0) return;
   if (K.kalkan) { K.kalkan--; K.dok = K.koru; K.olay.push(['kalkanKir']); return; } if (K.dost > 0) { K.dost = 0; K.dok = K.koru; K.olay.push(['dostKir']); return; }
   dok(K, .4); if (K.bitti) return; K.can--; K.vurS++; K.dok = K.koru; K.v *= .62; K.dol = Math.max(0, K.dol - 8); K.olay.push(['carp', ne]); { const k = K.krg; if (k?.hal === 1 && k.isk && K.can > 0 && ((K.r3 * 997 + k.no * .618) % 1 < (K.f.aci ?? KRG.ACI))) { k.hal = 4; k.t = 0; } } /* ıskaladın, üstüne çarptın: çok seyrek, karga durur, bakar, rengi bırakır. Sebebi sır */
   if (K.gri !== null) K.gri += 4.5;
+  if (K.can > 0 && K.m.ozel === 'kukre') kukre(K);
   if (K.can <= 0) { K.bitti = 1; K.olay.push(['bitti']); return; }
 }
 // Dört karo kapısı (görüntüsü kapi.js). hal 0 yolda, 1 kapıda bekler, 2 kapı açılıyor, 3 açıldı. Beklerken süre işlemez, çarpma olmaz

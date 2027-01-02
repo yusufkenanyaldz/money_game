@@ -1,6 +1,6 @@
 // Büyüme: her hayvan yavruyken boyanır, tarladaki çiçeklerin yemiyle büyür, yediğine göre dönüşür, sonra kıyafetleri ve ailesi gelir. Çizim yok, testte koşar.
 // Görünüş üç katmandır: yaş (1 yavru, 2 genç, 3 yetişkin), dönüşüm ve kıyafet. Yavru ve genç, yetişkinin küplerinden düzlem çıkarılarak türer; boyanacak olan her zaman yalnız yeni çıkan küplerdir.
-import { HAYVAN, hazirla, detayli } from './modeller.js'; import { DET, detayla, detRenk } from './detay.js'; import { OZEL } from './cicek.js'; import { KIY, kisim } from './kiyafet.js';
+import { HAYVAN, hazirla, detayli } from './modeller.js'; import { DET, detayla, detRenk } from './detay.js'; import { OZEL } from './cicek.js'; import { KIY, kisim } from './kiyafet.js'; import { aslanYas } from './modeller4.js';
 const A = Math.abs, F = Math.floor, NH = HAYVAN.length, h3 = (a, b, c) => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - F(v); };
 export const YAS = [null, 'Yavru', 'Genç', 'Yetişkin'];
 // çıkarılan kaba düzlemler: [yavru, genç]. Gencinki yavrununkinin içinde kalmalı. x iki yandan birden
@@ -16,7 +16,9 @@ const CIK = [
   [{ x: [5, 6, 7, 9], y: [1, 3, 7], z: [-1, 1, 2, 8, 10, 13, 15, 16, 18] }, { x: [6, 9], y: [1], z: [1, 8, 15] }],
   [{ y: [1, 2, 8], z: [-13, -4, -2, 0, 2, 8, 11, 13] }, { y: [2], z: [0, 11] }],
   [{ x: [3, 6], y: [2, 4, 7], z: [-1, 1, 3] }, { y: [4], z: [1] }],
-  [{ y: [3, 5, 6, 8, 10] }, { y: [6, 8] }]].map(L => L.map(q => ({ x: q.x || [], y: q.y || [], z: q.z || [] }))), HIC = { x: [], y: [], z: [] };
+  [{ y: [3, 5, 6, 8, 10] }, { y: [6, 8] }],
+  [{ y: [1, 3, 6], z: [-3, -1, 1, 3, 8, 10, 12, 15] }, { y: [1], z: [-1, 8, 12] }]].map(L => L.map(q => ({ x: q.x || [], y: q.y || [], z: q.z || [] }))), HIC = { x: [], y: [], z: [] };
+const YAS_PAR = { Aslan: aslanYas }; // düzlemle anlatılamayan: aslanın yelesi yavruyken yoktur, büyüdükçe çıkar. (yaş, parça, x, y, z) -> bu yaşta var mı
 const cik = (i, y) => y > 2 ? HIC : CIK[i][y - 1], EK = i => [...KIY[i][0].renk, ...KIY[i][1].renk];
 // renkler: hayvanın kendi renkleri, iki kıyafetinki, en sonda dönüşümün iki rengi
 export const oN = i => detRenk(HAYVAN[i]).renk.length + EK(i).length, tamR = i => { const m = detRenk(HAYVAN[i]), e = EK(i); return { ...m, renk: [...m.renk, ...e, OZEL[0].hex, OZEL[1].hex], tonB: [...(m.tonB || m.renk.map(() => 0)), ...e.map(() => 0), 0, 0] }; };
@@ -41,7 +43,7 @@ function kur(i, bk, yn, kb) {
   oz.forEach((e, w) => ac(cikinti(e, i, D, zo, oz.length > 1 ? 1 - w : -1).map(q => [...q, N + EK(i).length + 1 + w]), ad.indexOf('govde'), 'o'));
   // düzlemler çıkınca kalanlar kapanır
   const f = (v, P) => v < 0 ? v + P.filter(p => p > v && p < 0).length : v - P.filter(p => p >= 0 && p < v).length, X = [...C.x, ...C.x.map(v => -v)], g = ([x, y, z]) => [f(x, X), f(y, C.y), f(z, C.z)], var1 = q => !X.includes(q[0]) && !C.y.includes(q[1]) && !C.z.includes(q[2]), Z = [], ye = new Set(), yer = new Map(), XO = O && [...O.x, ...O.x.map(v => -v)];
-  for (const q of L) { const c0 = q.k.map(v => F(v / k)); if (!var1(c0)) continue; const c1 = g(c0), K = q.k.map((v, a) => v + (c1[a] - c0[a]) * k), n = K.join(); if (yer.has(n)) continue; yer.set(n, q.p); Z.push({ x: (K[0] - of) / k, y: (K[1] - of) / k, z: (K[2] - of) / k, c: q.c, p: q.p, es: q.es, k: K }); if (yn === 'd' || q.yeni && q.yeni === yn || O && (XO.includes(c0[0]) || O.y.includes(c0[1]) || O.z.includes(c0[2]))) ye.add(n); }
+  const yp = YAS_PAR[m.ad]; for (const q of L) { const c0 = q.k.map(v => F(v / k)); if (!var1(c0) || yp && !yp(bk.y, ad[q.p], ...c0)) continue; const c1 = g(c0), K = q.k.map((v, a) => v + (c1[a] - c0[a]) * k), n = K.join(); if (yer.has(n)) continue; yer.set(n, q.p); Z.push({ x: (K[0] - of) / k, y: (K[1] - of) / k, z: (K[2] - of) / k, c: q.c, p: q.p, es: q.es, k: K }); if (yn === 'd' || q.yeni && q.yeni === yn || O && (XO.includes(c0[0]) || O.y.includes(c0[1]) || O.z.includes(c0[2]) || yp && !yp(bk.y - 1, ad[q.p], ...c0))) ye.add(n); }
   if (bk.y < 3) { // düzlem çıkınca içte kalan kapalı boşluk dolar: oraya bakan küp boyanacak sayılıp ulaşılmaz kalmasın
     const lo = [0, 1, 2].map(a => Math.min(...Z.map(q => q.k[a])) - 1), hi = [0, 1, 2].map(a => Math.max(...Z.map(q => q.k[a])) + 1), ds = new Set([lo.join()]), sr = [lo]; while (sr.length) { const q = sr.pop(); for (const d of YN) { const w = q.map((v, a) => v + d[a]); if (w.some((v, a) => v < lo[a] || v > hi[a])) continue; const n = w.join(); if (!yer.has(n) && !ds.has(n)) { ds.add(n); sr.push(w); } } }
     for (const q of [...Z]) for (const d of YN) { let w = q.k.map((v, a) => v + d[a]), n = w.join(); while (!yer.has(n) && !ds.has(n)) { yer.set(n, q.p); Z.push({ x: (w[0] - of) / k, y: (w[1] - of) / k, z: (w[2] - of) / k, c: q.c, p: q.p, es: q.es, k: w }); if (yn === 'd') ye.add(n); w = w.map((v, a) => v + d[a]); n = w.join(); } } }
