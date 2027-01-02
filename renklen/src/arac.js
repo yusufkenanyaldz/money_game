@@ -98,9 +98,17 @@ export function surAdim(a, g, ileri, dt, gec) {
 // Araba direksiyonu değil: parmak ekranda nereyi gösterirse araç oraya döner ve gider. Dümdüz aşağı çekmek geri vites. ac: gösterilen yön (0 ileri, artı sağ, radyan)
 export const KOL_YOL = 52, KOL_OLU = .2, KAM_HIZ = 1.7, KAM_EN = 1.25;
 const acR = f => Math.atan2(Math.sin(f), Math.cos(f));
-export function kolCoz(dx, dy, R = KOL_YOL, geri = false) { const m = Math.min(1, Math.hypot(dx, dy) / R); if (m < KOL_OLU) return { ac: 0, guc: 0, geri: false }; const a = Math.atan2(dx, -dy); const s = Math.abs(a), d = s < .12 ? 0 : s < .5 ? (s - .12) * 1.316 : s; /* düz çevresi yumuşak boşluk */ return { ac: Math.sign(a) * d, guc: kis((m - KOL_OLU) / .6, 0, 1), geri: Math.abs(a) > (geri ? 2 : 2.55) }; }
-// a: araç, q: kolCoz, bak: kameranın baktığı yön (radyan). surAdim'in istediği { g, bas }
-export function kolSur(a, q, bak) { if (!q || !q.guc) return { g: 0, bas: 0 }; const f = acR(bak - q.ac + (q.geri ? Math.PI : 0) - a.ya); return { g: kis(f * 3, -1, 1) * (q.geri ? -1 : 1), bas: (q.geri ? -1 : 1) * q.guc * (1 - .4 * Math.min(1, Math.abs(f) / 1.3)) }; }
+export const DUZ = .2, DIR_KAZ = 1.6, SOKAK = .1; // düz bölge (yaklaşık 11 derece), direksiyonun sertliği, sokağa oturma payı (radyan)
+export function kolCoz(dx, dy, R = KOL_YOL, geri = false) { const m = Math.min(1, Math.hypot(dx, dy) / R); if (m < KOL_OLU) return { ac: 0, guc: 0, geri: false }; const a = Math.atan2(dx, -dy); return { ac: a, guc: kis((m - KOL_OLU) / .6, 0, 1), geri: Math.abs(a) > (geri ? 2 : 2.55) }; }
+// Yalpalamayan direksiyon (kullanıcı: "düz gitsin, sağa sola dönmeye çok meyilli"). Başparmak tam dik duramaz: kol ileri bakarken araç tuttuğu yönü bırakmaz, sokağa neredeyse paralelse sokağa oturur.
+// Düz bölgeden çıkınca sıçramadan, yumuşakça döner. Kolun tersine hiç dönmez: dönüşten sonra kol düzelince geriden gelen kameraya savrulmaz, baktığı yönde kalır
+// a: araç, q: kolCoz, bak: kameranın baktığı yön (radyan), kil: parmak basılıyken tutulan yön { y }. surAdim'in istediği { g, bas }, duz: düz bölgede mi
+export function kolSur(a, q, bak, kil = {}, dt = 1 / 60) { if (!q || !q.guc) { kil.y = null; kil.ilk = 1; return { g: 0, bas: 0, duz: false }; } if (kil.g !== q.geri) { kil.g = q.geri; kil.y = null; }
+  const ac = q.geri ? acR(q.ac - Math.PI) : q.ac, s = Math.abs(ac), et = s < DUZ ? 0 : Math.sign(ac) * (s - DUZ); let f;
+  if (et) { kil.y = null; kil.ilk = 0; f = acR(bak - et - a.ya); if (s < 2 && f * ac > 0) f = 0; }
+  else { if (kil.y == null) { kil.y = kil.ilk && Math.abs(acR(bak - a.ya)) > .5 ? bak : a.ya; /* kamerayı çevirip ileri iten, ekranda gördüğü yöne gider */ kil.ilk = 0; } const y = Math.round(kil.y / (Math.PI / 2)) * Math.PI / 2; if (Math.abs(acR(y - kil.y)) < SOKAK) kil.y = y;
+    kil.dk = a.day > 0 ? (kil.dk || 0) + dt : Math.max(0, (kil.dk || 0) - dt * .3); if (kil.dk > .5) kil.y = a.ya; /* duvar boyunca giderken duvara geri kırmaz, tek direği sıyırınca yoluna döner */ f = a.day > 0 ? 0 : acR(kil.y - a.ya); }
+  return { g: kis(f * (et ? DIR_KAZ : 1 + Math.min(.6, Math.abs(f))), -1, 1) * (q.geri ? -1 : 1), bas: (q.geri ? -1 : 1) * q.guc * (1 - .4 * Math.min(1, Math.abs(f) / 1.3)), duz: !et }; }
 // kameranın baktığı yön aracın arkasına yumuşakça gelir
 export const kamIzle = (bak, ya, dt) => bak + kis(acR(ya - bak) * (1 - Math.exp(-dt * KAM_HIZ)), -KAM_EN * dt, KAM_EN * dt); // dünya bir anda savrulmaz
-export const aracOku = u => { u = u && typeof u === 'object' ? u : {}; const yr = Number.isFinite(u.x) && Number.isFinite(u.z) && Number.isFinite(u.ya) ? { x: u.x, z: u.z, ya: u.ya } : {}; /* bırakıldığı yer */ return { ...yr, b: u.b ? 1 : 0, y: kasaOku(u.y), r: Array.isArray(u.r) ? u.r.slice(0, TRAKTOR_RENK.length) : [] }; }; // b: boyandı mı, y: kasadaki yük, r: renkleri
+export const aracOku = u => { u = u && typeof u === 'object' ? u : {}; const yr = Number.isFinite(u.x) && Number.isFinite(u.z) && Number.isFinite(u.ya) ? { x: u.x, z: u.z, ya: u.ya } : {}; /* bırakıldığı yer */ return { ...yr, ...(u.kz >= .5 && u.kz <= 2.1 ? { kz: u.kz } : {}) /* kameranın uzaklığı */, b: u.b ? 1 : 0, y: kasaOku(u.y), r: Array.isArray(u.r) ? u.r.slice(0, TRAKTOR_RENK.length) : [] }; }; // b: boyandı mı, y: kasadaki yük, r: renkleri
