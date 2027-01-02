@@ -162,3 +162,8 @@ Fikirler (onaysız):
 - Tezgâhta aynı anda en çok iki üç parça durur, sıradakinin yalnız gölgesi görünür. Alınacak şeyin işi bir cümleyle yazar.
 - Satıcı kısa ve komik konuşur, ısrar etmez, geri sayım ya da "kaçırma" baskısı yok.
 - Dükkân 1. parçadan sonra, ilk parça takılırken gelir.
+
+## Kararlar, 2 Ocak (kullanıcı)
+- **Mağaza bekler, önce köy biter.** Büyük yenilikleri bu (eski) sohbet yapar; öteki sohbete iş verilmez.
+- Traktörün **arka aparatları olacak**, **köyün toprakları genişleyecek**, gerekirse **köyde ekran yan dönecek**.
+- Sıra önerisi: 1) toprak ve yan ekran, 2) römork ve hurdacı, 3) pulluk, ekici, buğday, 4) biçme, değirmen, su tankı, 5) günün köy işleri. Her adım sonunda APK.
