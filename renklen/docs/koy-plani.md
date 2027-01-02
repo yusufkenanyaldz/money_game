@@ -180,3 +180,6 @@ Alınacaklar:
 - Tatlı şans: sulanan tarlada arada altın başak.
 Alınmayacaklar: tek parmakla sürükleyerek sürüş (kullanıcı joystick istedi), ayrı sahne (çiftlik köyün içinde yapıldı), tarladan can suyu (taşların değeri düşer), undan doğrudan boya (koşunun değeri düşer; değirmen yem verir), 7 ekin ve 6 bina (önce tek ekin, tek bina), yardımcıya yem bedeli (otomatik can suyuyla, süreli: karar).
 Önerilen yeni sıra: **önce çekirdek döngü** (pulluk, ekici, biçme tablası, buğday, değirmene boşaltma), sonra hurdacı ve römork, sonra su tankı, biçerdöver, günün işleri. Sebep: döngü keyifli değilse dükkânda satılacak şeyin anlamı olmaz.
+- **Onay (2 Ocak): önce sür, ek, biç, boşalt. "Baktık olmuyor köy için başka bir şey buluruz, devam etmeyiz."** Bu bir deneme; beğenilmezse `ekin.js`, `ekinsahne.js` ve `oyun.js`'teki ek* satırları çıkar.
+- **YAPILDI (3.9.20, kullanıcı denemesi bekliyor):** 12x20 hücre, üç aparat avluda, parlayan karede yarım saniye durunca takılır; şerit yardımı ve "Dön" düğmesi; buğday 40 saniyede olur; kasa 130 tane; değirmenin önünde boşaltınca 80 buğday 1 yem (sırayla dört tür). Bir tur 181 saniye, 3 yem. Sınav: `test/ekin.test.mjs`, `test/ekin.cjs`.
+- Kullanıcının 3.9.18 denemesi: ekran yan dönüp geri dikleşti (uygulamanın kendi dik kilidi; 3.9.19'da düzeldi), araç boş yerde takıldı, geri vites istendi (3.9.19), joystick rahat.

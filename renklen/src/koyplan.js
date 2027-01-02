@@ -4,7 +4,7 @@ export const YER = [[6.1, 12.8], [-5.9, 12.8], [0, 16.4], [-5.9, 4.4], [0, 0]], 
 export const SOKAK = [8.25, 0, -8.25], CADDE = 1.5, SX = 9.75, MEYDAN = 3.9, KENAR = [10.4, -15, 15.6]; // KENAR: köyün yarı eni, ön ve arka ucu
 export const TARLA = [4.65, -11.9], CICEKLIK = [-4.65, -11.9], SERGI = [-4.75, -4.15], GOLET = [5.2, -4.15], KORU = [[4.3, 2.9], [7.9, 2.9], [6.1, 5.9]]; // KORU: ağaç, kulübe gibi büyükler
 // çiftlik: köyün önündeki geniş arazi. Cadde içinden geçer; bir yanı ekin tarlası, öteki yanı makinelerin avlusu
-export const OVA = [11.4, -35, -15], EKIN = [6, -25, 3.9, 7.5], AVLU = [-6, -22, 3.9, 4.5]; // OVA: yarı en, uzak uç, köye değdiği yer. EKIN ve AVLU: orta x, orta z, yarı en, yarı boy
+export const OVA = [11.4, -35, -15], EKIN = [5.3, -25, 3.9, 6.5], AVLU = [-6, -22, 3.9, 4.5]; // OVA: yarı en, uzak uç, köye değdiği yer. EKIN ve AVLU: orta x, orta z, yarı en, yarı boy
 export const ovada = (x, z) => Math.abs(x) < OVA[0] && z > OVA[1] && z <= OVA[2], icinde = (q, x, z) => Math.abs(x - q[0]) < q[2] && Math.abs(z - q[1]) < q[3];
 export const TRAKTOR = [-2, 5.6], TRYON = 2.3; // traktörün durduğu yer (kulübenin yanı) ve duruş yönü
 export const BAHCE = [2.72, 2.35], sergiYeri = i => [SERGI[0] + (1 - i % 3) * 1.72, SERGI[1] + (i < 3 ? 1.02 : -1.08)]; // BAHCE: çitli bahçelerin yarı eni ve boyu

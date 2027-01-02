@@ -1,0 +1,42 @@
+// Ekin tarlasının görüntüsü: toprak, buğday, aparatlar, takma ve boşaltma kareleri, uçan taneler. Kurallar ekin.js'te
+import * as T from 'three'; import { egri } from './kup.js'; import { N, HX, HZ, AP, BOSALT, KAP, evre, orta } from './ekin.js';
+const K = .088, kut = (x0, x1, y0, y1, z0, z1, c) => { const L = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) L.push([x, y, z, c]); return L; };
+// aparatlar: küp küp. z eksi arka, artı ön
+const sap = [...kut(-1, 1, 3, 3, -9, -7, '#3a3f4a'), ...kut(0, 0, 4, 4, -9, -8, '#3a3f4a')];
+const MODEL = [null,
+  [...sap, ...kut(-11, 11, 4, 5, -11, -10, '#3f78b8'), ...[-10, -6, -2, 2, 6, 10].flatMap(x => [...kut(x, x, 1, 3, -12, -11, '#55606e'), ...kut(x, x + 1, 0, 1, -13, -12, '#d5dbe2'), [x, 0, -11, '#aeb7c2']]), ...kut(-11, -11, 2, 6, -10, -10, '#2c5c92'), ...kut(11, 11, 2, 6, -10, -10, '#2c5c92')],
+  [...sap, ...kut(-10, 10, 4, 7, -13, -10, '#4f9a3e'), ...kut(-10, 10, 8, 8, -12, -11, '#f2c43c'), ...[-9, -6, -3, 0, 3, 6, 9].flatMap(x => [...kut(x, x, 1, 3, -12, -12, '#2f3440'), [x, 0, -13, '#c9a063']]), ...kut(-12, -11, 0, 4, -13, -9, '#2b2f38'), ...kut(11, 12, 0, 4, -13, -9, '#2b2f38')],
+  [...kut(-1, 1, 2, 3, 9, 12, '#3a3f4a'), ...kut(-11, 11, 1, 1, 12, 17, '#d8a22e'), ...kut(-11, 11, 2, 5, 12, 12, '#f2c43c'), ...kut(-12, -12, 1, 5, 12, 18, '#d9542b'), ...kut(12, 12, 1, 5, 12, 18, '#d9542b'),
+    ...sap, ...kut(-7, 7, 3, 3, -19, -10, '#8a5a30'), ...kut(-7, 7, 4, 7, -19, -19, '#a5713f'), ...kut(-7, 7, 4, 7, -10, -10, '#a5713f'), ...kut(-7, -7, 4, 7, -18, -11, '#a5713f'), ...kut(7, 7, 4, 7, -18, -11, '#a5713f'), ...kut(-9, -8, 0, 4, -17, -13, '#2b2f38'), ...kut(8, 9, 0, 4, -17, -13, '#2b2f38')]];
+const TOP = ['#8f8b87', '#6f4528', '#7d5233', '#7a5032', '#775030', '#7a5636', '#c9a95c'], BIT = [0, 0, .12, .34, .72, 1, .16], BRENK = ['#fff', '#fff', '#e9d9a8', '#8fd05a', '#5fb043', '#f2b72e', '#d9b75e'];
+export function ekinKur(sahne) {
+  const kok = new T.Group(); kok.visible = false; sahne.add(kok); const kutu = new T.BoxGeometry(1, 1, 1), M = new T.Matrix4(), Q = new T.Quaternion(), P = new T.Vector3(), O = new T.Vector3(), C = new T.Color(), EU = new T.Euler();
+  const malz = (o = {}) => egri(new T.MeshStandardMaterial({ roughness: .85, ...o })), ins = (g, n, m) => { const q = new T.InstancedMesh(g, m, n); q.frustumCulled = false; q.receiveShadow = true; kok.add(q); return q; };
+  // başak demeti: dokuz ince sap, tepede tane. Tek parça şekil, 240 kez basılır
+  const dem = () => { const p = [], n = [], ix = [], col = []; const ek = (x, y, z, w, h, k) => { const g = new T.BoxGeometry(w, h, w); g.translate(x, y + h / 2, z); const o = p.length / 3; p.push(...g.attributes.position.array); n.push(...g.attributes.normal.array); for (let i = 0; i < g.attributes.position.count; i++) col.push(k, k, k); ix.push(...[...g.index.array].map(i => i + o)); g.dispose(); };
+    for (let i = 0; i < 9; i++) { const x = (i % 3 - 1) * .19 + (i % 2 - .5) * .05, z = ((i / 3 | 0) - 1) * .19 + (i % 4 - 1.5) * .03, h = .44 + (i * 7 % 5) * .035; ek(x, 0, z, .045, h, .78); ek(x, h, z, .1, .2, 1.06); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.setIndex(ix); return g; };
+  const top = ins(kutu, N, malz()), bit = ins(dem(), N, malz({ vertexColors: true })); bit.castShadow = true;
+  const gor = new Float32Array(N), sev = new Int8Array(N).fill(-1); // gor: ekrandaki boy, yumuşakça büyür
+  const ap = MODEL.map(L => { if (!L) return null; const q = new T.InstancedMesh(kutu, malz(), L.length); q.castShadow = true; q.frustumCulled = false; L.forEach(([x, y, z, c], i) => { q.setMatrixAt(i, M.makeScale(K, K, K).setPosition(x * K, y * K + K / 2, z * K)); q.setColorAt(i, C.set(c).multiplyScalar(.94 + (i * 37 % 11) * .011)); }); kok.add(q); return q; }), in_ = [0, 0, 0, 0];
+  const yg = new T.InstancedMesh(kutu, malz(), 120); yg.frustumCulled = false; yg.castShadow = true; ap[3].add(yg); for (let i = 0; i < 120; i++) { const kt = i / 40 | 0, j = i % 40; yg.setMatrixAt(i, M.makeScale(.11, .11, .11).setPosition(((j % 8) - 3.5) * .145, .42 + kt * .1 + (j * 13 % 5) * .012, -1.28 + ((j / 8 | 0) - 2) * .15)); yg.setColorAt(i, C.set(i % 3 ? '#f2b72e' : '#ffd65c')); }
+  const kare = (s, c) => { const g = new T.Group(), m = egri(new T.MeshBasicMaterial({ color: c, transparent: true, opacity: .8, depthWrite: false })), h = s / 2; for (const [x, z, w, d] of [[0, h, s, .12], [0, -h, s, .12], [h, 0, .12, s], [-h, 0, .12, s]]) { const q = new T.Mesh(kutu, m); q.scale.set(w * (w < 1 ? 1.5 : 1), .1, d * (d < 1 ? 1.5 : 1)); q.position.set(x, .13, z); g.add(q); } const ic = new T.Mesh(kutu, egri(new T.MeshBasicMaterial({ color: c, transparent: true, opacity: .22, depthWrite: false }))); ic.scale.set(s, .03, s); ic.position.y = .11; g.add(ic); g.m = m; g.ic = ic.material; kok.add(g); return g; };
+  const pk = AP.map(a => { if (!a) return null; const g = kare(2.1, '#ffd65c'); g.position.set(a.pk[0], 0, a.pk[1]); return g; }), bs = kare(2.3, '#8ff08a'); bs.position.set(BOSALT[0], 0, BOSALT[1]);
+  // gidilecek yerin üstünde zıplayan ok
+  const ok = new T.InstancedMesh(kutu, egri(new T.MeshBasicMaterial({ color: '#ffd65c' })), 9); ok.frustumCulled = false; [[0, 0], [-1, 1], [0, 1], [1, 1], [-2, 2], [-1, 2], [0, 2], [1, 2], [2, 2]].forEach(([x, y], i) => ok.setMatrixAt(i, M.makeScale(.19, .19, .19).setPosition(x * .2, y * .2, 0))); kok.add(ok);
+  const uc = ins(kutu, 90, malz()); uc.count = 0; let L = [], t = 0;
+  const S = { kok, ap, get ucan() { return L.length; },
+    ac(v) { kok.visible = !!v; if (!v) { L = []; uc.count = 0; } },
+    // tane uçur: a'dan b'ye, g saniye sonra başlar
+    ucur(a, b, g, f, renk = 0) { if (L.length < 90) L.push({ a, b, g, t: 0, f, renk }); },
+    // tr: { x, z, ya, v }, E: tarla, s: sıradaki iş
+    kare(dt, E, tr, s, simdi, cam) { if (!kok.visible) return; t += dt; let dg = 0;
+      for (let i = 0; i < N; i++) { const e = evre(E, i, simdi), h = BIT[e], [x, z] = orta(i); if (sev[i] !== e) { sev[i] = e; C.set(TOP[e]).multiplyScalar(.93 + (i * 7919 % 13) * .011); top.setColorAt(i, C); const y = e === 1 ? .15 : e ? .13 : .09; top.setMatrixAt(i, M.makeScale(HX * (e === 1 ? .86 : .97), y, HZ * .97).setPosition(x, .03 + y / 2, z)); C.set(BRENK[e]).multiplyScalar(.94 + (i * 31 % 9) * .014); bit.setColorAt(i, C); dg = 1; }
+        const d = h - gor[i]; gor[i] += Math.abs(d) < .004 ? d : d * Math.min(1, dt * (d < 0 ? 16 : 3)); const g = gor[i], r = Math.sin(t * 1.7 + x * .9 + z * .5) * .07 * g; M.compose(P.set(x, .14, z), Q.setFromEuler(EU.set(r * .6, (i * 2.399) % 6.28, r)), O.set(g < .01 ? 0 : .6 + g * .42, g, g < .01 ? 0 : .6 + g * .42)); bit.setMatrixAt(i, M); }
+      if (dg) { top.instanceMatrix.needsUpdate = top.instanceColor.needsUpdate = bit.instanceColor.needsUpdate = true; } bit.instanceMatrix.needsUpdate = true;
+      const su = tr && E.ap; for (let k = 1; k < 4; k++) { const q = ap[k], tk = E.ap === k && tr; in_[k] += ((tk && tr.is ? 0 : tk ? .26 : 0) - in_[k]) * Math.min(1, dt * 7); if (tk) { q.position.set(tr.x, .05 + in_[k], tr.z); q.rotation.set(0, tr.ya, 0); } else { q.position.set(AP[k].pk[0], .05, AP[k].pk[1] + (k === 3 ? .1 : 1)); q.rotation.set(0, 0, 0); } const g = pk[k], bu = s.ap === k && E.ap !== k; g.visible = !!tr && E.ap !== k; g.m.opacity = bu ? .6 + Math.sin(t * 5) * .35 : .45; g.ic.opacity = bu ? .36 : .14; }
+      yg.count = Math.round(E.y / KAP * 120); bs.visible = E.y > 0; bs.m.opacity = .6 + Math.sin(t * 5) * .35;
+      { const h = s.is === 'bosalt' ? BOSALT : s.ap && E.ap !== s.ap ? AP[s.ap].pk : 0; ok.visible = !!h && !!tr?.sur; if (h) { ok.position.set(h[0], 2.1 + Math.sin(t * 4) * .2, h[1]); ok.rotation.y = Math.atan2(cam.position.x - h[0], cam.position.z - h[1]); } }
+      let n = 0; for (let i = L.length - 1; i >= 0; i--) { const q = L[i]; if ((q.g -= dt) > 0) continue; q.t += dt / .5; if (q.t >= 1) { L.splice(i, 1); q.f?.(); continue; } const u = q.t, b = typeof q.b === 'function' ? q.b() : q.b; P.set(q.a[0] + (b[0] - q.a[0]) * u, q.a[1] + (b[1] - q.a[1]) * u + Math.sin(u * Math.PI) * 1.1, q.a[2] + (b[2] - q.a[2]) * u); M.compose(P, Q.setFromEuler(EU.set(u * 7, u * 5, 0)), O.setScalar(.15)); uc.setMatrixAt(n, M); uc.setColorAt(n++, C.set(q.renk || '#f8c03a')); }
+      uc.count = n; if (n) { uc.instanceMatrix.needsUpdate = true; if (uc.instanceColor) uc.instanceColor.needsUpdate = true; } } };
+  return S; }
