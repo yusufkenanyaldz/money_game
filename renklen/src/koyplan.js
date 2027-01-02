@@ -8,6 +8,9 @@ export const BAHCE = [2.72, 2.35], sergiYeri = i => [SERGI[0] + (1 - i % 3) * 1.
 export const cicekYeri = i => [CICEKLIK[0] + 2.1 - (i % 8) * .6, CICEKLIK[1] + 1.62 - Math.floor(i / 8) * .82]; // beş sıra, sırada sekiz
 // traktör nereye girebilir: köyün içi, yapıların ve göletin üstü değil. Çarpmak ceza değil, hafif sekme (arac.js SUR.sek)
 export const surulur = (x, z) => Math.abs(x) < KENAR[0] - .7 && z > KENAR[1] + .7 && z < KENAR[2] - .7 && !YER.some(([a, b], i) => RC[i] && Math.hypot(x - a, z - b) < RC[i] + .75) && Math.hypot(x - GOLET[0], z - GOLET[1]) > 1.9;
+// sürerken kameranın eğimi: arkada bir yapı varsa üstünden bakacak kadar dikleşir, yapı araya giremez. ya: kameranın araca göre yönü
+const BOY = [7.6, 8.2, 0, 5.4, 3.6], KAMEN = .74, KAMUST = 1.24;
+export function kamEgim(x, z, ya, d) { const sx = Math.sin(ya), sz = Math.cos(ya); let e = KAMEN; YER.forEach(([a, b], i) => { if (!RC[i]) return; const ax = a - x, az = b - z, u = ax * sx + az * sz, yan = Math.abs(ax * sz - az * sx), r = RC[i] + .5; if (yan >= r || u <= 0 || u > d) return; const g = Math.max(.6, u - Math.sqrt(r * r - yan * yan)); e = Math.max(e, Math.atan2(BOY[i] - .9, g)); }); return Math.min(KAMUST, e); }
 export const CSAY = 40, yol = (x, z) => Math.hypot(x, z) < MEYDAN ? 3 : Math.abs(x) < CADDE ? 2 : Math.abs(x) < SX && SOKAK.some(s => Math.abs(z - s) < .75) ? 1 : 0;
 export const arsa = (x, z) => [0, 1, 3].some(i => Math.abs(x - YER[i][0]) < 3 && Math.abs(z - YER[i][1]) < (i === 3 ? 3 : 3.3)), koyde = (x, z) => Math.abs(x) < KENAR[0] && z > KENAR[1] && z < KENAR[2];
 // çit: arkası ve iki yanı kapalı, önü açık. nx, nz küp cinsinden yarı en ve boy
