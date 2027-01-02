@@ -7,6 +7,8 @@ L=(
   "tasyeni.cjs 1"
   "tasyeni.cjs 2"
   "tasyeni.cjs 3r"
+  "ekin.cjs"
+  "ekin.test.mjs"
   "ev.cjs"
   "gec.cjs"
   "film.cjs a"
