@@ -8,7 +8,9 @@ export const MUS = [
   { ad: 'Tembel hayvan', y: 'Yağmur ormanı', p: 'tembel' }, { ad: 'Köstebek', y: 'Yeraltı', p: 'kostebek' }, { ad: 'Flamingo', y: 'Tuz gölü', p: 'flamingo' }, { ad: 'Kirpi', y: 'Çalılık', p: 'kirpi' },
   { ad: 'Deve', y: 'Çöl', p: 'deve' }, { ad: 'Kunduz', y: 'Nehir', p: 'kunduz' }, { ad: 'Mors', y: 'Kuzey kıyısı', p: 'mors' }, { ad: 'Koala', y: 'Okaliptüs ormanı', p: 'koala' }, { ad: 'Yengeç', y: 'Kumsal', p: 'yengec' }, { ad: 'Papağan', y: 'Tropik ada', p: 'papagan' },
   // büyük siparişi verenler: bir köyün tamamı
-  { ad: 'Nehir köyü', y: 'Su kenarı', p: 'nehir', b: 1 }, { ad: 'Kutup istasyonu', y: 'Buzul', p: 'kutup', b: 1 }, { ad: 'Çöl kervanı', y: 'Kum yolu', p: 'kervan', b: 1 }, { ad: 'Ada pazarı', y: 'Açık deniz', p: 'ada', b: 1 }];
+  { ad: 'Nehir köyü', y: 'Su kenarı', p: 'nehir', b: 1 }, { ad: 'Kutup istasyonu', y: 'Buzul', p: 'kutup', b: 1 }, { ad: 'Çöl kervanı', y: 'Kum yolu', p: 'kervan', b: 1 }, { ad: 'Ada pazarı', y: 'Açık deniz', p: 'ada', b: 1 },
+  // şehre taşınanlar. s: hangi hayvan (modeller.js sırası). Üç paketten sonra oda ister
+  { ad: 'Aslan', y: 'Sarı otlak', p: 'aslan', s: 12 }];
 // m müşteri, u ürün, n kaç tane, un: istediği un başkaysa, y mektup, t teşekkürü. İlk ikisi hep bu sırayla gelir. b: büyük sipariş, [ürün, kaç tane] listesi. Yeni mektup hep sona eklenir, sırası kayıtta durur
 export const MEK = [
   { m: 0, u: 0, n: 2, y: 'Gece bir pencere yandı, buradan gördük. Orada biri mi var? Varsa iki ekmek yollar mısın? Kırk bin kişiyiz ama az yeriz.', t: 'Ekmeğin rengi varmış! Yuvada herkes sıraya girdi, bakmak için.' },
@@ -62,25 +64,31 @@ export const MEK = [
   { m: 14, b: [[0, 5], [2, 2]], y: 'Nehir taştı, herkes damda. Damda yenecek bir şeyler yolla, çatal yok.', t: 'Su çekildi ama damdan inen olmadı. Manzara güzelmiş.' },
   { m: 15, b: [[0, 6], [1, 15]], y: 'Kar fırtınası üç gün sürecek, biz beş kişiyiz. Hesabı sen yap.', t: 'Hesap tuttu. Fırtına bitti, kimse dışarı çıkmak istemedi.' },
   { m: 16, b: [[1, 16], [2, 4]], y: 'Vahada düğün var. Gelin kırmızı istiyor, kumda kırmızı yok.', t: 'Tartlar gelinden çok alkış aldı. Damat hâlâ düşünceli.' },
-  { m: 17, b: [[0, 3], [1, 30], [2, 2]], y: 'Gemi geliyor, otuz misafir. Adada üç tabak var.', t: 'Üç tabağı sırayla kullandık. Son misafir sabah yedi.' }];
-export const CEK = 28, TSAY = 14; // CEK: çekirdeği getiren mektup, TSAY: tek tek yazan müşteri sayısı
+  { m: 17, b: [[0, 3], [1, 30], [2, 2]], y: 'Gemi geliyor, otuz misafir. Adada üç tabak var.', t: 'Üç tabağı sırayla kullandık. Son misafir sabah yedi.' },
+  // aslanın üç mektubu: hep bu sırayla, arada başka paketler gider. Yelesi daha yok, büyüdükçe çıkacak
+  { m: 18, u: 0, n: 6, y: 'Altı ekmek. Ben aslanım, kükreyince herkes kaçar. Yani kaçacak. Daha küçüğüm.', t: 'Ekmeği yerken kükredim. Kırıntılar kaçtı. Bu da bir başlangıç.' },
+  { m: 18, u: 1, n: 14, y: 'On dört kurabiye. Çok yiyenin yelesi çabuk çıkarmış. Kaç tane yemem gerektiğini bilen yok.', t: 'Aynaya baktım, bir tel çıkmış. Sonra kırıntı olduğunu gördüm.' },
+  { m: 18, u: 2, n: 2, y: 'İki elmalı tart, biri senin. Karşılıklı yeriz diye düşündüm, sonra uzakta olduğun aklıma geldi.', t: 'İkisini de yedim, kusura bakma. Orada boş bir oda var mı? Az yer kaplarım, yelem daha çıkmadı.' }];
+export const CEK = 28, TSAY = 14, ASL = 18, ASM = MEK.findIndex(m => m.m === ASL); // CEK: çekirdeği getiren mektup, TSAY: tek tek yazan müşteri sayısı, ASL: aslan, ASM: ilk mektubu
+export const TASIN = 3, ister = P => (P.g[ASL] || 0) >= TASIN; // aslan oda istedi mi: apartmanın arsası açılır
 const SABIT = [0, 1, CEK]; // oyuncuya ürünü öğreten mektuplar: geri yollanmaz
 // mektubun istedikleri: [{ u, n, un, el }]
 export const parcalar = m => (m.b || [[m.u, m.n]]).map(([u, n]) => ({ u, n, un: m.un || n * URUN[u].un, el: n * (URUN[u].el || 0) }));
 export const unu = m => parcalar(m).reduce((a, q) => a + q.un, 0), odulu = m => Math.round((15 + parcalar(m).reduce((a, q) => a + q.un + q.el * 3, 0) * .7) * (m.b ? 1.4 : 1)), sinir = P => P.n < 1 ? 1 : P.n < 3 ? 2 : 3; // bir elma üç un sayılır
 export const istekP = (q, m) => q.n === 1 ? `Bir ${m?.un ? 'uzun ' : ''}${URUN[q.u].ad.toLocaleLowerCase('tr')}` : `${q.n} ${URUN[q.u].ad.toLocaleLowerCase('tr')}`, istek = m => parcalar(m).map(q => istekP(q, m)).join(', ');
 const tam = (v, a, b) => Math.max(a, Math.min(b, Math.floor(Number(v) || 0)));
-// kayıt. L: kapıdaki mektuplar { k: MEK'teki yeri, h: 0 bekler 1 fırında 2 yollanmaya hazır, t: pişeceği an (ms), p: büyük siparişte pişen parçalar, j: fırındaki parça }, n: yollanan paket, g: müşteriye göre kaç paket, e: bu turda gelenler, b: yeni mektubun en erken anı (ms)
+// kayıt. L: kapıdaki mektuplar { k: MEK'teki yeri, h: 0 bekler 1 fırında 2 yollanmaya hazır, t: pişeceği an (ms), p: büyük siparişte pişen parçalar, j: fırındaki parça }, n: yollanan paket, a: aslana son paket yollandığında n kaçtı, g: müşteriye göre kaç paket, e: bu turda gelenler, b: yeni mektubun en erken anı (ms)
 export function postaOku(u, simdi = Date.now()) { u = u && typeof u === 'object' ? u : {}; const L = [], g = {}; let fir = 0;
   for (const q of Array.isArray(u.L) ? u.L : []) { const k = Math.floor(Number(q?.k)); if (!(k >= 0 && k < MEK.length) || L.length >= 3 || L.some(a => a.k === k)) continue; let h = tam(q.h, 0, 2); if (h === 1 && fir++) h = 0; const y = { k, h, t: h === 1 ? Math.min(Number(q.t) || 0, simdi + PISME * 1000) : 0 }; /* telefonun saati geri alındıysa fırın takılmasın */
     if (MEK[k].b) { y.p = MEK[k].b.map((_, j) => h === 2 || q.p?.[j] ? 1 : 0); y.j = tam(q.j, 0, y.p.length - 1); if (!h && y.p.every(v => v)) y.h = 2; } L.push(y); }
   for (const k in (u.g && typeof u.g === 'object' ? u.g : {})) if (MUS[k]) g[+k] = tam(u.g[k], 0, 1e6);
-  return { L, n: tam(u.n, 0, 1e6), g, e: (Array.isArray(u.e) ? u.e : []).filter(k => Number.isInteger(k) && MEK[k]), b: Math.min(Number(u.b) || 0, simdi + ARA * 1000) }; }
+  return { L, n: tam(u.n, 0, 1e6), a: tam(u.a, 0, 1e6), g, e: (Array.isArray(u.e) ? u.e : []).filter(k => Number.isInteger(k) && MEK[k]), b: Math.min(Number(u.b) || 0, simdi + ARA * 1000) }; }
 // yeni mektup: ilk ikisi sabit, üç paketten sonra çekirdek; tart öğrenilince (tart) her beşinci büyük sipariş. Kapıda aynı müşteriden iki mektup durmaz
 export function sonraki(P, rnd = Math.random, tart = 0) { const var_ = k => P.L.some(q => q.k === k || MEK[q.k].m === MEK[k].m), sec = L => L[Math.floor(rnd() * L.length)] ?? -1; for (const k of [0, 1]) if (!P.e.includes(k)) return var_(k) ? -1 : k;
   if (P.n >= 3 && !P.e.includes(CEK) && !var_(CEK)) return CEK;
   if (tart && P.n % 5 === 4 && !P.L.some(q => MEK[q.k].b)) { const H = MEK.map((_, k) => k).filter(k => MEK[k].b); let L = H.filter(k => !P.e.includes(k)); if (!L.length) { P.e = P.e.filter(k => !MEK[k].b); L = H; } const il = L.filter(k => !L.some(a => a < k && MEK[a].m === MEK[k].m)), y = il.filter(k => !P.g[MEK[k].m]); return sec(y.length ? y : il); }
-  const ol = k => !MEK[k].b && !SABIT.includes(k) && (tart || MEK[k].u !== 2), sn = MEK[P.e.at(-1)]?.m, hep = MEK.map((_, k) => k).filter(ol); let L = hep.filter(k => !P.e.includes(k) && !var_(k)); if (!L.length) { P.e = P.e.filter(k => MEK[k].b || SABIT.includes(k)); L = hep.filter(k => !var_(k)); }
+  { const a = P.g[ASL] || 0; if (tart && a < TASIN && P.n >= Math.max(7, P.a + 3) && /* iki aslan mektubunun arasında başka paketler gider */ !P.L.some(q => MEK[q.k].m === ASL)) return ASM + a; }
+  const ol = k => !MEK[k].b && !MUS[MEK[k].m].s && !SABIT.includes(k) && (tart || MEK[k].u !== 2), sn = MEK[P.e.at(-1)]?.m, hep = MEK.map((_, k) => k).filter(ol); let L = hep.filter(k => !P.e.includes(k) && !var_(k)); if (!L.length) { P.e = P.e.filter(k => MEK[k].b || MUS[MEK[k].m].s || SABIT.includes(k)); L = hep.filter(k => !var_(k)); }
   L = L.filter(k => !L.some(a => a < k && MEK[a].m === MEK[k].m && (MEK[a].u === 2) === (MEK[k].u === 2))); // bir müşterinin mektupları yazıldığı sırayla gelir
   const yeni = L.filter(k => !P.g[MEK[k].m]); if (yeni.length) L = yeni; /* önce hiç yazmamış olanlar */ const bas = L.filter(k => MEK[k].m !== sn); if (bas.length) L = bas; /* az önce yazan hemen yazmaz */ if (tart && rnd() < .5) { const t = L.filter(k => MEK[k].u === 2); if (t.length) L = t; } return sec(L); }
 export const gelir = (P, simdi) => P.L.length < sinir(P) && simdi >= P.b;
@@ -90,7 +98,7 @@ export const firinda = P => P.L.find(q => q.h === 1) || null;
 export function pisir(P, i, D, simdi, j = 0) { const q = P.L[i]; if (!q || q.h || firinda(P)) return null; const f = parcalar(MEK[q.k])[j]; if (!f || q.p?.[j] || D.un < f.un || (D.el || 0) < f.el) return null; q.h = 1; if (q.p) q.j = j; q.t = simdi + PISME * 1000; return f; }
 // pişen varsa { q, u }: büyük siparişte bütün parçalar bitince yollanmaya hazır olur
 export function bak(P, simdi) { const q = firinda(P); if (!q || simdi < q.t) return null; const u = parcalar(MEK[q.k])[q.j || 0].u; if (q.p) q.p[q.j] = 1; q.h = !q.p || q.p.every(v => v) ? 2 : 0; q.t = 0; return { q, u }; }
-export function yolla(P, i, simdi) { const q = P.L[i]; if (!q || q.h !== 2) return null; const m = MEK[q.k], ilk = !P.g[m.m]; P.L.splice(i, 1); P.n++; P.g[m.m] = (P.g[m.m] || 0) + 1; P.b = Math.min(P.b, simdi + 12000); return { m, boya: odulu(m), ilk }; }
-export const iadeOlur = q => !!q && !q.h && !SABIT.includes(q.k) && !q.p?.some(v => v);
+export function yolla(P, i, simdi) { const q = P.L[i]; if (!q || q.h !== 2) return null; const m = MEK[q.k], ilk = !P.g[m.m]; P.L.splice(i, 1); P.n++; if (m.m === ASL) P.a = P.n; P.g[m.m] = (P.g[m.m] || 0) + 1; P.b = Math.min(P.b, simdi + 12000); return { m, boya: odulu(m), ilk }; }
+export const iadeOlur = q => !!q && !q.h && !SABIT.includes(q.k) && !MUS[MEK[q.k].m].s && !q.p?.some(v => v);
 export function iade(P, i, simdi) { if (!iadeOlur(P.L[i])) return false; P.L.splice(i, 1); P.b = Math.max(P.b, simdi + 10000); return true; }
 export const pulSay = P => MUS.filter((_, i) => P.g[i]).length;

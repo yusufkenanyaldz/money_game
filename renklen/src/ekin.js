@@ -1,6 +1,6 @@
 // Ekin tarlası: sür, ek, biç, değirmene boşalt. Kurallar burada, çizim yok, testte koşar. Kullanıcı beğenmezse ekin.js, ekinsahne.js ve oyun.js'teki ek* satırları çıkar.
-import { EKIN, SOKAK, SAMANY, FIRINY } from './koyplan.js';
-export const sapYeri = E => E.sap === 2 ? FIRINY : SAMANY; // E.sap: saman isteyen bina, 1 tilkinin evi, 2 fırın
+import { EKIN, SOKAK, SAMANY, FIRINY, APRY } from './koyplan.js';
+export const sapYeri = E => [SAMANY, SAMANY, FIRINY, APRY][E.sap | 0]; // E.sap: saman isteyen bina, 1 tilkinin evi, 2 fırın, 3 apartman
 export const EN = 12, BOY = 20, HX = EKIN[2] * 2 / EN, HZ = EKIN[3] * 2 / BOY, N = EN * BOY;
 // hücre: 0 çorak, 1 sürülmüş, 2 ekili, 3 filiz, 4 büyüyor, 5 olgun, 6 biçilmiş. Kayıtta yalnız 0, 1, 2, 6 durur; büyüme ekildiği andan hesaplanır
 export const BUYU = [12, 26, 40], KAP = 360, SKAP = 130, YEMLIK = 80; // BUYU: filiz, boy, olgun (sn). KAP: römorkun aldığı buğday (sulanmış bütün tarla). SKAP: bir seferde taşınan saman. YEMLIK: bir yem için buğday
