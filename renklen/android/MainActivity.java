@@ -138,6 +138,16 @@ public class MainActivity extends Activity {
             });
         }
 
+        /* köyde araç sürerken ekran yan döner, inince dikleşir */
+        @JavascriptInterface
+        public void yon(final int yan) {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    setRequestedOrientation(yan == 1 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+                }
+            });
+        }
+
         /* bildirimler telefon ayarından kapatılmış olabilir: oyun "açık" demesin, ayarı açtırsın */
         @JavascriptInterface
         public boolean izinVar() {

@@ -166,4 +166,5 @@ Fikirler (onaysız):
 ## Kararlar, 2 Ocak (kullanıcı)
 - **Mağaza bekler, önce köy biter.** Büyük yenilikleri bu (eski) sohbet yapar; öteki sohbete iş verilmez.
 - Traktörün **arka aparatları olacak**, **köyün toprakları genişleyecek**, gerekirse **köyde ekran yan dönecek**.
+- **1. adım YAPILDI (2 Ocak, 3.9.18):** `koyplan.js` `OVA` (köyün önünde 23x20 birim çiftlik), `EKIN` (ekin tarlası), `AVLU` (makine ve hurdacı yeri). Binince ekran yan döner (`yon()`, Android `Kopru.yon`), inince dikleşir. Traktör bırakıldığı yerde dokunmayı görür, gaz kolun itildiği kadar. Bahçe, gölet ve eşyaya çarpma `KO.gecer`. Sıradaki: römork ve hurdacı.
 - Sıra önerisi: 1) toprak ve yan ekran, 2) römork ve hurdacı, 3) pulluk, ekici, buğday, 4) biçme, değirmen, su tankı, 5) günün köy işleri. Her adım sonunda APK.

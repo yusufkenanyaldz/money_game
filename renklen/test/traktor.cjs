@@ -100,10 +100,14 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
   T('uzun sürüşte köyün dışına çıkmaz', son.ic, son);
   await p.evaluate(() => { __r.trS.bas = 0; il(1); });
   await p.screenshot({ path: __dirname + '/traktor_surus.png' });
+  { const q = await p.evaluate(() => { const h = v => { Object.assign(__r.trS, { x: 0, z: -18, ya: Math.PI, v: 0, g: 0, bas: v }); for (let i = 0; i < 40; i++) __r.kare(.033); return __r.trS.v; }, r = [h(.35), h(1)]; __r.trS.bas = 0; il(1); return r; }); T('az itince yavaş, çok itince hızlı', q[0] > .8 && q[0] < q[1] * .5, q); }
+  await p.setViewportSize({ width: 844, height: 390 }); await p.evaluate(() => il(.3)); { const r = await p.evaluate(() => { const k = document.querySelector('#kol').getBoundingClientRect(), n = document.querySelector('.srk').getBoundingClientRect(); return [k.left, 844 - n.right, 390 - k.bottom]; }); T('yan ekranda kol solda, İn sağda', r[0] < 40 && r[1] < 40 && r[2] >= 0, r); }
+  await p.setViewportSize({ width: 390, height: 844 }); await p.evaluate(() => { window.yonL = []; window.RenklenAndroid = { yon: v => yonL.push(v) }; il(.3); });
   // geri tuşu indirir
   await p.evaluate(() => { RenklenGeri(); il(.6); });
   T('geri tuşu indirir', await p.evaluate(() => !__r.trS && !__r.KO.surucu && __r.mod === 'koy'));
   T('indiği yer kaydedilir', await p.evaluate(() => Number.isFinite(__r.S.koy.tr.x) && Number.isFinite(__r.S.koy.tr.z)), await p.evaluate(() => [__r.S.koy.tr.x, __r.S.koy.tr.z].map(v => +v.toFixed(1))));
+  { await p.evaluate(() => { Object.assign(__r.S.koy.tr, { x: 4.5, z: -7.5, ya: 0 }); il(2); }); const [x, y] = await p.evaluate(() => nok(4.5, .6, -7.5)); await p.touchscreen.tap(x, y); await p.evaluate(() => il(.4)); T('bırakıldığı yerde dokununca yine binilir', await p.evaluate(() => !!__r.trS), [x | 0, y | 0]); T('ekran binince yan, inince dik', await p.evaluate(() => JSON.stringify(yonL)) === '[0,1]', await p.evaluate(() => yonL)); }
     await p.close(); }
 
   await b.close(); console.log(k ? k + ' HATA' : 'hepsi geçti'); process.exit(k ? 1 : 0); })();

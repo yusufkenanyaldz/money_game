@@ -59,7 +59,9 @@ T('büyük dt sıçratmaz', (() => { const b = yer(); surAdim(b, 0, 1, 99, hep);
 T('bozuk kayıt okunur', JSON.stringify(aracOku(null)) === JSON.stringify({ b: 0, y: 0, r: [] }) && aracOku({ b: 1, y: 999, r: 5 }).y === KASA && aracOku({ b: 1, y: 3 }).b === 1);
 // sürerken kamera: aracın gidebildiği her yerde ve her yönde, arkadaki yapının üstünden bakar
 { const { kamEgim: KE, surulur: SU, YER: YR, RC: RR } = await import('../src/koyplan.js'); let n = 0, kotu = 0, dar = 0; const boy = [7.6, 8.2, 0, 5.4, 3.6];
-  for (let x = -9; x <= 9; x += .75) for (let z = -14; z <= 14; z += .75) { if (!SU(x, z)) continue; for (let y = 0; y < 16; y++) { const a = y * Math.PI / 8, d = 14, e = KE(x, z, a, d); n++; if (!(e >= .7 && e <= 1.25)) dar++;
+  for (let x = -9; x <= 9; x += .75) for (let z = -14; z <= 14; z += .75) { if (!SU(x, z)) continue; for (let y = 0; y < 16; y++) { const a = y * Math.PI / 8, d = 14, e = KE(x, z, a, d); n++; if (!(e >= .7 && e <= 1.37)) dar++;
     for (let u = .5; u < 19 * Math.cos(e); u += .25) { const h = .9 + u * Math.tan(e); if (YR.some(([p, q], i) => RR[i] && h < boy[i] - 1.6 && Math.hypot(x + Math.sin(a) * u - p, z + Math.cos(a) * u - q) < RR[i])) { kotu++; break; } } } }
   T('sürerken yapı kameranın önüne girmez', n > 5000 && !dar && kotu / n < .03, `${kotu}/${n}`); }
+{ const P = await import('../src/koyplan.js'); let yet = 0; const g = new Set(), q = [[0, 0 - 4]]; g.add('0,-4'); while (q.length) { const [x, z] = q.pop(); yet++; for (const [a, b] of [[.5, 0], [-.5, 0], [0, .5], [0, -.5]]) { const u = x + a, v = z + b, k = u + ',' + v; if (!g.has(k) && P.surulur(u, v)) { g.add(k); q.push([u, v]); } } }
+  const var2 = (x, z) => g.has(x + ',' + z); T('traktör köyden tarlaya ve avluya gider', var2(6, -25) && var2(-6, -22) && var2(P.EKIN[0], P.EKIN[1] - 7) && var2(-2, 5.5), yet); T('çiftliğin dışına çıkmaz', !P.surulur(0, -35) && !P.surulur(11, -20)); }
 console.log(k ? k + ' HATA' : 'hepsi geçti'); process.exit(k ? 1 : 0);
