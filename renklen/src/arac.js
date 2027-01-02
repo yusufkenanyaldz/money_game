@@ -79,22 +79,26 @@ const SIYIR = [.3, .6, .9, 1.2, 1.5];
 export function surAdim(a, g, ileri, dt, gec) {
   const h = Math.min(.05, Math.max(0, dt)), t = kis(+ileri || 0, -1, 1), hedef = t * (t < 0 ? SUR.geri : SUR.hiz), f = (hedef === 0 || a.v * hedef < 0 ? SUR.fren : SUR.ivme) * h;
   a.v = a.v < hedef ? Math.min(hedef, a.v + f) : Math.max(hedef, a.v - f);
+  a.zor = Math.max(0, (a.zor || 0) - h); // kenarından sıyrılırken direksiyon engele geri kırılmaz, yoksa burun titrer. Oyuncu bir buçuk saniye ısrar ederse olduğu yerde o yana döner
+  if (!a.zor && a.day > 0 && a.v > 0 && g * (a.yan || 0) < 0) { if ((a.isr = (a.isr || 0) + h * Math.abs(g)) > 1.5) { a.zor = .7; a.isr = a.dr = a.day = 0; } else g = 0; } else if (!a.zor) a.isr = Math.max(0, (a.isr || 0) - h * .5);
   if (g) a.ya += g * SUR.don * h * (t < 0 ? -1 : 1) * Math.max(.6, Math.min(1, Math.abs(a.v) / SUR.hiz + .25)); // geri giderken direksiyon arabadaki gibi
-  if (!a.v) { a.day = 0; return a; }
+  if (a.dr) { a.ya += a.dr * h; a.dr *= Math.exp(-h * 7); if (Math.abs(a.dr) < .01) a.dr = 0; } // sıyrılırken burun yumuşakça döner
+  if (!a.v) { a.day = a.dr = 0; return a; }
   const git = (k, o) => { const y = a.ya + k, nx = a.x + Math.sin(y) * a.v * h * o, nz = a.z + Math.cos(y) * a.v * h * o; if (!gec(nx, nz)) return false; a.x = nx; a.z = nz; return true; };
   if (git(0, 1)) { a.day = Math.max(0, (a.day || 0) - h); return a; }
-  if (!a.day) a.carp = (a.carp || 0) + 1; a.day = .35; // ilk değişte bir ses; sürtünürken titreyip durmaz
+  if (a.zor) { a.v *= Math.exp(-h * 6); return a; }
+  if (!a.day) a.carp = (a.carp || 0) + 1; a.day = .3; // ilk değişte bir ses; sürtünürken titreyip durmaz
   const ilk = g ? Math.sign(g) * (a.v < 0 ? -1 : 1) : a.yan || 1;
-  for (const k of SIYIR) for (const y of [ilk, -ilk]) if (git(k * y, Math.max(.35, Math.cos(k)))) { a.yan = y; if (a.v > 0) a.ya += y * Math.min(k, SUR.don * h); return a; }
+  for (const k of SIYIR) for (const y of [ilk, -ilk]) if (git(k * y, Math.max(.35, Math.cos(k)))) { a.yan = y; if (a.v > 0) a.dr = (a.dr || 0) + (y * (1 + k * .9) - (a.dr || 0)) * Math.min(1, h * 12); return a; }
   a.v = 0; return a;
 }
 // kol: dx, dy parmağın kolun ortasından uzaklığı (px, aşağı artı), R topun yolu, geri: az önce geri mi gidiyordu.
 // Araba direksiyonu değil: parmak ekranda nereyi gösterirse araç oraya döner ve gider. Dümdüz aşağı çekmek geri vites. ac: gösterilen yön (0 ileri, artı sağ, radyan)
-export const KOL_YOL = 52, KOL_OLU = .2, KAM_HIZ = 1.7;
+export const KOL_YOL = 52, KOL_OLU = .2, KAM_HIZ = 1.7, KAM_EN = 1.25;
 const acR = f => Math.atan2(Math.sin(f), Math.cos(f));
-export function kolCoz(dx, dy, R = KOL_YOL, geri = false) { const m = Math.min(1, Math.hypot(dx, dy) / R); if (m < KOL_OLU) return { ac: 0, guc: 0, geri: false }; const a = Math.atan2(dx, -dy); return { ac: Math.abs(a) < .1 ? 0 : a, guc: kis((m - KOL_OLU) / .6, 0, 1), geri: Math.abs(a) > (geri ? 2 : 2.55) }; }
+export function kolCoz(dx, dy, R = KOL_YOL, geri = false) { const m = Math.min(1, Math.hypot(dx, dy) / R); if (m < KOL_OLU) return { ac: 0, guc: 0, geri: false }; const a = Math.atan2(dx, -dy); const s = Math.abs(a), d = s < .12 ? 0 : s < .5 ? (s - .12) * 1.316 : s; /* düz çevresi yumuşak boşluk */ return { ac: Math.sign(a) * d, guc: kis((m - KOL_OLU) / .6, 0, 1), geri: Math.abs(a) > (geri ? 2 : 2.55) }; }
 // a: araç, q: kolCoz, bak: kameranın baktığı yön (radyan). surAdim'in istediği { g, bas }
 export function kolSur(a, q, bak) { if (!q || !q.guc) return { g: 0, bas: 0 }; const f = acR(bak - q.ac + (q.geri ? Math.PI : 0) - a.ya); return { g: kis(f * 3, -1, 1) * (q.geri ? -1 : 1), bas: (q.geri ? -1 : 1) * q.guc * (1 - .4 * Math.min(1, Math.abs(f) / 1.3)) }; }
 // kameranın baktığı yön aracın arkasına yumuşakça gelir
-export const kamIzle = (bak, ya, dt) => bak + acR(ya - bak) * (1 - Math.exp(-dt * KAM_HIZ));
+export const kamIzle = (bak, ya, dt) => bak + kis(acR(ya - bak) * (1 - Math.exp(-dt * KAM_HIZ)), -KAM_EN * dt, KAM_EN * dt); // dünya bir anda savrulmaz
 export const aracOku = u => { u = u && typeof u === 'object' ? u : {}; return { b: u.b ? 1 : 0, y: kasaOku(u.y), r: Array.isArray(u.r) ? u.r.slice(0, TRAKTOR_RENK.length) : [] }; }; // b: boyandı mı, y: kasadaki yük, r: renkleri
