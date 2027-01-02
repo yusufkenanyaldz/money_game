@@ -72,16 +72,21 @@ export const dolu = y => kasaOku(y) >= KASA;
 export const yukle = (y, n) => { const v = kasaOku(y); return Math.min(KASA - v, Math.max(0, Math.floor(n) || 0)); }; // eklenebilen miktar
 
 // ---- sürüş (saf): parmak yön verir, parmak kalkınca yumuşakça durur. Ceza yok, çarpınca hafifçe seker
-export const SUR = { hiz: 4.6, ivme: 5.2, fren: 6.4, don: 2.1, sek: .45 }; // birim/sn
-// a: { x, z, ya (yön, radyan), v (hız) }. g: kolun yanı (-1 sol, 1 sağ); ileri: kolun ne kadar ileri itildiği (0-1)
-// gec(x, z): o noktaya girilebilir mi. Girilemezse araç girmez, hızının bir kısmıyla geri seker
+export const SUR = { hiz: 4.6, ivme: 5.2, fren: 6.4, don: 2.1, geri: 2.6 }; // birim/sn
+// a: { x, z, ya (yön, radyan), v (hız, eksi: geri) }. g: kolun yanı (-1 sol, 1 sağ); ileri: kolun itildiği kadar (-1 geri, 1 ileri)
+// gec(x, z): o noktaya girilebilir mi. Engele dayanınca takılmaz: en yakın açık yöne kayar, burnu da oraya döner. Ceza yok
+const SIYIR = [.3, .6, .9, 1.2, 1.5];
 export function surAdim(a, g, ileri, dt, gec) {
-  const h = Math.min(.05, Math.max(0, dt)), hedef = SUR.hiz * kis(+ileri || 0, 0, 1);
-  if (a.v < hedef) a.v = Math.min(hedef, a.v + SUR.ivme * h); else if (a.v > hedef) a.v = Math.max(hedef, a.v - SUR.fren * h);
-  if (g) a.ya += g * SUR.don * h * Math.min(1, Math.abs(a.v) / SUR.hiz + .25); // dururken de biraz döner, ama yavaş
-  const nx = a.x + Math.sin(a.ya) * a.v * h, nz = a.z + Math.cos(a.ya) * a.v * h;
-  if (gec(nx, nz)) { a.x = nx; a.z = nz; } else { a.v = -Math.abs(a.v) * SUR.sek; a.carp = (a.carp || 0) + 1; } // ceza yok: yalnız seker
-  return a;
+  const h = Math.min(.05, Math.max(0, dt)), t = kis(+ileri || 0, -1, 1), hedef = t * (t < 0 ? SUR.geri : SUR.hiz), f = (hedef === 0 || a.v * hedef < 0 ? SUR.fren : SUR.ivme) * h;
+  a.v = a.v < hedef ? Math.min(hedef, a.v + f) : Math.max(hedef, a.v - f);
+  if (g) a.ya += g * SUR.don * h * (t < 0 ? -1 : 1) * Math.max(.6, Math.min(1, Math.abs(a.v) / SUR.hiz + .25)); // geri giderken direksiyon arabadaki gibi
+  if (!a.v) { a.day = 0; return a; }
+  const git = (k, o) => { const y = a.ya + k, nx = a.x + Math.sin(y) * a.v * h * o, nz = a.z + Math.cos(y) * a.v * h * o; if (!gec(nx, nz)) return false; a.x = nx; a.z = nz; return true; };
+  if (git(0, 1)) { a.day = Math.max(0, (a.day || 0) - h); return a; }
+  if (!a.day) a.carp = (a.carp || 0) + 1; a.day = .35; // ilk değişte bir ses; sürtünürken titreyip durmaz
+  const ilk = g ? Math.sign(g) * (a.v < 0 ? -1 : 1) : a.yan || 1;
+  for (const k of SIYIR) for (const y of [ilk, -ilk]) if (git(k * y, Math.max(.35, Math.cos(k)))) { a.yan = y; if (a.v > 0) a.ya += y * Math.min(k, SUR.don * h); return a; }
+  a.v = 0; return a;
 }
 export const KOL_OLU = .14; // kolun ölü bölgesi: hafif titreme araca işlemez
 export const aracOku = u => { u = u && typeof u === 'object' ? u : {}; return { b: u.b ? 1 : 0, y: kasaOku(u.y), r: Array.isArray(u.r) ? u.r.slice(0, TRAKTOR_RENK.length) : [] }; }; // b: boyandı mı, y: kasadaki yük, r: renkleri

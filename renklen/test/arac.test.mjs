@@ -45,10 +45,10 @@ T('parmak kalkınca yumuşakça durur, geri gitmez', a.v === 0 && a.z > z0 && a.
 a = il(yer(), 1, 1, 1.5);
 T('parmak yön verince döner', Math.abs(a.ya) > .5 && Math.abs(a.x) > .3, [+a.ya.toFixed(2), +a.x.toFixed(2)]);
 T('dururken de biraz döner ama yavaş', (() => { const b = yer(); il(b, 1, 0, 1); return b.ya > .1 && b.ya < SUR.don; })());
-// çarpma: ceza yok, hafifçe seker, sınırın dışına geçmez
+// çarpma: ceza yok, kenarından sıyrılır, sınırın dışına geçmez
 const duvar = (x, z) => z < 3;
 a = il(yer(), 0, 1, 3, duvar);
-T('duvarı geçmez, hafifçe seker, canı gitmez', a.z < 3 && a.carp > 0 && !('can' in a) && !('ceza' in a), [+a.z.toFixed(2), a.carp]);
+T('duvarı geçmez, canı gitmez', a.z < 3 && a.carp > 0 && !('can' in a) && !('ceza' in a), [+a.z.toFixed(2), a.carp]);
 T('çarpınca sıkışıp kalmaz', (() => { const b = { x: 0, z: 2.9, ya: Math.PI, v: 0 }; il(b, 0, 1, 2, duvar); return b.z < 1; })());
 // uzun sürüş: hiçbir değer bozulmaz
 a = yer(); for (let i = 0; i < 4000; i++) surAdim(a, i % 97 < 40 ? 1 : i % 97 < 60 ? -1 : 0, i % 13 !== 0, 1 / 60, (x, z) => Math.hypot(x, z) < 40);
@@ -64,4 +64,7 @@ T('bozuk kayıt okunur', JSON.stringify(aracOku(null)) === JSON.stringify({ b: 0
   T('sürerken yapı kameranın önüne girmez', n > 5000 && !dar && kotu / n < .03, `${kotu}/${n}`); }
 { const P = await import('../src/koyplan.js'); let yet = 0; const g = new Set(), q = [[0, 0 - 4]]; g.add('0,-4'); while (q.length) { const [x, z] = q.pop(); yet++; for (const [a, b] of [[.5, 0], [-.5, 0], [0, .5], [0, -.5]]) { const u = x + a, v = z + b, k = u + ',' + v; if (!g.has(k) && P.surulur(u, v)) { g.add(k); q.push([u, v]); } } }
   const var2 = (x, z) => g.has(x + ',' + z); T('traktör köyden tarlaya ve avluya gider', var2(6, -25) && var2(-6, -22) && var2(P.EKIN[0], P.EKIN[1] - 7) && var2(-2, 5.5), yet); T('çiftliğin dışına çıkmaz', !P.surulur(0, -35) && !P.surulur(11, -20)); }
+{ const b = il(yer(), 0, -1, 1.5); T('kolu kendine çekince geri gider, ileriden yavaş', b.z < -1 && Math.abs(b.v) < SUR.hiz * .7 && b.v < 0, [b.z, b.v]);
+  const q = il(yer(), 1, 0, 1); T('dururken de gözle görülür döner', Math.abs(q.ya) > 1, q.ya);
+  const w = il(yer(), 0, 1, 4, (x, z) => Math.hypot(x, z - 4) > 1.5); T('önüne direk çıkınca ileri itmek yeter, yanından geçer', w.z > 6, [w.x, w.z]); }
 console.log(k ? k + ' HATA' : 'hepsi geçti'); process.exit(k ? 1 : 0);

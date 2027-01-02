@@ -52,7 +52,10 @@ public class MainActivity extends Activity {
     }
 
     /* telefonda dikey, tablette ve açılmış katlanır telefonda her yöne döner; döndürünce oyun baştan başlamaz (configChanges) */
+    private boolean yanda; // köyde sürerken: dönünce gelen ayar değişikliği ekranı geri dikleştirmesin
+
     private void yon(android.content.res.Configuration k) {
+        if (yanda) return;
         setRequestedOrientation(k.smallestScreenWidthDp >= 600 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER
             : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     }
@@ -143,7 +146,9 @@ public class MainActivity extends Activity {
         public void yon(final int yan) {
             runOnUiThread(new Runnable() {
                 public void run() {
-                    setRequestedOrientation(yan == 1 ? android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+                    yanda = yan == 1;
+                    if (yanda) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+                    else MainActivity.this.yon(getResources().getConfiguration());
                 }
             });
         }

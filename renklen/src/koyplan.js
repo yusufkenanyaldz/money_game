@@ -9,7 +9,7 @@ export const ovada = (x, z) => Math.abs(x) < OVA[0] && z > OVA[1] && z <= OVA[2]
 export const TRAKTOR = [-2, 5.6], TRYON = 2.3; // traktörün durduğu yer (kulübenin yanı) ve duruş yönü
 export const BAHCE = [2.72, 2.35], sergiYeri = i => [SERGI[0] + (1 - i % 3) * 1.72, SERGI[1] + (i < 3 ? 1.02 : -1.08)]; // BAHCE: çitli bahçelerin yarı eni ve boyu
 export const cicekYeri = i => [CICEKLIK[0] + 2.1 - (i % 8) * .6, CICEKLIK[1] + 1.62 - Math.floor(i / 8) * .82]; // beş sıra, sırada sekiz
-// traktör nereye girebilir: köyün içi, yapıların ve göletin üstü değil. Çarpmak ceza değil, hafif sekme (arac.js SUR.sek)
+// traktör nereye girebilir: köyün içi, yapıların ve göletin üstü değil. Çarpmak ceza değil: araç kenarından sıyrılır (arac.js surAdim)
 export const surulur = (x, z) => Math.abs(x) < KENAR[0] - .7 && z > OVA[1] + 1 && z < KENAR[2] - .7 && !YER.some(([a, b], i) => RC[i] && Math.hypot(x - a, z - b) < RC[i] + .75); // gölet, bahçeler ve sergi sonradan geldiği için koy.js gecer() bakar
 // sürerken kameranın eğimi: arkada bir yapı varsa üstünden bakacak kadar dikleşir, yapı araya giremez. ya: kameranın araca göre yönü
 const BOY = [7.6, 8.2, 0, 5.4, 3.6], KAMEN = .74, KAMUST = 1.36;
