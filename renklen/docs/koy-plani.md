@@ -168,3 +168,15 @@ Fikirler (onaysız):
 - Traktörün **arka aparatları olacak**, **köyün toprakları genişleyecek**, gerekirse **köyde ekran yan dönecek**.
 - **1. adım YAPILDI (2 Ocak, 3.9.18):** `koyplan.js` `OVA` (köyün önünde 23x20 birim çiftlik), `EKIN` (ekin tarlası), `AVLU` (makine ve hurdacı yeri). Binince ekran yan döner (`yon()`, Android `Kopru.yon`), inince dikleşir. Traktör bırakıldığı yerde dokunmayı görür, gaz kolun itildiği kadar. Bahçe, gölet ve eşyaya çarpma `KO.gecer`. Sıradaki: römork ve hurdacı.
 - Sıra önerisi: 1) toprak ve yan ekran, 2) römork ve hurdacı, 3) pulluk, ekici, buğday, 4) biçme, değirmen, su tankı, 5) günün köy işleri. Her adım sonunda APK.
+
+## Kullanıcının getirdiği araştırmadan süzülenler (2 Ocak; öneri, sıra değişikliği onay bekler)
+Araştırma Farming Simulator ve benzerlerini inceliyor; kod komutları da veriyor ama oyunumuzun bugünkü halini bilmiyor, **komutlar olduğu gibi uygulanmaz**.
+Alınacaklar:
+- Tarla hücre hücre durum tutar: gri, sürülmüş, ekili, filiz, büyüyor, olgun, biçilmiş. Her geçiş rengi biraz daha açar. `EKIN` alanı yaklaşık 10x20 = 200 hücre; zemin ve bitki birer toplu çizim, yalnız değişen hücre güncellenir.
+- **Büyüme saatler değil 60-90 saniye:** sür, ek, biç, boşalt aynı uğramada biter (toplam 3-5 dk). Yukarıdaki "üç uğrama" fikrinin yerine geçer. Çıkılırsa ürün bekler, ölmez.
+- Aparat, yanındaki parlayan kareye girince kendiliğinden takılır; tarlaya girince iner.
+- **Boşaltma anı:** değirmenin önünde parlayan kare; yarım saniye durunca küpler tek tek ve sesle değirmene akar, sayaç sayar. Yanlış yük ya da dolu değirmen renk ve kısa yazıyla anlatılır.
+- Tarla içinde hafif şerit yardımı; sıra sonunda "dön" düğmesi. Römork fiziksiz, traktörün izini geriden takip eder.
+- Tatlı şans: sulanan tarlada arada altın başak.
+Alınmayacaklar: tek parmakla sürükleyerek sürüş (kullanıcı joystick istedi), ayrı sahne (çiftlik köyün içinde yapıldı), tarladan can suyu (taşların değeri düşer), undan doğrudan boya (koşunun değeri düşer; değirmen yem verir), 7 ekin ve 6 bina (önce tek ekin, tek bina), yardımcıya yem bedeli (otomatik can suyuyla, süreli: karar).
+Önerilen yeni sıra: **önce çekirdek döngü** (pulluk, ekici, biçme tablası, buğday, değirmene boşaltma), sonra hurdacı ve römork, sonra su tankı, biçerdöver, günün işleri. Sebep: döngü keyifli değilse dükkânda satılacak şeyin anlamı olmaz.
