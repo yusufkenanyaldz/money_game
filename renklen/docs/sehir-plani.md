@@ -3,6 +3,12 @@
 Kullanıcının fikri (2 Ocak): köy değil şehir. Ekin ekilir, ekinle bina dikilir, üründen yapılanlar dışarıdan gelen siparişlere gider, şehir büyüdükçe yeni hayvanlar gelir, büyür, koşuya çıkar, gri dünyayı renklendirir.
 Aşağıda **[K]** kullanıcının kararı, **[Ö]** öneri (onay bekler). Sayılar başlangıç değeridir, oynanarak ayarlanır.
 
+## HİKÂYE (kullanıcının sözleri, 2 Ocak) — bütün oyunun omurgası
+"Bir şehir var, gri dünyanın tam ortasında renklenmeye başladı. Burada birkaç hayvan var ve dışarıda renk topluyorlar, mağaraları gezip bilmeceli taşları birleştirip can suyu çıkarıyorlar ve kendilerine bir şehir inşa ediyorlar. Bu şehir önce tek katlı sıcak evlerle doluyor, sonra ise kat çıkmak zorunda kalıyorlar, çünkü diğer hayvanlar kapılarına gelip kendilerini şehre almalarını istiyorlar. O zaman hikâye buysa ilk başta sadece tilki açık olacak."
+- **Karar: başta yalnız tilki açık.**
+- Koşu = dışarıda renk toplamak. Taşlar = mağarada bilmeceli taşlar, can suyu. Tarla ve fırın = şehri kurmak. Kat çıkmak = kapıya gelen hayvanlara yer açmak; süs değil ihtiyaç.
+- Şehir iki çağdır: önce tek katlı sıcak evler (her hayvana bir ev), yer kalmayınca kat çıkma.
+
 ## Kullanıcı kararı: KIYAFET YOK (2 Ocak)
 "Kıyafet işin rengini bozuyor. Çoraplar vs içinde koyun yünü lazım olacak." Çorap, kazak, dokuma evi, pamuk ve yün plandan çıktı. Doğan kural: **her ürünün bütün malzemesi topraktan gelir.** Süt, yumurta, yün, bal da yok; hayvandan bir şey alınmaz. Boynuz çorabı şakasının yerini müşteriye göre yemek aldı.
 
