@@ -25,7 +25,8 @@ Açılımı [Ö]:
 
 ## Yapılanlar
 - **3.9.24, tilkinin ilk evi:** buğday biçilince tane ve sap birlikte gelir; 200 saman arsaya dökülür, ev küp küp yükselir, gri kalır, oyuncu boyar (462 küp), penceresi yanar, çevresi renklenir, tilki kapısında durur. Arsa köye girince ilk görünen köşede, aparat avlusu geriye kaydı. Aynı sürümde düzelen eski hata: boyanmış traktör oyun kapanınca hurdaya dönüyordu.
-- Sırada: öteki hayvanları başta gizlemek, kepekten yem, ekmek ve ilk mektup.
+- **3.9.25, tilki yalnız başlar:** uyanmamış ve yolda bulunmamış hayvan evde görünmez, adı hiçbir yazıda geçmez (`tanis`, `gorunen`, `izli`). Yerine "Uzakta biri var: Orman, 2. yol" yazısı çıkar, dokununca macera haritası açılır; yeni düğme tanıtılırken bekler. Yolda bulununca adı ve kendisi görünür. Eski kayıtta uyananlar durur.
+- Sırada: kepekten yem, ekmek ve ilk mektup.
 
 ## Kullanıcı kararı: KIYAFET YOK (2 Ocak)
 "Kıyafet işin rengini bozuyor. Çoraplar vs içinde koyun yünü lazım olacak." Çorap, kazak, dokuma evi, pamuk ve yün plandan çıktı. Doğan kural: **her ürünün bütün malzemesi topraktan gelir.** Süt, yumurta, yün, bal da yok; hayvandan bir şey alınmaz. Boynuz çorabı şakasının yerini müşteriye göre yemek aldı.

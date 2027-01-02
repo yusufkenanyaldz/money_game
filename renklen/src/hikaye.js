@@ -7,14 +7,14 @@ export const DIYAR = [
 export const SIRA = DIYAR.flatMap(d => d.h), YOLU = { 4: 2, 5: 4, 1: 6, 2: 8, 10: 10, 6: 11, 3: 13, 8: 15, 7: 16, 9: 18, 11: 20 }; // hayvan -> izinin bulunduğu yol
 export const IYE = ['Tilkinin', 'Kurbağanın', 'Kaplumbağanın', 'Tavşanın', 'Geyiğin', 'Baykuşun', 'Kaplanın', 'Ayının', 'Ejderhanın', 'Kurdun', 'Filin', 'Penguenin'];
 export const HIK = {
-  0: 'Dünyanın rengini on iki hayvan koruyordu. Gri dev hepsini dondurdu, ilk uyanan sensin.',
+  0: 'Gri devden sonra dünyada hiç renk kalmadı. Uyanan tek kişi o.',
   4: 'Geyik, devin ormandan geçtiği geceyi hatırlıyor. Boynuzuna konan dostu hâlâ kayıp.',
   5: 'Baykuş her şeyi yukarıdan gördü. Dev, ormandan sonra suya inmiş.',
   1: 'Göl grileşince kurbağanın sesi de kesilmiş. Dipte çok eski bir dostu uyuyor.',
   2: 'Kaplumbağa devi ilk görenlerden. O zamanlar dev gri değilmiş.',
   10: 'Fil, kıyının son renklerini hortumunda saklamış. Kaçanlar Kor diyarına gitmiş.',
-  6: 'Kaplan devin önüne tek başına çıkmış. Onu uyarmaya koşan tavşan da donmuş.',
-  3: 'Tavşan küllerin altındaki sıcaklığı duyuyor. Orada bir ejderha uyuyor.',
+  6: 'Kaplan devin önüne tek başına çıkmış. Onu uyarmaya koşan küçük dostu da donmuş.',
+  3: 'Tavşan küllerin altındaki sıcaklığı duyuyor. Orada ateşi sönmüş biri uyuyor.',
   8: 'Ejderhanın ateşi bir zamanlar devi de ısıtırmış. Dev şimdi dağda, kışın içinde.',
   7: 'Ayı kış uykusunda donmuş. Geceleri uzaktan bir uluma duyarmış.',
   9: 'Kurt sürüsünü arıyordu, artık bir sürüsü var. Son iz buzun üstünde.',
