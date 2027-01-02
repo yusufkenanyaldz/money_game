@@ -3,18 +3,20 @@
 Kullanıcının fikri (2 Ocak): köy değil şehir. Ekin ekilir, ekinle bina dikilir, üründen yapılanlar dışarıdan gelen siparişlere gider, şehir büyüdükçe yeni hayvanlar gelir, büyür, koşuya çıkar, gri dünyayı renklendirir.
 Aşağıda **[K]** kullanıcının kararı, **[Ö]** öneri (onay bekler). Sayılar başlangıç değeridir, oynanarak ayarlanır.
 
+## Kullanıcı kararı: KIYAFET YOK (2 Ocak)
+"Kıyafet işin rengini bozuyor. Çoraplar vs içinde koyun yünü lazım olacak." Çorap, kazak, dokuma evi, pamuk ve yün plandan çıktı. Doğan kural: **her ürünün bütün malzemesi topraktan gelir.** Süt, yumurta, yün, bal da yok; hayvandan bir şey alınmaz. Boynuz çorabı şakasının yerini müşteriye göre yemek aldı.
+
 ## Tek cümle
 Dünyanın gri yerlerinden mektuplar gelir; sen şehrinde üretip onlara renkli bir şey yollarsın, onlar da bir gün şehrine taşınır.
 
 ## Büyük halka
-ek, biç → (a) inşaata boşalt, bina yükselsin, boya → (b) fırında ve dokuma evinde ürün yap → mektuba paket yolla → şehir ün kazanır → yeni gri hayvan gelir → boya, büyüt → onunla koş → koşudan tohum bul → yeniden ek
+ek, biç → (a) inşaata boşalt, bina yükselsin, boya → (b) fırında ürün yap → mektuba paket yolla → şehir ün kazanır → yeni gri hayvan gelir → boya, büyüt → onunla koş → koşudan tohum bul → yeniden ek
 
 ## Her şeyin tek işi olsun [Ö]
 | Şey | Nereden gelir | Neye yarar |
 |---|---|---|
 | Ekin | tarla | bina diker [K], ürün olur [K] |
 | Boya | koşu, mektuplar | hayvan, araç ve aparat alır |
-| Özel boya | bugünkü boya tarlası | giysinin rengi (pembe çorap isteyene pembe) |
 | Yem | değirmende undan kalan kepek | hayvan büyütür |
 | Can suyu | taşlar | bekleyen bir şeyi hemen bitirir |
 | Tohum | koşu | yeni ekin çeşidi |
@@ -32,21 +34,21 @@ Yeni para birimi yok. Bugün yapılar boyayla alınıyor; bu sistemde yapı ekin
 | Değirmen (var) | buğday → un, kepeği yem | daha çok un |
 | Postane | mektuplar gelir, paketler gider | 3 mektup, sonra 4, 5 |
 | Fırın | ekmek, kurabiye, elmalı tart | her kat yeni tarif |
-| Dokuma evi | pamuk → çorap, kazak, atkı, bere | her kat yeni giysi |
 | Elma bahçesi | ağaçlar bir kez dikilir, hep verir | yeni meyve |
+| Şekerleme evi [Ö] | meyve ve pancar → reçel, elma şekeri, kurutulmuş meyve | her kat yeni tarif |
 | Apartman | her kat bir daire, her daireye bir yeni hayvan | sonu yok |
 | Hurdacı | rakun, gri araç ve aparat satar (boyayla) | yeni araçlar |
 Var olan fener kulesi, taş kapı, dağ kulübesi ve kuyunun koşuya faydası değişmez.
 
 ## Mektuplar [K: dışarıdan, bizim hayvanlar değil]
 Müşterinin modeli gerekmez: mektup, pul üstünde küçük resmi, yolladığı yer. Böylece yüzlerce müşteri olabilir.
-- Ren geyiği, kutup: "Boynuzlarıma bir çift çorap. Sabahları donuyorlar."
-- Kırkayak, bahçe: "Kırk çorap. Biri kırmızı olsun, onu hep kaybediyorum."
-- Flamingo, tuz gölü: "Bir tek çorap. Öteki ayağımı zaten indirmiyorum."
-- Zürafa, savan: "Boğazlı kazak. Boğazı uzun olsun. Hayır, daha uzun."
-- Ahtapot, derin su: "Sekiz eldiven. Alkışlamayı öğreniyorum."
-- Kirpi, çalılık: "Kazak. Öncekini deldim. Ondan öncekini de."
-- Deve, çöl: "İki bere. Başım için değil."
+- Ren geyiği, kutup: "Halka kurabiye, bir düzine. Boynuzuma takıp yolda yerim."
+- Kırkayak, bahçe: "Kırk kurabiye. Her ayağıma bir tane. Paylaşmam."
+- Flamingo, tuz gölü: "Pembe tart. Rengimi yediğimden alıyorum, lütfen ciddiye alın."
+- Zürafa, savan: "Çok uzun bir ekmek. Boğazımdan inene kadar tadı bitmesin."
+- Ahtapot, derin su: "Sekiz ekmek. Hepsini aynı anda tutacağım."
+- Kirpi, çalılık: "Yumuşak bir kek. Balonlu doğum günü olmadı."
+- Karınca, yuva: "Bir kırıntı. Büyük olsun. Kırk bin kişiyiz."
 - Tembel hayvan, yağmur ormanı: "Bir kurabiye. Acelesi yok. Gerçekten yok."
 - Köstebek, yeraltı: "Elmalı tart. Göremem ama kokusunu bulurum."
 Kurallar: üç mektup durur, **süre yok, kaçırma yok, ceza yok**; istemediğini geri yollarsın, yenisi gelir. Karşılığı boya, arada tohum, bir de **pul**. Pullar albümde birikir. Aynı müşteriye üçüncü paketten sonra müşteri "gedikli" olur ve taşınmak ister. Her beşinci mektup büyük sipariştir (bir köyün tamamı).
@@ -57,24 +59,24 @@ Apartmanda boş daire varsa gedikli müşteri taşınır. Yolu gri topraklardan 
 Her biri yeni model, büyüme ve koşu demek: içinde en çok emek olan parça burası. Hepsi birden değil, birer birer gelir.
 
 ## Bizim hayvanların şehirdeki yeri [Ö]
-Müşteri değil, çalışan: ayı fırıncı, tavşan dokumacı, geyik postacı, fil tarlayı sular, baykuş gece bekçisi. Çalışan hayvan koşuya yine çıkar, hiçbir şey kısıtlanmaz.
+Müşteri değil, çalışan: ayı fırıncı, tavşan bahçıvan, geyik postacı, fil tarlayı sular, baykuş gece bekçisi. Çalışan hayvan koşuya yine çıkar, hiçbir şey kısıtlanmaz.
 
 ## Renklenen dünya [Ö, en son]
 Postanede gri bir dünya haritası. Paket giden yer ve oralı hayvanla koşulan yer biraz renklenir. Oyunun uzun hedefi: haritada gri yer kalmasın.
 
 ## Beklemek
-Ekin 40 saniye, fırın 20-40 saniye, dokuma 40-60 saniye. Üç ürün sıraya konur, oyuncu o sırada başka iş yapar. Saatlerce bekleme yok, çıkınca bozulan yok.
+Ekin 40 saniye, fırın 20-40 saniye. Üç ürün sıraya konur, oyuncu o sırada başka iş yapar. Saatlerce bekleme yok, çıkınca bozulan yok.
 Yeni bir ürün **ilk kez** yapılınca örneği elle boyanır, sonra hep o renkte çıkar (kullanıcı: aynı şeyi tekrar boyamak sıkıyor).
 
 ## İlk sayılar
-Bir tarla turu 3 dakika, 240 ekin. Fırın 200, postane 120, dokuma evi 300, apartmanın ilk katı 240; sonraki katlar her seferinde biraz artar (ikiye katlanmaz). Ekmek 10 un, kurabiye 15, bir mektup 40-90 ekin tutar. Hedef: bir tur yarısı inşaata, yarısı siparişe yetsin.
+Bir tarla turu 3 dakika, 240 ekin. Fırın 200, postane 120, apartmanın ilk katı 240; sonraki katlar her seferinde biraz artar (ikiye katlanmaz). Ekmek 10 un, kurabiye 15, bir mektup 40-90 ekin tutar. Hedef: bir tur yarısı inşaata, yarısı siparişe yetsin.
 
 ## Kaçınılacaklar
 Enerji, süreli sipariş, ekin çürümesi, parayla hızlandırma, aynı şeyi tekrar boyatma, aynı anda ikiden çok yeni şey öğretme.
 
 ## Yapılış sırası (her biri ayrı APK, beğenilmezse durulur)
 1. **Postane ve fırın:** ekinle inşaat, boyama, ekmek ve kurabiye, üç mektup, leylek. Bakılacak tek şey: oyuncu bir sonraki mektubu merak ediyor mu?
-2. **Dokuma evi:** pamuk, çorap, kazak; renk özel boyadan. Boynuz çorabı burada.
+2. **Elma bahçesi:** elmalı tart, havuçlu kek, mısır ekmeği; büyük sipariş.
 3. **Apartman ve aslan.**
-4. Elma bahçesi ve tart, büyük sipariş, hurdacı ile römork.
+4. Hurdacı ile römork, şekerleme evi.
 5. Dünya haritası.
