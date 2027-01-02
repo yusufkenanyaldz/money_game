@@ -1,5 +1,5 @@
 // Ekin tarlası: sür, ek, biç, değirmene boşalt. Kurallar burada, çizim yok, testte koşar. Kullanıcı beğenmezse ekin.js, ekinsahne.js ve oyun.js'teki ek* satırları çıkar.
-import { EKIN, AVLU } from './koyplan.js';
+import { EKIN, SOKAK } from './koyplan.js';
 export const EN = 12, BOY = 20, HX = EKIN[2] * 2 / EN, HZ = EKIN[3] * 2 / BOY, N = EN * BOY;
 // hücre: 0 çorak, 1 sürülmüş, 2 ekili, 3 filiz, 4 büyüyor, 5 olgun, 6 biçilmiş. Kayıtta yalnız 0, 1, 2, 6 durur; büyüme ekildiği andan hesaplanır
 export const BUYU = [12, 26, 40], KAP = 130, YEMLIK = 80; // BUYU: filiz, boy, olgun (sn). KAP: bir seferde taşınan. YEMLIK: bir yem için buğday
@@ -29,6 +29,10 @@ export function siradaki(E, simdi) {
   if (E.y) return { is: 'bosalt', k: E.y }; return { is: 'sur', ap: 1, k: c }; }
 export function bosalt(E) { const n = E.y; if (!n) return { n: 0, yem: [] }; E.y = 0; E.d += n; E.n++; const yem = []; while (E.d >= YEMLIK) { E.d -= YEMLIK; yem.push(E.k); E.k = (E.k + 1) % 4; } return { n, yem }; }
 export const takYeri = (E, x, z) => { for (let k = 1; k < 4; k++) if (k !== E.ap && Math.hypot(x - AP[k].pk[0], z - AP[k].pk[1]) < .95) return k; return 0; };
+// yol oku: köyden çiftliğe cadde üstünden gidilir, yapıların arasından değil. Gidilecek ilk noktayı verir
+export const hedefYer = (E, s, x, z) => s.is === 'bosalt' ? BOSALT : s.is === 'bekle' ? null : s.ap && E.ap !== s.ap ? AP[s.ap].pk : tarlada(x, z, 1.5) ? null : [EKIN[0], EKIN[1] + 3];
+export function yolNokta(x, z, h) { const ov = z < -14.5, ho = h[1] < -14.5; if (ov && ho) return h; if (ov) return Math.abs(x) > 1.6 && z > -16.5 ? [0, -17] : [0, z < -15 ? -13 : 8.2];
+  const sk = SOKAK.reduce((a, s) => Math.abs(z - s) < Math.abs(z - a) ? s : a); if (Math.abs(x) < 1.7) return ho ? [0, -17] : Math.abs(z - h[1]) < 1.2 ? h : [0, h[1]]; if (!ho && Math.abs(z - h[1]) < 1.2 && x * h[0] > 0) return h; return Math.abs(z - sk) < 1.2 ? [0, sk] : [x, sk]; }
 // tarlada düz giderken araç şeridin ortasını kendi tutar: direksiyona eklenecek pay
 const aci = a => Math.atan2(Math.sin(a), Math.cos(a)), enYakin = (x, L = SERITLER) => L.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a);
 export function seritPay(a) { const y = Math.cos(a.ya) > 0 ? 1 : -1, f = aci(y > 0 ? a.ya : a.ya - Math.PI); if (Math.abs(f) > .6) return 0; const h = Math.atan2(enYakin(a.x) - a.x, y * 2.2); return Math.max(-1, Math.min(1, aci(h - a.ya) * 2.2)); }

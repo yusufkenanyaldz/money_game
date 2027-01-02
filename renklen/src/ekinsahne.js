@@ -24,6 +24,7 @@ export function ekinKur(sahne) {
   const pk = AP.map(a => { if (!a) return null; const g = kare(2.1, '#ffd65c'); g.position.set(a.pk[0], 0, a.pk[1]); return g; }), bs = kare(2.3, '#8ff08a'); bs.position.set(BOSALT[0], 0, BOSALT[1]);
   // gidilecek yerin üstünde zıplayan ok
   const ok = new T.InstancedMesh(kutu, egri(new T.MeshBasicMaterial({ color: '#ffd65c' })), 9); ok.frustumCulled = false; [[0, 0], [-1, 1], [0, 1], [1, 1], [-2, 2], [-1, 2], [0, 2], [1, 2], [2, 2]].forEach(([x, y], i) => ok.setMatrixAt(i, M.makeScale(.19, .19, .19).setPosition(x * .2, y * .2, 0))); kok.add(ok);
+  const yn = new T.InstancedMesh(kutu, egri(new T.MeshBasicMaterial({ color: '#ffd65c' })), 13); yn.frustumCulled = false; [[0, 3], [-1, 2], [0, 2], [1, 2], [-2, 1], [-1, 1], [0, 1], [1, 1], [2, 1], [0, 0], [0, -1], [0, -2], [0, -3]].forEach(([x, z], i) => yn.setMatrixAt(i, M.makeScale(.27, .16, .27).setPosition(x * .28, 0, z * .28))); kok.add(yn); let yna = 0;
   const uc = ins(kutu, 90, malz()); uc.count = 0; let L = [], t = 0;
   const S = { kok, ap, get ucan() { return L.length; },
     ac(v) { kok.visible = !!v; if (!v) { L = []; uc.count = 0; } },
@@ -37,6 +38,7 @@ export function ekinKur(sahne) {
       const su = tr && E.ap; for (let k = 1; k < 4; k++) { const q = ap[k], tk = E.ap === k && tr; in_[k] += ((tk && tr.is ? 0 : tk ? .26 : 0) - in_[k]) * Math.min(1, dt * 7); if (tk) { q.position.set(tr.x, .05 + in_[k], tr.z); q.rotation.set(0, tr.ya, 0); } else { q.position.set(AP[k].pk[0], .05, AP[k].pk[1] + (k === 3 ? .1 : 1)); q.rotation.set(0, 0, 0); } const g = pk[k], bu = s.ap === k && E.ap !== k; g.visible = !!tr && E.ap !== k; g.m.opacity = bu ? .6 + Math.sin(t * 5) * .35 : .45; g.ic.opacity = bu ? .36 : .14; }
       yg.count = Math.round(E.y / KAP * 120); bs.visible = E.y > 0; bs.m.opacity = .6 + Math.sin(t * 5) * .35;
       { const h = s.is === 'bosalt' ? BOSALT : s.ap && E.ap !== s.ap ? AP[s.ap].pk : 0; ok.visible = !!h && !!tr?.sur; if (h) { ok.position.set(h[0], 2.1 + Math.sin(t * 4) * .2, h[1]); ok.rotation.y = Math.atan2(cam.position.x - h[0], cam.position.z - h[1]); } }
+      { const h = tr?.sur && tr.yol; yn.visible = !!h; if (h) { const a = Math.atan2(h[0] - tr.x, h[1] - tr.z), f = Math.atan2(Math.sin(a - yna), Math.cos(a - yna)); yna += f * Math.min(1, dt * 8); const r = .5 + Math.sin(t * 5) * .16; yn.position.set(tr.x + Math.sin(yna) * r, 2.35, tr.z + Math.cos(yna) * r); yn.rotation.y = yna; } }
       let n = 0; for (let i = L.length - 1; i >= 0; i--) { const q = L[i]; if ((q.g -= dt) > 0) continue; q.t += dt / .5; if (q.t >= 1) { L.splice(i, 1); q.f?.(); continue; } const u = q.t, b = typeof q.b === 'function' ? q.b() : q.b; P.set(q.a[0] + (b[0] - q.a[0]) * u, q.a[1] + (b[1] - q.a[1]) * u + Math.sin(u * Math.PI) * 1.1, q.a[2] + (b[2] - q.a[2]) * u); M.compose(P, Q.setFromEuler(EU.set(u * 7, u * 5, 0)), O.setScalar(.15)); uc.setMatrixAt(n, M); uc.setColorAt(n++, C.set(q.renk || '#f8c03a')); }
       uc.count = n; if (n) { uc.instanceMatrix.needsUpdate = true; if (uc.instanceColor) uc.instanceColor.needsUpdate = true; } } };
   return S; }
