@@ -1,5 +1,5 @@
 // Traktörün saf kuralları: kasa, sürüş, çarpma. Çizim yok.
-import { traktor, TRAKTOR_RENK, KASA, kasaOku, dolu, yukle, surAdim, SUR, aracOku, TR_UYAN, TR_HURDA } from '../src/arac.js';
+import { kolCoz, kolSur, kamIzle, traktor, TRAKTOR_RENK, KASA, kasaOku, dolu, yukle, surAdim, SUR, aracOku, TR_UYAN, TR_HURDA } from '../src/arac.js';
 import { hazirla } from '../src/modeller.js';
 let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : ' ✗ HATA', a, typeof e === 'string' ? e : JSON.stringify(e)); };
 
@@ -67,4 +67,10 @@ T('bozuk kayıt okunur', JSON.stringify(aracOku(null)) === JSON.stringify({ b: 0
 { const b = il(yer(), 0, -1, 1.5); T('kolu kendine çekince geri gider, ileriden yavaş', b.z < -1 && Math.abs(b.v) < SUR.hiz * .7 && b.v < 0, [b.z, b.v]);
   const q = il(yer(), 1, 0, 1); T('dururken de gözle görülür döner', Math.abs(q.ya) > 1, q.ya);
   const w = il(yer(), 0, 1, 4, (x, z) => Math.hypot(x, z - 4) > 1.5); T('önüne direk çıkınca ileri itmek yeter, yanından geçer', w.z > 6, [w.x, w.z]); }
+{ const P = (a, m = 1, geri) => kolCoz(Math.sin(a * Math.PI / 180) * 52 * m, -Math.cos(a * Math.PI / 180) * 52 * m, 52, geri), ac = f => Math.atan2(Math.sin(f), Math.cos(f)), D = (a, geri) => kolSur({ ya: 0 }, P(a, 1, geri), 0);
+  T('sağ itince ekranda sağa döner, gaz kesilmez', D(90).g < -.9 && D(-90).g > .9 && D(90).bas > .5, [D(90), D(-90)]); T('ileri iterken parmak titremesi döndürmez', D(5).g === 0 && D(-5).g === 0);
+  T('parmak biraz aşağı kayınca geri vitese geçmez', D(120).bas > 0 && D(140).bas > 0 && D(175).bas < -.8, [D(120).bas, D(175).bas]); T('geri giderken titreyip ileri atlamaz', D(125, true).bas < 0); T('kolun ortası boşluk', P(60, .15).guc === 0);
+  // insan eli gibi: gideceği yeri gösterir ama geç ve titrek. Arabadaki gibi direksiyonlu eski kol 120 hedefin 112'sini kaçırıyordu
+  const dene = (gec, tit) => { let sd = 5, kac = 0, top = 0, bak = 0, geri = false, gk = 0; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647, b = yer(), G = []; for (let k = 0; k < 120; k++) { const r = 4 + rn() * 5, y = rn() * 6.28, hx = b.x + Math.sin(y) * r, hz = b.z + Math.cos(y) * r; let t = 0; for (; t < 9 && Math.hypot(hx - b.x, hz - b.z) > .9; t += 1 / 60) { G.push(Math.max(-2.3, Math.min(2.3, -ac(Math.atan2(hx - b.x, hz - b.z) - bak)))); const u = (G[G.length - 1 - gec] || 0) + (rn() - .5) * tit, q = kolCoz(Math.sin(u) * 50, -Math.cos(u) * 50, 52, geri); geri = q.geri; const w = kolSur(b, q, bak); gk += (w.g - gk) * 14 / 60; surAdim(b, gk, w.bas, 1 / 60, hep); bak = kamIzle(bak, b.ya, 1 / 60); } top += t; if (t >= 9) kac++; } return [kac, +(top / 120).toFixed(2)]; };
+  const a1 = dene(11, .25), a2 = dene(18, .5); T('geç ve titrek el de hedefi bulur', a1[0] === 0 && a1[1] < 3, a1); T('çok titrek el de bulur', a2[0] < 8, a2); }
 console.log(k ? k + ' HATA' : 'hepsi geçti'); process.exit(k ? 1 : 0);

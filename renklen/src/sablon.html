@@ -17,13 +17,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ik{height:52px;border-radius:12px;background:rgba(28,21,30,.72);font-size:17px;padding:0 16px;flex:1}.ik:active{background:rgba(28,21,30,.9)}.dvt{flex:none;height:auto;min-height:56px;padding:8px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.dvt small{font-size:13px;font-weight:400;opacity:.8}
 .sat{display:flex;gap:10px;align-items:center}
 /* traktörün sürüş kolu: ileri itmek gaz, yana yatırmak direksiyon. Parmak kalkınca kendi ortalanır */
-#kol{pointer-events:auto;position:relative;width:132px;height:132px;flex:none;border-radius:50%;background:rgba(28,21,30,.5);border:2px solid rgba(255,246,234,.22);touch-action:none;-webkit-user-select:none;user-select:none}
+#kolz{pointer-events:auto;position:fixed;left:0;bottom:0;width:46%;height:72%;touch-action:none;-webkit-user-select:none;user-select:none}#kol{pointer-events:none;transition:transform .12s;position:relative;width:132px;height:132px;flex:none;border-radius:50%;background:rgba(28,21,30,.5);border:2px solid rgba(255,246,234,.22);touch-action:none;-webkit-user-select:none;user-select:none}
 .alt.sur{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;padding:0 calc(18px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))!important;pointer-events:none}.alt.sur .sat{width:100%}.alt.sur .srk{pointer-events:auto}
 #ekt{background:rgba(38,28,30,.72);color:#fff;font-weight:700;font-size:17px;line-height:1.2;padding:9px 16px;border-radius:10px;text-align:center}#ekt:empty{display:none}.srk.dn{background:#d9622b}.srk.dn[hidden]{display:none}.srk.dn+.srk{margin-left:10px}.srk.dn[hidden]+.srk{margin-left:auto}
 .srk{margin-left:auto;flex:none!important;min-width:104px;height:60px}
 #kol u{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,246,234,.1),transparent 62%)}
 #kol i{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#e8742c;box-shadow:0 4px 0 #a3461a;transition:transform .09s}
-#kol.bas i{transition:none;background:#f0862f}
+#kol.bas{transition:none}#kol.bas i{transition:none;background:#f0862f}
 @media(max-height:620px){#kol{width:106px;height:106px}#kol i{width:52px;height:52px;margin:-26px 0 0 -26px}}
 h1{pointer-events:auto;font-size:34px;line-height:1.1;font-weight:700;text-shadow:0 1px 3px rgba(20,12,22,.55),0 2px 16px rgba(20,12,22,.7)}.ac{font-size:17px;line-height:1.35;text-shadow:0 1px 2px rgba(20,12,22,.85),0 0 12px rgba(20,12,22,.85);max-width:30ch}
 .ok{width:52px;height:66px;border-radius:14px;background:rgba(28,21,30,.72);display:grid;place-items:center;flex:none}.ok svg{width:26px;height:26px;fill:none;stroke:#fff6ea;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}

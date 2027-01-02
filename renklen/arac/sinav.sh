@@ -8,6 +8,7 @@ L=(
   "tasyeni.cjs 2"
   "tasyeni.cjs 3r"
   "ekin.cjs"
+  "surus.cjs"
   "ekin.test.mjs"
   "ev.cjs"
   "gec.cjs"
