@@ -3,6 +3,7 @@
 Yeni sohbet buradan başlar. Son güncelleme: 1 Ocak 2027, sürüm 3.9.14 (sürüm kodu 50). Cumartesi (2 Ocak) devirden önce tazelenir.
 
 ## Durum
+- **3.9.27 (kod 63, 2 Ocak):** elma bahçesi, elmalı tart, büyük siparişler ve kullanıcının görseline göre yeni araçlar. Ayrıntı `docs/sehir-plani.md` "Yapılanlar". Kullanıcı hepsini en son birlikte oynayacağını söyledi. Sırada apartman ve aslan.
 - **Köy 1. parçanın 1-3. adımları yapıldı:** hurda gri traktör köyde duruyor, dokununca boyanıyor, hurdadan doğrulup çalışıyor, sonra binilip köyde sürülüyor (tek parmak: bas-git, yana kaydır-dön). Ayrıntı `docs/koy-plani.md`. Sürüş kumandası **joystick** (kullanıcı kararı; tek parmak ve iki düğme elendi). **4. adım (gezmek) römorka bağlı, römork hurdacı dükkânından gelecek.**
 - Bilinen oynak sınav: `haberci.cjs` tek başına 8 koşudan 1'inde düşüyor (karganın rastgeleliği, tohum sabit değil). Benim değişikliğimden değil, eskiden beri böyle; turda kırmızı görürsen tek başına bir daha koştur. Kullanıcı 3.9.15'i denedi mi, sürüşü nasıl buldu: sor.
 - 3.9.14: geri tuşu ana ekranda tek basışta çıkarmıyor (madde 56'nın 43'ü). **Mağazaya 3.9.13 değil bunu yükle.** Paketler kullanıcıya gönderildi (telefon, Baştan, Play .aab), imzalar doğrulandı.

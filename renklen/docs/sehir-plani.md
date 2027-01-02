@@ -107,3 +107,9 @@ Enerji, süreli sipariş, ekin çürümesi, parayla hızlandırma, aynı şeyi t
 3. **Apartman ve aslan.**
 4. Hurdacı ile römork, şekerleme evi.
 5. Dünya haritası.
+
+## Yapılanlar
+- **3.9.26:** fırın, mektuplar, leylek, ekmek, kurabiye, pullar.
+- **3.9.27 (2 Ocak):** elma bahçesi (kirpinin mektubuyla gelen çekirdek, büyüyen ve bir kez boyanan ağaç, parmakla elma toplama, üç ağaca kadar), elmalı tart, büyük siparişler (Nehir köyü, Kutup istasyonu, Çöl kervanı, Ada pazarı), 18 pul. Havuçlu kek ve mısır ekmeği yapılmadı.
+- **3.9.27, araçlar:** kullanıcı bir araç görseli yolladı ("Biçici, Römork, Traktör, Pulluk, Sulayıcı") ve hepsi ona göre yeniden yapıldı. Traktör 9 renk ve 991 boyanacak küp; eski kayıttaki yarım boyama oranıyla gelir, boyalı traktör boyalı kalır. Aletler şimdilik renkli ve hazır durur; hurdacı gelince gri satılıp boyanacak (kullanıcının eski fikri).
+- Römork artık bütün tarlayı bir seferde taşır (360 buğday), saman yine 130'ar taşınır.
