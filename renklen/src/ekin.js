@@ -29,7 +29,9 @@ export function siradaki(E, simdi) {
   if (q[1] > (b ? AZ : 0) && (c <= AZ || b)) return { is: 'ek', ap: 2, k: q[1] };
   if (b) { const L = E.t.filter((_, i) => E.h[i] === 2).sort((x, y) => x - y); return { is: 'bekle', k: b, t: Math.max(1, Math.ceil(BUYU[2] - simdi + L[Math.min(L.length - 1, N / 4)])) }; } // dörtte biri olunca biçmeye değer
   if (E.y || E.s && E.sap) return yuk(); return { is: 'sur', ap: 1, k: c }; }
-export function bosalt(E) { const n = E.y; if (!n) return { n: 0, yem: [] }; E.y = 0; E.d += n; E.n++; const yem = []; while (E.d >= YEMLIK) { E.d -= YEMLIK; yem.push(E.k); E.k = (E.k + 1) % 4; } return { n, yem }; }
+// yem: kepek ve yere düşen elma aynı yere birikir, dolunca bir yem çıkar
+export function yemKat(E, n) { E.d += n; const yem = []; while (E.d >= YEMLIK) { E.d -= YEMLIK; yem.push(E.k); E.k = (E.k + 1) % 4; } return yem; }
+export function bosalt(E) { const n = E.y; if (!n) return { n: 0, yem: [] }; E.y = 0; E.n++; return { n, yem: yemKat(E, n) }; }
 export const takYeri = (E, x, z) => { for (let k = 1; k < 4; k++) if (k !== E.ap && Math.hypot(x - AP[k].pk[0], z - AP[k].pk[1]) < .95) return k; return 0; };
 // yol oku: köyden çiftliğe cadde üstünden gidilir, yapıların arasından değil. Gidilecek ilk noktayı verir
 export const hedefYer = (E, s, x, z) => s.is === 'bosalt' ? BOSALT : s.is === 'ev' ? sapYeri(E) : s.is === 'bekle' ? null : s.ap && E.ap !== s.ap ? AP[s.ap].pk : tarlada(x, z, 1.5) ? null : [EKIN[0], EKIN[1] + 3];
