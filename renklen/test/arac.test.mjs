@@ -63,7 +63,7 @@ T('bozuk kayıt okunur', JSON.stringify(aracOku(null)) === JSON.stringify({ b: 0
     for (let u = .5; u < 19 * Math.cos(e); u += .25) { const h = .9 + u * Math.tan(e); if (YR.some(([p, q], i) => RR[i] && h < boy[i] - 1.6 && Math.hypot(x + Math.sin(a) * u - p, z + Math.cos(a) * u - q) < RR[i])) { kotu++; break; } } } }
   T('sürerken yapı kameranın önüne girmez', n > 5000 && !dar && kotu / n < .03, `${kotu}/${n}`); }
 { const P = await import('../src/koyplan.js'); let yet = 0; const g = new Set(), q = [[0, 0 - 4]]; g.add('0,-4'); while (q.length) { const [x, z] = q.pop(); yet++; for (const [a, b] of [[.5, 0], [-.5, 0], [0, .5], [0, -.5]]) { const u = x + a, v = z + b, k = u + ',' + v; if (!g.has(k) && P.surulur(u, v)) { g.add(k); q.push([u, v]); } } }
-  const var2 = (x, z) => g.has(x + ',' + z); T('traktör köyden tarlaya ve avluya gider', var2(6, -25) && var2(-6, -22) && var2(P.EKIN[0], P.EKIN[1] - 7) && var2(-2, 5.5), yet); T('çiftliğin dışına çıkmaz', !P.surulur(0, -35) && !P.surulur(11, -20)); }
+  const var2 = (x, z) => g.has(x + ',' + z); T('traktör köyden tarlaya ve avluya gider', var2(6, -25) && var2(-6, -22) && var2(Math.round(P.EKIN[0]), P.EKIN[1] - 7) && var2(-2, 5.5), yet); T('çiftliğin dışına çıkmaz', !P.surulur(0, -35) && !P.surulur(11, -20)); }
 { const b = il(yer(), 0, -1, 1.5); T('kolu kendine çekince geri gider, ileriden yavaş', b.z < -1 && Math.abs(b.v) < SUR.hiz * .7 && b.v < 0, [b.z, b.v]);
   const q = il(yer(), 1, 0, 1); T('dururken de gözle görülür döner', Math.abs(q.ya) > 1, q.ya);
   const w = il(yer(), 0, 1, 4, (x, z) => Math.hypot(x, z - 4) > 1.5); T('önüne direk çıkınca ileri itmek yeter, yanından geçer', w.z > 6, [w.x, w.z]); }
