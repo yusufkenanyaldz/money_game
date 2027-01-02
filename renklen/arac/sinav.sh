@@ -116,6 +116,7 @@ L=(
   "buyu.test.mjs 0 3"
   "buyu.test.mjs 4 7"
   "buyu.test.mjs 8 11"
+  "buyu.test.mjs 12 12"
 )
 [ $# -gt 0 ] && L=("$@")
 printf '%s\n' "${L[@]}" | xargs -P 4 -I{} bash -c 'a="{}"; o=$(timeout 200 node test/$a 2>&1); c=$?; echo "$a → $c $(echo "$o" | grep -E "HATA|Timeout|rror:|kötü: [1-9]" | head -3 | cut -c1-260)"'
