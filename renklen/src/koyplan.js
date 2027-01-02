@@ -4,7 +4,7 @@ export const YER = [[6.1, 12.8], [-5.9, 12.8], [0, 16.4], [-5.9, 4.4], [0, 0]], 
 export const SOKAK = [8.25, 0, -8.25], CADDE = 1.5, SX = 9.75, MEYDAN = 3.9, KENAR = [10.4, -15, 15.6]; // KENAR: köyün yarı eni, ön ve arka ucu
 export const TARLA = [4.65, -11.9], CICEKLIK = [-4.65, -11.9], SERGI = [-4.75, -4.15], GOLET = [5.2, -4.15], KORU = [[4.3, 2.9], [7.9, 2.9], [6.1, 5.9]]; // KORU: ağaç, kulübe gibi büyükler
 // çiftlik: köyün önündeki geniş arazi. Cadde içinden geçer; bir yanı ekin tarlası, öteki yanı makinelerin avlusu
-export const OVA = [11.4, -39, -15], EKIN = [5.3, -29, 3.9, 6.5], AVLU = [-6, -28.2, 3.9, 4.4]; // OVA: yarı en, uzak uç, köye değdiği yer. EKIN ve AVLU: orta x, orta z, yarı en, yarı boy
+export const OVA = [11.4, -41.4, -15], EKIN = [5.3, -29, 3.9, 6.5], AVLU = [-6, -28.2, 3.9, 4.4]; // OVA: yarı en, uzak uç, köye değdiği yer. EKIN ve AVLU: orta x, orta z, yarı en, yarı boy
 // şehrin evleri: köyün önünde, caddenin yanında. SAMANY: samanın boşaltıldığı kare
 export const EVY = [-4.6, -18.9], EVR = 2.25, SAMANY = [-2.6, -22.5], EVKAPI = [-4.6, -21.6];
 // fırın caddenin öteki yanında, tilkinin evinin karşısında; ikisi şehrin girişi. FIRINY: fırının saman karesi, POSTAY: posta kutusu. VARMI.fr: fırının arsası açıldı mı (tilkinin evi bitince)

@@ -7,7 +7,7 @@ L=(
   "tasyeni.cjs 1"
   "tasyeni.cjs 2"
   "tasyeni.cjs 3r"
-  "ekin.cjs" "evler.cjs a" "evler.cjs b" "firin.cjs a" "firin.cjs b" "firin.cjs c" "bahce.cjs a" "bahce.cjs b" "bahce.cjs c" "bahce.cjs d" "bahce.cjs h" "erisim.cjs"
+  "ekin.cjs" "evler.cjs a" "evler.cjs b" "firin.cjs a" "firin.cjs b" "firin.cjs c" "bahce.cjs a" "bahce.cjs b" "bahce.cjs c" "bahce.cjs d" "bahce.cjs h" "erisim.cjs" "trkayit.cjs"
   "surus.cjs"
   "ekin.test.mjs" "posta.test.mjs" "elma.test.mjs"
   "ev.cjs"

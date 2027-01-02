@@ -25,9 +25,11 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
     await p.touchscreen.tap(...await trNok(p)); await p.evaluate(() => il(1));
     T('dokununca boyama açılır', await p.evaluate(() => __r.mod === 'boya' && __r.cur === __r.NTR), await p.evaluate(() => [__r.mod, __r.cur, __r.NTR]));
     const m0 = await p.evaluate(() => ({ kup: __r.H.m.kup.length, renk: __r.H.m.renk.length, ad: __r.H.m.ad }));
-    T('boyanan şey traktör', m0.ad === 'Traktör' && m0.renk === 7 && m0.kup > 300, m0);
+    T('boyanan şey traktör', m0.ad === 'Traktör' && m0.renk === 9 && m0.kup > 300, m0);
+    // yarım bırakılan boyama geri gelir: dokuzda sekizi boyalı kayıttan devam, kalanı gerçek dokunuşlarla
+    { const n = await p.evaluate(() => { const R = __r, K = R.H.m.kup; R.S.hay.t = { b: K.map((_, j) => j % 9 ? '1' : '0').join(''), bitti: 0, hata: 0, renk: [...R.S.hay.t.renk] }; R.getir(R.NTR); R.boyaAc(); il(1); return [K.filter(q => q.boya).length, K.length]; }); T('yarım boyama kaldığı yerden sürer', n[0] > n[1] * .6 && n[0] < n[1], n); }
     // gerçek dokunuşlarla boya
-    let tur = 0; while (tur++ < 150 && await p.evaluate(() => __r.mod === 'boya')) {
+    let tur = 0; while (tur++ < 320 && await p.evaluate(() => __r.mod === 'boya')) {
       const c = await p.evaluate(() => { for (let c = 1; c <= __r.H.m.renk.length; c++) if (__r.kalan(c)) return c; return 0; }); if (!c) break;
       await p.click(`[data-r="${c}"]`); await bas(p, 'goster'); await p.evaluate(() => il(1.2));
       const L = await p.evaluate(c => { const L = []; for (let y = 90; y < 700; y += 5) for (let x = 6; x < 385; x += 5) { const i = __r.vur(x, y), q = __r.H.m.kup[i]; if (q && q.c === c && !q.boya && !L.some(w => Math.hypot(w[0] - x, w[1] - y) < 13)) L.push([x, y]); } return L; }, c);
@@ -35,7 +37,7 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
     T('traktör dokunarak boyandı', await p.evaluate(() => __r.mod === 'uyan'), tur + ' tur, hata ' + await p.evaluate(() => __r.hay().hata) + ', kalan ' + await p.evaluate(() => __r.mod === 'boya' ? __r.H.m.kup.filter(q => !q.boya).length : 0));
     await p.evaluate(() => il(8));
     T('boyanınca köye dönülür', await p.evaluate(() => __r.mod === 'koy'), await p.evaluate(() => __r.mod));
-    T('traktör artık boyalı', await p.evaluate(() => !!__r.S.koy.tr.b && __r.S.koy.tr.r.length === 7));
+    T('traktör artık boyalı', await p.evaluate(() => !!__r.S.koy.tr.b && __r.S.koy.tr.r.length === 9));
     T('boyanınca doğrulur, tekerleği yerine oturur', await p.evaluate(() => { il(1); return Math.abs(__r.TRM.par.govde.rotation.z) < .01 && Math.abs(__r.TRM.par.on.position.x) < .01; }), await p.evaluate(() => [+__r.TRM.par.govde.rotation.z.toFixed(3), +__r.TRM.par.on.position.x.toFixed(2)]));
     // kayıt: kapatıp açınca boyalı kalır
     const kt = await p.evaluate(() => { const v = JSON.stringify(__r.S.koy.tr); __r.kaydet(); return v; });
@@ -95,7 +97,7 @@ const { chromium } = require('playwright'); const g = process.argv[2] || 'a';
   T('ölü bölge: kolun ortası araca işlemez', await p.evaluate(() => __r.trS.g === 0 && __r.trS.bas === 0));
   await D('touchEnd'); await p.evaluate(() => { __r.trS.bas = 1; il(.5); });
   // köyün dışına çıkamaz
-  await p.evaluate(() => { __r.trS.g = 0; for (let i = 0; i < 520; i++) { __r.trS.bas = 1; __r.trS.g = i % 110 < 36 ? 1 : 0; __r.kare(.033); } });
+  await p.evaluate(() => { const ciz = __r.rd.render; __r.rd.render = () => {}; __r.trS.g = 0; for (let i = 0; i < 520; i++) { __r.trS.bas = 1; __r.trS.g = i % 110 < 36 ? 1 : 0; __r.kare(.033); } __r.rd.render = ciz; }); // çizmeden sürer, yazılımsal çizim sınavı yavaşlatır
   const son = await p.evaluate(() => ({ x: +__r.trS.x.toFixed(2), z: +__r.trS.z.toFixed(2), ic: __r.surulur(__r.trS.x, __r.trS.z) }));
   T('uzun sürüşte köyün dışına çıkmaz', son.ic, son);
   await p.evaluate(() => { __r.trS.bas = 0; il(1); });

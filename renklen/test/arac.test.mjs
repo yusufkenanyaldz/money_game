@@ -6,7 +6,7 @@ let k = 0; const T = (a, v, e = '') => { if (!v) k++; console.log(v ? ' ✓' : '
 // ---- model
 const m = hazirla(traktor()), acik = m.kup.filter(q => q.acik && !q.goz);
 T('traktörün küpleri var, hepsi renk listesinde', m.kup.length > 300 && m.kup.every(q => q.c >= 1 && q.c <= TRAKTOR_RENK.length), [m.kup.length, TRAKTOR_RENK.length]);
-T('boyanacak küp sayısı bir hayvan kadar', acik.length > 250 && acik.length < 600, acik.length);
+T('boyanacak küp sayısı bir hayvan kadar', acik.length > 500 && acik.length < 1000, acik.length);
 T('her renk boyanacak küplerde geçer', TRAKTOR_RENK.every((_, c) => acik.some(q => q.c === c + 1)), TRAKTOR_RENK.map((_, c) => acik.filter(q => q.c === c + 1).length));
 T('yere oturur, hiçbir küp yerin altında değil', m.kup.every(q => q.k[1] >= 0), Math.min(...m.kup.map(q => q.k[1])));
 const tk = Object.keys(traktor().parca);
@@ -27,7 +27,7 @@ T('iki tekleme ve bir tutma var', TR_UYAN.an.filter(q => q[1] === 'kayis').lengt
 { const P = sahte(), o = []; for (let t = 0; t <= 4.1; t += 1 / 60) { TR_UYAN.f(P, t); o.push(TR_UYAN.f(P, t)); }
   T('hiçbir anda sayı bozulmaz', o.every(Number.isFinite), o.filter(v => !Number.isFinite(v)).length);
   T('yerden yükseklik küçük kalır', Math.max(...o) < .4 && Math.min(...o) >= 0, [+Math.max(...o).toFixed(3), +Math.min(...o).toFixed(3)]); }
-{ const P = sahte(); TR_UYAN.f(P, 4); T('tuttuktan sonra tekerlekler döner', P.arka.rotation.x < -.5 && P.on.rotation.x < -1, [+P.arka.rotation.x.toFixed(2), +P.on.rotation.x.toFixed(2)]); }
+{ const P = sahte(); TR_UYAN.f(P, 4); T('tuttuktan sonra tekerlekler döner', P.arka.rotation.x > .5 && P.on.rotation.x > 1, [+P.arka.rotation.x.toFixed(2), +P.on.rotation.x.toFixed(2)]); }
 { const P = sahte(); TR_UYAN.f(P, 2.9); T('teklerken gövde sarsılır ama devrilmez', Math.abs(P.govde.rotation.x) > 0 && Math.abs(P.govde.rotation.x) < .1, +P.govde.rotation.x.toFixed(3)); }
 
 // ---- kasa

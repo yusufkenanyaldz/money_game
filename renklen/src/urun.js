@@ -14,7 +14,7 @@ export const URUN_MODEL = [
       const Y = y - 6; if (A(x) < 2 && Y > -4 && Y < 0 || !x && !Y) return 3; if (A(x) === 1 && Y === 2 || A(x) === 3 && (Y === 0 || Y === 1)) return 3; if (A(x) === 1 && Y === 3) return 3; return (x * 5 + Y * 3 + 40) % 11 === 0 ? 4 : 1; })] } } }),
   // 1 hamur kafes, 2 kızarmış kenar, 3 elma, 4 koyu elma, 5 yaprak
   () => ({ ad: 'Elmalı tart', yapi: 1, ya: 'Elmalı tartı', guc: 'Elması kendi ağacından', renk: ['#f0bd6e', '#b56f35', '#e5533a', '#a8291f', '#7fb548'], goz: [], uyan, parca: { govde: { pivot: [0, 0, 0], vox: [
-    ...kutu(-6, 6, 0, 2, -6, 6, (x, y, z) => { const r = Math.hypot(x, z); if (r > (y ? 6.4 : 5.2)) return 0; if (!y) return 2; if (r > 5.3) return y === 2 ? ((x + z + 40) % 3 ? 2 : 1) : 2; const k = A(x + z) % 4 === 2 || A(x - z) % 4 === 2; return y === 2 ? k ? 1 : 0 : k ? 1 : (x * 3 + z * 5 + 70) % 4 === 0 ? 4 : 3; }),
+    ...kutu(-6, 6, 0, 2, -6, 6, (x, y, z) => { const r = Math.hypot(x, z); if (r > (y ? 6.4 : 5.2)) return 0; if (!y) return 2; if (r > 5.3) return y === 2 ? ((x + z + 40) % 3 ? 2 : 1) : 2; const k = A(x + z) % 4 === 2 || A(x - z) % 4 === 2; return y === 2 ? k ? 1 : 0 : k ? 1 : (x * x + z * 3 + 72) % 3 === 0 ? 4 : 3; }),
     [1, 2, 0, 4], [0, 2, 1, 4], [0, 3, 0, 5], [1, 3, 0, 5], [0, 3, -1, 5], [-1, 3, 0, 5]].filter(([x, y, z]) => x || z || y !== 2) } } })];
 const M = []; export const urunModel = i => M[i] ||= hazirla(URUN_MODEL[i]());
 export const URGRI = ['#aaa6aa', '#85818a', '#c2bec2', '#8f8b92', '#7a767e'];

@@ -4,14 +4,15 @@
 import { hazirla } from './modeller.js';
 const A = Math.abs;
 const kutu = (x0, x1, y0, y1, z0, z1, f) => { const L = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) { const c = typeof f === 'function' ? f(x, y, z) : f; if (c) L.push([x, y, z, c]); } return L; };
-// teker: x ekseni çevresinde halka, yere oturur (alt ucu y=0). cy: merkez yüksekliği = yarıçap. g: içeri doğru kalınlık
-const teker = (x, zm, r, g) => kutu(Math.min(x, x + g), Math.max(x, x + g), 0, 2 * r, zm - r, zm + r, (px, y, z) => { const h = Math.hypot(y - r, z - zm); if (h > r + .4) return 0; return h < r - 1.1 ? (px === x ? 0 : h < 1.45 ? 3 : 1) : 2; }); // göbek sarı, gerisi gövde rengi
+// teker: x ekseni çevresinde disk, yere oturur (alt ucu y=0, merkezi y=r). g: içeri doğru kalınlık. Dış yüzde göbek, sarı jant, kırmızı çember
+const teker = (x, zm, r, g) => kutu(Math.min(x, x + g), Math.max(x, x + g), 0, 2 * r, zm - r, zm + r, (px, y, z) => { const h = Math.hypot(y - r, z - zm); if (h > r + .45) return 0; if (px !== x) return h > r - 1.7 ? 2 : 0; /* içi boş, jant arkadan da görünür */ return h < .6 ? 7 : h < r * .45 ? 3 : h < r * .68 ? 1 : 2; });
+export const TR_K = .1; // bir küpün köydeki boyu; arkaya takılanlar da aynı ölçüde (aparat.js)
 
 // ---- canlanma: çıkmış ön tekerlek yerine oturur, motor iki kez tekler, üçüncüde tutar.
 // Ölçü "ona ben can verdim": düğmeye basılıp çalışmaz, zorlanarak canlanır
 const kis = (v, a, b) => v < a ? a : v > b ? b : v, yum = (a, b, t) => { const j = kis((t - a) / (b - a), 0, 1); return j * j * (3 - 2 * j); };
 const zp = (t, a, s, h) => { const j = kis((t - a) / s, 0, 1); return 4 * j * (1 - j) * h; };
-export const TR_HURDA = { x: 7.2, y: 1.3, z: 2.4, yat: 1.57, egim: .16 }; // çıkmış tekerleğin yattığı yer (küp birimi) ve gövdenin yana yatışı
+export const TR_HURDA = { x: 13, y: 6.6, z: 4, yat: 1.47, egim: .14 }; // çıkmış tekerleğin yattığı yer (küp birimi) ve gövdenin yana yatışı
 export const TR_UYAN = {
   an: [[.3, 'kir'], [.95, 'in', .3], [1.65, 'kayis'], [2.2, 'kayis'], [2.75, 'carp'], [3.1, 'renk'], [3.1, 'baca']],
   f: (P, t) => {
@@ -21,44 +22,45 @@ export const TR_UYAN = {
     const tek = zp(t, 1.65, .2, 1) + zp(t, 2.2, .2, 1) + zp(t, 2.75, .26, 1.3); // teklemeler
     if (P.govde) { P.govde.rotation.x = tek * .045; P.govde.position.y += tek * .12; }
     const c = Math.max(0, t - 3.1); // tutunca tekerlekler dönmeye başlar
-    if (P.arka) P.arka.rotation.x = -c * c * 1.6;
-    if (P.on) P.on.rotation.x = -c * c * 3.2;
+    if (P.arka) P.arka.rotation.x = c * c * 1.6;
+    if (P.on) P.on.rotation.x = c * c * 2.5;
     return zp(t, .95, .34, .1) + tek * .07;
   },
 };
 
-export const TRAKTOR_RENK = ['#c2402f', '#2e2a2b', '#e7b43c', '#8f3326', '#9fc6d8', '#5b4030', '#7f7a80'];
-// 1 gövde, 2 lastik, 3 jant, 4 kaput, 5 cam, 6 koltuk, 7 baca ve direkler
-// Silüet traktörü anlatır: arkada iri teker, önde küçük, aralarında alçak ve ince kaput, arkada açık koltuk ve tavan
+export const TRAKTOR_RENK = ['#d0402a', '#2e2a2b', '#f0b62c', '#a33222', '#bfe3ee', '#5b4030', '#6f6b72', '#3f9436', '#f28a22'];
+// 1 gövde, 2 lastik, 3 sarı (jant, kasa kenarı), 4 koyu kırmızı (tavanın içi, çamurluk üstü, kaput yanı), 5 far, 6 koltuk, 7 demir, 8 yeşil kutu ve ağırlık, 9 lambalar
+// Kullanıcının görseline göre (2 Ocak): dört direkli tavan, iki tepe lambası, egzoz, ızgara, koca arka teker, yeşil sarı arka kutu, çeki kolları
 export const traktor = () => ({
   ad: 'Traktör', yapi: 1, ya: 'Traktörü', guc: 'Köyde iş görür: sürer, eker, taşır', renk: TRAKTOR_RENK, goz: [], uyan: TR_UYAN,
   parca: {
     govde: { pivot: [0, 0, 0], vox: [
-      // şasi: arka teker göbeğinden ön teker göbeğine uzanan alçak kiriş
-      ...kutu(-2, 2, 3, 4, -5, 6, (x, y) => y === 3 ? 4 : 1),
-      // kaput: önde, ince ve alçak
-      ...kutu(-2, 2, 5, 7, 2, 6, (x, y, z) => { if (y === 7 && A(x) === 2) return 0; if (z === 6) return y === 6 ? 3 : 4; return A(x) === 2 && y < 7 ? 4 : 1; }),
-      // egzoz bacası: kaputun yanından yukarı
-      ...kutu(2, 2, 8, 12, 3, 3, 7), [2, 13, 3, 2],
-      // oturma yeri ve arkalığı, arka teker arasında açıkta
-      ...kutu(-1, 1, 5, 5, -3, 0, 6), ...kutu(-1, 1, 6, 8, -3, -3, 6),
-      // direksiyon
-      [0, 6, 1, 7], [0, 7, 1, 7], ...kutu(-1, 1, 8, 8, 1, 1, 3),
-      // ön cam, tavanın altında
-      ...kutu(-1, 1, 9, 11, 1, 1, 5),
-      // tavan dört direk üstünde
-      ...[[-2, -3], [2, -3], [-2, 1], [2, 1]].flatMap(([x, z]) => kutu(x, x, 6, 11, z, z, 7)),
-      ...kutu(-3, 3, 12, 12, -4, 2, (x, y, z) => A(x) === 3 || z === -4 || z === 2 ? 1 : 4),
-      // çamurluklar arka tekerin üstünü örter
-      ...[-4, 4].flatMap(x => kutu(x, x, 8, 9, -7, -1, (p, y, z) => y === 9 || z === -7 || z === -1 ? 4 : 1)),
-      ...kutu(-4, 4, 10, 10, -6, -2, (x) => A(x) === 4 ? 4 : 0),
-      // farlar
-      [-1, 6, 6, 3], [1, 6, 6, 3],
-      // arkada bağlantı demiri (ileride pulluk buraya takılır)
-      ...kutu(-1, 1, 3, 3, -7, -6, 7),
+      // şasi ve ön dingil
+      ...kutu(-1, 1, 4, 4, -9, 10, 7), ...kutu(-3, 3, 3, 3, 7, 7, 7), ...kutu(-3, 3, 5, 5, -4, -4, 7),
+      // kaput: üstü açık, yanı ızgaralı, önü farlı
+      ...kutu(-3, 3, 5, 10, 2, 10, (x, y, z) => { if (A(x) === 3 && y === 10) return 0; if (z === 10) return A(x) === 3 ? (y > 7 ? 5 : 1) : A(x) < 3 && y > 5 && y < 9 ? 7 : 1; if (A(x) === 3) return y === 9 ? 1 : z > 3 && z < 8 && y > 5 && y < 9 ? (z % 2 ? 7 : 4) : 4; return y === 10 && A(x) < 2 && z > 3 && z < 9 ? 4 : 1; }),
+      // egzoz
+      ...kutu(2, 2, 11, 12, 6, 7, 7), ...kutu(2, 2, 13, 15, 6, 6, 7), [2, 16, 6, 7], [2, 16, 5, 7],
+      // öndeki yeşil ağırlık
+      ...kutu(-2, 2, 4, 6, 11, 12, (x, y, z) => y === 6 && z === 11 ? 3 : 8),
+      // kabin tabanı, gösterge, direksiyon
+      ...kutu(-2, 2, 5, 5, -8, 1, 7), ...[-3, 3].flatMap(x => [[x, 5, -7, 7], [x, 5, 1, 7]]), ...kutu(-2, 2, 6, 9, 1, 1, 4), [0, 9, 0, 7], ...kutu(-1, 1, 10, 10, -1, -1, 7), [-1, 10, 0, 7], [1, 10, 0, 7],
+      // koltuk
+      ...kutu(-1, 1, 6, 6, -5, -3, 6), ...kutu(-1, 1, 7, 9, -6, -6, 6),
+      // dört direk, tavan, tepe lambaları
+      ...[[-3, -7], [3, -7], [-3, 1], [3, 1]].flatMap(([x, z]) => kutu(x, x, 6, 16, z, z, 7)),
+      ...kutu(-4, 4, 17, 17, -8, 2, (x, y, z) => A(x) > 2 || z < -6 || z > 0 ? 1 : 4),
+      ...kutu(-3, -2, 18, 18, 1, 1, 9), ...kutu(2, 3, 18, 18, 1, 1, 9),
+      // çamurluklar arka tekerin üstünü kavis kavis örter, arkasında stop lambaları
+      ...[-1, 1].flatMap(k => kutu(3, 5, 6, 12, -12, 2, (x, y, z) => { const h = Math.hypot(y - 5, z + 5); if (h < 5.5 || h > 6.5 || y < 8 || z < -10) return 0; return y > 10 ? 4 : 1; }).map(([x, y, z, c]) => [x * k, y, z, c])),
+      ...[-1, 1].flatMap(k => [[5 * k, 8, -11, 9], [4 * k, 8, -11, 9], [3 * k, 8, -11, 1]]),
+      // yeşil kutu: kabinin arkası, üstü sarı; yanda basamak kutusu
+      ...kutu(-2, 2, 5, 8, -9, -9, (x, y) => y === 8 ? 3 : 8), ...[-4, 4].flatMap(x => kutu(x, x, 4, 5, 1, 2, 8)),
+      // çeki: iki kırmızı kol, ortada demir
+      ...[-2, 2].flatMap(x => [...kutu(x, x, 3, 3, -11, -9, 1), [x, 4, -9, 1]]), ...kutu(-1, 1, 5, 5, -10, -10, 7), [0, 4, -10, 7],
     ] },
-    arka: { pivot: [0, 4, -4], vox: [...teker(-4, -4, 4, 1), ...teker(4, -4, 4, -1)] },
-    on: { pivot: [0, 2, 5], vox: [...teker(-3, 5, 2, 1), ...teker(3, 5, 2, -1)] },
+    arka: { pivot: [0, 5, -5], vox: [...teker(-5, -5, 5, 1), ...teker(5, -5, 5, -1)] },
+    on: { pivot: [0, 3, 7], vox: [...teker(-5, 7, 3, 1), ...teker(5, 7, 3, -1)] },
   },
 });
 
