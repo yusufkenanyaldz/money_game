@@ -9,6 +9,20 @@ Aşağıda **[K]** kullanıcının kararı, **[Ö]** öneri (onay bekler). Sayı
 - Koşu = dışarıda renk toplamak. Taşlar = mağarada bilmeceli taşlar, can suyu. Tarla ve fırın = şehri kurmak. Kat çıkmak = kapıya gelen hayvanlara yer açmak; süs değil ihtiyaç.
 - Şehir iki çağdır: önce tek katlı sıcak evler (her hayvana bir ev), yer kalmayınca kat çıkma.
 
+## SİSTEMİN KURALI (kullanıcının sözü, 2 Ocak)
+"Tilki toprağı ekip biçiyor, dışarıdan siparişler alıyor, onlara topraktan çıkan her şeyle bir şeyler yapıyor. **Bir şeyden her şey, her şeyden bir şey olmalı.**"
+Açılımı [Ö]:
+- **Bir şeyden her şey:** her ekinin her parçası işe yarar, hiçbir şey çöpe gitmez.
+  - Buğday: tane → un → ekmek, kurabiye; sap → saman → ev duvarı ve çatı; kepek → yem; bir avuç tohum → yeni ekim.
+  - Elma: meyve → tart, elma şekeri; çekirdek → yeni ağaç; budanan dal → çit, iskele.
+  - Mısır: tane → mısır ekmeği, patlamış mısır; koçan → fırının ateşi; yaprak → paket sepeti.
+  - Pancar: şeker → kurabiye, tart; suyu → kırmızı boya. Ayçiçeği: çekirdek → yağ; taç yaprağı → sarı boya.
+  - Balkabağı: içi → çorba, tart; kabuğu → sokak feneri (şehrin ışığı; yeni hayvanları o ışık çağırır).
+  - Toprağın kendisi: kil → tuğla → ev, kat, fırın.
+- **Her şeyden bir şey:** büyük işler tek ekinle olmaz, hepsinden ister. Ev = tuğla + saman + dal + fener. Yeni gelen hayvanın karşılaması = ev + sofra + ışık. Büyük sipariş = birkaç ürünün birlikte yollanması.
+- "Binalar ekinle dikilir" kararının anlamı artık budur: saman ve kerpiçten duvar.
+- Karışmaması için ekinler birer birer açılır. İlk parçada YALNIZ buğday: tane, sap, kepek.
+
 ## Kullanıcı kararı: KIYAFET YOK (2 Ocak)
 "Kıyafet işin rengini bozuyor. Çoraplar vs içinde koyun yünü lazım olacak." Çorap, kazak, dokuma evi, pamuk ve yün plandan çıktı. Doğan kural: **her ürünün bütün malzemesi topraktan gelir.** Süt, yumurta, yün, bal da yok; hayvandan bir şey alınmaz. Boynuz çorabı şakasının yerini müşteriye göre yemek aldı.
 
